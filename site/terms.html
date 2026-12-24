@@ -3,272 +3,351 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Terms</title>
+<title>Words</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
 <style>
-  .gl h3 .from-role { margin-left: 0.35rem; font-family: inherit; }
-  .gl-roles { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; margin-left: 0.35rem; vertical-align: middle; }
-  .also-wording .also-item { margin: 0.5rem 0 0; padding: 0.5rem 0.7rem; border-left: 2px solid var(--hair-strong); }
-  .also-wording .also-item p { margin: 0.25rem 0 0; }
-  .also-wording .also-item .also-term { font-weight: 600; }
-  .gl-only { margin: 0.5rem 0; }
-  .gl-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem 1rem; }
-  .gl-top h3 { flex: 1 1 auto; padding-top: 0.45rem; }
-  .gl-top [data-unsure] { flex: none; }
+/* Words only: the field, a word that opens in its row, and the letters. */
+main.one { padding-bottom: 2.5rem; }
+main h1:focus, main h2:focus { outline: none; }
+.find { display: block; margin: 0.6rem 0 1.5rem; }
+.find input { display: block; width: 100%; min-height: 52px; padding: 0.5rem 1rem; border: 1px solid var(--hair-strong); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font: inherit; font-size: 1.06rem; -webkit-appearance: none; appearance: none; }
+.find input::placeholder { color: var(--muted); opacity: 1; }
+.find input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; }
+.bar h2, .sub { margin: 0; font-size: 1.15rem; }
+.under { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.92rem; }
+.quiet { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; cursor: pointer; }
+.words { margin: 0 0 0.75rem; }
+.words li { margin: 0; max-width: none; }
+.words details { margin: 0; }
+.words summary { display: flex; align-items: flex-start; gap: 0.8rem; min-height: 60px; margin: 0; padding: 0.65rem 1.1rem; text-indent: 0; font-weight: 400; cursor: pointer; }
+.words summary::before { content: ""; flex: none; width: 0.5em; height: 0.5em; margin: 0.45em 0 0; border: 0; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
+.words details[open] > summary::before { transform: rotate(45deg); }
+.words .t small { display: inline; margin: 0 0 0 0.35rem; }
+.words .t b { display: inline; }
+.words .def { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.1rem; line-height: 1.4; }
+.words details[open] .def { display: block; }
+.asked .words details:not([open]) .def { display: none; }
+.asked .words summary { align-items: center; }
+.asked .words summary::before { margin-top: 0; }
+.asked .words details[open] summary { align-items: flex-start; }
+.asked .words details[open] summary::before { margin-top: 0.45em; }
+.words .m { display: none; color: var(--warn); font-weight: 600; }
+.words .not-sure .m { display: block; }
+@media (hover: hover) { .words summary:hover { background: var(--hover); } }
+.body { line-height: 1.5; }
+.words .body { padding: 0 1.1rem 1.1rem 2.4rem; }
+.body p { margin: 0 0 0.7rem; max-width: none; }
+.body h3 { margin: 0 0 0.05rem; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+.near { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.9rem; }
+.near a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.3rem 1rem; border-radius: 99px; background: var(--accent-soft); color: var(--accent); text-decoration: none; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.25rem 0 0; }
+.body .tools { max-width: none; }
+.tools .btn { min-height: 44px; }
+.tools .btn[aria-pressed="true"] { border-color: var(--warn); background: var(--warn-soft); color: var(--warn); }
+.body details.fold { margin: 1rem 0 0; }
+details.fold { margin: 0; }
+details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
+.fold .tale { margin: 0 0 1rem; }
+.fold .words { margin: 0; }
+.q .full { margin: -0.5rem 0 0.75rem; color: var(--muted); }
+.q .lead { margin: 0 0 0.9rem; font-size: 1.12rem; line-height: 1.5; color: var(--text); }
+.az { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 0.5rem; margin: 0.6rem 0 1rem; }
+.az button { min-height: 48px; padding: 0; justify-content: center; border: 1px solid var(--hair-strong); border-radius: var(--radius-sm); background: var(--card); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.az button[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.more { width: 100%; min-height: 48px; justify-content: center; margin: 0 0 1.5rem; }
+.zh { font-size: 1.12rem; font-weight: 600; }
 </style>
 </head>
 <body>
-<main>
-  <h1>Terms</h1>
-  <p class="lead" id="lead">Every term the study guide and the quiz use, explained for someone who learned it once and forgot. Each one says what it is, gives an example, names what it is often confused with, and says what to remember.</p>
-
-  <div id="scope"></div>
-
-  <div class="card gl-tools">
-    <label class="gl-search"><span class="sr-only">Find a term</span>
-      <input type="search" id="find" placeholder="Find a term" autocomplete="off" spellcheck="false">
-    </label>
-    <label class="check gl-brief" id="briefRow"><input type="checkbox" id="brief"> <span id="briefText"><b>Quick review.</b> Show only what each term is and what to remember.</span></label>
-    <label class="check gl-brief"><input type="checkbox" id="defHide"> <span><b>Hide the meanings</b> until you tap, so you can say them first. Mark the ones you are not sure of.</span></label>
-    <label class="check gl-brief" id="unsureRow" hidden><input type="checkbox" id="unsureOnly"> <span><b>Only the ones marked Not sure</b> <span id="unsureN"></span></span></label>
-    <label class="check gl-brief" id="zhRow" hidden><input type="checkbox" id="zhHide"> <span><b>Mandarin recall.</b> Hide each Chinese term until you tap it, so you can say it first.</span></label>
-    <p class="muted small" id="count" aria-live="polite"></p>
-  </div>
-
-  <nav class="toc-top gl-jump" aria-label="Topics" id="jump"></nav>
-  <div id="list"></div>
-
-  <footer class="note" id="foot">Unofficial study notes. Original practice, not an employer's questions. Not affiliated with any employer or vendor named here. The terms you mark are kept in this browser, and in your own answer log when <code>serve.js</code> serves the site.</footer>
+<main id="main" class="one">
+<h1 id="title">Words</h1>
+<label class="find"><span class="sr-only">Find a word</span><input type="search" id="find" placeholder="Find a word" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"></label>
+<div id="lists"><p class="muted">Loading.</p></div>
+<div id="word" hidden></div>
 </main>
 <script src="data/files.js"></script>
 <script src="common.js"></script>
+<script src="map.js"></script>
+<script src="plan.js"></script>
 <script src="learn/review.js"></script>
 <script src="learn/terms.js"></script>
+<script src="ask.js"></script>
+<script src="old-links.js"></script>
+<script src="practice.js"></script>
+<script id="words-logic">
+// The words without a page: their order, their topics and the search. tests/stories-test.js runs this part.
+(function () {
+  'use strict';
+  function str(x) { return x == null ? '' : String(x); }
+  function split(s) { return str(s).split(/\s+/).filter(Boolean); }
+  function own(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
+  function uniq(l) { var had = {}; return l.filter(function (x) { if (own(had, x)) return false; had[x] = 1; return true; }); }
+  // Small letters without signs, so that "TCP/IP" and "tcp ip" are the same. The + and # of C++ and C# stay, and so does Chinese.
+  function plain(t) { return str(t).toLowerCase().replace(/[^a-z0-9+#\u00c0-\uffff]+/g, ' ').trim(); }
+  // What people type around a word: "what is DNS". And k8s, which no word has in its name.
+  var AROUND = /\b(what|whats|is|are|the|an|of|does|do|mean|means|meaning|define|definition|explain)\b/g;
+  function clean(t) { return str(t).replace(/\s*\[\[[^\]]*\]\]/g, '').replace(/\b(this|This) (?:study |interview )?guide\b/g, '$1 site'); }
+
+  // list: window.GLOSSARY. picks: window.PICKS, the words of each topic. moved: window.MOVED.topics, where a merged topic went.
+  function make(list, picks, moved) {
+    var BY = {}, AT = {}, OF = {}, TOPIC = {}, SAME = {}, FIND = [];
+    list.forEach(function (g, i) { BY[g.id] = g; AT[g.id] = i; (SAME[nameKey(g)] = SAME[nameKey(g)] || []).push(g.id); });
+    function to(t) { for (var i = 0; i < 10 && own(moved, t) && moved[t] !== t; i++) t = moved[t]; return t; }
+    Object.keys(picks || {}).forEach(function (t) {
+      split(picks[t].term).forEach(function (id) {
+        if (!own(BY, id)) return;
+        (OF[id] = OF[id] || []).push(to(t));
+        (TOPIC[to(t)] = TOPIC[to(t)] || []).push(id);
+      });
+    });
+
+    // Words with one name, such as Partition in Spark and in DynamoDB. "(Kubernetes)" at the end is not part of the name.
+    function nameKey(g) { return plain(str(g.term).replace(/\s*\([^)]*\)$/, '')) || g.id; }
+    function twins(id) { return SAME[nameKey(BY[id])].filter(function (x) { return x !== id; }); }
+    // One row for each name: the first word of a list stands for the others.
+    function merge(ids) { var had = {}; return ids.filter(function (id) { var k = nameKey(BY[id]); if (own(had, k)) return false; had[k] = 1; return true; }); }
+    function byName(a, b) { var x = plain(BY[a].term), y = plain(BY[b].term); return x < y ? -1 : x > y ? 1 : AT[a] - AT[b]; }
+    function first(ids) { return uniq(ids).sort(function (a, b) { return (BY[b].imp === 'more') - (BY[a].imp === 'more') || AT[a] - AT[b]; }); }
+
+    // The words of topics, in the order of the topics, the important ones of each topic first.
+    function ofTopics(l) { return uniq([].concat.apply([], l.map(function (t) { return first(TOPIC[to(t)] || []); }))); }
+    // The words of a topic of the quiz. Links of the older pages name these.
+    function ofQuiz(t) { return first(list.filter(function (g) { return g.topic === t || (g.topics || []).indexOf(t) >= 0; }).map(function (g) { return g.id; })); }
+    function letterOf(g) { var m = /[a-z0-9]/i.exec(g.term), c = m ? m[0].toUpperCase() : ''; return c >= 'A' && c <= 'Z' ? c : '0-9'; }
+    function letters() {
+      var by = {};
+      list.forEach(function (g) { var l = letterOf(g); (by[l] = by[l] || []).push(g.id); });
+      return Object.keys(by).sort(function (a, b) { return (a === '0-9') - (b === '0-9') || (a < b ? -1 : 1); }).map(function (l) { return { id: l, list: merge(by[l].sort(byName)) }; });
+    }
+
+    // find(text, near): the best fit first. near: { id: true } for the words of the plan, which win between equals.
+    function index() {
+      if (!FIND.length) FIND = list.map(function (g) {
+        var names = uniq([g.term, str(g.term).replace(/\s*\([^)]*\)$/, ''), g.full].concat(g.match || []).map(plain).filter(Boolean));
+        return { id: g.id, names: names, hay: ' ' + names.join(' | ') + ' ', text: ' ' + plain(g.short) + ' ', zh: [g.zh, g.zhTw, plain(g.py)].filter(Boolean), more: g.imp === 'more' };
+      });
+      return FIND;
+    }
+    function find(text, near) {
+      var q = split(plain(text).replace(AROUND, ' ')).join(' ').replace(/\bk8s\b/g, 'kubernetes') || plain(text), toks = split(q), out = [], best;
+      if (!q) return out;
+      index().forEach(function (x, i) {
+        function all(hay) { return toks.every(function (t) { return hay.indexOf(' ' + t + (t.length < 2 ? ' ' : '')) >= 0; }); }
+        var s = x.names[0] === q ? 110 : x.names.indexOf(q) >= 0 || x.zh.indexOf(q) >= 0 ? 100 : x.names[0].indexOf(q) === 0 ? 85 : x.hay.indexOf(' ' + q) >= 0 ? 70 : all(x.hay) ? 55
+          : x.zh.some(function (z) { return z.indexOf(q) >= 0; }) ? 50 : all(x.hay + x.text) ? 25 : q.length > 3 && x.hay.indexOf(q) >= 0 ? 15 : 0;
+        // "tcp/ip": no word has both in its name, so TCP and IP address come too.
+        x.part = s || toks.length < 2 ? 0 : toks.filter(function (t) { return x.names.indexOf(t) >= 0 || x.names[0].indexOf(t + ' ') === 0; }).length;
+        if (s) out.push([s + (near && near[x.id] ? 6 : 0) + (x.more ? 2 : 0) - Math.min(4, x.names[0].length / 10), i, x.id]);
+      });
+      best = Math.max.apply(null, [0].concat(out.map(function (x) { return x[0]; })));
+      if (best < 50) FIND.forEach(function (x, i) { if (x.part) out.push([30 + x.part * 5 - Math.min(4, x.names[0].length / 10), i, x.id]); });
+      out = out.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+      // "indexes": the word itself first, then the ones that only name it.
+      if (best < 50 && /[^s]s$/.test(q)) out = uniq((/(x|ch|sh|ss)es$/.test(q) ? find(q.slice(0, -2), near) : find(q.slice(0, -1), near)).concat(out));
+      return merge(out);
+    }
+    return { by: BY, has: function (id) { return own(BY, id); }, topics: function (id) { return uniq(OF[id] || []); }, ofTopics: ofTopics, ofQuiz: ofQuiz, letters: letters, letterOf: letterOf, twins: twins, merge: merge, find: find, clean: clean, count: list.length };
+  }
+  window.Words = { make: make, plain: plain };
+})();
+</script>
 <script>
-// The terms page. Ported from aws-support-prep/glossary.html, with technician-prep's Mandarin line and recall
-// toggle and pm-prep/terms.html's hash handling. Terms are grouped by topic in the role's study order.
-// ?ids=dns,ttl shows only these terms (the review of a plan links here with the ones marked Not sure), and &hide=1 hides
-// the meanings. The marks and the switch are in learn/terms.js.
-Prep.ready(function (R) { Prep.answers(function (log) { drawTerms(R, log); }); }, { need: ['terms', 'guide'] });
-function drawTerms(R, log) {
-  var P = window.Prep;
-  P.nav('terms.html');
-  var ALL = window.GLOSSARY_ALL || window.GLOSSARY || [];
-  var BYALL = {};
-  ALL.forEach(function (g) { BYALL[g.id] = g; });
-  var ids = P.params.get('ids') ? P.params.get('ids').split(',').filter(function (x) { return BYALL[x]; }) : null;
-  var word = P.testWord();
-  var ROLE_BY_DIR = {};
-  P.ROLES.forEach(function (r) { if (r.old && r.old.dir) ROLE_BY_DIR[r.old.dir] = r.id; });
+// Words, the glossary. The address says what is open:
+//   terms.html           the field, the words of the last plan, then all words by letter
+//   #g-<id>              one word: other pages link to these
+//   ?topic=<id>          the words of a topic
+//   ?ids=a,b (&hide=1)   these words, to go over again
+//   ?find=<text>         what is in the field
+(function () {
+  'use strict';
+  var P = window.Prep, A = window.Ask, esc = P.esc, FEW = 6, STEP = 30;
+  var title = $('title'), field = $('find'), lists = $('lists'), one = $('word');
+  var W = null, marks = null, plan = null, near = {}, mine = [], LIST = [], listY = 0, drawn = false, timer = 0;
 
-  document.getElementById('lead').textContent = 'Every term the study guide and the quiz use' + (R ? ' for the ' + R.name.replace(/[A-Z][a-z]+/g, function (w) { return w.toLowerCase(); }) + ' role' : ', for every role') +
-    ', explained for someone who learned it once and forgot. Each one says what it is, gives an example, names what it is often confused with, and says what to remember for the ' + word + '.';
-  document.getElementById('briefText').innerHTML = '<b>Quick review.</b> Show only what each term is and what to remember for the ' + word + '.';
+  A.ready(function () { P.answers(start); }, { need: ['terms'] });
 
-  // A short list of terms to go over again: only the switch, then the cards.
-  if (ids) {
-    document.querySelector('h1').textContent = 'Terms to go over again';
-    document.getElementById('lead').textContent = 'Say what each one means, then check. Tap Not sure again when you know it, and it leaves this list.';
-    ['.gl-search', '#briefRow', '#zhRow'].forEach(function (x) { document.querySelector(x).classList.add('hidden'); });
-  }
-
-  var find = document.getElementById('find'), count = document.getElementById('count');
-  var list = document.getElementById('list'), jumpBox = document.getElementById('jump');
-  var only = P.params.get('topic');
-  var shown = [], SHOWN = {}, marks = null, unsureOnly = document.getElementById('unsureOnly'), defHide = document.getElementById('defHide');
-
-  // The tier label of a topic for a role: an employer name where the old analyst page showed one.
-  function tierLabel(t, r) {
-    if (!r || !t.tier) return '';
-    var T = r.tiers || P.tiers();
-    var label = (t.tier !== 'more' && t.who) ? t.who : T[t.tier];
-    return label ? '<span class="tier tier-' + t.tier + '">' + P.esc(label) + '</span>' : '';
-  }
-  // The topic a card is listed under: the first of its topics that this role studies, else its own topic.
-  function groupOf(g) {
-    var ts = g.topics && g.topics.length ? g.topics : [g.topic];
-    if (R) {
-      var mine = P.roleTopics(), best = null, rank = 1e9;
-      ts.forEach(function (t) { var i = mine.indexOf(t); if (i >= 0 && i < rank) { rank = i; best = t; } });
-      if (best) return best;
-    }
-    return g.topic || ts[0];
-  }
-  function roleOfFrom(from) {
-    var dir = String(from || '').split(':')[0];
-    return ROLE_BY_DIR[dir] || dir;
-  }
-  function shortName(r) { var p = P.roleById(r); return p ? p.short || p.name : r; }
-  function rolesTag(g) {
-    return '<span class="gl-roles">' + (g.roles || []).map(function (r) { return '<span class="from-role" title="' + P.esc(P.roleName(r)) + '">' + P.esc(shortName(r)) + '</span>'; }).join('') + '</span>';
-  }
-
-  function line(label, text, cls) {
-    return text ? '<p class="' + (cls || 'gl-detail') + '"><span class="gp-k">' + label + '</span> ' + P.fmt(text) + '</p>' : '';
-  }
-  // The Mandarin term: Simplified Chinese as used in mainland China, pinyin, a Taiwan variant when it differs,
-  // and where the pairing was read. zhSrc is a URL; without one the pairing is common usage, not sourced.
-  function zhLine(g) {
-    if (!g.zh) return '';
-    return '<p class="gl-zh"><span class="gp-k">Mandarin</span> <button type="button" class="zh-term" lang="zh-Hans">' + P.esc(g.zh) + '</button>' +
-      (g.py ? ' <span class="zh-py">' + P.esc(g.py) + '</span>' : '') +
-      (g.zhTw ? ' <span class="zh-tw">Taiwan: <span lang="zh-Hant">' + P.esc(g.zhTw) + '</span></span>' : '') +
-      (g.zhSrc ? ' <a class="zh-src" href="' + P.esc(g.zhSrc) + '" target="_blank" rel="noopener">source</a>' : ' <span class="zh-src">common usage, not sourced</span>') + '</p>';
-  }
-  // A card in view links to its anchor; a card outside the current list opens the list for all roles.
-  function seeHref(id) {
-    return SHOWN[id] ? '#g-' + id : P.href('terms.html#g-' + id, 'scope=all');
-  }
-  function alsoBlock(g) {
-    var a = g.also || [];
-    if (!a.length) return '';
-    return '<details class="also-wording gl-detail"><summary>Other wording (' + a.length + ')</summary>' + a.map(function (x) {
-      return '<div class="also-item"><p><span class="also-term">' + P.esc(x.term || g.term) + '</span> <span class="from-role">' + P.esc(shortName(roleOfFrom(x.from))) + '</span></p>' +
-        (x.short ? '<p>' + P.fmt(x.short) + '</p>' : '') + (x.more ? '<p>' + P.fmt(x.more) + '</p>' : '') +
-        line('Example', x.ex) + line('Not the same as', x.vs) + line('For the ' + word, x.test, 'gl-detail') + '</div>';
-    }).join('') + '</details>';
-  }
-  function entry(g, sc) {
-    var rel = (g.see || []).filter(function (r) { return BYALL[r]; });
-    return '<article class="gl" id="g-' + P.esc(g.id) + '" data-term="' + P.esc(g.id) + '">' +
-      '<div class="gl-top"><h3>' + P.esc(g.term) + (P.impOf(g) ? ' ' + P.tierTag(P.impOf(g)) : '') + (sc !== 'role' ? rolesTag(g) : '') + (g.full ? ' <span class="gl-full">' + P.esc(g.full) + '</span>' : '') + '</h3>' + TermMarks.MARK + '</div>' + zhLine(g) + TermMarks.SHOW +
-      '<div class="def"><p class="gp-short">' + P.fmt(g.short) + '</p>' +
-      (g.more ? '<p class="gl-detail">' + P.fmt(g.more) + '</p>' : '') +
-      line('Example', g.ex) + line('Not the same as', g.vs) + line('For the ' + word, g.test, 'gp-test') +
-      (rel.length ? '<p class="gl-detail gl-rel"><span class="gp-k">Related</span> ' + rel.map(function (r) {
-        return '<a class="term-chip" href="' + P.esc(seeHref(r)) + '">' + P.esc(BYALL[r].term) + '</a>';
-      }).join('') + '</p>' : '') + alsoBlock(g) +
-      '</div></article>';
-  }
-
-  function render() {
-    var sc = ids ? 'all' : P.scope();
-    shown = ids ? ids.map(function (x) { return BYALL[x]; }) : P.forRole(ALL, sc);
-    SHOWN = {};
-    shown.forEach(function (g) { SHOWN[g.id] = true; });
-    var groups = {};
-    shown.forEach(function (g) { var t = groupOf(g); (groups[t] = groups[t] || []).push(g); });
-    // The role's topics in study order, then the other topics that have terms (related topics first).
-    var order = P.roleTopics().filter(function (t) { return groups[t]; });
-    Object.keys(groups).filter(function (t) { return order.indexOf(t) < 0; })
-      .sort(function (a, b) { return P.topicRank(a) - P.topicRank(b); }).forEach(function (t) { order.push(t); });
-    var html = ids ? '<section class="gl-group"><div class="card gl-card">' + shown.map(function (g) { return entry(g, 'role'); }).join('') + '</div></section>' : '', jump = '';
-    (ids ? [] : order).forEach(function (topic) {
-      var items = groups[topic].slice().sort(function (a, b) { return a.term.toLowerCase() < b.term.toLowerCase() ? -1 : 1; });
-      var t = P.topicInfo(topic), gid = 'topic-' + topic, sec = P.guideFor(topic);
-      var link = sec ? '<a href="' + P.esc(P.href('guide.html#' + sec)) + '">Study guide' + (t.n ? ' ' + t.n : '') + '</a>'
-        : t.interview ? '<a href="' + P.esc(P.href('interview.html', 'guide=' + t.interview)) + '">Interview guide</a>' : '';
-      html += '<section class="gl-group" id="' + gid + '" data-topic="' + P.esc(topic) + '">' +
-        '<div class="gl-head"><p class="tier-line">' + tierLabel(t, R) + ' <span>' + items.length + (items.length === 1 ? ' term' : ' terms') + '</span>' + (link ? ' <span>·</span> ' + link : '') + '</p>' +
-        '<h2>' + P.esc(t.name) + '</h2></div>' +
-        '<div class="card gl-card">' + items.map(function (g) { return entry(g, sc); }).join('') + '</div></section>';
-      jump += '<a href="#' + gid + '" data-topic="' + P.esc(topic) + '">' + P.esc(t.name) + '</a>';
+  function start(log) {
+    P.nav('terms.html');
+    if (!window.GLOSSARY) return;
+    W = window.Words.make(window.GLOSSARY, window.PICKS, (window.MOVED || {}).topics);
+    var o = window.Practice && window.Practice.plan();
+    plan = o && A.plan(o);
+    if (plan) mine = W.ofTopics(planTopics());
+    mine.forEach(function (id) { near[id] = true; });
+    marks = window.TermMarks.wire($('main'), { log: log, changed: count });
+    field.value = P.params.get('find') || '';
+    field.addEventListener('input', typed);
+    field.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') return;
+      var d = field.value.trim() && lists.querySelector('details');
+      e.preventDefault(); field.blur();
+      if (d) d.open = true;
     });
-    list.innerHTML = html || '<div class="card">No terms for this choice. Try <b>All roles</b> above.</div>';
-    jumpBox.innerHTML = jump;
-    if (marks) marks.paint();
-    if (ids) jumpBox.innerHTML = '<p class="gl-only"><a class="small" href="' + P.esc(P.href('terms.html')) + '">Show all terms</a></p>';
-    // terms.html?topic=networking&brief=1 shows one topic in quick review.
-    else if (only) {
-      if (document.getElementById('topic-' + only)) {
-        Array.prototype.forEach.call(list.querySelectorAll('.gl-group'), function (s) { if (s.getAttribute('data-topic') !== only) s.classList.add('hidden'); });
-        jumpBox.innerHTML = '<p class="gl-only"><a class="small" href="' + P.esc(P.href('terms.html', sc !== 'role' ? 'scope=' + sc : '')) + '">Show all topics</a></p>';
-      } else {
-        jumpBox.innerHTML = '<p class="gl-only small">No terms on ' + P.esc(P.topicInfo(only).name) + ' in this list.' +
-          (sc !== 'all' ? ' Choose <b>' + (sc === 'role' ? 'Plus related' : 'All roles') + '</b> above to look wider.' : '') + ' ' + jump + '</p>';
-      }
-    }
-    // Mandarin recall: shown for a role that studies Mandarin terms, or when any card in view has one.
-    document.getElementById('zhRow').hidden = !((R && R.mandarin) || shown.some(function (g) { return g.zh; }));
-    filter();
-  }
-
-  // Find: match the term, its full name, the ways it is written, its first sentence, or its Mandarin.
-  function filter() {
-    var q = find.value.trim().toLowerCase(), n = 0, total = 0, mark = unsureOnly.checked;
-    shown.forEach(function (g) {
-      var el = document.getElementById('g-' + g.id);
-      if (!el) return;
-      var hay = [g.term, g.full || '', (g.match || []).join(' '), g.short, g.zh || '', g.zhTw || '', g.py || ''].join(' ').toLowerCase();
-      var on = (!q || hay.indexOf(q) >= 0) && (!mark || !!marks.again[g.id]), inView = !el.closest('.gl-group.hidden');
-      el.hidden = !on;
-      if (inView) { total++; if (on) n++; }
+    // What a word says is drawn when its row opens.
+    lists.addEventListener('toggle', function (e) {
+      var d = e.target, li = d.open && d.parentNode;
+      if (li && li.getAttribute('data-term') && !d.querySelector('.body')) { d.insertAdjacentHTML('beforeend', body(li.getAttribute('data-term'))); marks.paint(); }
+    }, true);
+    lists.addEventListener('click', tap);
+    one.addEventListener('click', function (e) {
+      var a = e.target.closest('a.back');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); history.pushState(null, '', location.pathname + location.search); route();
     });
-    Array.prototype.forEach.call(list.querySelectorAll('.gl-group'), function (s) { s.hidden = !s.querySelector('.gl:not([hidden])'); });
-    count.textContent = q ? n + ' of ' + total + ' terms match' : mark ? n + ' of ' + total + ' terms marked Not sure' : total + (total === 1 ? ' term' : ' terms');
+    addEventListener('hashchange', route);
+    addEventListener('popstate', route);
+    route(true);
   }
-  // How many terms in view are marked Not sure. Without one, there is nothing to choose.
-  function countMarks() {
-    var n = shown.filter(function (g) { return marks.again[g.id]; }).length;
-    document.getElementById('unsureRow').hidden = !n && !unsureOnly.checked;
-    document.getElementById('unsureN').textContent = '(' + n + ')';
+  // The topics of the plan: the set that comes next, the ones after it, then the ones that are done.
+  function planTopics() {
+    var n = plan.next ? plan.next.set - 1 : 0, out = [];
+    plan.sets.slice(n).concat(plan.sets.slice(0, n)).forEach(function (s) { s.refs.forEach(function (r) { var t = A.topicOf(r); if (t && out.indexOf(t) < 0) out.push(t); }); });
+    return out;
   }
-  find.addEventListener('input', filter);
 
-  function counts() {
-    if (!R) return null;
-    return { role: P.forRole(ALL, 'role').length, related: P.forRole(ALL, 'related').length, all: ALL.length };
+  // ------------------------------------------------------------ small parts
+  function $(id) { return document.getElementById(id); }
+  function many(n) { return n.toLocaleString('en-US') + (n === 1 ? ' word' : ' words'); }
+  function fmt(t) { return P.fmt(W.clean(t)).replace(/\n/g, '<br>'); }
+  function part(name, text) { return text ? '<h3>' + name + '</h3><p>' + fmt(text) + '</p>' : ''; }
+  function parts(x) { return (x.more ? '<p>' + fmt(x.more) + '</p>' : '') + part('Example', x.ex) + part('Not the same as', x.vs) + part('Remember', x.test); }
+  function fold(name, n, html) { return '<details class="fold"><summary>' + name + ' <span>' + n + '</span></summary>' + html + '</details>'; }
+  function side(g, others) { return [g.full, others ? 'and ' + others + ' more ' + (others === 1 ? 'meaning' : 'meanings') : ''].filter(Boolean).join(', '); }
+  function mandarin(g) {
+    return !g.zh ? '' : '<h3>In Mandarin</h3><p><span class="zh" lang="zh-Hans">' + esc(g.zh) + '</span> ' + esc(g.py || '') + (g.zhTw ? '. Taiwan: <span lang="zh-Hant">' + esc(g.zhTw) + '</span>' : '') + (g.zhSrc ? ' <a class="small" href="' + esc(g.zhSrc) + '" target="_blank" rel="noopener">Source</a>' : '') + '</p>';
   }
-  // A link to a card of another role (from a popup or an old address) widens the list so the card shows.
-  (function widen() {
-    var h = location.hash.slice(1);
-    if (!R || h.indexOf('g-') !== 0 || !BYALL[h.slice(2)]) return;
-    var g = BYALL[h.slice(2)], sc = P.scope();
-    var need = P.inRole(g) ? 'role' : P.isRelated(g) ? 'related' : 'all';
-    var rank = { role: 0, related: 1, all: 2 };
-    if (rank[need] <= rank[sc]) return;
-    P.params.set('scope', need);
-    history.replaceState(null, '', location.pathname + '?' + P.params.toString() + location.hash);
-  })();
-  if (!ids) P.scopeBar(document.getElementById('scope'), function () { render(); countMarks(); showTarget(); }, counts());
+  function topicOf(id) { var l = W.topics(id), t = l.filter(function (x) { return plan && planTopics().indexOf(x) >= 0; })[0] || l[0]; return t ? A.topic(t) : null; }
+  // Everything about one word after its meaning.
+  function body(id) {
+    var g = W.by[id], t = topicOf(id), see = (g.see || []).filter(W.has), twins = W.twins(id), also = g.also || [];
+    return '<div class="body">' + parts(g) + mandarin(g) +
+      (see.length ? '<h3>See also</h3><p class="near">' + see.map(function (x) { return '<a href="#g-' + esc(x) + '">' + esc(W.by[x].term) + '</a>'; }).join('') + '</p>' : '') +
+      '<p class="tools"><button type="button" class="btn" data-unsure aria-pressed="false">Not sure</button>' + (t ? '<a class="btn" href="' + esc(A.href.learn({ topic: t.id })) + '">Topic: ' + esc(t.name.split(': ')[0]) + '</a>' : '') + '</p>' +
+      (twins.length ? fold('Other meanings', twins.length, twins.map(function (x) { var y = W.by[x]; return '<div class="tale"><p><a href="#g-' + esc(x) + '"><b>' + esc(y.term) + '</b></a>' + (y.full ? ', ' + esc(y.full) : '') + '. ' + fmt(y.short) + '</p>' + part('Example', y.ex) + '</div>'; }).join('')) : '') +
+      (also.length ? fold('Another explanation', also.length, also.map(function (x) { return '<div class="tale"><p>' + fmt(x.short) + '</p>' + parts(x) + '</div>'; }).join('')) : '') + '</div>';
+  }
+  function row(id, merged) {
+    var g = W.by[id], s = side(g, merged ? W.twins(id).length : 0);
+    return '<li data-term="' + esc(id) + '"><details><summary><span class="t"><b>' + esc(g.term) + '</b>' + (s ? ' <small>' + esc(s) + '</small>' : '') + '<small class="def">' + fmt(g.short) + '</small></span><span class="m">Not sure</span></summary></details></li>';
+  }
+  // A list shows its first words. The button adds the next ones.
+  function list(ids, o) {
+    o = o || {};
+    var n = LIST.push({ ids: ids, at: o.first || STEP, merged: !o.each }) - 1, l = LIST[n];
+    return '<ol class="rows2 words" id="list' + n + '">' + ids.slice(0, l.at).map(function (id) { return row(id, l.merged); }).join('') + '</ol>' + (ids.length > l.at ? '<button type="button" class="btn more" data-list="' + n + '">' + rest(l) + '</button>' : '');
+  }
+  function rest(l) { var n = l.ids.length - l.at; return n > STEP ? 'Show ' + STEP + ' more of ' + many(l.ids.length) : 'Show the other ' + many(n); }
+  function add(b) {
+    var l = LIST[b.getAttribute('data-list')], ol = $('list' + b.getAttribute('data-list')), was = l.at;
+    l.at += STEP;
+    ol.insertAdjacentHTML('beforeend', l.ids.slice(was, l.at).map(function (id) { return row(id, l.merged); }).join(''));
+    marks.paint();
+    ol.children[was].querySelector('summary').focus({ preventScroll: true });
+    if (l.at >= l.ids.length) b.remove(); else b.textContent = rest(l);
+  }
+  // A list to test yourself on: the button hides the meanings, a tap on a word shows it.
+  function test(ids, o) {
+    var on = o.hide == null ? !!P.load().termHide : o.hide;
+    return '<div class="' + (on ? 'asked' : '') + '"><div class="bar">' + (o.name ? '<h2>' + esc(o.name) + '</h2>' : '<p class="under">' + o.line + '</p>') + '<button type="button" class="quiet" data-hide>' + (on ? 'Show' : 'Hide') + ' the meanings</button></div>' + (o.name ? '<p class="under">' + o.line + '</p>' : '') + list(ids, o) + '</div>';
+  }
 
-  // The marks need the terms on the page, and the filter needs the marks: draw, wire the marks, then filter.
-  marks = { again: window.Learn.termsAgain(log), paint: function () {} };
-  render();
-  defHide.checked = P.params.get('hide') === '1' || (P.params.get('hide') == null && !!P.load().termHide);
-  marks = TermMarks.wire(list, { log: log, hidden: defHide.checked, changed: countMarks });
-  countMarks();
-  defHide.addEventListener('change', function () { marks.hide(defHide.checked); P.update(function (s) { s.termHide = defHide.checked; }); });
-  unsureOnly.addEventListener('change', filter);
-
-  if (P.params.get('brief') === '1') P.update(function (s) { s.glBrief = true; });
-  var brief = document.getElementById('brief');
-  brief.checked = !!(P.load().glBrief);
-  document.body.classList.toggle('gl-brief-on', brief.checked);
-  brief.addEventListener('change', function () {
-    document.body.classList.toggle('gl-brief-on', brief.checked);
-    P.update(function (s) { s.glBrief = brief.checked; });
-  });
-
-  // Mandarin recall: the Chinese term is covered until tapped.
-  var zhHide = document.getElementById('zhHide');
-  zhHide.checked = !!(P.load().zhHide);
-  document.body.classList.toggle('zh-hide-on', zhHide.checked);
-  zhHide.addEventListener('change', function () {
-    document.body.classList.toggle('zh-hide-on', zhHide.checked);
-    Array.prototype.forEach.call(document.querySelectorAll('.zh-term.shown'), function (b) { b.classList.remove('shown'); });
-    P.update(function (s) { s.zhHide = zhHide.checked; });
-  });
-  list.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.zh-term');
-    if (b) b.classList.toggle('shown');
-  });
-
-  // Opening a link such as terms.html#g-tcp clears the search and shows the topic, so the term is visible.
-  function showTarget() {
-    var el = location.hash && document.getElementById(location.hash.slice(1));
-    if (!el) return;
-    if (el.hidden || el.closest('[hidden]') || el.closest('.hidden')) {
-      find.value = '';
-      Array.prototype.forEach.call(list.querySelectorAll('.gl-group.hidden'), function (s) { s.classList.remove('hidden'); });
-      filter();
+  // ------------------------------------------------------------ the lists
+  function unsure() { return Object.keys(marks.again).filter(W.has); }
+  function count() { var s = $('unsure'), n = unsure().length; if (s) s.querySelector('summary span').textContent = n; }
+  function draw() {
+    var topic = P.params.get('topic') || (/^#topic-/.test(location.hash) ? decodeURIComponent(location.hash.slice(7)) : ''), ids = (P.params.get('ids') || '').split(',').filter(W.has), text = field.value.trim(), h, name = 'Words';
+    LIST = []; drawn = true;
+    if (text) h = found(text);
+    else if (ids.length) { name = 'Words to go over again'; h = test(ids, { line: 'Say what each one means, then tap it to check.', hide: P.params.get('hide') === '1' || undefined, each: true }) + all(); }
+    else if (topic && (h = ofTopic(topic))) { name = 'Words: ' + h[0]; h = h[1] + all(); }
+    else h = home();
+    title.textContent = name;
+    document.title = name;
+    lists.innerHTML = h;
+    marks.paint();
+  }
+  function all() { return '<p class="tools"><a class="btn" href="' + esc(P.href('terms.html')) + '">All words</a></p>'; }
+  function home() {
+    var u = unsure(), marked = mine.filter(function (id) { return marks.again[id]; }), l = W.merge(marked.concat(mine));
+    return (l.length ? test(l, { name: 'Words of my last plan', line: esc(plan.name) + ', ' + many(l.length), first: FEW })
+      : '<p class="under">Choose your interview, and its words come first here.</p><p class="tools"><a class="btn" href="' + esc(P.href(P.START)) + '">Choose my interview</a></p>') +
+      (u.length ? '<div class="asked" id="unsure">' + fold('Words I was not sure about', u.length, '<p class="under">Say what each one means, then tap it to check.</p>' + list(u, { each: true })) + '</div>' : '') +
+      '<section id="all"><h2 class="sub">All words</h2><div class="az" role="group" aria-label="Letters">' + W.letters().map(function (x) { return '<button type="button" data-letter="' + x.id + '" aria-expanded="false" aria-label="' + x.id + ', ' + many(x.list.length) + '">' + x.id + '</button>'; }).join('') + '</div><div id="letter"></div></section>';
+  }
+  function ofTopic(id) {
+    var t = A.topic(id), quiz = P.params.get('brief') === '1', l = !quiz && t ? W.ofTopics([t.id]) : [], n = P.topicInfo(id).name;
+    if (!l.length) { l = W.ofQuiz(id); t = l.length ? null : t; }
+    if (!l.length && t) l = W.ofTopics([t.id]);
+    return l.length ? [t ? t.name.split(': ')[0] : n, test(W.merge(l), { line: many(W.merge(l).length) + (t ? '. <a href="' + esc(A.href.learn({ topic: t.id })) + '">Questions on this topic</a>' : '') })] : null;
+  }
+  function found(text) {
+    var l = W.find(text, near);
+    return l.length ? '<p class="under" role="status">' + many(l.length) + '</p>' + list(l, { first: 12 })
+      : '<p class="under" role="status">No word found for "' + esc(text) + '".</p><p class="tools"><a class="btn" href="' + esc(P.href('topics.html', 'q=' + encodeURIComponent(text))) + '">Search the questions</a></p>';
+  }
+  function typed() {
+    var text = field.value.trim();
+    if (!one.hidden) { history.replaceState(null, '', location.pathname + location.search); show(false); }
+    draw();
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      if (text) P.params.set('find', text); else P.params['delete']('find');
+      var q = P.params.toString();
+      history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+    }, 400);
+  }
+  function tap(e) {
+    var b = e.target.closest('button'), w, x, was;
+    if (!b) return;
+    if (b.hasAttribute('data-list')) add(b);
+    else if (b.hasAttribute('data-hide')) {
+      w = b.closest('.bar').parentNode; w.classList.toggle('asked'); was = w.classList.contains('asked');
+      b.textContent = (was ? 'Show' : 'Hide') + ' the meanings';
+      Array.prototype.forEach.call(w.querySelectorAll('.words details[open]'), function (d) { d.open = false; });
+      P.update(function (s) { s.termHide = was; });
+    } else if (b.hasAttribute('data-letter')) {
+      was = b.getAttribute('aria-expanded') === 'true';
+      Array.prototype.forEach.call(lists.querySelectorAll('[data-letter]'), function (y) { y.setAttribute('aria-expanded', 'false'); });
+      if (was) { $('letter').innerHTML = ''; return; }
+      b.setAttribute('aria-expanded', 'true');
+      x = W.letters().filter(function (y) { return y.id === b.getAttribute('data-letter'); })[0];
+      $('letter').innerHTML = '<p class="under" role="status">' + x.id + ': ' + many(x.list.length) + '</p>' + list(x.list);
+      marks.paint();
+      $('all').scrollIntoView({ block: 'start' });
     }
-    el.scrollIntoView();
   }
-  addEventListener('hashchange', showTarget);
-  showTarget();
-}
+
+  // ------------------------------------------------------------ one word
+  function show(word) {
+    if (word && one.hidden) listY = window.scrollY;
+    one.hidden = !word; title.hidden = lists.hidden = !!word;
+    if (!word) one.innerHTML = '';
+  }
+  function route(first) {
+    var h = location.hash.slice(1), id, was = !one.hidden;
+    try { h = decodeURIComponent(h); } catch (e) { /* as it is */ }
+    id = h.indexOf('g-') === 0 ? h.slice(2) : '';
+    if (id && W.has(id)) { word(id, first !== true); return; }
+    // An address of a word that is not there: look for it by its name.
+    if (id) { field.value = id.replace(/-/g, ' '); drawn = false; }
+    show(false);
+    if (!drawn || /^topic-/.test(h)) draw(); else marks.paint();
+    if (was) { document.title = title.textContent; window.scrollTo(0, listY); }
+  }
+  function word(id, moved) {
+    if (one.querySelector('[id="g-' + id + '"]')) return;
+    var g = W.by[id];
+    show(true);
+    one.innerHTML = '<div class="stepline"><a class="back" href="' + esc(P.href('terms.html')) + '">Words</a></div><article class="q" id="g-' + esc(id) + '" data-term="' + esc(id) + '"><h1 tabindex="-1">' + esc(g.term) + '</h1>' + (g.full ? '<p class="full">' + esc(g.full) + '</p>' : '') + '<p class="lead">' + fmt(g.short) + '</p>' + body(id) + '</article>';
+    document.title = g.term + ' | Words';
+    marks.paint();
+    window.scrollTo(0, 0);
+    if (moved) one.querySelector('h1').focus({ preventScroll: true });
+  }
+})();
 </script>
 </body>
 </html>
