@@ -298,7 +298,7 @@
       checks: [
         "**Functions are objects:** you can store them, pass them on and give them back.",
         "**Closure:** the inner function remembers the variables around it, here `func` and `times`.",
-        "**`*args` and `kwargs`:** all arguments without a name, and all with one. The inner function passes them on unchanged.",
+        "**`*args`, and `kwargs` with two stars:** all arguments without a name, and all with one. The inner function passes them on unchanged.",
         "**Monkey patching:** replace a function of a module or a class while the program runs."
       ],
       next: [

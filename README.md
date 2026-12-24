@@ -106,7 +106,7 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/subjects.js` | The subject map: 275 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
 | `site/data/paths.js` | The study sheets: 23 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
 | `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows and which files its page has to load. Don't edit it by hand |
-| `site/ask.js`, `site/data/asked.js` | The question engine: every text of the guides as one interview question, how often candidates report it, and the plan made from them. `asked.js` is written by `tools/build-asked.mjs`. Don't edit it by hand |
+| `site/ask.js`, `site/data/asked.js`, `site/data/asked-src.js` | The question engine: every text of the guides as one interview question, how often candidates report it, and the plan made from them. `asked.js` is written by `tools/build-asked.mjs`. Don't edit it by hand |
 | `site/search.js`, `site/data/search.js` | The menu search and its index, written by `tools/build-search.js` |
 | `site/map.js` | Reads the map and the job families for all pages: links, ticks and times |
 | `site/old-links.js`, `site/data/moved.js` | Where each old address leads now, and which question took the place of a repeated one. `tests/links-test.js` checks every link inside the site |

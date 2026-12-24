@@ -1843,7 +1843,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Short answer",
         "ask": "How do you manage risk on a program?",
-        "p": "I keep one RAID log, which lists risks, assumptions, issues and dependencies, each with one owner, and we review it in every status meeting. I write each risk as cause, event and consequence, and the team scores its probability and impact. Each high risk gets a trigger, which is the sign to act, and a planned response. When a trigger fires, the owner runs the response and the risk becomes an issue.",
+        "p": "I keep one RAID log, which lists risks, assumptions, issues and dependencies, each with one owner, and we review it in every status meeting. I write each risk as cause, event and consequence, and the team scores its probability and impact. Each high risk gets a trigger, which is the sign to act, and a planned response. When a trigger fires, the owner runs the response. If it happens, or is certain to, the risk becomes an issue.",
         "tier": "more",
         "part": "short"
       },
@@ -2109,7 +2109,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Say it in 60 seconds",
         "tier": "more",
-        "tip": "**How do you manage risk on a program?** I keep one RAID log: risks, assumptions, issues and dependencies, each with one owner. I write each risk as cause, event and consequence, for example: if the generator misses its factory test, commissioning slips two weeks. The team scores probability and impact on an agreed scale. Each high risk gets a trigger, the sign to act, and a planned response: avoid, transfer, mitigate, accept or escalate. We review the log in every status meeting, not only at kickoff. When a trigger fires, the owner runs the response and the risk becomes an issue. Changes to the baseline go through a change request and an authorized decision. We also agree escalation rules in advance, so a risk that would move a milestone by more than a week reaches the sponsor within a day."
+        "tip": "**How do you manage risk on a program?** I keep one RAID log: risks, assumptions, issues and dependencies, each with one owner. I write each risk as cause, event and consequence, for example: if the generator misses its factory test, commissioning slips two weeks. The team scores probability and impact on an agreed scale. Each high risk gets a trigger, the sign to act, and a planned response: avoid, transfer, mitigate, accept or escalate. We review the log in every status meeting, not only at kickoff. When a trigger fires, the owner runs the response. If it happens, or is certain to, the risk becomes an issue. Changes to the baseline go through a change request and an authorized decision. We also agree escalation rules in advance, so a risk that would move a milestone by more than a week reaches the sponsor within a day."
       },
       {
         "part": "deep",
