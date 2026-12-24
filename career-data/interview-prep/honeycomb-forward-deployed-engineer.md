@@ -111,8 +111,8 @@ In order of importance:
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: agreeing the outcome and success criteria with each customer.
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Terraform](../../site/subject.html?id=terraform) `terraform` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: Kubernetes, Terraform, Helm and CI/CD are named in the requirements; no reports either way.
 - More important: [OpenTelemetry by hand, sampling and tools by name](../../site/subject.html?id=otel) `otel`: hands-on spans and semantic conventions, Refinery and dynamic sampling, and Honeycomb's boards, triggers and SLOs; the posting names all of it.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: working sessions and training for customer teams, and clear documentation and handovers, are named in the posting.
 - Less important: [Walk me through your project](../../site/subject.html?id=project) `project`: the hiring manager talk.
-- Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: working sessions with customer managers.
 - Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: one report has talks with managers before the exercise.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a prep site says AI is allowed in the exercise; ask.
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: for "why Honeycomb": pricing by events, and why vendors hire forward deployed engineers.

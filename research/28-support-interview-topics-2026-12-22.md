@@ -27,7 +27,7 @@ No leaked question was looked for or copied. Where a page lists real questions, 
 | Cloud support, Herndon, several short reviews, one from June 2025 ([Glassdoor][herndon], search text) | Phone, then two technical interviews (networking, troubleshooting, own area) and two on Leadership Principles | One offer |
 | Cloud support, Berlin, October 2025 ([Glassdoor][berlin], search text) | A test on networking, a phone interview on the same topics, then four hours that mix technology and Leadership Principles. About four weeks | Unknown |
 | AWS Support Engineer I, 2025 or 2026 ([Glassdoor][sei], search text) | Half an hour with about 12 short technical questions, then a log file to work through, then shell scripts, always with questions about behavior | Offer, by one search text |
-| [Cloud support, early 2024][cse24] | Two tests, 30 minutes on the phone, then four interviews on one day. The person had chosen the technical areas in advance, and the phone interview went deep into one of them | Offer after a waiting list |
+| Cloud support, early 2024 (a candidate's personal blog; no link, because its address names a private person) | Two tests, 30 minutes on the phone, then four interviews on one day. The person had chosen the technical areas in advance, and the phone interview went deep into one of them | Offer after a waiting list |
 | [Cloud support, first level, March 2022][cse22] | Written customer cases, then two technical interviews and two about behavior | Offer |
 | [Technical account manager, early 2025][tamloop] | One wide technical hour, one deep one, then two more. The better the answers, the harder the next question | Hired |
 | [Senior technical account manager, August 2022][srtam] | People rate their own areas on a form. Every area with a high rating gets questions | Mixed |
@@ -195,7 +195,6 @@ Glassdoor, Indeed, Reddit, Quora, LeetCode, AmbitionBox and Naukri refuse automa
 [cse22]: https://www.teamblind.com/post/amazon-cloud-support-engineer-rkjknvdl
 [tamno]: https://www.teamblind.com/post/AWS-TAM-Interview-Results-75w4Vi51
 [srtam]: https://www.teamblind.com/post/aws-sr-tam-loop-technical-questions-depth-s5t5yr41
-[cse24]: https://medium.com/@dindukoushikgoud/navigating-the-tides-my-amazon-interview-experience-d2de00bf18b0
 [tamloop]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
 [tamowner]: https://newsletter.bigtechcareers.com/p/from-a-restaurant-business-owner-to-aws-tam-role
 [tamphone]: https://newsletter.bigtechcareers.com/p/the-aws-technical-phone-interview-tam-role

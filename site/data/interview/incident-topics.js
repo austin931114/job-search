@@ -263,14 +263,14 @@
     { id: "adv-who", group: "people", imp: "less", title: "Who does what in Unified Operations",
       why: "Less important for a support engineer, who works on many customers' cases. For a Technical Account Manager job it is More important, because a TAM is the person in the first row of the table.",
       what: "Unified Operations is AWS's top support plan, for customers with critical systems. A fixed team knows the customer, and specialists join when something breaks or something big is planned. [[uo_team uo_benefits]] The roles in the table come from AWS's own page about the team. [[uo_team]]",
-      short: "The Incident Management Engineer answers first, within five minutes for a critical case, opens the call and brings in the right teams. A Specialist Support Engineer works on the technical problem, already knowing the customer's setup. The Technical Account Manager leads the relationship all year, so I'd keep them informed. After the outage, a Domain Specialist Engineer looks for the causes. Five minutes is the time to a first answer, not to a fix.",
-      points: ["The Incident Management Engineer answers first, opens the call and coordinates the teams.", "A Specialist Support Engineer works on the technical problem, already knowing the customer's setup.", "The Technical Account Manager leads the relationship all year, so keep them informed.", "After the outage, a Domain Specialist Engineer looks for the causes and writes down what should change.", "Five minutes is the time to a first answer, not to a fix, and only for a critical case or a critical alarm that's connected to AWS."],
+      short: "For a critical case, the Incident Management Engineer answers first, within five minutes, opens the call and brings in the right teams. Five minutes is the time to a first answer, not to a fix. A Specialist Support Engineer works on the technical problem, with tools that show the customer's setup. The Technical Account Manager leads the relationship, so I'd keep them informed, and after the outage a Domain Specialist Engineer looks for the causes.",
+      points: ["The Incident Management Engineer answers first, opens the call and coordinates the teams.", "A Specialist Support Engineer works on the technical problem, with tools that show the customer's setup.", "The Technical Account Manager leads the relationship all year, so say that you'd keep them informed.", "After the outage, a Domain Specialist Engineer looks for the causes and writes down what should change.", "Five minutes is the time to a first answer, not to a fix, and only for a critical case or a critical alarm that's connected to AWS."],
       table: { head: ["Role", "What they do"],
         rows: [
           ["Technical Account Manager", "Leads the relationship, the plans and the regular reviews"],
           ["Domain Specialist Engineer", "Reviews critical systems, writes troubleshooting guides, and finds causes after an incident"],
           ["Incident Management Engineer", "Answers within 5 minutes, opens the call and coordinates the teams"],
-          ["Specialist Support Engineer", "Solves the technical problem, already knowing the customer's setup"]
+          ["Specialist Support Engineer", "Solves the technical problem, with tools that show the customer's setup"]
         ] },
       breaks: [
         "Customers hear \"5 minutes\" and think of a fix. It's the time to the first answer, for a critical case or a critical alarm that's connected to AWS. [[sup_case uo_team]]",

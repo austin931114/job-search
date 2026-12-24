@@ -39,6 +39,7 @@ window.INTERVIEW.linux = {
     "c-ln": { t: "man page: ln(1)", u: "https://man7.org/linux/man-pages/man1/ln.1.html" },
     "c-mv": { t: "man page: mv(1)", u: "https://man7.org/linux/man-pages/man1/mv.1.html" },
     "c-netinspect": { t: "Docker docs: docker network inspect", u: "https://docs.docker.com/reference/cli/docker/network/inspect/" },
+    "c-sed": { t: "GNU sed manual: `-i` writes a temporary file and renames it", u: "https://www.gnu.org/software/sed/manual/sed.html" },
     "c-sha": { t: "man page: sha256sum(1)", u: "https://man7.org/linux/man-pages/man1/sha256sum.1.html" },
     "c-sysctl": { t: "man page: sysctl(8)", u: "https://man7.org/linux/man-pages/man8/sysctl.8.html" },
     "c-systime": { t: "man page: systemd.time(7)", u: "https://man7.org/linux/man-pages/man7/systemd.time.7.html" },

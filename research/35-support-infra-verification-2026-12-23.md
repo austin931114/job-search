@@ -400,7 +400,7 @@ Also new: the heading "Boot, step by step" in `sup-linux`, made from existing te
 | 1 | `sup-netfirst`, "Why these topics" | More | Less | It explains the order with counts; nothing in it is asked |
 | 2 | Quiz `net-05`, the handshake order, role devops | Less | More | Three short SRE and DevOps reviews name the handshake; it is the most counted topic for support too |
 | 3 | `sup-osbasics`, "What is asked" | More | Less | It is the evidence for the section, not something to say in an interview |
-| 4 | Linux guide topic `links`, hard and symbolic links | More | Less | 0 of 16 AWS reports, 3 of 17 similar-job reports |
+| 4 | Linux guide topic `links`, hard and symbolic links | More | Less, then More again later on 2026-12-23 | 0 of 16 AWS reports, 3 of 17 similar-job reports. Back to More because five sources name links, and because a topic missing from the reports isn't proof that nobody asks it |
 | 5 | `sup-web-path`, TLS and certificates | Less | More | 7 of 20 AWS support reports; the posting prefers cryptography; the round's sheet already lists `tls` as More |
 | 6 | `sup-web-path`, DNS | Less | More | 12 of 20 reports, 16 of 24 postings |
 | 7 | `sup-api`, Rate limits, retries and idempotency | Less | More | An API can't be troubleshot without it (note 24's own rule); API Gateway and Lambda throttling give 429 ([quotas][apigw-limits]) |
