@@ -181,7 +181,7 @@
   function drawTopic(ref, t) {
     var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { mixed: true, order: [], number: {}, place: spot, mode: 'deep' }, pen = window.InterviewGuide.pen(G, page);
     function txt(s) { return noCites(pen.txt(s)); }
-    var o = { short: txt(t.short || first(t.a || t.what, 75)), points: (t.points || []).map(txt), trap: (t.breaks || []).slice(0, 2).map(txt), trapName: /wrong|mistake|trap/i.test((G.labels || {}).breaks || '') ? MISTAKE : 'What goes wrong', next: (t.next || []).map(function (x) { return { q: P().fmt(x.q), a: txt(x.a) }; }) };
+    var o = { basis: t.basis, short: txt(t.short || first(t.a || t.what, 75)), points: (t.points || []).map(txt), trap: (t.breaks || []).slice(0, 2).map(txt), trapName: /wrong|mistake|trap/i.test((G.labels || {}).breaks || '') ? MISTAKE : 'What goes wrong', next: (t.next || []).map(function (x) { return { q: P().fmt(x.q), a: txt(x.a) }; }) };
     // The pen's deep dive, from the first line to its test, with the mistakes that are not shown above.
     var rest = {}, k; for (k in t) if (own(t, k)) rest[k] = t[k];
     rest.breaks = (t.breaks || []).slice(2); rest.why = ''; rest.next = []; rest.points = []; rest.short = '';
@@ -197,7 +197,7 @@
     var G = window.INTERVIEW[ref.slice(0, ref.indexOf('#'))], page = { mixed: true, order: [], number: {}, place: spot }, pen = window.InterviewGuide.pen(G, page);
     function txt(s) { return noCites(pen.txt(s)); }
     var qs = p.qs || [], lead = qs.filter(function (q) { return q.imp === 'more'; })[0] || qs[0] || {}, others = qs.filter(function (q) { return q !== lead; });
-    return { short: txt(first(lead.a, 75)), points: (p.frame || []).slice(0, 5).map(txt), trap: [], next: others.map(function (q) { return { q: P().fmt(q.q), a: txt(first(q.a, 60)) }; }),
+    return { basis: lead.basis, short: txt(first(lead.a, 75)), points: (p.frame || []).slice(0, 5).map(txt), trap: [], next: others.map(function (q) { return { q: P().fmt(q.q), a: txt(first(q.a, 60)) }; }),
       deep: '<p class="what">' + pen.txt(p.ask) + '</p>' + ((p.frame || []).length > 5 ? pen.list(p.frame.slice(5)) : '') + (p.word ? '<p>' + pen.txt(p.word) + '</p>' : '') + (p.table ? pen.table(p.table.head, p.table.rows.map(function (r) { return r.map(pen.txt); })) : '') +
         [lead].concat(others).filter(function (q) { return q.a; }).map(function (q) { return '<h3>' + P().fmt(q.q) + '</h3>' + answerOf(pen, q); }).join(''), sources: sourceList(page.order) };
   }
@@ -252,13 +252,15 @@
     ['short', 'deep'].forEach(function (k) { o[k] = links(clean(o[k] || '')); });
     o.deep = figures(o.deep);
     ['points', 'trap'].forEach(function (k) { o[k] = o[k].map(clean); });
+    // frame: a text with [blanks] to fill in. sample: an example, to be told with an own story. answer: say it as it is.
+    o.shortKind = o.basis === 'frame' || /\[[^\]]{2,}\]/.test(o.short.replace(/<code\b[\s\S]*?<\/code>/g, '')) ? 'frame' : o.basis === 'sample' || o.basis === 'bridge' ? 'sample' : 'answer';
     o.next = o.next.map(function (x) { return { q: x.q, a: links(clean(x.a)) }; });
     return o;
   }
   // q(ref, o): one question. o: the plan to count in ({ job, card or mix, kind }); without it, the plan in the address, or all
   // reports. The answer (short to sources) is drawn when it is first read, so a list of questions costs nothing. loaded says
   // whether its files are there.
-  var MISTAKE = 'Common mistake', EMPTY = { short: '', points: [], trap: [], trapName: MISTAKE, next: [], deep: '', media: '', sources: '' };
+  var MISTAKE = 'Common mistake', EMPTY = { short: '', shortKind: 'answer', points: [], trap: [], trapName: MISTAKE, next: [], deep: '', media: '', sources: '' };
   function q(ref, o) {
     ref = moved(ref);
     var id = isTask(ref) ? '' : topicOf(ref), s = id && M().subject(id), p = place(ref), a = asked(ref), x = null, c = null;

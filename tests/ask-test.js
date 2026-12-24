@@ -62,12 +62,13 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
 
 // ---------------------------------------------------------------- every question
 {
-  const bad = { ask: [], short: [], points: [], topic: [], html: [], old: [], long: [], freq: [] };
+  const bad = { ask: [], short: [], points: [], topic: [], html: [], old: [], long: [], freq: [] }, kinds = { frame: 0, sample: 0, answer: 0 };
   refs.forEach((ref) => {
     const q = A.q(ref, null);
     if (!q || !q.topic || !q.topicName || !A.topic(q.topic)) { bad.topic.push(ref); return; }
     if (!q.ask || q.ask.length < 12 || /\[\[|`|\*\*|</.test(q.ask) || /^(Follow-up chain|\d+ (cases|practice))/.test(q.ask)) bad.ask.push(ref + ' "' + q.ask + '"');
     if (words(q.short) < 5) bad.short.push(ref);
+    kinds[q.shortKind]++;
     if (words(q.short) > 110) bad.long.push(ref + ' ' + words(q.short));
     if (q.points.length < 3 || q.points.length > 5) bad.points.push(ref + ' ' + q.points.length);
     if (!q.freqText || q.freq > 0 !== q.n > 0) bad.freq.push(ref);
@@ -80,6 +81,10 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('every question of the ' + topics.length + ' topics has a topic', refs.length > 900 && !bad.topic.length, some(bad.topic));
   check('every question is asked in words', !bad.ask.length, some(bad.ask));
   check('every question has a short answer', !bad.short.length, some(bad.short));
+  const kind = (ref) => (A.q(ref, null) || {}).shortKind;
+  check('short answers: ' + kinds.frame + ' with blanks to fill in, ' + kinds.sample + ' samples, ' + kinds.answer + ' to say as they are', kinds.frame + kinds.sample + kinds.answer === refs.length && kinds.frame > 40 && kinds.sample > 100 && kinds.answer > 500, JSON.stringify(kinds));
+  check('hire#intro has blanks, also without a mark in the data', ['hire#intro', 'ana-hiring', 'dcc-interview', 'dct-hire', 'it-hire', 'support#p-why'].every((r) => kind(r) === 'frame'), ['hire#intro', 'ana-hiring', 'dcc-interview', 'dct-hire', 'it-hire', 'support#p-why'].map((r) => r + ' ' + kind(r)).join());
+  check('se#demo and linux#boot are samples, network#dns is an answer', kind('se#demo') === 'sample' && kind('linux#boot') === 'sample' && kind('network#dns') === 'answer' && kind('dai-py') === 'answer');
   check('no short answer is longer than a minute', !bad.long.length, some(bad.long));
   check('every question has 3 to 5 key points', !bad.points.length, some(bad.points));
   check('every question says how often it was asked', !bad.freq.length, some(bad.freq));
