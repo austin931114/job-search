@@ -60,14 +60,13 @@ header.top { position: sticky; }
 .answer .links { margin: 0; padding: 0; list-style: none; }
 .answer .links a, a.quiet { display: inline-flex; align-items: center; min-height: 44px; }
 /* A word with an explanation: a quiet line, and 46 px of room for a finger, also in small letters. */
-.answer button.term, .rest button.term, .how button.term { padding: calc(23px - 0.6em) 0.05em; margin: calc(0.6em - 23px) 0; background-clip: content-box; text-decoration-color: var(--line); text-decoration-thickness: 1px; }
-.fits { background: var(--accent-soft); border-radius: 6px; box-shadow: 0 0 0 0.35rem var(--accent-soft); }
+.answer button.term, .rest button.term, .method button.term { padding: calc(23px - 0.6em) 0.05em; margin: calc(0.6em - 23px) 0; background-clip: content-box; text-decoration-color: var(--line); text-decoration-thickness: 1px; }
 /* The answer opens under the mouse. Its words wait for the first move, or one of them would open at once. */
 @media (hover: hover) { #learn.still button.term { pointer-events: none; } }
 /* A picture of the idea: at most 60% of the screen's height, on a phone as wide as the card. A tap opens it larger. */
 .answer .chart { margin: 0 0 1.25rem; }
 :where(.chart figcaption) { font-weight: 600; margin-bottom: 0.5rem; }
-.answer .chart svg { display: block; width: 100%; max-width: 100%; height: auto; max-height: 60vh; margin: 0 auto; cursor: zoom-in; }
+.answer .chart svg { display: block; width: auto; max-width: 100%; height: auto; max-height: 60vh; margin: 0 auto; cursor: zoom-in; }
 .answer details[data-fill="chart"] { border-bottom: 1px solid var(--hair); margin: 0 0 1.25rem; }
 .answer details[data-fill="chart"] .chart { margin: 0; }
 dialog.picture { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--card); color: var(--text); overflow: auto; overscroll-behavior: contain; }
@@ -90,7 +89,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 #learn .rest .rows2 { margin: 0; box-shadow: none; border: 1px solid var(--hair); }
 .rest details.fold details.fold > summary { font-weight: 500; }
 .last h2.not, .rest h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
-.rest { border-bottom: 1px solid var(--hair); margin-bottom: 0.5rem; }
+.rest { border-bottom: 1px solid var(--hair); margin: 1.75rem 0 0.5rem; }
 .rest dl { margin: 0; }
 .rest dt { font-weight: 600; margin: 0; }
 .rest dd { margin: 0.15rem 0 0; }
@@ -101,12 +100,12 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 .rest .line span { margin-left: auto; color: var(--muted); font-weight: 400; font-size: 0.9rem; }
 
 /* How to answer: the steps, sentences to say, a tip */
-.how > h2 { font-size: 1rem; margin: 1.25rem 0 0.35rem; }
-.how > ol, .how > ul { margin: 0; padding-left: 1.4rem; }
-.how > ol > li, .how > ul > li { max-width: none; margin: 0.55rem 0; line-height: 1.5; }
-.how > ol > li::marker { font-weight: 600; color: var(--accent); }
-.how > ol b { display: block; }
-.how .callout { margin: 1.25rem 0; }
+.method > h2 { font-size: 1rem; margin: 1.25rem 0 0.35rem; }
+.method > ol, .method > ul { margin: 0; padding-left: 1.4rem; }
+.method > ol > li, .method > ul > li { max-width: none; margin: 0.55rem 0; line-height: 1.5; }
+.method > ol > li::marker { font-weight: 600; color: var(--accent); }
+.method > ol b { display: block; }
+.method .callout { margin: 1.25rem 0; }
 
 /* A new question comes in with a short fade. */
 @media (prefers-reduced-motion: no-preference) { #learn.in > * { animation: come 0.14s ease-out; } @keyframes come { from { opacity: 0; } } }
@@ -267,7 +266,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     var i = Math.max(open(r), 0), t = h.table;
     function li(l) { return l.map(function (x) { return '<li>' + (x.t ? '<b>' + x.t + '</b>' + x.d : x) + '</li>'; }).join(''); }
     return topline(r) + '<h1 tabindex="-1">How to answer</h1>' + (h.intro ? '<p class="lead">' + h.intro + '</p>' : '') +
-      '<article class="q how"><ol>' + li(h.steps) + '</ol>' + (h.phrases.length ? '<h2>Say it like this</h2><ul>' + li(h.phrases) + '</ul>' : '') + (h.tip ? '<div class="callout tip"><span class="label">Tip</span><p>' + h.tip + '</p></div>' : '') +
+      '<article class="q method"><ol>' + li(h.steps) + '</ol>' + (h.phrases.length ? '<h2>Say it like this</h2><ul>' + li(h.phrases) + '</ul>' : '') + (h.tip ? '<div class="callout tip"><span class="label">Tip</span><p>' + h.tip + '</p></div>' : '') +
       // On a phone each row stands under its column's name (stack, in style.css).
       (t ? fold(t.title, '', '<div class="tw"><table class="stack"><thead><tr>' + t.head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + t.rows.map(function (y) { return '<tr>' + y.map(function (x, j) { return '<td data-l="' + esc(bare(t.head[j])) + '">' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (t.note ? '<p class="muted small">' + t.note + '</p>' : '')) : '') + (h.sources ? fold('Sources', '', h.sources) : '') +
       '</article><div class="dock"><a class="btn primary" href="' + esc(to(r, i)) + '" data-go="' + i + '">' + goLabel(r, 'Start the questions') + '</a></div>';
@@ -349,10 +348,10 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (who) out.push({ name: 'Who asks this', html: who, shut: true });
     return { parts: out, traps: traps, stories: stories };
   }
-  // About how many lines the picture of a question takes in the deep dive.
+  // About how many lines the picture of a question takes in the deep dive. It is drawn in its own size, at most 490 px high.
   function tall(chart) {
-    var v = /viewBox="[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)"/.exec(chart);
-    return chart ? Math.round(Math.min(490, v ? 690 * v[2] / v[1] : 490) / 26) + 3 : 0;
+    var h = /<svg\b[^>]*?\sheight="([\d.]+)"/.exec(chart);
+    return chart ? Math.round(Math.min(490, h ? +h[1] : 490) / 26) + 3 : 0;
   }
   // The first parts open, up to so many lines, and the rest closed: { open, rest: [{ name, html }] }.
   function layout(parts, room) {
@@ -648,7 +647,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       if (mine !== turn) return;
       if (!h || !h.loaded) { history.replaceState(state(), '', L.to(R, -1)); show(); return; }
       paint(L.how(R, h), 'How to answer: ' + R.name);
-      dress(box.querySelector('.how'));
+      dress(box.querySelector('.method'));
     });
   }
 
@@ -679,21 +678,22 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     each(root.querySelectorAll('table'), function (t) { if (t.closest('.tw')) return; var w = document.createElement('div'); w.className = 'tw'; t.parentNode.insertBefore(w, t); w.appendChild(t); });
     each(root.querySelectorAll('.tw, pre'), function (e) { if (e.scrollWidth > e.clientWidth + 2) e.tabIndex = 0; });
     each(root.querySelectorAll('.chart svg'), function (s) {
-      var t = s.parentNode.querySelector('figcaption'), alt = s.getAttribute('data-alt') || s.getAttribute('aria-label') || (t ? t.textContent.trim() : '');
-      s.setAttribute('tabindex', '0'); s.setAttribute('role', 'button'); s.setAttribute('data-alt', alt);
+      var t = s.querySelector('desc') || s.parentNode.querySelector('figcaption'), alt = s.getAttribute('data-alt') || s.getAttribute('aria-label') || (t ? t.textContent.trim() : '');
+      s.removeAttribute('aria-labelledby'); s.setAttribute('tabindex', '0'); s.setAttribute('role', 'button'); s.setAttribute('data-alt', alt);
       s.setAttribute('aria-label', (alt ? alt.replace(/\.?$/, '. ') : '') + 'Show the picture larger');
     });
     terms(root);
   }
-  // The picture on the whole screen, at least in its own size, so that its words can be read on a phone. It scrolls there.
+  // The picture on the whole screen: at least in its own size and half as large again as in the text. It scrolls there.
   function larger(svg) {
     var d = document.createElement('dialog'), v = (svg.getAttribute('viewBox') || '').split(/[ ,]+/).map(Number), big;
     d.className = 'picture';
     d.innerHTML = '<button type="button" class="btn">Close</button><div class="in">' + svg.outerHTML + '</div>';
     big = d.querySelector('svg');
     ['tabindex', 'width', 'height', 'style'].forEach(function (k) { big.removeAttribute(k); });
+    each(big.querySelectorAll('[id]'), function (e) { e.removeAttribute('id'); });
     big.setAttribute('role', 'img'); big.setAttribute('aria-label', svg.getAttribute('data-alt') || '');
-    if (v[2] && v[3]) big.style.width = Math.round(v[2] * Math.min(2, Math.max(1, Math.min((window.innerWidth - 32) / v[2], (window.innerHeight - 88) / v[3])))) + 'px';
+    if (v[2] && v[3]) big.style.width = Math.round(Math.max(v[2], 1.5 * svg.getBoundingClientRect().width, Math.min(2 * v[2], window.innerWidth - 32, (window.innerHeight - 88) * v[2] / v[3]))) + 'px';
     d.addEventListener('click', function () { d.close(); });
     d.addEventListener('close', function () { d.remove(); svg.focus({ preventScroll: true }); });
     box.appendChild(d);

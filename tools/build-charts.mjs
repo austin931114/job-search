@@ -67,10 +67,10 @@ async function browser(fn) {
 async function draw({ src, wrap, rank, font }) {
   const actors = (src.match(/^\s*participant\b/gm) || []).length, one = { fontFamily: font, fontSize: 14, htmlLabels: false };
   const gap = actors > 3 ? 6 : actors > 2 ? 16 : 70, width = actors > 3 ? 71 : actors > 2 ? 94 : 116;
-  mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', ...one, themeVariables: { fontFamily: font, fontSize: '14px' },
+  mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', ...one, themeCSS: '.key text, .key tspan { font-weight: 650; }', themeVariables: { fontFamily: font, fontSize: '14px' },
     flowchart: { htmlLabels: false, useMaxWidth: false, nodeSpacing: 14, rankSpacing: rank, padding: 6, wrappingWidth: wrap, diagramPadding: 4, subGraphTitleMargin: { top: 2, bottom: 6 } },
     state: { useMaxWidth: false, nodeSpacing: 18, rankSpacing: rank + 2, padding: 6 }, er: { useMaxWidth: false, diagramPadding: 8, nodeSpacing: 22, rankSpacing: 44, entityPadding: 8, minEntityWidth: 70, minEntityHeight: 34 },
-    sequence: { useMaxWidth: false, wrap: true, mirrorActors: false, diagramMarginX: 2, diagramMarginY: 2, width, height: 34, actorMargin: gap, wrapPadding: 2, boxMargin: 6, boxTextMargin: 4, noteMargin: 8, messageMargin: 26, messageFontSize: 14, noteFontSize: 14, noteFontWeight: 650, actorFontSize: 14, actorFontWeight: 650 } });
+    sequence: { useMaxWidth: false, wrap: true, mirrorActors: false, diagramMarginX: 2, diagramMarginY: 2, width, height: 34, actorMargin: gap, wrapPadding: 2, boxMargin: rank > 25 ? 11 : 6, boxTextMargin: 4, noteMargin: 8, messageMargin: 26, messageFontSize: 14, noteFontSize: 14, noteFontWeight: 650, actorFontSize: 14, actorFontWeight: 650 } });
   if (/^\s*erDiagram/m.test(src)) src = src.replace(/^(\s+)\w+ (\w+)(?: (PK|FK|UK))?\s*$/gm, (all, a, name, key) => a + (key ? key + '_ ' : 'o ') + name);
   // A state gets its class only when the class has a style.
   ['key', 'good', 'bad', 'dim'].forEach((c) => { if (/^\s*(stateDiagram|flowchart|erDiagram)/m.test(src) && !new RegExp('classDef ' + c + '\\b').test(src)) src += '\n  classDef ' + c + ' stroke-width:2px'; });

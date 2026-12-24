@@ -67,6 +67,7 @@ class El {
   addEventListener(type, fn) { (this.on[type] = this.on[type] || []).push(fn); }
   focus() { El.active = this; }
   scrollIntoView() { El.scrolled = this; }
+  getBoundingClientRect() { return { width: 306 }; }
   fire(type, more) {
     const e = Object.assign({ type, target: this, defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } }, more);
     for (let x = this; x; x = x.parentNode) (x.on[type] || []).forEach((fn) => fn(e));
@@ -110,7 +111,7 @@ class Tab {
     const tab = this, copy = (s) => JSON.parse(JSON.stringify(s)), listen = (on) => (t, fn) => { (on[t] = on[t] || []).push(fn); }, body = new El('body'), box = new El('main', { id: 'learn' }, body);
     const at = (k) => new URL('file:///site/' + tab.steps[tab.now].address)[k], put = (s, address) => ({ address: address || tab.steps[tab.now].address, state: copy(s) });
     this.box = box; this.left = null; this.menu = null; this.files = []; this.onWindow = {}; this.onDocument = {}; El.active = body; El.scrolled = null; body.kids = [box];
-    const w = this.w = { console, URLSearchParams, setTimeout: () => 0, clearTimeout() {}, navigator: {}, scrollTo() {}, addEventListener: listen(this.onWindow),
+    const w = this.w = { console, URLSearchParams, setTimeout: () => 0, clearTimeout() {}, navigator: {}, innerWidth: 375, innerHeight: 812, scrollTo() {}, addEventListener: listen(this.onWindow),
       location: { get protocol() { return at('protocol'); }, get search() { return at('search'); }, get pathname() { return at('pathname'); }, get hash() { return at('hash'); }, get href() { return at('href'); }, replace(h) { tab.left = h; } },
       localStorage: { getItem: (k) => (k in tab.local ? tab.local[k] : null), setItem: (k, v) => { tab.local[k] = String(v); }, removeItem: (k) => { delete tab.local[k]; } },
       history: { get state() { return tab.steps[tab.now].state; }, replaceState(s, t, a) { tab.steps[tab.now] = put(s, a); }, pushState(s, t, a) { tab.steps = tab.steps.slice(0, tab.now + 1).concat(put(s, a)); tab.now++; } },
@@ -258,7 +259,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
     if (h && !areas[h.about]) {
       const src = L.how(L.run(L.read('?more=how&topic=' + id)), h), x = parse(src);
       areas[h.about] = true;
-      if (primary(x).join() !== 'Start the questions' || ['ol', 'ul'].some((k) => x.querySelector('.how').kids.find((e) => e.tag === k).kids.length < 4) || !text(x.querySelector('.tip')) || x.querySelectorAll('details').some((d) => d.open) || gap(src) || wrong(x, W).length || OLD.test(text(x)) || /[\u2013\u2014]/.test(text(x))) bad.how.push(h.about + ': ' + (wrong(x, W)[0] || (OLD.exec(text(x)) || [primary(x).join()])[0]));
+      if (primary(x).join() !== 'Start the questions' || ['ol', 'ul'].some((k) => x.querySelector('.method').kids.find((e) => e.tag === k).kids.length < 4) || !text(x.querySelector('.tip')) || x.querySelectorAll('details').some((d) => d.open) || gap(src) || wrong(x, W).length || OLD.test(text(x)) || /[\u2013\u2014]/.test(text(x))) bad.how.push(h.about + ': ' + (wrong(x, W)[0] || (OLD.exec(text(x)) || [primary(x).join()])[0]));
     }
     // The search opens an item by its first words.
     KINDS.forEach((k) => m[k].forEach((x, i) => { items++; const at = L.item(m, k, plain(x.text).split(' ').slice(0, 8).join(' ')); if (at !== i) bad.find.push(id + ' ' + k + ' ' + i + ' opens ' + at); }));
@@ -438,9 +439,9 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
 
 // ---------------------------------------------------------------- the picture of a question, with a made-up one
 {
-  // The file of the made-up one is any file that is there.
+  // The drawing has the form of tools/build-charts.mjs. The file of the made-up one is any file that is there.
   const ref = refs.find((x) => A.q(x).trap.length && A.q(x).points.length > 2 && A.q(x).next.length), files = { [ref]: 'data/files.js' };
-  const charts = { [ref]: { title: 'DNS', alt: 'A name becomes an address.', svg: '<svg id="c1" viewBox="0 0 800 400"><g><rect x="0" y="0" width="10" height="10"></rect><text x="1" y="2">resolver</text></g></svg>' } };
+  const charts = { [ref]: { title: 'DNS', alt: 'A name becomes an address.', svg: '<svg xmlns="http://www.w3.org/2000/svg" class="cchart" role="img" aria-labelledby="c1-t c1-d" width="368" height="230" viewBox="0 0 320 200"><title id="c1-t">DNS</title><desc id="c1-d">A name becomes an address.</desc><rect class="k" x="0" y="0" width="10" height="10"/><text class="n" x="1" y="2">resolver</text></svg>' } };
   const order = (depth) => parse(L.answer(A.q(ref), depth).html).kids.filter((k) => k.tag).map((k) => k.getAttribute('data-fill') || k.className.split(' ')[0] || k.tag), before = order('quick').concat(order('deep')), had = [W.CHART_FILES, W.CHARTS];
   W.CHART_FILES = files; W.CHARTS = charts;
   const quick = order('quick'), deep = order('deep'), at = quick.indexOf('chart'), html = L.answer(A.q(ref), 'quick').html;
@@ -455,9 +456,9 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   const part = t.box.querySelector('[data-fill="chart"]');
   part.open = true;
   const svg = part.querySelector('svg');
-  same('it opens with a tap, and its name says that it gets larger', svg && svg.getAttribute('aria-label'), 'A name becomes an address. Show the picture larger');
+  same('it opens with a tap, and its name says that it gets larger', svg && [svg.getAttribute('aria-label'), svg.hasAttribute('aria-labelledby')], ['A name becomes an address. Show the picture larger', false]);
   t.click(svg);
-  same('a tap on it shows it on the whole screen', t.box.querySelectorAll('dialog[open] svg').map((x) => x.getAttribute('aria-label')), ['A name becomes an address.']);
+  same('a tap on it shows it on the whole screen, half as large again on a phone, and no id is there twice', t.box.querySelectorAll('dialog[open] svg').map((x) => [x.getAttribute('aria-label'), x.style.width, x.querySelectorAll('[id]').length]), [['A name becomes an address.', '459px', 0]]);
   t.box.querySelector('dialog .btn').fire('click');
   same('and Close leads back to the answer', [t.has('dialog'), t.has('.answer .lead'), El.active === svg], [false, true, true]);
 }
@@ -468,7 +469,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.w.Ask.how = () => made; t.go(0);
   same('the first screen has a plain link to it, and still one large button', [t.at('.howto a'), primary(t.box)], ['How to answer questions like these', ['Start']]);
   t.click('.howto a');
-  same('it has the steps, sentences to say and a tip, and then the table and the sources, closed', [t.at('h1'), t.box.querySelectorAll('.how ol li').map(text).slice(0, 2), t.at('.how ul'), t.at('.how .tip p'), t.box.querySelectorAll('.how details').map((d) => text(d.querySelector('summary')) + (d.open ? ' open' : ''))], ['How to answer', ['Scope it Who has it?', 'Prove it Name the test.'], '"First I would check X."', 'Then stop.', ['A good update', 'Sources']]);
+  same('it has the steps, sentences to say and a tip, and then the table and the sources, closed', [t.at('h1'), t.box.querySelectorAll('.method ol li').map(text).slice(0, 2), t.at('.method ul'), t.at('.method .tip p'), t.box.querySelectorAll('.method details').map((d) => text(d.querySelector('summary')) + (d.open ? ' open' : ''))], ['How to answer', ['Scope it Who has it?', 'Prove it Name the test.'], '"First I would check X."', 'Then stop.', ['A good update', 'Sources']]);
   same('its one large button starts the questions, and the way back is the topic', [primary(t.box), t.at('.stepline .back'), /more=how/.test(t.address)], [['Start the questions'], F.name, true]);
   t.click('.dock .primary');
   same('it opens the first question', [t.q, t.has('.answer')], [F.core[0], false]);
