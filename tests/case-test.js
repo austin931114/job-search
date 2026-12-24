@@ -165,7 +165,7 @@ const stated = [].concat(...Object.keys(G).map((g) => (G[g].scenarios || []).map
 none('each task of the data belongs to a topic', stated.filter((r) => all.indexOf(r) < 0));
 check('and the page knows no other ones', all.length === stated.length && new Set(all).size === all.length, all.length + ' of ' + stated.length);
 {
-  const bad = { draw: [], problem: [], steps: [], topic: [], early: [], whole: [], one: [], heads: [], cut: [] };
+  const bad = { draw: [], problem: [], steps: [], topic: [], early: [], whole: [], one: [], heads: [], cut: [], parts: [] };
   all.forEach((ref) => {
     const t = A['case'](ref), n = t.steps.length, words = (h) => text(parse(h)), parts = [t.first, t.fix, t.tell, t.example, t.sources].concat(...t.steps.map((s) => [s['do'], s.cmd, s.code, s.tells])).filter(Boolean).map(bare);
     if (!A.topic(t.topic) || !KINDS.includes(t.kind) || !t.loaded) bad.topic.push(ref);
@@ -187,6 +187,9 @@ check('and the page knows no other ones', all.length === stated.length && new Se
       if (open && e.querySelectorAll('h2').some((h) => !text(h))) bad.heads.push(ref);
       if (open === n && parts.some((x) => !inside.includes(x))) bad.whole.push(ref);
       if (e.querySelectorAll('pre').some((p) => p.querySelectorAll('.ln').length !== (t.kind === 'design' ? 0 : p.textContent.split('\n').length))) bad.cut.push(ref);
+      // The long texts of a design are closed. Its questions, its drawing, the names of its parts and the last words are in sight.
+      const rows = e.querySelectorAll('.parts').reduce((l, x) => l.concat(x.querySelectorAll('details')), []);
+      if (open === n && t.kind === 'design' && (rows.length !== n || rows.some((d, i) => 'open' in d.attrs || text(d.querySelector('summary')) !== words(t.steps[i]['do']) || !bare(d).includes(bare(t.steps[i].tells))))) bad.parts.push(ref);
     });
   });
   none('each one has a problem', bad.problem);
@@ -198,6 +201,7 @@ check('and the page knows no other ones', all.length === stated.length && new Se
   none('one main button at a time, and few others before the answer', bad.one);
   none('each part of an answer has its title', bad.heads);
   none('each line of an output can wrap, and a drawing keeps its shape', bad.cut);
+  none('the answer of a design is one look: the names of its parts, and each text opens', bad.parts);
   check('and the look of the page lets it wrap', /\.ln \{[^}]*white-space: pre-wrap;/.test(fs.readFileSync(path.join(SITE, 'case.html'), 'utf8')));
 }
 KINDS.forEach((k) => {

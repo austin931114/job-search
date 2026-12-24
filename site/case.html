@@ -35,6 +35,8 @@
 .ex { margin: 1.1rem 0 0; }
 .ex h3 { margin: 0 0 0.4rem; font-size: 0.92rem; font-weight: 600; letter-spacing: 0; color: var(--muted); }
 .answer .ex { margin: 0 0 1.1rem; }
+/* A drawing that is wider than the screen has a shadow on the right, where it goes on. At its end a cover hides the shadow. */
+.answer .ex pre { background: linear-gradient(270deg, var(--bg) 40%, transparent) calc(100% + 1px) 0 / 3rem 100% no-repeat local, linear-gradient(270deg, var(--line), transparent) 100% 0 / 1.2rem 100% no-repeat scroll, var(--bg); }
 .q pre { margin: 0; padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); white-space: pre; overflow-x: auto; font-size: 0.8125rem; line-height: 1.5; }
 .q pre code { padding: 0; background: none; font-size: 1em; overflow-wrap: normal; }
 .ln { display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 2ch; text-indent: -2ch; }
@@ -52,6 +54,11 @@ code.long span { white-space: nowrap; }
 .steps li { max-width: none; margin: 0 0 0.7rem; line-height: 1.45; }
 .steps li p { margin: 0.1rem 0 0; font-size: 0.96rem; line-height: 1.45; }
 .steps li .cmd, .steps li pre { margin: 0.3rem 0; }
+/* A design: the names of its parts at one look, and the text of each one opens. */
+.parts { list-style: none; padding: 0; border-bottom: 1px solid var(--hair); }
+.parts li { margin: 0; }
+.parts details.fold > summary { min-height: 46px; padding: 0.35rem 0; }
+.answer .parts details.fold > p { margin: 0 0 1rem 1.7rem; font-size: 1rem; line-height: 1.5; }
 .words { margin: 0 0 1.25rem; padding: 0.85rem 1rem 0.95rem; border-radius: var(--radius-sm); background: var(--accent-soft); line-height: 1.55; }
 .words b { display: block; margin-bottom: 0.15rem; color: var(--accent); }
 /* The end of a fault: the cause is the largest text of the answer. */
@@ -117,7 +124,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   // title of the steps.
   function words(t) {
     var w = { ask: '', how: 'Say it out loud.', show: 'Show a good answer', more: 'Show the next step', head: t.stepsName };
-    if (t.kind === 'design') { w.ask = 'What do you ask, and what do you build?'; w.how = 'Say it out loud, or draw it.'; }
+    if (t.kind === 'design') { w.ask = 'What do you ask, and what do you build?'; w.how = 'Say it out loud, or draw it.'; w.head = 'What you explain'; }
     else if (t.kind === 'write') { w.ask = 'Write it here or on paper.'; w.how = 'Say what you do while you write.'; w.show = 'Show the answer'; }
     else if (t.kind === 'role') { w.ask = t.sim ? 'What do you say first?' : 'What do you say and do?'; if (t.sim) w.show = 'Show the first step'; }
     else if (t.stepsName === 'The answer') { w.how = 'Say your answer out loud.'; w.show = w.more = 'Show the answer'; }
@@ -145,9 +152,11 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
   }
   // Short names of steps stand in front of their text. Commands and words to say get their own column on a wide screen.
   function flat(t) { return t.steps.every(function (s) { return !s.cmd && (!s.tells || t.kind === 'design' || plain(s['do']).length <= 60); }); }
-  function step(s, run) {
+  // part: a design has 5 to 7 steps with a long text each, so there the text opens on a tap.
+  function step(s, run, part) {
     var name = s['do'], own;
     if (!s.tells && !s.cmd && !s.code) return name;
+    if (part) return '<details class="fold"><summary>' + name + '</summary><p>' + s.tells + '</p></details>';
     if (run && !s.code) return '<b>' + name + (/[.,:;?!"')]$/.test(plain(name)) ? '' : '.') + '</b> ' + s.tells;
     own = '<b>' + name + '</b>' + (s.cmd ? '<p class="cmd">' + s.cmd + '</p>' : '') + lines(s.code || '');
     return s.tells ? '<div' + (s.code ? '' : ' class="pair"') + '><div>' + own + '</div><p>' + s.tells + '</p></div>' : own;
@@ -174,7 +183,7 @@ details.fold > summary { margin: 0; padding: 0; text-indent: 0; }
     if (!rule(t)) h += mark(/\?/.test(t.first) ? 'Ask first' : 'First', t.first, y.from && !done ? 'old' : '');
     if (said) h += tell;
     if (t.kind === 'design') h += example(t);
-    h += '<h2>' + esc(w.head) + '</h2><ol class="steps">' + t.steps.slice(0, y.open).map(function (s, i) { return '<li' + (i === y.from ? ' id="new" tabindex="-1"' : i < y.from && !done ? ' class="old"' : '') + '>' + step(s, flat(t)) + '</li>'; }).join('') + '</ol>';
+    h += '<h2>' + esc(w.head) + '</h2><ol class="steps' + (t.kind === 'design' ? ' parts' : '') + '">' + t.steps.slice(0, y.open).map(function (s, i) { return '<li' + (i === y.from ? ' id="new" tabindex="-1"' : i < y.from && !done ? ' class="old"' : '') + '>' + step(s, flat(t), t.kind === 'design') + '</li>'; }).join('') + '</ol>';
     if (!done) return '<div class="answer" tabindex="-1">' + h + '</div>' + prompt(ASKS[plain(t.steps[y.open]['do'])] || THEN) + tools;
     return '<div class="answer" tabindex="-1">' + h + ending(t) + (said ? '' : tell) + '<details class="fold"><summary>More detail</summary>' +
       link(A.href.learn({ topic: t.topic }), 'Questions on this topic: ' + esc(t.topicName), 'to') + (t.kind !== 'design' && !early(t) ? example(t) : '') + (t.sources ? '<h3>Sources</h3>' + t.sources : '') + '</details></div>';
