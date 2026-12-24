@@ -2,13 +2,13 @@
 
 What candidates for AWS support jobs were asked, beyond the reports that the site already had. The search covered cloud support engineer, cloud support associate, support engineer and technical account manager at AWS, and the same kind of job at Microsoft, Google Cloud and Oracle Cloud. It found 117 new reports, 47 questions that no older table had, and 75 customer problems. 18 new answers are written.
 
-**Second-hand reports are marked.** 70 of the 119 reports in the list come from PracHub, a site that published them on December 3 and 4, 2026. It says that the stories come from another site and that they were made anonymous and edited with AI. They count like the others, but their label always begins with PracHub, so they can be taken out.
+**Second-hand reports are marked.** 70 of the 123 reports in the list come from PracHub, a site that published them on December 3 and 4, 2026. It says that the stories come from another site and that they were made anonymous and edited with AI. They count like the others, but their label always begins with PracHub, so they can be taken out.
 
 ## The short answer
 
 - **The top of the list stays the same.** How DNS works, what happens when you open a website, the Linux boot, the OSI layers, the TCP handshake and a slow server still lead when the old and the new reports are counted together.
-- **New near the top: design an app on AWS, and defend it.** 10 of the 60 support and account manager reports in the new list have it. Most come from technical account managers and from the interviews for graduates in Japan, where candidates bring their own AWS design.
-- **26 of these 60 reports have a behavioral question, such as "tell me about a time".** The older table left them out, so behavioral questions look rarer in its counts than they are.
+- **New near the top: design an app on AWS, and defend it.** 10 of the 64 support and account manager reports in the new list have it. Most come from technical account managers and from the interviews for graduates in Japan, where candidates bring their own AWS design.
+- **30 of these 64 reports have a behavioral question, such as "tell me about a time".** The two most common ask for a hard technical problem whose cause you found, and for a mistake or a failure. The older table left such questions out. They were added for 4 older reports whose pages were read again. For the other older reports they are still missing, so the real number is higher.
 - **Support candidates name few questions on single services.** The old and new reports have Lambda (2025), the parts of a Kubernetes cluster (2025) and CORS in API Gateway (2022). None names CodeDeploy, CodePipeline, CloudFormation, Elastic Beanstalk, ECS, EKS, Cognito, Amplify, AppSync or CloudFront. That's no proof that they aren't asked: most reports name only topics, and few name the profile. Questions on these services do come up in reports of technical account managers, and of cloud and DevOps engineers elsewhere, and customers ask about them all the time. So the two profiles still need full depth.
 - **How you narrow a problem down counts more than the right answer.** That is what candidates say most often about their interviewers.
 
@@ -27,14 +27,16 @@ Older reports: the table in `research_notes/Amazon support interview question ba
 | Which Linux commands do you use? | 6 | 3 | 9 | 3 |
 | A server is slow. How do you find out why? | 5 | 3 | 8 | 0 |
 | What are memory, swap and paging? | 5 | 3 | 8 | 0 |
+| Tell me about a hard technical problem, and how you found its cause. | not counted | 8 | 8 | 2 |
+| Tell me about a mistake, a failure or criticism. | not counted | 8 | 8 | 0 |
 | What is the difference between TCP and UDP? | 6 | 1 | 7 | 2 |
 | A disk is full, or has no inodes left. | 4 | 3 | 7 | 1 |
 | How do TLS and certificates work? | 4 | 3 | 7 | 0 |
 | SSH to a server fails. | 5 | 2 | 7 | 0 |
-| Tell me about a mistake, a failure or criticism. | not counted | 6 | 6 | 0 |
-| How do you handle a difficult customer? | 1 | 5 | 6 | 2 |
+| How do you handle a difficult customer? | 1 | 6 | 7 | 3 |
 | Which types of load balancers are there? | 2 | 4 | 6 | 2 |
 | How does DHCP work? | 5 | 1 | 6 | 0 |
+| Tell me about a disagreement, and how you settled it. | not counted | 5 | 5 | 4 |
 
 Two more are frequent in neighboring jobs and rare in support reports: CI/CD (3 new support reports, 9 others) and Kubernetes (2 and 6).
 
@@ -42,15 +44,16 @@ Two more are frequent in neighboring jobs and rare in support reports: CI/CD (3 
 
 | Story | Support and account managers | Neighboring jobs |
 |---|---|---|
-| A hard technical problem that you followed down to its cause | 7 | 2 |
-| A mistake, a failure, criticism, or a promise that you couldn't keep | 6 | 0 |
-| A difficult customer | 5 | 3 |
-| A disagreement, and how you won people over | 3 | 4 |
+| A hard technical problem that you followed down to its cause | 8 | 2 |
+| A mistake, a failure, criticism, or a promise that you couldn't keep | 8 | 0 |
+| A difficult customer | 6 | 3 |
+| A disagreement, and how you won people over | 5 | 4 |
+| A big result, with numbers | 4 | 0 |
 | More than the customer expected | 3 | 0 |
-| A big result, with numbers | 3 | 0 |
 | A decision with a risk, or without all the facts | 2 | 1 |
+| A better way to work that you brought in or automated | 2 | 0 |
 
-One report each: something you automated, a simple answer to a complex problem, a problem that nobody else saw, something hard to learn.
+One report each: handing over a project, a simple answer to a complex problem, a problem that nobody else saw, something hard to learn.
 
 ## Round by round
 
@@ -140,14 +143,14 @@ I found no account written by an interviewer of AWS support engineers. This come
 ## What couldn't be checked
 
 - **Pages that refused or need a login:** Reddit, Medium, LinkedIn, Indeed, AmbitionBox, Naukri, Quora, 1point3acres, AWS re:Post and several Asian job sites. Glassdoor was read only as text in search results, so a question there can come from another review on the same page than the label says.
-- **Dates:** 18 reports show none. 7 are from 2020 to 2023, 22 from 2024, and 72 from 2025 and 2026.
+- **Dates:** 19 reports show none. 7 are from 2020 to 2023, 23 from 2024, and 74 from 2025 and 2026.
 - **The two profiles:** no report from the last 24 months shows a question from a Deployment or a Web and Mobile round. The closest is a set without a date in the older table, for cloud support engineer II: deployment strategies, setting up servers, Docker and its networks, how the kernel keeps containers apart, SSH that fails, an app that can't reach its database, and a full disk.
 - **Places:** nothing usable from Costa Rica, and nothing since 2025 from South Africa, Poland or Australia.
 - **The new answers** passed `check-data.js` and eight tests of the pages in a copy of the site. Nobody has looked at them in a browser yet.
 
 ## How the list was made
 
-- Reports that were already in the older tables were taken out before counting. Two questions were known without a source, so their reports are in the list but not in the 117.
+- Reports that were already in the older tables were taken out before counting. 6 reports in the list aren't new, so they aren't in the 117: 2 whose questions were known without a source, and 4 whose behavioral questions no table had.
 - The 47 new questions: 41 questions of the site get their first report (14 of them are new answers), and 6 have no answer on the site yet, three of them on Oracle's own database.
 - Reports for cloud and DevOps engineers count as support questions only when they ask about an AWS service of the two profiles, basic Linux or networks. The label always names the job.
 - The wording of every question is mine. Personal blogs are named only by kind, without a link.
@@ -160,12 +163,13 @@ All rows, links and search notes: [`research_notes/More AWS support interview qu
 | Source | Reports | What it is |
 |---|---|---|
 | [PracHub](https://prachub.com/interview-experiences) | 70 | Second-hand stories, edited with AI |
-| [Glassdoor](https://www.glassdoor.com/Interview/index.htm) | 20 | Reviews, read only in search results |
+| [Glassdoor](https://www.glassdoor.com/Interview/index.htm) | 21 | Reviews, read only in search results |
 | [Gaishishukatsu](https://gaishishukatsu.com) | 9 | Reports of graduates in Japan |
 | Personal blogs and notes | 6 | Posts by candidates, without a link |
 | [Jobtalk](https://jobtalk.jp) | 5 | Reviews from Japan |
 | [Blind](https://www.teamblind.com) | 4 | Forum threads |
+| [interview.tw](https://interview.tw) | 3 | Reports from Taiwan |
 | [GeeksforGeeks](https://www.geeksforgeeks.org) | 2 | Reports by candidates |
-| [interview.tw](https://interview.tw) | 1 | Reports from Taiwan |
 | [Nowcoder](https://www.nowcoder.com) | 1 | Reports from China |
+| [Big Tech Careers newsletter](https://newsletter.bigtechcareers.com) | 1 | A candidate tells how each interview went |
 | [interviewexperiences.in](https://interviewexperiences.in) | 1 | Reports from India |

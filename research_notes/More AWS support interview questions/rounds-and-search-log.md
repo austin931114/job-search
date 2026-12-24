@@ -1,6 +1,6 @@
 # Rounds, interviewers and search log (2026-12-23)
 
-Notes behind [record 56](../../research/56-more-questions-aws-support-2026-12-23.md). `reports.tsv` has the 327 questions of the 119 reports, `customer-problems.tsv` the 75 customer problems. Everything is in my own words. Personal pages have no link.
+Notes behind [record 56](../../research/56-more-questions-aws-support-2026-12-23.md). `reports.tsv` has the 338 questions of the 123 reports, `customer-problems.tsv` the 75 customer problems. Everything is in my own words. Personal pages have no link.
 
 ## Reports that name only topics
 
@@ -70,7 +70,7 @@ Nothing was found from an interviewer of AWS support engineers, and nothing on t
 | Stack Overflow | 3,279 questions on the AWS services of the two profiles, sorted by views, 75 chosen |
 | AWS documentation | Every page that the new answers cite |
 
-- **Found again and left out:** 26 reports that the older tables have.
+- **Known already:** 26 reports that the older tables or notes have. The behavioral questions of 4 were added, because no table had them. The other 22 were left out.
 - **Refused, or behind a login:** Glassdoor pages (only the text in search results was used), Reddit, Medium, LinkedIn, Indeed, AmbitionBox, Naukri, Quora, 1point3acres, AWS re:Post, Wikidocs, PTT, goodjob.life, Jobplanet, ONE CAREER, one CSDN article, Taro, Interview Query and Dataford. Nobody signed in, and no block was worked around.
 - **Not used, because no candidate stands behind the questions:** Prepfully, Interview Kickstart, Teal, Internshala, DataCamp, Simplilearn, Whizlabs, Adaface, Guru99, and lists of top questions on Medium and YouTube.
 - **Worth a look by a person:** the AWS video "Answering your AWS Cloud Support Engineering application questions" ([YouTube](https://www.youtube.com/watch?v=Mm-Cirsipbc)). Its content couldn't be read here.
