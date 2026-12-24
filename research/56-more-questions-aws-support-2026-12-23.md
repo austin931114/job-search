@@ -14,7 +14,7 @@ What candidates for AWS support jobs were asked, beyond the reports that the sit
 
 ## The most asked questions
 
-Older reports: the table in `research_notes/Amazon support interview question bank/`, one count for each report, without question lists that have no report behind them. New reports: support and account manager jobs. The last column counts new reports for neighboring jobs (cloud, DevOps and network engineers) and isn't part of the sum.
+Older reports: the table in [`research_notes/Amazon support interview question bank/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank), one count for each report, without question lists that have no report behind them. New reports: support and account manager jobs. The last column counts new reports for neighboring jobs (cloud, DevOps and network engineers) and isn't part of the sum.
 
 | Question | Older | New | Together | Neighboring jobs |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@ I found no account written by an interviewer of AWS support engineers. This come
 - The wording of every question is mine. Personal blogs are named only by kind, without a link.
 - Nothing from Amazon's online assessment is in here. One report was left out because its question may come from there.
 
-All rows, links and search notes: [`research_notes/More AWS support interview questions/`](../research_notes/More%20AWS%20support%20interview%20questions/).
+All rows, links and search notes: [`research_notes/More AWS support interview questions/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/More%20AWS%20support%20interview%20questions).
 
 ## Sources
 

@@ -148,6 +148,6 @@ Missing from the site: none.
 17. Socure blog (a competitor), insurance application fraud, https://www.socure.com/blog/insurance-identity-verification-the-carriers-defense-against-application-fraud, 2026-06-25, read 2026-12-23. other
 18. Evaluation report 135, [../reports/135-sentilink-2026-12-22.md](../reports/135-sentilink-2026-12-22.md), 2026-12-22. repository file
 19. Tracker row #135, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
-20. Research notes, `research_notes/Employer cards Onebrief to vCluster/sentilink.md` and `sentilink-followup.md`, 2026-12-23 (counts; the Forbes Australia figures match US dollars at about 1.55). repository file
+20. Research notes, [`research_notes/Employer cards Onebrief to vCluster/sentilink.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/sentilink.md) and `sentilink-followup.md`, 2026-12-23 (counts; the Forbes Australia figures match US dollars at about 1.55). repository file
 21. Site data, `site/data/subjects.js` and `site/data/guide/analyst.js` (ana-credit), and a search of `site/data/` for fraud terms, 2026-12-23. repository file
 22. Story bank, [story-bank.md](story-bank.md), accessed 2026-12-23. repository file

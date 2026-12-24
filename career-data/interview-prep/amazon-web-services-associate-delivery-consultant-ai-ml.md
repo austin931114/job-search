@@ -154,7 +154,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-8-amazon-web-services.md (researched 2026-12-23), which gives the search log and the same numbers. Glassdoor refused automated reads (HTTP 403), Reddit showed a sign-in wall, and Blind began a bot check partway, so those claims rest on search summaries unless marked read in full. The owner's private Amazon notes were not used.
+Compiled from [research_notes/Employer interview cards Acquia to ELLKAY/group-8-amazon-web-services.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20interview%20cards%20Acquia%20to%20ELLKAY/group-8-amazon-web-services.md) (researched 2026-12-23), which gives the search log and the same numbers. Glassdoor refused automated reads (HTTP 403), Reddit showed a sign-in wall, and Blind began a bot check partway, so those claims rest on search summaries unless marked read in full. The owner's private Amazon notes were not used.
 
 1. Amazon Web Services, posting 10495910, "Assoc Delivery Cons, AI/ML, A2C ProServe Shared Delivery", https://www.amazon.jobs/en/jobs/10495910/assoc-delivery-cons-ai-ml-a2c-proserve-shared-delivery, posted 2026-08-07, read 2026-12-23 through the public search data at https://www.amazon.jobs/en/search.json?base_query=10495910. employer page
 2. Amazon Web Services, related A2C postings, read the same way 2026-12-23: 10468541 (same title, Jersey City, 2026-07-08), 10468627 (Arlington, 2026-07-08), 10599437 (Arlington, 2026-12-09), 10632559 (Herndon, 2026-12-22) and 10570214 (Security, Arlington, 2026-10-06), each at https://www.amazon.jobs/en/jobs/{number}. employer pages

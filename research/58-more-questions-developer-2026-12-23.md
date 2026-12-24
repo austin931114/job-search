@@ -22,7 +22,7 @@ What developer interviews ask, counted from 631 reports by candidates, and answe
 | Country | India 213, United States 157, Taiwan 38, China 29, others 25, not stated 169 |
 | Result | offer 124, rejected 191, open 40, not stated 276 |
 
-A report counts once for each question of the site, no matter how many wordings it has. Raw notes: `research_notes/More developer interview questions/`.
+A report counts once for each question of the site, no matter how many wordings it has. Raw notes: [`research_notes/More developer interview questions/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/More%20developer%20interview%20questions).
 
 ## The rounds
 

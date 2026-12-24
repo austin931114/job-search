@@ -13,9 +13,9 @@ What real interviews for AWS support jobs look like, what the job postings ask f
 
 ## How this was researched
 
-1. **A research run** with 105 agents: 5 search angles, 23 pages read, 109 claims pulled out. The 25 most important ones went to up to three agents each, who tried to refute them, and all 25 held. The findings are in [findings.md](../research_notes/web-mobile-interview-coverage-2026-12-22/findings.md).
+1. **A research run** with 105 agents: 5 search angles, 23 pages read, 109 claims pulled out. The 25 most important ones went to up to three agents each, who tried to refute them, and all 25 held. The findings are in [findings.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/web-mobile-interview-coverage-2026-12-22/findings.md).
 2. **A second pass by hand** through blogs, forums, employee profiles and postings, in English, Chinese and Japanese.
-3. **The earlier notes here**, mainly [25](25-support-interviews-networking-2026-12-22.md) (20 sources, counted by topic), [24](24-web-fundamentals-interviews-2026-12-22.md), [22](22-database-troubleshooting-2026-12-22.md), [07](07-interview-depth-and-practice-tool.md) and [05](05-test-focus-and-relearning.md).
+3. **The earlier notes here**, mainly [25](25-support-interviews-networking-2026-12-22.md) (20 sources, counted by topic), [24](24-web-fundamentals-interviews-2026-12-22.md), [22](22-database-troubleshooting-2026-12-22.md), [07](07-interview-depth-and-practice-tool.md) and [05](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research/05-test-focus-and-relearning.md).
 
 Reports were used for the format, the topics and the advice only. No leaked question was looked for, kept or copied. The questions in the guides are original and answered from official documentation. Glassdoor, Reddit, Medium and AWS re:Post refuse automated readers, so for Glassdoor only the text in search results was used.
 

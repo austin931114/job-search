@@ -74,13 +74,13 @@ The requirement lines of each area are quoted in part 3.
 | "security concepts and best practices for securing application architectures from external threats" | Preferred in Mexico City | `websec`, with less weight |
 | Database basics | Preferred in Linux and Windows ("/Database"). The internships require "Basic knowledge of Networking and Databases" ([10567711]). | `db-choose db-connect`, with less weight |
 | Health reviews with the Well-Architected Framework, game days | Descriptions of the Mexico City postings | `ready risk survive`, with less weight |
-| Leadership Principles, motivation | All interview reports (`research_notes/Amazon support interview question bank/common_and_data_questions.md`) | `lp stories why people-lead project questions` |
+| Leadership Principles, motivation | All interview reports ([`research_notes/Amazon support interview question bank/common_and_data_questions.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank/common_and_data_questions.md)) | `lp stories why people-lead project questions` |
 
 **Why the shared part must stay large**
 
 - The Berlin posting with all ten areas asks for the same networking and system administration, whichever area a candidate brings ([10447523]).
 - The postings from Seoul are shorter, and most of them name only one of the two. Security names neither ([10636315]). So for a posting from Seoul, the shared part rests on what candidates report, not on the posting.
-- One candidate in Dublin had three rounds: one with the hiring manager, one on networking and Linux, and one about the specialty (accepted, posted October 27, 2026). Another in Berlin had a networking test before the final round (October 2025). Both are in `research_notes/Amazon support interview question bank/common_and_data_questions.md`, as R02 and R22.
+- One candidate in Dublin had three rounds: one with the hiring manager, one on networking and Linux, and one about the specialty (accepted, posted October 27, 2026). Another in Berlin had a networking test before the final round (October 2025). Both are in [`research_notes/Amazon support interview question bank/common_and_data_questions.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank/common_and_data_questions.md), as R02 and R22.
 - The most asked questions don't belong to one specialty: how DNS works, what happens when you open a website, the Linux boot, the OSI layers, the TCP handshake, a slow server (`research/56-more-questions-aws-support-2026-12-23.md`).
 - Of 24 cloud support postings, 16 name single topics, and all 16 name DNS and TCP/IP (`research/25-support-interviews-networking-2026-12-22.md`). In 16 reports, the Linux boot came up in 10 (`research/26-linux-interview-coverage-2026-12-22.md`).
 

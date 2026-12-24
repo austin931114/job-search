@@ -13,9 +13,9 @@ Which Linux topics real interviews for AWS support and similar jobs ask about, h
 
 ## How this was researched
 
-1. **A research run** with 107 agents: 5 search angles, 25 pages read, 119 statements pulled out. The 25 most important ones went to three agents each, who tried to refute them. 23 held and 2 were rejected. The findings are in [findings.md](../research_notes/linux-interview-coverage-2026-12-22/findings.md).
+1. **A research run** with 107 agents: 5 search angles, 25 pages read, 119 statements pulled out. The 25 most important ones went to three agents each, who tried to refute them. 23 held and 2 were rejected. The findings are in [findings.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/linux-interview-coverage-2026-12-22/findings.md).
 2. **A second pass by hand** through forums, blogs and search results in English, Chinese, Japanese and Korean, and through the older notes in this repository.
-3. **A count.** [reports.csv](../research_notes/linux-interview-coverage-2026-12-22/reports.csv) has one line for each of the 33 reports: job, year, themes, form, result, address (or a few words about the page, where the address names a private person), and whether the page or only a search summary was read.
+3. **A count.** [reports.csv](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/linux-interview-coverage-2026-12-22/reports.csv) has one line for each of the 33 reports: job, year, themes, form, result, address (or a few words about the page, where the address names a private person), and whether the page or only a search summary was read.
 
 Reports were used for themes, depth and form only. No leaked question was looked for or copied. One collection of interview notes of mixed origin was left out of the count and is not linked. All questions in the guide are original and answered from official documentation. Glassdoor, Reddit, Medium and AWS re:Post refuse automated readers, so for Glassdoor only search summaries were used.
 

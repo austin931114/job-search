@@ -5,7 +5,7 @@ This note checks the interview prep for the program, project, project controls, 
 Where the evidence is:
 
 - Seven research notes in `research_notes/Program and behavioral prep check/`: `pm-method-facts.md`, `procurement-supply-facts.md`, `dc-capacity-facts.md`, `employer-hiring-facts.md`, `pm-family-coverage.md`, `supply-family-coverage.md` and `behavioral-coverage.md`. Each gives the primary source for every claim it checked.
-- The full report built from those notes: `reports/Program and behavioral prep check.md`. It has the tag tables per job type and the frequency counts.
+- The full report built from those notes: [`reports/Program and behavioral prep check.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/reports/Program%20and%20behavioral%20prep%20check.md). It has the tag tables per job type and the frequency counts.
 - The owner's story audit is private, outside the repository. It is named in the owner's own reports folder and not linked here.
 
 ## Counts

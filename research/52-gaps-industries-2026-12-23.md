@@ -7,7 +7,7 @@ The employer interview cards of 2026-12-23 (`career-data/interview-prep/`, one p
 - `site/data/guide/gaps-industries.js`: study guide sections, ids `gi-*`.
 - `site/data/q/gaps-industries.js`: quiz questions, ids `gi-<code>-NN`.
 - `site/data/t/gaps-industries.js`: term cards.
-- Working notes, one file per writer: `research_notes/Missing industry topics/`.
+- Working notes, one file per writer: [`research_notes/Missing industry topics/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Missing%20industry%20topics).
 - Shared files changed with small edits: `site/data/files.js`, `site/data/topics.js`, `site/data/subjects.js`, `site/data/paths.js`, and `site/data/picks.js` (rebuilt by `tools/subject-picks.js`).
 
 ## How the topics were ranked

@@ -1,4 +1,4 @@
-// Industry knowledge guide: security and identity. Facts from research_notes/Industry knowledge for interviews/security-identity.md, checked 2026-12-23.
+// Industry knowledge guide: security and identity. Facts from research/41-industry-knowledge-2026-12-23.md, checked 2026-12-23.
 // Ping Identity, ArmorCode, Chainguard, Tevora, Verisign, Exiger, Alarm.com and Evolv; the review of 2026-12-23 added rows for
 // Keeper Security, Zero Networks and Shift5 and opened every source first seen only in a search summary. Two facts in the notes are
 // left out on purpose because they rest on weak evidence. The CMMC source sec_hunton is the same page as gov_hunton in industry-gov.js.

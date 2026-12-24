@@ -42,6 +42,8 @@ private/
 *.tmp
 /career-data/reports/*-RESERVED.md
 /career-data/batch/tmp/
+# Rows that merge-tracker.mjs has already put into the tracker.
+/career-data/batch/tracker-additions/merged/
 
 # Claude Code files that only apply to this computer.
 /.claude/settings.local.json

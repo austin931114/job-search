@@ -6,7 +6,7 @@
 // asks only about that employer. cards names the employer card files (career-data/interview-prep/<file>, the ids of
 // data/cards.js plus .md) a primer is for, so that a plan for one job can add only that employer's primer. Each primer is the
 // only text of its own subject, market-<employer>, in the group "The employer's market" of data/subjects.js.
-// Written 2026-12-23. The evidence is research/53-gaps-markets-2026-12-23.md, with notes in research_notes/Employer market primers/.
+// Written 2026-12-23. The evidence is research/53-gaps-markets-2026-12-23.md.
 window.GUIDE = (window.GUIDE || []).concat([
   {
     "id": "mkt-yipitdata",

@@ -151,7 +151,7 @@ Number 16 is not used.
 21. GlobeNewswire release copy, "LiveKit on Telnyx", https://lite.aol.com/pf/story/0022/20260406/9684654.htm, 2026-04-06, read 2026-12-23. news
 22. GlobeNewswire release copy via AAP, Telnyx WhatsApp Business Calling, https://www.aap.com.au/aapreleases/globenewswire9710384/, 2026-04-30, read 2026-12-23. news
 23. GlobeNewswire release copy via StreetInsider, Telnyx Edge Compute, https://www.streetinsider.com/Globe+Newswire/Telnyx+Launches+Edge+Compute+to+Complete+the+Real-Time+AI+Stack/26856231.html, 2026-08-03, read 2026-12-23. news
-24. Repository note on online tests, research_notes/Online assessments and screening tests/employers-p-to-z.md, read 2026-12-23; it found no Telnyx test. local file
+24. Repository note on online tests, [research_notes/Online assessments and screening tests/employers-p-to-z.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Online%20assessments%20and%20screening%20tests/employers-p-to-z.md), read 2026-12-23; it found no Telnyx test. local file
 25. Search of the study site's data files (site/data/) for SIP, 10DLC, voice AI and product-led growth, 2026-12-23. local check
 
 Searches with no result (2026-12-23): no candidate report for any Telnyx forward deployed, GTM or RevOps role; no Telnyx posts on Blind or Reddit; "Telnyx 面经" found nothing on 1point3acres, Nowcoder, Zhihu or Maimai; no published time to offer; no rule on AI tools in the technical step.

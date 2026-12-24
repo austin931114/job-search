@@ -39,7 +39,7 @@ Data files: `site/data/guide/support-deploy.js`, and `site/data/q/<topic>.js` an
 
 ## 3. What Amazon's own pages say about the interviews
 
-The research run checked these claims with three votes each (`research_notes/deployment-guide-2026-12-22/workflow-report.md`).
+The research run checked these claims with three votes each ([`research_notes/deployment-guide-2026-12-22/workflow-report.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/deployment-guide-2026-12-22/workflow-report.md)).
 
 | What the owner expected | What Amazon's pages say | Status |
 |---|---|---|
@@ -57,9 +57,9 @@ Sources: [Interview Loop](https://atoz.amazon/en-us/jobs/hiring-process/intervie
 
 ## 4. How the facts were checked
 
-1. **Research run.** A deep-research run used 5 search angles. It fetched 29 sources, pulled out 144 claims, and had three agents vote on the top 25: 24 confirmed, 1 refuted. Its voted facts cover only Amazon's hiring pages and the basics of `terraform apply` and locking. Its full report is in `research_notes/deployment-guide-2026-12-22/workflow-report.md`.
+1. **Research run.** A deep-research run used 5 search angles. It fetched 29 sources, pulled out 144 claims, and had three agents vote on the top 25: 24 confirmed, 1 refuted. Its voted facts cover only Amazon's hiring pages and the basics of `terraform apply` and locking. Its full report is in [`research_notes/deployment-guide-2026-12-22/workflow-report.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/deployment-guide-2026-12-22/workflow-report.md).
 2. **Drafts.** The sections were written from official pages. These include AWS documentation, AWS Knowledge Center articles, HashiCorp, Kubernetes and Helm documentation, and Amazon's hiring pages.
-3. **Fact checks.** Seven agents each took one area. They opened every cited page and tried to refute each claim. They reported about 150 problems: outdated facts, wrong facts, claims the cited page did not support, and wrong or moved links. Their reports are in `research_notes/deployment-guide-2026-12-22/checks/`.
+3. **Fact checks.** Seven agents each took one area. They opened every cited page and tried to refute each claim. They reported about 150 problems: outdated facts, wrong facts, claims the cited page did not support, and wrong or moved links. Their reports are in [`research_notes/deployment-guide-2026-12-22/checks/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/deployment-guide-2026-12-22/checks).
 4. **Second reading.** Before applying a fix, the disputed or new fact was read again on the live page with `curl`. The fixes went in as 223 exact text replacements, plus 8 found later while scanning the drafts for the same mistakes.
 5. **Links.** All 272 cited pages were fetched. Five that now redirect to a different page were pointed at the new page. One MySQL manual page returns 403 to scripts but opens in a browser.
 6. **The site.** `check-data.js`, the server tests, and a look at the start page, the study guide, the quiz and the terms at iPad width.
@@ -111,7 +111,7 @@ Old facts are the main risk. Several of these changed in 2024 to 2026, so older 
 - `site/data/guide/support-deploy.js`, `site/data/q/` and `site/data/t/` (7 topics each): new.
 - `site/data/files.js`, `site/data/topics.js`, `site/roles/support.js`: the new files, topics and steps.
 - `site/guide.html`, `check-data.js`, `site/style.css`: the `guides` list and closed model answers.
-- `research_notes/deployment-guide-2026-12-22/`: the research run's report and the seven fact-check reports.
+- [`research_notes/deployment-guide-2026-12-22/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/deployment-guide-2026-12-22): the research run's report and the seven fact-check reports.
 - `private/deployment-guide/README.md` (git-ignored, on the owner's computer only): the parts not cleared for the public repository.
 
 ## 9. Second pass: what the interviews cover (2026-12-22, evening)
@@ -120,12 +120,12 @@ The owner asked for a second pass with real reviews and experiences, similar job
 
 ### How it was researched
 
-- **A research run** with 105 agents: 5 search angles, 23 sources fetched, 105 claims pulled out. The 25 most important claims went to three agents each, who tried to refute them: 20 held and 5 fell. Report: [second-pass/workflow-report.md](../research_notes/deployment-guide-2026-12-22/second-pass/workflow-report.md).
-- **The two postings, read directly** on atoz.amazon: [second-pass/postings.md](../research_notes/deployment-guide-2026-12-22/second-pass/postings.md). One claim the run refuted turned out to be right: posting 10604686 does list scripting (UNIX Shell, Python and others) and security among its preferred qualifications.
-- **Three fact checks**, one agent each, against official pages: EKS, CloudFormation and load balancers; Git, Docker, the Builders' Library and service status; configuration management and Jenkins. They are in [second-pass/checks/](../research_notes/deployment-guide-2026-12-22/second-pass/checks/). Each new or changed fact was read again on the live page before it went into the guide.
+- **A research run** with 105 agents: 5 search angles, 23 sources fetched, 105 claims pulled out. The 25 most important claims went to three agents each, who tried to refute them: 20 held and 5 fell. Report: [second-pass/workflow-report.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/deployment-guide-2026-12-22/second-pass/workflow-report.md).
+- **The two postings, read directly** on atoz.amazon: [second-pass/postings.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/deployment-guide-2026-12-22/second-pass/postings.md). One claim the run refuted turned out to be right: posting 10604686 does list scripting (UNIX Shell, Python and others) and security among its preferred qualifications.
+- **Three fact checks**, one agent each, against official pages: EKS, CloudFormation and load balancers; Git, Docker, the Builders' Library and service status; configuration management and Jenkins. They are in [second-pass/checks/](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/deployment-guide-2026-12-22/second-pass/checks). Each new or changed fact was read again on the live page before it went into the guide.
 - **A search for candidate accounts** by one more agent, on sites that let automated readers in. 16 AWS accounts were kept. For this note I read five of them again myself: hmd21, blrk22, gfg22, faq22 and blog21. Blind now answers automated readers with a challenge page, so the other Blind threads rest on earlier notes (25, and the Linux report list) and on the agent's reading. Glassdoor refuses automated readers, so its accounts are search results only, and they are marked that way.
 - **AWS announcements from 2026.** The dev session collected AWS's What's New list from March 11 to December 22, 2026: 2,397 posts, 165 of them about a deployment service. I read the 20 posts behind the new 2026 table, and each one is linked.
-- **The notes already here:** [25](25-support-interviews-networking-2026-12-22.md) (how AWS support interviews run, networking), [27](27-web-mobile-interview-coverage-2026-12-22.md) (web and mobile), [29](29-support-interview-experiences-2026-12-22.md) (support interviews at other companies, 15 accounts), [26](26-linux-interview-coverage-2026-12-22.md) (Linux, with its report list in `research_notes/linux-interview-coverage-2026-12-22/reports.csv`) and [23](23-containers-and-pipelines-2026-12-22.md) (DevOps interviews elsewhere).
+- **The notes already here:** [25](25-support-interviews-networking-2026-12-22.md) (how AWS support interviews run, networking), [27](27-web-mobile-interview-coverage-2026-12-22.md) (web and mobile), [29](29-support-interview-experiences-2026-12-22.md) (support interviews at other companies, 15 accounts), [26](26-linux-interview-coverage-2026-12-22.md) (Linux, with its report list in [`research_notes/linux-interview-coverage-2026-12-22/reports.csv`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/linux-interview-coverage-2026-12-22/reports.csv)) and [23](23-containers-and-pipelines-2026-12-22.md) (DevOps interviews elsewhere).
 
 ### What the postings ask for
 

@@ -1,6 +1,6 @@
 # Interview cards, Onebrief to vCluster Labs: index
 
-Built 2026-12-23 from the cards in this folder. One card per job the tracker marks Applied (or later) for employers from Onebrief to vCluster Labs in case-sensitive order, which puts Verisign to Zero Networks, iManage and vCluster Labs in this range. Sorted by the tracker's score, highest first. Each card's own header has its sources and dates; the research notes behind them are in `research_notes/Employer cards Onebrief to vCluster/`.
+Built 2026-12-23 from the cards in this folder. One card per job the tracker marks Applied (or later) for employers from Onebrief to vCluster Labs in case-sensitive order, which puts Verisign to Zero Networks, iManage and vCluster Labs in this range. Sorted by the tracker's score, highest first. Each card's own header has its sources and dates; the research notes behind them are in [`research_notes/Employer cards Onebrief to vCluster/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster).
 
 How to use a card (15 minutes): read its header and "The 15-minute version", then the round you are about to have, then the five questions to ask. The site links in "Study first" are the subjects to open.
 

@@ -4,8 +4,8 @@ This note says what the first calls and the final steps of a hiring process test
 
 Where the evidence is:
 
-- Six research notes in `research_notes/Recruiter screens and offers/`: `screens-questions-followup.md`, `hard-questions-work-authorization.md`, `staffing-agencies.md`, `pay-law-and-market.md`, `offers-checks-i9.md` and `mandarin-bilingual.md`. Each finding there carries its source, its date, and a tag for how often it comes up and how strong the evidence is.
-- The full report built from those notes: `reports/Recruiter screens and offers.md`.
+- Six research notes in [`research_notes/Recruiter screens and offers/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Recruiter%20screens%20and%20offers): `screens-questions-followup.md`, `hard-questions-work-authorization.md`, `staffing-agencies.md`, `pay-law-and-market.md`, `offers-checks-i9.md` and `mandarin-bilingual.md`. Each finding there carries its source, its date, and a tag for how often it comes up and how strong the evidence is.
+- The full report built from those notes: [`reports/Recruiter screens and offers.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/reports/Recruiter%20screens%20and%20offers.md).
 - The site: the interview guide `site/interview.html?guide=hire` (files `site/data/interview/hire-*.js`), its term cards `site/data/t/hiring.js`, the subjects in the group "First calls, agencies and offers" in `site/data/subjects.js`, and the job family "First calls and final steps, for any job" in `site/data/paths.js`.
 - The model answers in this note and on the site are for any candidate. The owner's own answers are not here.
 

@@ -143,6 +143,6 @@ Missing from the site:
 12. Glassdoor, RFA Engineering, a different company (left out), https://www.glassdoor.com/Reviews/RFA-Engineering-Reviews-E278951.htm, search summary 2026-12-23. other
 13. Evaluation report 149, [../reports/149-rfa-2026-12-22.md](../reports/149-rfa-2026-12-22.md), 2026-12-22. repository file
 14. Tracker row #149, [../data/applications.md](../data/applications.md), and the report's status line, accessed 2026-12-23. repository file
-15. Research notes, `research_notes/Employer cards Onebrief to vCluster/rfa.md` and `rfa-followup.md`, 2026-12-23 (every search and its result). repository file
+15. Research notes, [`research_notes/Employer cards Onebrief to vCluster/rfa.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/rfa.md) and `rfa-followup.md`, 2026-12-23 (every search and its result). repository file
 16. Site data, `site/data/subjects.js`, `site/data/paths.js`, `site/data/guide/dc-tech.js` and `site/data/guide/posting-skills.js`, and a search of `site/data/` for MSP terms, 2026-12-23. repository file
 17. Story bank, [story-bank.md](story-bank.md), accessed 2026-12-23. repository file

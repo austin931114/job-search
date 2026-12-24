@@ -8,8 +8,8 @@ Where the material is:
 - **The subjects:** the group "Industry knowledge" in `site/data/subjects.js`, ids `ind-how`, `ind-fin`, `ind-dc`, `ind-health`, `ind-saas`, `ind-gov`, `ind-sec`, `ind-ad` and `ind-build`. Each industry file cites only its own sources and this note, so a subject page is complete with its own files.
 - **The term cards:** `site/data/t/industry-*.js`, topic `industry`: the five terms of each industry, plus small cards that make a word on the industry pages open the right card (section 4).
 - **The quiz questions:** `pay-09` to `pay-13` in `site/data/q/payments.js` and `cr-16` to `cr-20` in `site/data/q/credit.js`.
-- **The long version:** `reports/Industry knowledge for interviews.md`, with a 60-second answer, five terms and the three facts for each industry.
-- **The research notes:** `research_notes/Industry knowledge for interviews/`, one file per industry (two for fintech). Each lists every source, how it was seen (opened, posting, repository note or search summary) and the date it was opened.
+- **The long version:** [`reports/Industry knowledge for interviews.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/reports/Industry%20knowledge%20for%20interviews.md), with a 60-second answer, five terms and the three facts for each industry.
+- **The research notes:** [`research_notes/Industry knowledge for interviews/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews), one file per industry (two for fintech). Each lists every source, how it was seen (opened, posting, repository note or search summary) and the date it was opened.
 
 How sure this is: the shared web search allowance (200 searches in one turn, for all researchers together) ran out during the research. After that, the researchers opened pages whose address they knew. A fact seen only in a search engine's summary stays on the site only if it matters, and then the text says "reported by ..., not checked". Some sites refused automated reading; the research notes name them.
 
@@ -140,7 +140,7 @@ One more source, `count`, is this note: the site cites it for every count of emp
 
 ### Fintech: payments, lending, identity and insurance (100 sources)
 
-Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research notes `research_notes/Industry knowledge for interviews/fintech-payments.md` and `research_notes/Industry knowledge for interviews/fintech-lending-identity.md` give what each source supports.
+Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research notes [`research_notes/Industry knowledge for interviews/fintech-payments.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews/fintech-payments.md) and [`research_notes/Industry knowledge for interviews/fintech-lending-identity.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews/fintech-lending-identity.md) give what each source supports.
 
 | Key | Source | Date |
 |---|---|---|
@@ -247,7 +247,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 
 ### Cloud, data centers and chips (69 sources)
 
-Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/cloud-datacenter.md` gives what each source supports.
+Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note [`research_notes/Industry knowledge for interviews/cloud-datacenter.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews/cloud-datacenter.md) gives what each source supports.
 
 | Key | Source | Date |
 |---|---|---|
@@ -323,7 +323,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 
 ### Healthcare (100 sources)
 
-Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/healthcare.md` gives what each source supports.
+Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note [`research_notes/Industry knowledge for interviews/healthcare.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews/healthcare.md) gives what each source supports.
 
 | Key | Source | Date |
 |---|---|---|
@@ -430,7 +430,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 
 ### B2B SaaS (72 sources)
 
-Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/saas-devtools.md` gives what each source supports.
+Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note [`research_notes/Industry knowledge for interviews/saas-devtools.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews/saas-devtools.md) gives what each source supports.
 
 | Key | Source | Date |
 |---|---|---|
@@ -509,7 +509,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 
 ### Public sector (52 sources)
 
-Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/public-sector.md` gives what each source supports.
+Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note [`research_notes/Industry knowledge for interviews/public-sector.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews/public-sector.md) gives what each source supports.
 
 | Key | Source | Date |
 |---|---|---|
@@ -568,7 +568,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 
 ### Security and identity (48 sources)
 
-Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/security-identity.md` gives what each source supports.
+Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note [`research_notes/Industry knowledge for interviews/security-identity.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews/security-identity.md) gives what each source supports.
 
 | Key | Source | Date |
 |---|---|---|
@@ -623,7 +623,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 
 ### Ad tech (58 sources)
 
-Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/adtech.md` gives what each source supports.
+Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note [`research_notes/Industry knowledge for interviews/adtech.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews/adtech.md) gives what each source supports.
 
 | Key | Source | Date |
 |---|---|---|
@@ -688,7 +688,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 
 ### Construction and engineering (85 sources)
 
-Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/construction.md` gives what each source supports.
+Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note [`research_notes/Industry knowledge for interviews/construction.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews/construction.md) gives what each source supports.
 
 | Key | Source | Date |
 |---|---|---|

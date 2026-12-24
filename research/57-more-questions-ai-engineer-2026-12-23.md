@@ -1,6 +1,6 @@
 # More questions for AI engineer interviews
 
-Date: 2026-12-23. Bank: `rq-ai-engineer` (it goes to `research_notes/Asked questions by job/`). The questions behind it: `research_notes/AI engineer interview questions/questions.csv`.
+Date: 2026-12-23. Bank: `rq-ai-engineer` (it goes to `research_notes/Asked questions by job/`). The questions behind it: [`research_notes/AI engineer interview questions/questions.csv`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/AI%20engineer%20interview%20questions/questions.csv).
 
 The question of this note: what do interviewers ask for AI engineer, applied AI engineer, LLM engineer, agent engineer and forward deployed AI engineer jobs, and which of these questions could the study site not answer?
 

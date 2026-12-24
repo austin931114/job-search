@@ -120,7 +120,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/sardine.md (researched 2026-12-23). Pages read 2026-12-23 unless noted; Glassdoor facts come from search snippets.
+Compiled from [research_notes/Employer cards Onebrief to vCluster/sardine.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/sardine.md) (researched 2026-12-23). Pages read 2026-12-23 unless noted; Glassdoor facts come from search snippets.
 
 1. Sardine, "IT Helpdesk Technician", Ashby, https://jobs.ashbyhq.com/sardine/bd0c47e6-4d8a-4c3e-84b4-d941dad09c08, published 2026-12-22, read through [2] and [5]. employer page
 2. Repository file: career-data/jds/168-2026-12-23_sardine_it-helpdesk-technician.md (saved copy of [1]).
@@ -153,7 +153,7 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/sardine.md (res
 29. Glassdoor, help desk question pages (undated), https://static.glassdoor.com.mx/Interview/help-desk-support-interview-questions-SRCH_KO0,17_IP351.htm, snippets only. candidate reports
 30. Jamf Nation, questions for IT Engineer candidates, https://community.jamf.com/general-discussions-2/what-questions-to-ask-job-candidates-for-it-engineer-24536, search results only. news and other
 31. 6figr and Tracxn headcount estimates, https://6figr.com/company/sardine, search results only. news and other
-32. Repository file: research_notes/Employer cards Onebrief to vCluster/sardine.md (searches run and what they did not find).
+32. Repository file: [research_notes/Employer cards Onebrief to vCluster/sardine.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/sardine.md) (searches run and what they did not find).
 33. Sardine, home page, https://www.sardine.ai/, read 2026-12-23. employer page
 34. Sardine, Device Intelligence page, https://www.sardine.ai/device-intelligence, read 2026-12-23. employer page
 

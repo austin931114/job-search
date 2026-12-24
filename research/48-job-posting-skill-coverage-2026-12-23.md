@@ -27,7 +27,7 @@ Tags in the new sections weigh two things: how many saved postings name the skil
 4. **Check the counts.** For each skill, the tool's count was compared with how many of the five readers' lists named it. Large gaps in either direction were read by hand, and the pattern was fixed. Examples: "OSI" was matching inside "position", "RoCE" inside "process", and "healthcare" inside benefits text. Benefits, equal opportunity and pay sections are now skipped.
 5. **Map.** Each skill points to one or more subjects of `site/data/subjects.js`, or to none.
 6. **Score.** Covered means the skill has a subject that exists, at least one site heading names it, and at least 5 site items mention it. Shallow means some site text mentions it, but not all three hold. Missing means no site text mentions it. A skill can also carry its own pattern for the site, such as "Healthcare data standards", where the site uses words like FHIR that a posting may not.
-7. **Add.** For every skill in 5 or more postings that scored Shallow or Missing, the research in `reports/Posting skill gaps interview questions.md` found what 2025 and 2026 interviews ask, and new sections were written from it. Technical writing and documentation (82 postings) scored Covered but was thin on how to write a help article or a runbook, so it got a section too.
+7. **Add.** For every skill in 5 or more postings that scored Shallow or Missing, the research in [`reports/Posting skill gaps interview questions.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/reports/Posting%20skill%20gaps%20interview%20questions.md) found what 2025 and 2026 interviews ask, and new sections were written from it. Technical writing and documentation (82 postings) scored Covered but was thin on how to write a help article or a runbook, so it got a section too.
 
 ### Two scores the tool got wrong at first
 
@@ -134,7 +134,7 @@ Skills that fewer than 5 postings name and that are still Shallow or Missing: An
 
 ## What interviews ask about these skills
 
-The full answer, with sources, is `reports/Posting skill gaps interview questions.md`, built from the six notes in `research_notes/Posting skill gaps interview questions/`. In short:
+The full answer, with sources, is [`reports/Posting skill gaps interview questions.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/reports/Posting%20skill%20gaps%20interview%20questions.md), built from the six notes in [`research_notes/Posting skill gaps interview questions/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Posting%20skill%20gaps%20interview%20questions). In short:
 
 - Interviews ask one screening question about a named tool or domain ("have you used it?", "what is it?"), then a scenario that tests the idea underneath. A tool is tested in depth only when the job runs it, the employer sells it, or the posting says "required" with years.
 - The best evidence: "How do you use AI in your work?" (4 candidate reports, and 7 employers that say they score how candidates check AI output), written exercises in support hiring (8 sources), HL7 and FHIR questions at health data companies (4 Glassdoor reports; the first count of 5 counted one report twice), code review disagreement stories (5 sources), and spreadsheet tasks for analyst jobs.
@@ -279,7 +279,7 @@ The postings per family, how many are Applied or later in the tracker, and the s
 ## Sources
 
 - The 170 postings in `career-data/jds/` and the tracker `career-data/data/applications.md`, read 2026-12-23.
-- `reports/Posting skill gaps interview questions.md` and its notes in `research_notes/Posting skill gaps interview questions/`: healthcare and ad tech; Google Cloud, languages and code review; AI coding tools and frameworks; consulting, feedback and documentation; workplace tools and file feeds; and the smaller gaps.
+- [`reports/Posting skill gaps interview questions.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/reports/Posting%20skill%20gaps%20interview%20questions.md) and its notes in [`research_notes/Posting skill gaps interview questions/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Posting%20skill%20gaps%20interview%20questions): healthcare and ad tech; Google Cloud, languages and code review; AI coding tools and frameworks; consulting, feedback and documentation; workplace tools and file feeds; and the smaller gaps.
 - The new sections cite 260 links, counted once per section. The main ones by section:
   - Healthcare: the HIPAA regulation text (45 CFR 164, at law.cornell.edu), the GDPR text (gdpr-info.eu), HL7's FHIR specification (hl7.org), and Glassdoor question pages seen in search results.
   - Ad tech: Prebid documentation, IAB Tech Lab specifications (OpenRTB, ads.txt, sellers.json, VAST) and Google Ad Manager help.

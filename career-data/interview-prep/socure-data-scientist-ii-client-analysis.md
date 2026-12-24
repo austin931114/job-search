@@ -156,6 +156,6 @@ Missing from the site:
 17. Built In copies of earlier Client Analysis postings, https://builtin.com/job/data-scientist-ii-client-analysis/9186299 (removed 2026-06-17) and https://builtin.com/job/senior-data-scientist-client-analysis/7188612 (removed 2025-11-24; remote US, $160K to $180K). other
 18. Evaluation report 077, [../reports/077-socure-2026-12-22.md](../reports/077-socure-2026-12-22.md), 2026-12-22. repository file
 19. Tracker row #77, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
-20. Research notes, `research_notes/Employer cards Onebrief to vCluster/socure.md` and `socure-followup.md`, 2026-12-23. repository file
+20. Research notes, [`research_notes/Employer cards Onebrief to vCluster/socure.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/socure.md) and `socure-followup.md`, 2026-12-23. repository file
 21. Site data, `site/data/subjects.js` and a search of `site/data/` for fraud and model terms, 2026-12-23. repository file
 22. Story bank, [story-bank.md](story-bank.md), accessed 2026-12-23. repository file

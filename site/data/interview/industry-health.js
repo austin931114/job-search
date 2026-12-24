@@ -1,4 +1,4 @@
-// Industry knowledge guide: healthcare and health data. Facts from research_notes/Industry knowledge for interviews/healthcare.md, checked 2026-12-23.
+// Industry knowledge guide: healthcare and health data. Facts from research/41-industry-knowledge-2026-12-23.md, checked 2026-12-23.
 // The basics (HIPAA, PHI, HL7 v2, FHIR, EHRs, the 837 and 835, de-identification) are in the study section psk-health,
 // subject "Healthcare data and privacy rules", so these topics do not explain them again.
 (function () {

@@ -1,4 +1,4 @@
-// Term cards, topic Industry knowledge (public sector). Facts from research_notes/Industry knowledge for interviews/public-sector.md.
+// Term cards, topic Industry knowledge (public sector). Facts from research/41-industry-knowledge-2026-12-23.md.
 // The notes' section 6 also lists FedRAMP and a Virginia FOIA request; the site already has cards for both (fedramp, foia),
 // so the topics use those, and this file adds outcome measures and grants instead.
 window.GLOSSARY = (window.GLOSSARY || []).concat([

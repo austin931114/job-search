@@ -137,4 +137,4 @@ Missing from the site:
 13. Repository file: career-data/data/applications.md, rows 26, 100 and 190, read 2026-12-23
 14. Repository file: career-data/jds/100-2026-12-22_vultr_forward-deployed-engineer.md, the posting text with pay and benefits, saved 2026-12-22
 15. Repository file: site/data/interview/se-topics-2.js, the forward deployed topics, read 2026-12-23
-16. Repository file: research_notes/Industry knowledge for interviews/cloud-datacenter.md, GPU cloud operations and metric definitions, read 2026-12-23
+16. Repository file: [research_notes/Industry knowledge for interviews/cloud-datacenter.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews/cloud-datacenter.md), GPU cloud operations and metric definitions, read 2026-12-23

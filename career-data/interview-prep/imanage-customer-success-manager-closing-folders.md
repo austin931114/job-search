@@ -117,7 +117,7 @@ Missing from the site: none.
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/imanage.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages showed a sign-in wall after page 1; single reviews were readable. The review check of 2026-12-23 could not re-read Glassdoor: under its rules no tool reads Glassdoor, so the Glassdoor facts here are not re-read: blocked, except the three search snippets ([11] and the two counted, not used).
+Compiled from [research_notes/Employer cards Onebrief to vCluster/imanage.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/imanage.md) (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages showed a sign-in wall after page 1; single reviews were readable. The review check of 2026-12-23 could not re-read Glassdoor: under its rules no tool reads Glassdoor, so the Glassdoor facts here are not re-read: blocked, except the three search snippets ([11] and the two counted, not used).
 
 1. iManage, "Customer Success Manager, Closing Folders (West Coast)", Greenhouse, https://job-boards.greenhouse.io/imanage/jobs/4563437009, posted 2026-12-22, read through [2]. employer page
 2. Repository file: career-data/jds/167-2026-12-23_imanage_customer-success-manager-closing-folders.md (saved copy of [1]).
@@ -141,7 +141,7 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/imanage.md (res
 20. iManage, Closing Folders AI solutions brief (PDF), https://imanage.com/media/nbvhjunz/26_cf_solutionsbrief_ai.pdf, 2026-06-25. employer page
 21. Built In, "Manager, Customer Success, Closing Folders" (Chicago, hybrid; removed 2025-12-23), https://builtin.com/job/manger-customer-success-closing-folders/7709869. news and other
 22. Repository file: site/data/paths.js, study sheet "Implementation, technical account and customer success" (from research notes 31, 33 and 36).
-23. Repository file: research_notes/Employer cards Onebrief to vCluster/imanage.md (the searches run and what they did not find).
+23. Repository file: [research_notes/Employer cards Onebrief to vCluster/imanage.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/imanage.md) (the searches run and what they did not find).
 24. LawSites, repost of an iManage release naming a new Vice President of Customer Success, release dated 2026-04-23, read 2026-12-23 (link left out: its address carries the person's name). news
 25. iManage news, general availability of the next-generation platform, https://imanage.com/resources/resource-center/news/imanage-announces-general-availability-next-generation-platform/, 2026-08-24, read 2026-12-23. employer page
 

@@ -1,4 +1,4 @@
-// Term cards, topic Industry knowledge (construction and engineering). Facts from research_notes/Industry knowledge for interviews/construction.md.
+// Term cards, topic Industry knowledge (construction and engineering). Facts from research/41-industry-knowledge-2026-12-23.md.
 // The notes' other four terms (critical path, earned value, change order, time impact analysis) already have cards:
 // critical-path, earned-value, change-order and time-impact-analysis. The industry topics link to those.
 window.GLOSSARY = (window.GLOSSARY || []).concat([

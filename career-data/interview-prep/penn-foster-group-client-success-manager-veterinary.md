@@ -106,7 +106,7 @@ Missing from the site: none.
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/penn-foster-group.md (researched 2026-12-23). Pages read 2026-12-23 unless noted; Glassdoor and job-board copies come from search snippets. The review check of 2026-12-23 could not re-read Glassdoor: under its rules no tool reads Glassdoor. The statistics on [21] and the salary estimate [31], which it saw before that rule, are marked not re-read: blocked.
+Compiled from [research_notes/Employer cards Onebrief to vCluster/penn-foster-group.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/penn-foster-group.md) (researched 2026-12-23). Pages read 2026-12-23 unless noted; Glassdoor and job-board copies come from search snippets. The review check of 2026-12-23 could not re-read Glassdoor: under its rules no tool reads Glassdoor. The statistics on [21] and the salary estimate [31], which it saw before that rule, are marked not re-read: blocked.
 
 1. Penn Foster Group, "Client Success Manager, Veterinary Vertical", Dayforce posting 4688, https://jobs.dayforcehcm.com/en-US/pennfostercarrus/PENNFOSTERGROUPCAREERSITE/jobs/4688, posted 2026-11-12, still active when re-read 2026-12-23. employer page
 2. Repository file: career-data/jds/179-2026-12-23_penn-foster_client-success-manager-veterinary-vertical.md (saved copy of [1]).
@@ -137,7 +137,7 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/penn-foster-gro
 27. Petco, scholarship programs, https://careers.petco.com/us/en/scholarship-programs, search results only. news and other
 28. Virginia Tech news, veterinary workforce, 2026-02, https://news.vt.edu/articles/2026/02/vetmed-vth-veterinary-workforce.html, search results only. news
 29. EdTech Jobs copy of Penn Foster's Manager, Network Development posting, https://edtechjobs.io/jobs/284074679-manager-network-development, search results only. employer page
-30. Repository file: research_notes/Employer cards Onebrief to vCluster/penn-foster-group.md (the searches run and what they did not find).
+30. Repository file: [research_notes/Employer cards Onebrief to vCluster/penn-foster-group.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/penn-foster-group.md) (the searches run and what they did not find).
 31. Glassdoor, Penn Foster Group Client Success Manager salaries (3 salaries, last updated 2026-10-08; seen 2026-12-23 before the coordinator's fetch rule, not re-read: blocked), https://www.glassdoor.com/Salary/Penn-Foster-Group-Client-Success-Manager-Salaries-E154220_D_KO18,40.htm. news and other
 
 The 4 reports from 2025 or 2026: product marketing (April 2026), product manager (2025), an enrollment role (2025) and exam grader (July 2025), all seen on [21] and [22]; the search summaries disagree on whether the enrollment report is a review of its own. The other 6 are older.

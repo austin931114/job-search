@@ -126,7 +126,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/rainfocus.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages sat behind a sign-in wall; single reviews linked from filtered pages were read without signing in. The review of 2026-12-23 could not re-read Glassdoor ([13] to [21]): under its rules no tool reads Glassdoor, so those facts are not re-read: blocked, except where a search summary of 2026-12-23 supports them (the 2024 Project Manager background question, a candidate who never heard back, and a take-home coding project for a technical role).
+Compiled from [research_notes/Employer cards Onebrief to vCluster/rainfocus.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/rainfocus.md) (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages sat behind a sign-in wall; single reviews linked from filtered pages were read without signing in. The review of 2026-12-23 could not re-read Glassdoor ([13] to [21]): under its rules no tool reads Glassdoor, so those facts are not re-read: blocked, except where a search summary of 2026-12-23 supports them (the 2024 Project Manager background question, a candidate who never heard back, and a take-home coding project for a technical role).
 
 1. RainFocus, "Client Care Analyst (Remote)", Lever, https://jobs.lever.co/rainfocus/18d7cb7c-61de-4e0d-abc6-03a744006a92, posted 2026-12-22, read through [2]. employer page
 2. Repository file: career-data/jds/203-2026-12-23_rainfocus_client-care-analyst-remote.md (saved copy of [1]).
@@ -149,7 +149,7 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/rainfocus.md (r
 19. Glassdoor review, Implementation Analyst, dated 2019-03-15 (older), https://www.glassdoor.com/Interview/RainFocus-Interview-E1853925-RVW25188494.htm. candidate report
 20. Glassdoor (Canada), RainFocus interviews, search summaries only (a screen and a quick rejection; a difficult-customer question; developer coding tasks), https://www.glassdoor.ca/Interview/RainFocus-Interview-Questions-E1853925.htm. candidate reports
 21. Glassdoor, RainFocus Client Care Analyst salaries (4 salaries, updated 2026-10-08), https://www.glassdoor.com/Salary/RainFocus-Client-Care-Analyst-Salaries-E1853925_D_KO10,29.htm. news and other
-22. Repository file: research_notes/Employer cards Onebrief to vCluster/rainfocus.md (the searches run and what they did not find).
+22. Repository file: [research_notes/Employer cards Onebrief to vCluster/rainfocus.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/rainfocus.md) (the searches run and what they did not find).
 23. h1bdata.info, RainFocus wage filings (Labor Department LCA data, 2014 to 2026), https://h1bdata.info/index.php?em=RAINFOCUS&job=&city=&year=All+Years. news and other
 24. RainFocus, "About us" (leadership team), https://rainfocus.com/company/about-us. employer page
 25. Rise job board, RainFocus "Client Care Analyst (Remote)", https://joinrise.co/rainfocus/client-care-analyst-remote-389q, page blocked, read as search summaries 2026-12-23: an estimate of $50,000 to $75,000 (average $62,500), not posted by the employer. news and other

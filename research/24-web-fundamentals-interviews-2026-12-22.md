@@ -26,7 +26,7 @@ Each topic has three levels. Level 1 is the idea and an answer you can say in 60
 
 A sentence with no link is my own reasoning, arithmetic or advice. "Tested" means I ran it on 2026-12-22 with macOS curl 8.14.1 and Python 3.12. All practice questions are original, and the companies in them are invented.
 
-**How it was checked.** For 25 of the main claims, three separate AI reviewers tried to disprove each one from its source. 23 held. Two failed as worded and are corrected here ([list](../research_notes/web-fundamentals-2026-12-22/fact-checks.md)). One AI reviewer checked the other facts against saved copies of the cited pages.
+**How it was checked.** For 25 of the main claims, three separate AI reviewers tried to disprove each one from its source. 23 held. Two failed as worded and are corrected here ([list](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/web-fundamentals-2026-12-22/fact-checks.md)). One AI reviewer checked the other facts against saved copies of the cited pages.
 
 **Contents**
 
@@ -45,7 +45,7 @@ A sentence with no link is my own reasoning, arithmetic or advice. "Tested" mean
 
 ### Job postings
 
-I read 27,860 postings on 275 public Greenhouse, Ashby and Lever job boards on 2026-12-22. I kept 75 US support engineer postings at 47 employers. To compare, I kept 562 postings at 139 employers for other customer-facing engineers, mostly forward deployed, solutions, sales and implementation engineers. The list with links is in `research_notes/web-fundamentals-2026-12-22/posting-term-counts.csv`.
+I read 27,860 postings on 275 public Greenhouse, Ashby and Lever job boards on 2026-12-22. I kept 75 US support engineer postings at 47 employers. To compare, I kept 562 postings at 139 employers for other customer-facing engineers, mostly forward deployed, solutions, sales and implementation engineers. The list with links is in [`research_notes/web-fundamentals-2026-12-22/posting-term-counts.csv`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/web-fundamentals-2026-12-22/posting-term-counts.csv).
 
 The table counts employers that name the topic at least once.
 

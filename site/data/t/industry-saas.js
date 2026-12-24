@@ -1,4 +1,4 @@
-// Term cards, topic Industry knowledge (B2B SaaS and developer tools). Facts from research_notes/Industry knowledge for interviews/saas-devtools.md.
+// Term cards, topic Industry knowledge (B2B SaaS and developer tools). Facts from research/41-industry-knowledge-2026-12-23.md.
 window.GLOSSARY = (window.GLOSSARY || []).concat([
   { "id": "usage-pricing", "term": "usage-based pricing", "topic": "industry", "topics": ["industry"],
     "roles": ["solutions", "support", "analyst", "data-ai", "devops", "bi-ae"],

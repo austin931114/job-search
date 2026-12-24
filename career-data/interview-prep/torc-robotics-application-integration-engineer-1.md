@@ -145,7 +145,7 @@ Missing from the site:
 19. Evaluation report 083, [../reports/083-torc-robotics-2026-12-22.md](../reports/083-torc-robotics-2026-12-22.md), 2026-12-22. repository file
 20. Tracker row #83, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
 21. Job search report for 2026-12-22, `research_notes/job-search-2026-12-22/REPORT.md` (Torc closed December 24 to January 3). repository file
-22. Research notes, `research_notes/Employer cards Onebrief to vCluster/torc-robotics.md` and `torc-robotics-followup.md`, 2026-12-23. repository file
+22. Research notes, [`research_notes/Employer cards Onebrief to vCluster/torc-robotics.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/torc-robotics.md) and `torc-robotics-followup.md`, 2026-12-23. repository file
 23. Site data, `site/data/subjects.js`, `site/data/paths.js` and a search of `site/data/` for integration and self-driving terms, 2026-12-23. repository file
 24. Story bank, [story-bank.md](story-bank.md), accessed 2026-12-23. repository file
 25. Texas Department of Motor Vehicles, Automated Vehicles Regulatory Program, https://www.txdmv.gov/AVprogram, and its company and vehicle report, https://www.txdmv.gov/sites/default/files/body-files/AV_Program_Report_12142026.pdf, data as of 2026-12-14, both read 2026-12-23. news and other

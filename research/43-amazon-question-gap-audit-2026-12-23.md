@@ -23,7 +23,7 @@ How well the study site covers the questions that candidates report for Support 
 ## Why the earlier research had gaps
 
 1. **The wrong job's reports.** The 21 reports used on 2026-12-15 were mostly for the Cloud Support Associate job, often campus drives in India, whose test is generic networking and Linux. Support Engineer II lets the candidate choose profiles, so reports about the other job's test say little about it.
-2. **Absence read as evidence.** "No report names it" became "cut it". The correction of 2026-12-17 at the top of [note 05](05-test-focus-and-relearning.md) records that this was wrong.
+2. **Absence read as evidence.** "No report names it" became "cut it". The correction of 2026-12-17 at the top of [note 05](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research/05-test-focus-and-relearning.md) records that this was wrong.
 3. **Topics, not questions.** The notes behind the 2026-12-21 strategy say in their first lines that no question text was recorded and no question lists were looked for. Keeping leaked test items out is right. Not collecting interview questions that candidates report was a step too far: without a list of questions, coverage cannot be measured.
 4. **One report is not a forecast.** The prep for the recruiter call rested on one 2021 report, which is too little to plan by.
 5. **One level deep.** Even after the large additions of 2026-12-21 and 22, every answer stopped after one follow-up.
@@ -31,9 +31,9 @@ How well the study site covers the questions that candidates report for Support 
 
 ## How coverage was measured
 
-- **The bank.** Each distinct reported question or question shape is one row, B001 to B204, with its area, its shape (partial failure, intermittent failure, works here and fails there), its evidence and the number of distinct sources: [bank_scores_before.md](../research_notes/Amazon%20support%20interview%20question%20bank/bank_scores_before.md). 50 rows rest on a first-hand report from 2024 to 2026, 74 on older or undated reports, 26 on vendor lists, and the rest on AWS exam guide tasks and AWS or HashiCorp troubleshooting pages. The Deployment rows come mostly from AWS's exam guides (CloudOps Engineer Associate SOA-C03 skill 3.1.3, DevOps Engineer Professional DOP-C02 tasks 1.4 and 5.3, Developer Associate DVA-C03 domain 4) and their troubleshooting pages, because no candidate report names them.
+- **The bank.** Each distinct reported question or question shape is one row, B001 to B204, with its area, its shape (partial failure, intermittent failure, works here and fails there), its evidence and the number of distinct sources: [bank_scores_before.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank/bank_scores_before.md). 50 rows rest on a first-hand report from 2024 to 2026, 74 on older or undated reports, 26 on vendor lists, and the rest on AWS exam guide tasks and AWS or HashiCorp troubleshooting pages. The Deployment rows come mostly from AWS's exam guides (CloudOps Engineer Associate SOA-C03 skill 3.1.3, DevOps Engineer Professional DOP-C02 tasks 1.4 and 5.3, Developer Associate DVA-C03 domain 4) and their troubleshooting pages, because no candidate report names them.
 - **The score.** **Covered:** a site item gives the cause, how to check and the fix (or, for an "explain" question, what it is, how it works and how it breaks), and the site also has at least one deeper level on that point. **Shallow:** one answer and nothing deeper, or only a name. **Missing:** nothing answers it.
-- **The four states.** Each commit was extracted with `git archive` and scored by the same rules: [bank_scores_history.md](../research_notes/Amazon%20support%20interview%20question%20bank/bank_scores_history.md). The last column was scored after the new files were written.
+- **The four states.** Each commit was extracted with `git archive` and scored by the same rules: [bank_scores_history.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank/bank_scores_history.md). The last column was scored after the new files were written.
 - **Every count is a lower bound on what is asked.** Glassdoor showed most review lists only behind a sign-in wall and then a bot check, Reddit refused automated reading, and 1point3acres and Zhihu blocked it. Nobody signed in or got past a bot check.
 
 ## Counts by area
@@ -51,7 +51,7 @@ How well the study site covers the questions that candidates report for Support 
 | AI and ML | 4 | 3 / 1 / 0 | 3 / 1 / 0 | 3 / 1 / 0 | 4 / 0 / 0 |
 | **All** | **204** | **68 / 45 / 91** | **80 / 42 / 82** | **164 / 35 / 5** | **196 / 5 / 3** |
 
-Each cell is Covered / Shallow / Missing. The scores after this audit are in [bank_scores_after.md](../research_notes/Amazon%20support%20interview%20question%20bank/bank_scores_after.md). 32 rows moved up, all to Covered, and none moved down. A few of those moves come from other sessions' work on the same day: B133 (LVM) and B145 (Windows crashes) were raised by new Linux and IT support material, not by this audit.
+Each cell is Covered / Shallow / Missing. The scores after this audit are in [bank_scores_after.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank/bank_scores_after.md). 32 rows moved up, all to Covered, and none moved down. A few of those moves come from other sessions' work on the same day: B133 (LVM) and B145 (Windows crashes) were raised by new Linux and IT support material, not by this audit.
 
 **Still Shallow or Missing after this audit (8 rows):**
 
@@ -83,7 +83,7 @@ Where they show:
 - **Tags.** Every chain and quiz question has an importance tag. Of the 103 chains, 75 are More important, 27 Less important and 1 Can skip. Deployment has 35 of 38 More important and Web and Mobile 26 of 33, because the next round is in one of those two areas. The data chains are mostly Less important (12 of 15), because the next round is not in those areas.
 - **Recent facts.** The chains use facts checked against AWS and HashiCorp in December 2026. Among them: `use_lockfile` replaces DynamoDB locking for the Terraform S3 backend. EKS access entries now sit next to the older `aws-auth` ConfigMap. Regional and private REST APIs can ask for an integration timeout above 29 seconds.
 
-How each chain was checked, and which bank rows it answers, is in the four writer notes: [writer_deploy.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_deploy.md), [writer_web.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_web.md), [writer_base.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_base.md) and [writer_data.md](../research_notes/Amazon%20support%20interview%20question%20bank/writer_data.md).
+How each chain was checked, and which bank rows it answers, is in the four writer notes: [writer_deploy.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank/writer_deploy.md), [writer_web.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank/writer_web.md), [writer_base.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank/writer_base.md) and [writer_data.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank/writer_data.md).
 
 ## The 15 topics to study first
 
@@ -107,7 +107,7 @@ All 15 are More important. Topics 1 to 7 are for a Deployment round, 8 to 11 for
 
 ## Sources
 
-The notes behind this audit are in [research_notes/Amazon support interview question bank](../research_notes/Amazon%20support%20interview%20question%20bank/), with every source each row rests on. The deep-research report on the bank is [reports/Amazon support interview question bank.md](../reports/Amazon%20support%20interview%20question%20bank.md). The main sources:
+The notes behind this audit are in [research_notes/Amazon support interview question bank](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Amazon%20support%20interview%20question%20bank), with every source each row rests on. The deep-research report on the bank is [reports/Amazon support interview question bank.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/reports/Amazon%20support%20interview%20question%20bank.md). The main sources:
 
 - **Candidate reports, 2024 to 2026:** Blind threads on Cloud Support Engineer loops and the Deployment profile (teamblind.com), interview.tw reports from Taiwan (2025), goodjob.life, Glassdoor's Cloud Support Engineer pages (where they could be read without a sign-in), and two Medium write-ups of technical rounds (2024). Older reports and the 21 used on 2026-12-15 are listed in the notes.
 - **Vendor lists:** Prepfully and Interview Kickstart, used only for question shapes and never as proof that a question is asked.

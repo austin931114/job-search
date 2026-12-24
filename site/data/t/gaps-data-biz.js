@@ -1,6 +1,6 @@
 // Term cards for the data, analytics and business systems topics that the employer cards of 2026-12-23 found missing
 // (the "Missing from the site" lists and the three indexes in career-data/interview-prep/). Written 2026-12-23; the sources, the tags and
-// what was left out are in research/50-gaps-data-biz-2026-12-23.md, the working notes in research_notes/Missing data and business topics/.
+// what was left out are in research/50-gaps-data-biz-2026-12-23.md.
 // Tags: More important when the rounds of an open application test the topic (the cards' process sections), Less important when only a posting
 // names it. Original practice: every question, company, table and number in the exercises is made up, and each SQL and Python answer was run.
 // Fields: id, term, full, topic, topics, roles, imp, match (spellings), short, more, ex, vs, test, see, from.

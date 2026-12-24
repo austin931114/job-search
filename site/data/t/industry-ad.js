@@ -1,4 +1,4 @@
-// Term cards, topic Industry knowledge (adtech and marketing technology). Facts from research_notes/Industry knowledge for interviews/adtech.md.
+// Term cards, topic Industry knowledge (adtech and marketing technology). Facts from research/41-industry-knowledge-2026-12-23.md.
 window.GLOSSARY = (window.GLOSSARY || []).concat([
   { "id": "ssp", "term": "supply-side platform (SSP)", "topic": "industry", "topics": ["industry"],
     "roles": ["support", "data-ai", "bi-ae", "solutions"],

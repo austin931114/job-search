@@ -126,7 +126,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/solera-health.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages sat behind a sign-in wall; single reviews linked from them were read without signing in. The review check of 2026-12-23 could not re-read Glassdoor: under its rules no tool reads Glassdoor, so the Glassdoor facts here are not re-read: blocked, except the two snippets on [9], which rest on search summaries.
+Compiled from [research_notes/Employer cards Onebrief to vCluster/solera-health.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/solera-health.md) (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages sat behind a sign-in wall; single reviews linked from them were read without signing in. The review check of 2026-12-23 could not re-read Glassdoor: under its rules no tool reads Glassdoor, so the Glassdoor facts here are not re-read: blocked, except the two snippets on [9], which rest on search summaries.
 
 1. Solera Health, "Client Success Manager", Greenhouse, https://job-boards.greenhouse.io/solera/jobs/8508306, posted 2026-12-22, read through [2]. employer page
 2. Repository file: career-data/jds/170-2026-12-23_solera-health_client-success-manager.md (saved copy of [1]).
@@ -148,6 +148,6 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/solera-health.m
 18. MobiHealthNews, Solera Health's first round led by BCBS Venture Partners, https://www.mobihealthnews.com/news/solera-health-raises-3m-led-bcbs-venture-partners-connect-communities-diabetes-prevention, older, search results only. news
 19. AJMC, on Solera and Medicare's diabetes prevention coverage, https://www.ajmc.com/view/a-leader-in-diabetes-prevention-gets-ready-to-help-medicare-reach-seniors-everywhere, 2018 (older), search results only. news
 20. Becker's Payer, payers cutting jobs in 2026, https://www.beckerspayer.com/workforce/7-payers-cutting-jobs-2026/, 2026, search results only (HTTP 403). news
-21. Repository file: research_notes/Employer cards Onebrief to vCluster/solera-health.md (the board check through Greenhouse's public API, the searches run and what they did not find).
+21. Repository file: [research_notes/Employer cards Onebrief to vCluster/solera-health.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/solera-health.md) (the board check through Greenhouse's public API, the searches run and what they did not find).
 
 The 4 reports from 2025 or 2026: [12] (2025), [13], [14] and [15]. The 2 snippets on [9] have no date.

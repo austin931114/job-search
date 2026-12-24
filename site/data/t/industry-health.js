@@ -1,4 +1,4 @@
-// Term cards, topic Industry knowledge (healthcare and health data). Facts from research_notes/Industry knowledge for interviews/healthcare.md.
+// Term cards, topic Industry knowledge (healthcare and health data). Facts from research/41-industry-knowledge-2026-12-23.md.
 // The site already has cards for hipaa, phi, fhir, hl7-v2, ehr, business-associate-agreement and de-identification, so these five add the business
 // and payment terms that the study section "Healthcare data and privacy rules" leaves out.
 window.GLOSSARY = (window.GLOSSARY || []).concat([

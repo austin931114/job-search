@@ -1,4 +1,4 @@
-// Industry knowledge guide: public sector. Facts from research_notes/Industry knowledge for interviews/public-sector.md, checked 2026-12-23.
+// Industry knowledge guide: public sector. Facts from research/41-industry-knowledge-2026-12-23.md, checked 2026-12-23.
 // Two counties, three federal contractors, two nonprofits and one Palantir partner. None of the 9 saved postings names a
 // federal or state rule, so the money facts come first and the rules are tagged lower. Dates are written as December 23, 2026.
 // The CMMC source gov_hunton has a twin, sec_hunton, in industry-sec.js, so each file stands alone on a subject page.

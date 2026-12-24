@@ -200,7 +200,7 @@ Missing from the site:
 22. Evaluation report 158, ../reports/158-deepgram-2026-12-23.md, 2026-12-23. local file
 23. Tracker, ../data/applications.md, row 158 (Notes column), read 2026-12-23. local file
 24. Earlier repo note, ../../research/31-solutions-and-forward-deployed-interviews-2026-12-22.md (the Deepgram row), 2026-12-22. local file
-25. Research notes, ../../research_notes/Employer interview cards Acquia to ELLKAY/group-7-deepgram-boomi-databento-cordance-appfire.md, section 1, the search log and the method notes, 2026-12-23. local file
+25. Research notes, [research_notes/Employer interview cards Acquia to ELLKAY/group-7-deepgram-boomi-databento-cordance-appfire.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20interview%20cards%20Acquia%20to%20ELLKAY/group-7-deepgram-boomi-databento-cordance-appfire.md), section 1, the search log and the method notes, 2026-12-23. local file
 26. Glassdoor, Deepgram interview pages for all roles, https://www.glassdoor.com/Interview/Deepgram-Interview-Questions-E1404455.htm, https://www.glassdoor.com/Interview/Deepgram-Interview-Questions-E1404455_P2.htm and https://www.glassdoor.co.in/Interview/Deepgram-Interview-Questions-E1404455.htm (company statistics, and one Marketing report from October 2026 whose own address was not shown), read as search summaries 2026-12-23 (review). candidate report and statistics
 
 Mandarin sources: two searches on 2026-12-23 (search 13, Deepgram with Chinese terms for interview write-ups and 1point3acres; search 48, Deepgram with Zhihu and Xiaohongshu) found 0 interview posts ([25]). None found is a fact about these searches, not proof that no post exists.

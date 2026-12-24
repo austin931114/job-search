@@ -1,5 +1,5 @@
 // Short "What changed in 2025 and 2026" sections, one per subject: the changes an interviewer may ask about, and what older material still gets wrong.
-// The evidence is research/40-recent-changes-2025-2026-2026-12-23.md (from the notes in research_notes/Tech changes 2025 and 2026).
+// The evidence is research/40-recent-changes-2025-2026-2026-12-23.md.
 window.GUIDE = (window.GUIDE || []).concat([
   {
     "id": "chg-lambda",

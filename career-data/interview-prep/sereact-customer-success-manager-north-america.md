@@ -129,7 +129,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/sereact.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages sat behind a sign-in wall; one review page and the statistics were read without signing in. The review check of 2026-12-23 could not re-read Glassdoor: under its rules no tool reads Glassdoor. So [9] and the statistics on [8] are not re-read: blocked, and so are five 2026 reviews it saw in the list page's data before that rule; [10] and the April 2026 and German-language reviews rest on search summaries.
+Compiled from [research_notes/Employer cards Onebrief to vCluster/sereact.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/sereact.md) (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages sat behind a sign-in wall; one review page and the statistics were read without signing in. The review check of 2026-12-23 could not re-read Glassdoor: under its rules no tool reads Glassdoor. So [9] and the statistics on [8] are not re-read: blocked, and so are five 2026 reviews it saw in the list page's data before that rule; [10] and the April 2026 and German-language reviews rest on search summaries.
 
 1. Sereact, Customer Success Manager, North America (Ashby posting), https://jobs.ashbyhq.com/sereact/6b930054-a810-4321-8709-5863474c2ba0, published 2026-12-22, read through [2]. employer page
 2. Repository file: career-data/jds/169-2026-12-23_sereact_customer-success-manager-north-america.md (saved copy of [1]).
@@ -146,7 +146,7 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/sereact.md (res
 13. Universal Robots, Teradyne Robotics and Sereact partnership, https://universal-robots.com/news-and-media/news-center/teradyne-robotics-and-sereact-partner-to-scale-physical-ai-solutions-for-retail-and-logistics/, 2026-10-21. news and other
 14. tech.eu, Sereact's €25M Series A, https://tech.eu/2025/01/20/sereact-s-25m-series-a-raise-boosts-ai-robotics-zero-shot-visual-reasoning/, 2025-01-20, search-result text only. news
 15. Vestbee, "Zalando joins Sereact's $116M Series B", https://www.vestbee.com/insights/articles/zalando-joins-sereact-s-116-m-series-b, 2026-07-20. news
-16. Repository file: research_notes/Employer cards Onebrief to vCluster/sereact.md (the searches run and what they did not find).
+16. Repository file: [research_notes/Employer cards Onebrief to vCluster/sereact.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/sereact.md) (the searches run and what they did not find).
 17. Sereact, home page (its own numbers), https://sereact.ai/, undated, read 2026-12-23. employer page
 
 The 8 reports from 2025 or 2026: [9], [10], the April 2026 summary on [8], and five 2026 reviews seen on [8] before the fetch rule, not re-read: blocked (Robotics Teleoperator, an online test steering a virtual robot arm; Electrical Engineer, Boston; Mechanical Design Engineer, Stuttgart; Teleoperation Intern, Stuttgart, an on-site task and a team meet-and-greet; Software Engineer, United States, constant rescheduling and in the end no hire). The ninth, a German-language engineering review of unknown date ([8]), called the process less structured than expected and the interviewers friendly.

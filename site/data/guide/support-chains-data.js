@@ -1,6 +1,6 @@
 // Follow-up chains for the Amazon Support Engineer II technical interviews (opening question, deeper follow-ups, short answers). Written 2026-12-23; the research note is research/43.
 // This file holds the data profiles: Hadoop and MapReduce, Spark APIs and Kafka, warehouses and lake tables, keys and TRUNCATE, SageMaker endpoints.
-// Every fact was checked against the source named in the chain's Sources line. The hand-over note is research_notes/Amazon support interview question bank/writer_data.md.
+// Every fact was checked against the source named in the chain's Sources line.
 window.GUIDE = (window.GUIDE || []).concat([
   {
     id: 'sup-ch-hadoop',

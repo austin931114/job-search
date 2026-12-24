@@ -1,6 +1,6 @@
 // Study guide sections on healthcare claims and plans, identity fraud and fraud scores, audits and security frameworks, and privacy. Written 2026-12-23 by the session "gaps-health-risk" from the employer cards' "Missing from the site" lists
-// (career-data/interview-prep/index-*.md). Evidence and sources: research/51-gaps-health-risk-2026-12-23.md and
-// research_notes/Missing health fraud and compliance topics/. Every section is in blocks, as the study modes note of 2026-12-23
+// (career-data/interview-prep/index-*.md). Evidence and sources: research/51-gaps-health-risk-2026-12-23.md.
+// Every section is in blocks, as the study modes note of 2026-12-23
 // describes: short answer, key points, who asks this, follow-up questions, traps, then the deep dive (what it is, why the job needs it,
 // how it works, a worked example, common mistakes), with 3 check questions and the sources. A section that is Less important for
 // every role is tier less on every block, so "Only More important" hides all of it; in the others only the deep dive is less.

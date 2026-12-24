@@ -1,7 +1,6 @@
 // Follow-up chains for the Amazon Support Engineer II technical interviews (opening question, deeper follow-ups, short answers). Written 2026-12-23; the research note is research/43.
 // Area: Web and Mobile Development (Developer and Mobile Services, Serverless). One section per subject; subjects.js attaches each one through its deeper list.
 // Each chain: a tier tag, an opening question with a spoken answer of about 60 seconds, 2 or 3 follow-ups that go one level deeper each, key terms and sources.
-// The hand-over note with the facts checked is research_notes/Amazon support interview question bank/writer_web.md.
 window.GUIDE = (window.GUIDE || []).concat([
   {
     id: "sup-ch-lambda",

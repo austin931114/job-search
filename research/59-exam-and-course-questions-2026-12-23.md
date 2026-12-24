@@ -152,7 +152,7 @@ Older courses and question lists still teach the opposite.
 
 ## Sources
 
-Raw notes with every link: `research_notes/Exam and course questions for interviews/`.
+Raw notes with every link: [`research_notes/Exam and course questions for interviews/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Exam%20and%20course%20questions%20for%20interviews).
 
 - `aws_exams_core.md`: guides and samples of Cloud Practitioner, Solutions Architect, CloudOps Engineer, Developer and DevOps Engineer.
 - `aws_exams_ai_data.md`: 301 skills of AI Practitioner, Generative AI Developer, Machine Learning Engineer and Data Engineer.

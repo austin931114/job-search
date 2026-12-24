@@ -580,7 +580,7 @@ Prep.ready(function (R) {
   }
   // Feedback: the verdict, the right answer, why, the diagram that explains it, and where to read or watch more.
   // After a miss it also says why your choice is wrong and gives a one-line refresher of the terms behind the
-  // question: explained feedback teaches more than the right answer alone (see research/05).
+  // question: explained feedback teaches more than the right answer alone.
   function feedbackNode(item) {
     var q = item.q, ok = isRight(item), W = q.w || [];
     var d = P.el('div', { 'class': 'feedback ' + (ok ? 'good' : 'bad'), role: 'status' });

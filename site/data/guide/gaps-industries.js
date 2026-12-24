@@ -1,8 +1,8 @@
 // Industry topics the employer interview cards found missing (2026-12-23): voice agents and contact centers, county human
 // services, grant reports and program evaluation, federal contracting, shipment and delivery data, supplier risk and export
 // controls, retail item and sales data, ecommerce platforms and product feeds, sales tax, VAT and e-invoicing, crypto and
-// market data, connected TV ads, and capital project paperwork. Evidence and sources: research/52-gaps-industries-2026-12-23.md,
-// working notes in research_notes/Missing industry topics/. Sections follow the study modes format of 2026-12-23: each block
+// market data, connected TV ads, and capital project paperwork. Evidence and sources: research/52-gaps-industries-2026-12-23.md.
+// Sections follow the study modes format of 2026-12-23: each block
 // has a part (short with its ask, points, followups, trap, then deep) and a tier. Quick review reads the first four parts and
 // check (three self-test questions); deep dive reads everything. Quick-review blocks carry the section's top tag and deep
 // blocks are Less important, so "Only More important" leaves the quick review. Edit this file directly: nothing rebuilds it.

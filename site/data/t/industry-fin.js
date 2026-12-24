@@ -1,5 +1,4 @@
-// Term cards, topic Industry knowledge (fintech). Facts from research_notes/Industry knowledge for interviews/fintech-payments.md
-// and fintech-lending-identity.md, checked 2026-12-23.
+// Term cards, topic Industry knowledge (fintech). Facts from research/41-industry-knowledge-2026-12-23.md, checked 2026-12-23.
 window.GLOSSARY = (window.GLOSSARY || []).concat([
   { "id": "rltc", "term": "revenue less transaction costs (RLTC)", "topic": "industry", "topics": ["industry"],
     "roles": ["analyst", "data-ai", "bi-ae", "solutions", "support", "pm", "devops"],

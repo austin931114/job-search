@@ -30,7 +30,7 @@ Two sections went into existing subjects: buying signals into [GTM engineering](
 
 ## Ranking: open applications that need each topic
 
-Counted from the cards against the tracker `career-data/data/applications.md` on 2026-12-23. Every employer named has status Applied. The full table, with tracker rows and each card's job family, is in `research_notes/Missing data and business topics/00-plan-and-ranking.md`.
+Counted from the cards against the tracker `career-data/data/applications.md` on 2026-12-23. Every employer named has status Applied. The full table, with tracker rows and each card's job family, is in [`research_notes/Missing data and business topics/00-plan-and-ranking.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Missing%20data%20and%20business%20topics/00-plan-and-ranking.md).
 
 | Rank | Topic | Open applications | State |
 |---|---|---|---|
@@ -320,7 +320,7 @@ Sheet items lowered to Less important:
 
 ## Sources
 
-The full lists, with what each source supports and the date read, are in the working notes in `research_notes/Missing data and business topics/`:
+The full lists, with what each source supports and the date read, are in the working notes in [`research_notes/Missing data and business topics/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Missing%20data%20and%20business%20topics):
 
 | Notes file | Topics | Sources |
 |---|---|---|
@@ -441,7 +441,7 @@ Changes in 2025 and 2026 that the text states as of December 2026:
 - **This work's own term `tracking-plan`** underlines "tracking plan" on the Vultr card, where it means a project intake tracker. It stays, because the analytics texts use the phrase in its analytics sense.
 - **Cards and indexes in `career-data/interview-prep/`**, for the card reviews:
   - `boomi-data-engineer-i.md`, line 99 and source 7: Boomi's own copy of the Rivery release is dated 2024-12-17 and announced a definitive agreement; the card uses the Business Wire date, 2024-12-12.
-  - The "Missing from the site" items that this work covers can be marked so. The list per card is in `research_notes/Missing data and business topics/00-plan-and-ranking.md`.
+  - The "Missing from the site" items that this work covers can be marked so. The list per card is in [`research_notes/Missing data and business topics/00-plan-and-ranking.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Missing%20data%20and%20business%20topics/00-plan-and-ranking.md).
 
 ## How the files are kept
 

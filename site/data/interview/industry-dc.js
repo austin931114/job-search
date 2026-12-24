@@ -1,4 +1,4 @@
-// Industry knowledge guide: cloud, data centers and chips. Facts from research_notes/Industry knowledge for interviews/cloud-datacenter.md, checked 2026-12-23.
+// Industry knowledge guide: cloud, data centers and chips. Facts from research/41-industry-knowledge-2026-12-23.md, checked 2026-12-23.
 (function () {
   var G = window.INTERVIEW.industry;
   var REG = "Regulators, laws and standards bodies", OWN = "Employers' own filings, pages and postings",

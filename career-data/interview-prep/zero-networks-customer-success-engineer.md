@@ -122,7 +122,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. After a Glassdoor list page showed a security check, only single review pages were opened.
+Compiled from [research_notes/Employer cards Onebrief to vCluster/zero-networks.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/zero-networks.md) (researched 2026-12-23). All pages read 2026-12-23 unless noted. After a Glassdoor list page showed a security check, only single review pages were opened.
 
 1. Zero Networks, "Customer Success Engineer (Remote, North Carolina, US)", https://zeronetworks.com/careers/details?uid=F5.778, updated on Comeet 2026-12-22, read through [2]. employer page
 2. Repository file: career-data/jds/198-2026-12-23_zero-networks_customer-success-engineer.md (saved copy of [1]).
@@ -140,7 +140,7 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/zero-networks.m
 14. GitHub, zeronetworks/zeronetworks-powershell, https://github.com/zeronetworks/zeronetworks-powershell, updated 2026-12-07. employer page
 15. GitHub, zeronetworks/zeronetworks-python-sdk, https://github.com/zeronetworks/zeronetworks-python-sdk, updated 2026-11-17. employer page
 16. GitHub, zeronetworks/terraform-provider-zeronetworks, https://github.com/zeronetworks/terraform-provider-zeronetworks, updated 2026-04-30. employer page
-17. Repository file: research_notes/Employer cards Onebrief to vCluster/zero-networks.md (the searches run and what was not found).
+17. Repository file: [research_notes/Employer cards Onebrief to vCluster/zero-networks.md](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Employer%20cards%20Onebrief%20to%20vCluster/zero-networks.md) (the searches run and what was not found).
 18. Glassdoor, Zero Networks interview questions (24 interviews, updated 2026-09-28), https://www.glassdoor.com/Interview/Zero-Networks-Interview-Questions-E4266763.htm. news and other
 19. Glassdoor review, Customer Engineer, dated 2024-09-12 (older; page also holds the 2024-06-26 review and role statistics), https://www.glassdoor.com/Interview/Zero-Networks-Interview-E4266763-RVW90973074.htm. candidate reports
 20. Glassdoor review, Regional Sales Manager, dated 2026-08-18, https://www.glassdoor.com/Interview/Zero-Networks-Interview-E4266763-RVW105236364.htm. candidate report

@@ -28,7 +28,7 @@ The one catalog skill that looked close, Study Desk, is listed in section 2 with
   the answer from memory first, then the options, then why. Each answer goes into the same log as the pages. It also
   drills spoken answers from the interview guides, and it takes an employer card or two interviews at once. 15 checks
   are in `test.mjs`.
-- Length cue lists: `research_notes/Learning skills for the study site/answer-length-cues.csv` and
+- Length cue lists: [`research_notes/Learning skills for the study site/answer-length-cues.csv`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Learning%20skills%20for%20the%20study%20site/answer-length-cues.csv) and
   `03-length-cues-first.md`. In 395 questions the right option is at least 30 percent longer than every other
   option, so a learner can pick it without knowing the answer. 62 of them are More important for the two jobs used
   in the audit.
@@ -138,7 +138,7 @@ This is how the site was on the afternoon of 2026-12-23, before the changes of s
 
 A separate agent used the site for 2 scenarios. It ran a scratch server on port 8449 with a temporary answer log,
 on a desktop window and at iPad size (Chromium imitating an iPad, not Safari). The full note is
-`research_notes/Learning skills for the study site/02-learner-audit.md`. The short plans arrived during the audit, so
+[`research_notes/Learning skills for the study site/02-learner-audit.md`](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Learning%20skills%20for%20the%20study%20site/02-learner-audit.md). The short plans arrived during the audit, so
 the 1-hour scenario was run both before and after them.
 
 - **One hour before the Deployment round (Cloud support engineer).**

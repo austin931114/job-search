@@ -1,6 +1,6 @@
 # 39. Online assessments and screening tests, 2026-12-23
 
-This note lists the sources behind [the report](../reports/Online%20assessments%20and%20screening%20tests.md), test by test, with each source's date and kind.
+This note lists the sources behind [the report](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/reports/Online%20assessments%20and%20screening%20tests.md), test by test, with each source's date and kind.
 
 **To study, you don't need this note. Open [the guide](../site/interview.html?guide=oa).** Its title is Online tests and screens.
 
@@ -309,7 +309,7 @@ Where AI is allowed, name the tool, say what it did, and be ready to explain the
 | Claim | Source | Source date | Kind |
 |---|---|---|---|
 | Twilio: disclose AI that significantly shaped your work, in a short note; GitLab: cite AI and name the tools; Datadog: not disclosing may disqualify; CoderPad and Anthropic want open use; LinkedIn and SonarSource allow AI only in named rounds; Salesforce and Twilio take accommodation requests for AI as an accessibility aid | [Twilio](https://www.twilio.com/content/dam/twilio-com/global/en/company/jobs/candidate-assets/candidate-ai-responsible-use-policy.pdf); [GitLab](https://about.gitlab.com/jobs/ai-interview-process/); [Datadog](https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/); [CoderPad](https://coderpad.io/careers/using-ai-in-interviews/); [Anthropic](https://www.anthropic.com/candidate-ai-guidance); [LinkedIn](https://careers.linkedin.com/Howwehire/ai-usage); [SonarSource](https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/); [Salesforce](https://www.salesforce.com/blog/salesforce-candidate-interview-tips/) | 2025-11-07 (CoderPad); 2025-07-10 (Anthropic); 2025-08-13 (Salesforce); 2026-05-13 (Datadog, last updated); the rest undated | employer page |
-| The README note, the form line and the recruiter question are the report's own wording | [report](../reports/Online%20assessments%20and%20screening%20tests.md) | 2026-12-23 | inference |
+| The README note, the form line and the recruiter question are the report's own wording | [report](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/reports/Online%20assessments%20and%20screening%20tests.md) | 2026-12-23 | inference |
 
 **Employers in the tracker:** Twilio has the written rule; Clipboard's take-home is where the README note applies.
 
@@ -360,16 +360,16 @@ OPM's tests for federal applicants. **Can skip**: no federal job is in the track
 
 | File | What it holds |
 |---|---|
-| [Coding platforms](../research_notes/Online%20assessments%20and%20screening%20tests/coding-platforms.md) | Six coding platforms, from vendor pages |
-| [Aptitude and Excel tests](../research_notes/Online%20assessments%20and%20screening%20tests/aptitude-and-excel-tests.md) | Criteria, Wonderlic, SHL Verify, Excel tests |
-| [Personality and game tests](../research_notes/Online%20assessments%20and%20screening%20tests/personality-and-game-tests.md) | Questionnaires, games, Amazon's survey, research |
-| [Video and AI interviewers](../research_notes/Online%20assessments%20and%20screening%20tests/video-and-ai-interviewers.md) | Video tools, AI interviewers, laws |
-| [AI use rules](../research_notes/Online%20assessments%20and%20screening%20tests/ai-use-rules.md) | Employer AI rules, detection, disclosure |
-| [Government tests](../research_notes/Online%20assessments%20and%20screening%20tests/government-tests.md) | Local governments, Virginia state, USA Hire |
-| [Employers A to E](../research_notes/Online%20assessments%20and%20screening%20tests/employers-a-to-e.md) | 45 employers, ten in depth |
-| [Employers F to O](../research_notes/Online%20assessments%20and%20screening%20tests/employers-f-to-o.md) | 32 employers, nine in depth |
-| [Employers P to Z](../research_notes/Online%20assessments%20and%20screening%20tests/employers-p-to-z.md) | 39 employers, nine in depth |
-| [The report](../reports/Online%20assessments%20and%20screening%20tests.md) | The synthesis: tags, tactics, top five, Can skip table |
+| [Coding platforms](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Online%20assessments%20and%20screening%20tests/coding-platforms.md) | Six coding platforms, from vendor pages |
+| [Aptitude and Excel tests](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Online%20assessments%20and%20screening%20tests/aptitude-and-excel-tests.md) | Criteria, Wonderlic, SHL Verify, Excel tests |
+| [Personality and game tests](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Online%20assessments%20and%20screening%20tests/personality-and-game-tests.md) | Questionnaires, games, Amazon's survey, research |
+| [Video and AI interviewers](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Online%20assessments%20and%20screening%20tests/video-and-ai-interviewers.md) | Video tools, AI interviewers, laws |
+| [AI use rules](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Online%20assessments%20and%20screening%20tests/ai-use-rules.md) | Employer AI rules, detection, disclosure |
+| [Government tests](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Online%20assessments%20and%20screening%20tests/government-tests.md) | Local governments, Virginia state, USA Hire |
+| [Employers A to E](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Online%20assessments%20and%20screening%20tests/employers-a-to-e.md) | 45 employers, ten in depth |
+| [Employers F to O](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Online%20assessments%20and%20screening%20tests/employers-f-to-o.md) | 32 employers, nine in depth |
+| [Employers P to Z](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Online%20assessments%20and%20screening%20tests/employers-p-to-z.md) | 39 employers, nine in depth |
+| [The report](https://github.com/austin931114/job-search/blob/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/reports/Online%20assessments%20and%20screening%20tests.md) | The synthesis: tags, tactics, top five, Can skip table |
 
 ## Review 2026-12-23
 

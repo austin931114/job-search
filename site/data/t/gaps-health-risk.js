@@ -1,6 +1,6 @@
 // Term cards on healthcare claims and plans, identity fraud and fraud scores, audits and security frameworks, and privacy. Written 2026-12-23 by the session "gaps-health-risk" from the employer cards' "Missing from the site" lists
-// (career-data/interview-prep/index-*.md). Evidence and sources: research/51-gaps-health-risk-2026-12-23.md and
-// research_notes/Missing health fraud and compliance topics/. Each card was added only where the site had no card for the term.
+// (career-data/interview-prep/index-*.md). Evidence and sources: research/51-gaps-health-risk-2026-12-23.md.
+// Each card was added only where the site had no card for the term.
 window.GLOSSARY = (window.GLOSSARY || []).concat([
  {
   "id": "c-cda",

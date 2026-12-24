@@ -1,4 +1,6 @@
-# Card template: employer interview cards, ElevenLabs to Oddball (2026-12-23)
+# Card template: employer interview cards
+
+The layout of a file in `career-data/interview-prep/`. `tools/card-digest.js` reads it by its headings and copies the parts that the site shows. Where `AGENTS.md` says something else, `AGENTS.md` wins.
 
 Every card uses this layout, in this order, with these tags. One card should take about 15 minutes to study: about 10 minutes for the parts tagged More important, the rest skimmed. Aim for 120 to 220 lines per card.
 
@@ -30,8 +32,8 @@ Added 2026-12-23 by the owner:
 **URL:** {job posting URL, from the tracker row}
 **Legitimacy:** {tier from the evaluation report's Block G, or "unknown"}
 **Report:** [{NNN}](../reports/{report file name})
-**Tracker:** #{N}, score {X.X}/5, status {Applied} (as of 2026-12-23)
-**Researched:** 2026-12-23
+**Tracker:** #{N}, score {X.X}/5, status {Applied} (as of {date})
+**Researched:** {date}
 **Sources:** {N} Glassdoor reviews, {N} Blind posts, {N} Reddit threads, {N} LeetCode Discuss posts, {N} 1point3acres or other Mandarin posts, {N} other candidate reports, {N} employer pages, {N} news and other ({N} candidate reports in all, {N} of them from 2025 or 2026)
 **Audiences covered:** {recruiter-screen, hiring-manager, peer-tech, panel-mixed}
 **Evidence strength:** {Strong, Medium or Weak}: {one sentence, for example "the employer publishes its steps; 6 candidate reports from 2025 and 2026, none for this exact title"}
@@ -100,10 +102,10 @@ Missing from the site: each topic this job needs that no subject covers, with a 
 
 ## Sources (Can skip)
 
-1. {Publisher or site}, "{page or article title}", {URL}, {published or updated date if known}, read 2026-12-23. {employer page | news | candidate report}
+1. {Publisher or site}, "{page or article title}", {URL}, {published or updated date if known}, read {date}. {employer page | news | candidate report}
 ```
 
 ## Reference lists
 
-- Subject ids: `_site-subject-ids.txt` in this folder (id | name | can). Use only ids listed there. Group headings are not valid ids. Read a subject's `can:` line before you choose it.
+- Subject ids: `site/data/subjects.js`. Use only ids listed there. Group headings are not valid ids. Read a subject's `can` line before you choose it.
 - Job family sheets for `prepare.html?job=`: aws-support, it-gov, support, devops, dc-tech, solutions, fde, implementation, gtm, analytics-eng, data-analyst, data-eng, data-sci, ai-eng, swe, bizops, controls, pm, procure, logistics, ie, dc-capacity (from site/data/paths.js).

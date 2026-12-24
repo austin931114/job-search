@@ -100,7 +100,7 @@ How far to trust the numbers:
 
 Two outside counts point the same way. InterviewStack counted 6,645 DevOps and platform postings worldwide, 38% of them in the US: CI/CD 69%, Kubernetes 59%, Python 58%, AWS 53%, Terraform 51%. ([InterviewStack (blog)][e-istack]) An analysis of 182,485 DevOps Engineer postings from April to June 2026 found Jenkins in 36%, down from a year before, and secrets management growing fast. ([Draup in SD Times (news)][e-draup])
 
-The method, the counts and the list of postings are in `research_notes/containers-and-pipelines-2026-12-22/`.
+The method, the counts and the list of postings are in [`research_notes/containers-and-pipelines-2026-12-22/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/containers-and-pipelines-2026-12-22).
 
 ### What came up in recorded interviews
 

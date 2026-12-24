@@ -1,6 +1,5 @@
 // Industry knowledge guide: fintech (payments, cards, BNPL and crypto; banks, credit unions, lending software, identity
-// fraud vendors and home insurance). Facts from research_notes/Industry knowledge for interviews/fintech-payments.md and
-// fintech-lending-identity.md, checked 2026-12-23.
+// fraud vendors and home insurance). Facts from research/41-industry-knowledge-2026-12-23.md, checked 2026-12-23.
 (function () {
   var G = window.INTERVIEW.industry;
   var REG = "Regulators, laws and standards bodies", OWN = "Employers' own filings, pages and postings",

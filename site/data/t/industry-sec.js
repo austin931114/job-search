@@ -1,4 +1,4 @@
-// Term cards, topic Industry knowledge (security and identity). Facts from research_notes/Industry knowledge for interviews/security-identity.md.
+// Term cards, topic Industry knowledge (security and identity). Facts from research/41-industry-knowledge-2026-12-23.md.
 // The notes' section 6 also lists NRR, a SOC 2 Type II report, an OAuth access token and an SBOM; the site already has cards
 // for those (nrr, soc-2-report, access-token, sbom), so the topics use them, and this file splits CVE and KEV and adds
 // remediation SLAs, CMMC and third-party risk. The CMMC card is also used by the public sector guide.

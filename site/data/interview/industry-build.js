@@ -1,4 +1,4 @@
-// Industry knowledge guide: construction and engineering. Facts from research_notes/Industry knowledge for interviews/construction.md, checked 2026-12-23.
+// Industry knowledge guide: construction and engineering. Facts from research/41-industry-knowledge-2026-12-23.md, checked 2026-12-23.
 // The site already teaches the mechanics (earned value, float, P6, change orders, delays, data center builds) in the study
 // guide subjects named in the texts. This part adds what those subjects leave out: contract types, margins, backlog,
 // safety rates, the standards behind the methods, and the market of 2025 and 2026.

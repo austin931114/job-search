@@ -1,6 +1,6 @@
 // Study guide sections for skills that the saved job postings name and the site covered thinly or not at all.
-// Written 2026-12-23 from research/48-job-posting-skill-coverage-2026-12-23.md (the measurement) and the notes in
-// research_notes/Posting skill gaps interview questions/ (what interviews ask). tools/jd-skill-coverage.mjs rebuilds the measurement.
+// Written 2026-12-23 from research/48-job-posting-skill-coverage-2026-12-23.md: the measurement, and what interviews ask.
+// tools/jd-skill-coverage.mjs rebuilds the measurement.
 // Tags weigh how many of the 170 saved postings name the skill and what interviews were found to ask. More important: named in about
 // 20 or more postings and asked in interviews, or a behavioral question that several sources list, such as feedback to the product
 // team or a disagreement in a code review. Less important: the rest; the evidence line says when it becomes More important, such as

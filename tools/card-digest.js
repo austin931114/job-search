@@ -1,3 +1,4 @@
+// The layout of a card is in tools/card-template.md.
 // Turns the employer interview cards (career-data/interview-prep/*.md, one per applied job) into site/data/cards.js, so that
 // the study site can show them on an iPad: serve.js serves only site/, and the cards live outside it.
 //

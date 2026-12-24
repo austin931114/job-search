@@ -1,6 +1,6 @@
 // Quiz questions on healthcare claims and plans, identity fraud and fraud scores, audits and security frameworks, and privacy. Written 2026-12-23 by the session "gaps-health-risk" from the employer cards' "Missing from the site" lists
-// (career-data/interview-prep/index-*.md). Evidence and sources: research/51-gaps-health-risk-2026-12-23.md and
-// research_notes/Missing health fraud and compliance topics/. Original practice questions written from the source in s.
+// (career-data/interview-prep/index-*.md). Evidence and sources: research/51-gaps-health-risk-2026-12-23.md.
+// Original practice questions written from the source in s.
 // Fields: id, t (primary topic), topics, roles, imp, q, x (exhibit), o (options), a (right option indexes), e (explanation), w (why each option
 // is wrong, empty for right ones), s (source), from.
 window.QUESTIONS = (window.QUESTIONS || []).concat([

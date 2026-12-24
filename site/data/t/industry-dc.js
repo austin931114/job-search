@@ -1,4 +1,4 @@
-// Term cards, topic Industry knowledge (cloud, data centers and chips). Facts from research_notes/Industry knowledge for interviews/cloud-datacenter.md.
+// Term cards, topic Industry knowledge (cloud, data centers and chips). Facts from research/41-industry-knowledge-2026-12-23.md.
 // The notes name five terms: price per kW per month, PUE, cross connect, HBM and neocloud. The site already has cards for the
 // first three (colo-pricing and flat-rate-power, pue, cross-connect), so the topics link those, and this file adds HBM, neocloud,
 // and three terms from the same notes: take-or-pay agreement, capacity auction and minimum demand charge.
