@@ -7,7 +7,8 @@
 // (every item has a subject, picks.js is up to date, a subject page gets every file it needs), the short plans and the employer
 // cards behind them (every plan fits its time), data files
 // on disk that no list names, that every item of the 7 old tracks is in the shared base (from fields), and the
-// writing rules (no em dash, no en dash, no emoji) in every site file. Exits 1 on any problem.
+// writing rules (no em dash, no en dash, no emoji) in every site file. Exits 1 on any problem. Notes at the end name what is
+// worth a look but breaks nothing, such as questions whose right option stands out by its length.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = __dirname, SITE = path.join(ROOT, 'site');
@@ -123,6 +124,16 @@ Q.forEach((q) => {
   if (q.x != null && !isStr(q.x)) bad(w, 'exhibit (x) must be text');
   if (!Array.isArray(q.from) || !q.from.length) bad(w, 'no from');
 });
+// Fair options (Haladyna and others 2002; research note 54, 5.3): a right option much longer than every other one gives itself
+// away. A note, not a problem: a rewrite needs somebody who knows the subject. LONGER: how much longer counts.
+const LONGER = 1.3, seenLen = (t) => String(t).replace(/[`*]/g, '').length;
+const single = Q.filter((q) => Array.isArray(q.a) && q.a.length === 1 && Array.isArray(q.o) && q.o.every(isStr));
+const cue = single.map((q) => { const r = seenLen(q.o[q.a[0]]), other = Math.max(...q.o.map((o, i) => (i === q.a[0] ? 0 : seenLen(o)))); return { id: q.id, x: r / other, by: r - other }; }).filter((c) => c.x >= LONGER);
+if (cue.length) {
+  const worst = cue.filter((c) => c.by >= 20).sort((a, b) => b.x - a.x).slice(0, 10);
+  notes.push(cue.length + ' of ' + single.length + ' questions with one right option can be guessed by its length: it is at least ' + Math.round((LONGER - 1) * 100) + ' percent longer than every other option' +
+    (worst.length ? '. The worst ' + worst.length + ': ' + worst.map((c) => c.id + ' (' + c.x.toFixed(1) + ' times)').join(', ') : ''));
+}
 
 // ---------------------------------------------------------------- scenarios
 uniqueIds(S, 'scenario');
@@ -192,6 +203,14 @@ GD.forEach((s) => {
   if (!isStr(s.html) && !Array.isArray(s.blocks)) bad(w, 'no html and no blocks');
   const body = s.html || JSON.stringify(s.blocks || []);
   (s.blocks || []).forEach((b, i) => { if (b.tier != null && ['more', 'less', 'skip'].indexOf(b.tier) < 0) bad(w, 'block ' + i + ' tier must be more, less or skip'); });
+  // "Only More important" hides the text under a heading by the tag of the heading (sections.js finish), so a block without a
+  // heading needs the tag of the heading above it. A tip and a trap have a box of their own.
+  const above = {};
+  (s.blocks || []).forEach((b, i) => {
+    const k = b.part || '';
+    if (b.h) above[k] = b;
+    else if (b.tier != null && !b.trap && !b.tip && above[k] && (above[k].tier || '') !== b.tier) bad(w, 'block ' + i + ' has the tag ' + b.tier + ', but its heading "' + above[k].h + '" has ' + (above[k].tier || 'none') + ', so the filter cannot follow it');
+  });
   // The parts of the two study modes (sections.js; the study modes format note): which part of a quick review or deep dive a block is.
   (s.blocks || []).forEach((b, i) => { if (b.part != null && ['short', 'points', 'who', 'followups', 'trap', 'deep'].indexOf(b.part) < 0) bad(w, 'block ' + i + ' part must be short, points, who, followups, trap or deep'); });
   const parted = (s.blocks || []).filter((b) => b.part);
@@ -262,6 +281,15 @@ Object.keys(IV).forEach((k) => {
     at.forEach((id, i) => { if (!id || /undefined/.test(id) || at.indexOf(id) !== i) bad(w, 'missing or repeated id on the page: ' + id); });
     (html.match(/href="#[^"]*"/g) || []).forEach((m) => { if (!ids.has(m.slice(7, -1))) bad(w, 'link without a target on the page: ' + m); });
     if (/undefined|\[\[|\]\]|NaN/.test(html.replace(/<code>[^<]*<\/code>/g, ''))) bad(w, 'the page shows undefined, NaN or a raw [[source]]');
+    // "Only More important" hides an element by its data-imp, so every tagged item needs one on the page.
+    const el = {}; (html.match(/<[a-z0-9]+ [^>]*\bid="[^"]*"[^>]*>/g) || []).forEach((m) => { el[/\bid="([^"]*)"/.exec(m)[1]] = m; });
+    (g.topics || []).map((t) => ['t-' + t.id, t.imp]).concat((g.scenarios || []).map((t) => [t.id, t.imp])).forEach(([id, imp]) => {
+      if ((el[id] || '').indexOf('data-imp="' + imp + '"') < 0) bad(w + ' ' + id, 'its element has no data-imp="' + imp + '", so "Only More important" cannot hide it');
+    });
+    ['more', 'less', 'skip'].forEach((imp) => {
+      const want = tagged.filter((x) => x.imp === imp).length, have = html.split('data-imp="' + imp + '"').length - 1;
+      if (have < want) bad(w, want + ' items have the tag ' + imp + ', but only ' + have + ' elements of the page do');
+    });
   } catch (e) { bad(w, 'interview.js can not draw it: ' + e.message); }
   (g.topics || []).forEach((t) => {
     if (!isStr(t.what) || !((t.breaks || []).length || (t.checks && t.table)) || !(t.cmds || t.checks || []).length) bad(w + ' ' + t.id, 'needs what, breaks (or a table, with checks), and cmds or checks');
