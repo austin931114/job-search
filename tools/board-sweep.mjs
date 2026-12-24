@@ -30,12 +30,13 @@
 //   node tools/board-sweep.mjs --minutes 30       for at most 30 minutes
 //   node tools/board-sweep.mjs --ats ashby,lever  only these systems
 //   node tools/board-sweep.mjs --add 20           add at most 20 jobs
-//   node tools/board-sweep.mjs --dry-run          change no file in the repository
+//   node tools/board-sweep.mjs --dry-run          change no file in the repository, except the cache of
+//                                                 downloaded lists. Workable allows only a few downloads of
+//                                                 its feed a day, so every run has to share one copy
 //   node tools/board-sweep.mjs --index <file>     another file for what it knows about the boards
 //   node tools/board-sweep.mjs --json <file>      also write the results to a file
 
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { checkJob } from './job-rules.mjs';
@@ -66,9 +67,9 @@ export const SYSTEMS = {
   },
   workable: {
     // `load` is career-ops' reader of the feed. Its own copy of the file is used again within the hour.
-    feed: async (load, { today, cacheDir }) => {
+    feed: async (load, { today }) => {
       const titleFilter = (title, company) => looksRight({ title, company, place: 'Remote, United States' });
-      const { list } = await load({ cutoff: Date.parse(today) - BUSY_DAYS * DAY, includeUndated: false, titleFilter, cacheDir });
+      const { list } = await load({ cutoff: Date.parse(today) - BUSY_DAYS * DAY, includeUndated: false, titleFilter });
       return list.flatMap((c) => (c.jobs ?? []).map((j) => { const posted = dayOf(j.postedAt); return { url: j.url, company: c.company, title: j.title, place: j.location ?? '', posted, posting: { title: j.title, location: j.location ?? '', posted, pay: '', text: j.description ?? '', questions: [] } }; }));
     },
   },
@@ -196,13 +197,13 @@ async function main() {
     const source = directory.SOURCES[ats];
     if (SYSTEMS[ats].feed) {
       try {
-        const jobs = await SYSTEMS[ats].feed(source.loadDataset, { today, cacheDir: opts.dryRun ? join(tmpdir(), 'job-search-boards') : undefined });
+        const jobs = await SYSTEMS[ats].feed(source.loadDataset, { today });
         found.push(...jobs.filter(looksRight));
         log(`${ats}: the feed has ${jobs.length.toLocaleString('en-US')} jobs of the last ${BUSY_DAYS} days with a fitting title`);
       } catch (err) { log(`${ats}: the feed was not read (${err.message})`); }
       return;
     }
-    const { list, status } = await directory.loadCompanyList(ats, source.dataset, source.parseDataset, opts.dryRun ? { cacheDir: join(tmpdir(), 'job-search-boards') } : {});
+    const { list, status } = await directory.loadCompanyList(ats, source.dataset, source.parseDataset);
     const known = (index.boards[ats] ??= {});
     const names = [...new Set([...(SYSTEMS[ats].names?.(list) ?? list.map(String)), ...Object.keys(known)])];
     const due = dueBoards(names, known, today, SYSTEMS[ats].quietDays);
