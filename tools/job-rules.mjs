@@ -133,7 +133,7 @@ const ABROAD_TITLE = /\b(?:nigeria|eu remote|philippines|mexico|latam|latin amer
 const TITLE_REGION = /(?:[-–,|(]|\b)\s*(west coast|north ?west|south ?west|mid ?west|north central|south central|mountain west|central|west)\b(?=\s*(?:$|[),|-]|region|us\b|territory))/i;
 // "Remote" on the board, but the text wants someone in the office of a town the location names.
 function officeElsewhere(segs, parts, text) {
-  const towns = segs.filter((x, i) => parts[i] instanceof Set).map((x) => x.split(',')[0].replace(/\b(?:remote|hybrid|hub|office|or|us|usa)\b|[^a-z .]/gi, ' ').replace(/\s+/g, ' ').trim()).filter((x) => x.length > 3 && (x === 'New York' || !Object.values(STATES).includes(x)));
+  const towns = segs.filter((x, i) => parts[i] instanceof Set || parts[i] === 'townUS').map((x) => x.split(',')[0].replace(/\b(?:remote|hybrid|hub|office|or|us|usa)\b|[^a-z .]/gi, ' ').replace(/\s+/g, ' ').trim()).filter((x) => x.length > 3 && (x === 'New York' || !Object.values(STATES).includes(x)));
   for (const town of new Set(towns)) {
     const t = town.replace(/[.*+?^${}()|[\]\\]/g, '');
     const m = new RegExp(`\\b(?:on-?site|onsite|hybrid|in[- ]office|in[- ]person|relocat\\w+)\\b[^.\\n]{0,110}\\b${t}\\b|\\b${t}\\b[^.\\n]{0,60}\\b(?:on-?site|onsite|hybrid|in[- ]office|in[- ]person)\\b`, 'i').exec(text);
@@ -158,8 +158,12 @@ export function excludesVirginia(text) {
 // Towns here that share their name with a town elsewhere.
 const SHARED_TOWN = /\b(springfield|arlington|alexandria|gainesville|sterling|fairfax|burke|woodbridge|vienna|manassas)\b/i;
 
+// "Austin, United States": a town, with its state left out.
+const TOWN_US = /^(?!.*\b(?:remote\w*|any\w*|nationwide|virtual|home|various|multiple|all|coast|east\w*|west\w*|central|americas?|time ?zones?|locations?)\b)[a-z][a-z .'’-]{2,40},\s*(?:united states(?: of america)?|usa?|u\.s\.(?:a\.)?)$/i;
+
 // One place of a location line: 'home' (Northern Virginia), 'town' (a shared town name with
-// no state), 'us', 'remote' (no country named), 'abroad', 'unclear', or the set of states it names.
+// no state), 'townUS' (another town with no state), 'us', 'remote' (no country named), 'abroad',
+// 'unclear', or the set of states it names.
 function segmentPlace(seg) {
   const states = statesIn(seg);
   const here = HOME.test(seg);
@@ -167,6 +171,7 @@ function segmentPlace(seg) {
   if (states.size) return states;
   if (ABROAD.test(seg) && !US.test(seg)) return 'abroad';
   if (here) return SHARED_TOWN.test(seg) ? 'town' : 'home';
+  if (TOWN_US.test(seg.trim())) return 'townUS';
   if (US.test(seg)) return 'us';
   return REMOTE.test(seg) ? 'remote' : 'unclear';
 }
@@ -210,7 +215,9 @@ export function checkPlace({ title = '', location = '', text = '' }) {
     const s = statesIn(m[1]);
     if (s.size >= 3 && !s.has('VA') && !/not (?:able|eligible|hiring|available)|except|exclud|cannot|unable|pay (?:range|transparen)|salary|compensation|\$\s?\d/i.test(text.slice(Math.max(0, m.index - 120), m.index + m[0].length))) return { ok: false, why: `state list without Virginia (${s.size} states)` };
   }
-  if (home) return { ok: true, why: remoteWord ? 'Virginia or remote' : 'Northern Virginia', home: true };
+  const sure = parts.includes('home') || !text || /\b(?:virginia|VA|DMV|washington,? d\.?c|DC (?:area|metro))\b/.test(`${title}\n${text}`) || /\bvirginia\b/i.test(text);
+  if (home && !sure && !remoteWord) return { ok: null, why: `${loc.slice(0, 30)}, state not stated`, office: true };
+  if (home && sure) return { ok: true, why: remoteWord ? 'Virginia or remote' : 'Northern Virginia', home: true };
   if (remoteWord && excludesVirginia(text)) return { ok: false, why: 'does not hire in Virginia' };
   if (westOnly(text)) return { ok: false, why: 'only in time zones west of Virginia' };
   const region = REGION.exec(where);
@@ -226,16 +233,16 @@ export function checkPlace({ title = '', location = '', text = '' }) {
     if (titleElsewhere) return { ok: null, why: `remote label, but the title says ${titleElsewhere}`, office: true };
     const side = TITLE_REGION.exec(title);
     if (side && !/\beast/i.test(title)) return { ok: null, why: `the title says ${side[1]}` };
-    if (!wide || !parts.includes('us')) {
+    if (!wide || !US.test(loc) || parts.includes('abroad')) {
       const us = SAYS_US.test(text), abroad = SAYS_ABROAD.exec(text);
-      if (!us && !stateParts.length && text) return abroad ? { ok: null, why: `remote, but the text points to ${abroad[0]}`, office: true } : { ok: null, why: 'remote, country not stated' };
+      if (!us && !stateParts.length && !US.test(loc) && text) return abroad ? { ok: null, why: `remote, but the text points to ${abroad[0]}`, office: true } : { ok: null, why: 'remote, country not stated' };
     }
     return { ok: true, why: 'remote US' };
   }
   if (!loc) return { ok: null, why: 'place not stated' };
   if (parts.includes('abroad') && !wide && !stateParts.length) return { ok: false, why: `in ${loc.slice(0, 30)}` };
-  if (stateParts.length) {
-    if (/\b(?:fully remote|100% remote|remote (?:position|role|opportunity|within|in the|across|anywhere)|work remotely|remote-first|remote first)\b/i.test(text) && !/\bhybrid\b/i.test(text)) return { ok: null, why: `listed in ${names}, text says remote` };
+  if (stateParts.length || (parts.includes('townUS') && !wide)) {
+    if (/\b(?:fully remote|100% remote|remote (?:position|role|opportunity|within|in the|across|anywhere)|work remotely|remote-first|remote first)\b/i.test(text) && !/\bhybrid\b/i.test(text)) return { ok: null, why: `listed in ${names || loc.slice(0, 30)}, text says remote` };
     return { ok: false, why: `in ${loc.slice(0, 40)}` };
   }
   if (wide) return { ok: null, why: 'United States, remote not stated' };

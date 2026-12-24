@@ -30,7 +30,8 @@ for (const [location, text, ok] of [
   ['Ashburn, VA', '', true], ['Reston, Virginia', '', true], ['Irvine, CA · Fairfax, VA', '', true], ['Remote - US', '', true], ['Remote', '', true], ['Chicago, IL or Remote, USA', '', true],
   ['Richmond, VA', '', false], ['Springfield, OH', '', false], ['Austin, TX', '', false], ['Vienna, Austria', '', false], ['Remote - Canada', '', false], ['London, United Kingdom · Remote', '', false], ['Tel Aviv, Israel · Remote', '', false],
   ['Remote', 'We can hire in all states except Alaska, Virginia and Hawaii.', false], ['Remote - US', 'You must live in California or Oregon.', false], ['United States', 'Candidates must be located in PST, MST or CST.', false],
-  ['Remote - US', 'Candidates must be located in the EST or CST time zone.', true], ['Remote', 'Our US team offers 401(k) and dental.', true], ['Remote', 'We work across Europe, CET hours.', null], ['Remote', 'Join us.', null], ['United States', '', null], ['', '', null],
+  ['Remote - US', 'Candidates must be located in the EST or CST time zone.', true], ['Remote', 'Our US team offers 401(k) and dental.', true], ['Remote', 'We work across Europe, CET hours.', null], ['Remote', 'Join us.', null],
+  ['Austin, United States', '', false], ['Reston, United States', '', true], ['Austin, United States · Remote', 'Join us.', true], ['East Coast, United States', '', null], ['Springfield, United States', 'You work in our Missouri office.', null], ['Springfield, United States', 'You work in our Virginia office.', true], ['United States', '', null], ['', '', null],
 ]) same(`place: ${location || '(none)'}${text ? ` + "${text.slice(0, 40)}..."` : ''}`, checkPlace({ title: 'Data Analyst', location, text }).ok, ok);
 same('a remote label with office days elsewhere is unclear', checkPlace({ title: 'Data Analyst', location: 'New York · Remote', text: 'This is a hybrid role in our New York office three days a week.' }).ok, null);
 
