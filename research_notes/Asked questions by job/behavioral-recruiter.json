@@ -399,7 +399,7 @@
    "id": "beh-029",
    "ref": "hire#honest",
    "jobs": [
-    "*"
+    "pm"
    ],
    "kind": "test",
    "words": "What do you do when your own interest and the customer's interest could clash?",

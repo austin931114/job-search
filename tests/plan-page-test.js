@@ -138,7 +138,7 @@ check('the line says how many questions, sets and hours, that these are enough, 
 // One number for the time of a set, on every page that shows it. learn.html and practice.js take it from the same place (s.minutes, s.left).
 check('a set has one time on the plan page and on the start page, and no other number stands next to it', plain(X.next(p)).includes('5 questions, about 45 min. Read the cheat sheet and the answers, then a mock interview.') && plain(H.next(p, 0)).includes('5 questions, about 45 min. Read the cheat sheet and the answers, then a mock interview.') && W.Prep.mins(p.sets[0].minutes) === '45 min' && p.sets[0].left === p.sets[0].minutes && !/\b(?!45 )\d+ min/.test(plain(X.inside(p, p.sets[0]) + sets(visible(list(p))))), plain(X.next(p)));
 check('an employer card names the employer and the job title', plain(X.top(plan(hour), NOW)).indexOf(W.CARDS[0].employer + ': technical round ' + W.CARDS[0].title + '.') === 0, plain(X.top(plan(hour), NOW)));
-check('without a time, the page offers to set one', /No interview time yet\. Set it/.test(plain(h)));
+check('without a time, the page offers to add one', /No interview time yet\. Add it/.test(plain(h)));
 check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /Read the cheat sheet and the answers, then a mock interview\./.test(X.next(p)) && /This plan has the cheat sheet, 25 questions to read, 25 to say out loud, 10 quiz questions and 2 tasks\./.test(plain(X.body(p, NOW))) && /^practice\.html\?set=1&job/.test(hrefs(X.next(p))[1]), X.next(p));
 check('"Practice this set" starts it at once', /^practice\.html\?set=2&go=1&/.test(hrefs(X.foot(p, p.sets[1])).filter((x) => /^practice/.test(x)).join()), hrefs(X.inside(p, p.sets[1])).join(' '));
 A.mark(tech, 1, 'learned'); p = plan(tech);
@@ -162,9 +162,9 @@ check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.te
 {
   // The interview time has passed: the page says so and asks for a new one. A time that was only guessed is a question.
   const o = job('fde', 'tech', '1d'); P.update((s) => { s.planAt = s.planAt || {}; s.planAt[SP.key(o)] = { t: NOW - 3 * HOUR, time: '1d' }; });
-  check('after a time that was guessed, the page asks for the right one', /Is your interview still to come\? Set a new time/.test(plain(X.top(plan(o), NOW))) && /Is your interview still to come\? Set a new time/.test(plain(H.next(plan(o), 0))), plain(X.top(plan(o), NOW)));
+  check('after a time that was guessed, the page asks for the right one', /Is your interview still to come\? Add the new time/.test(plain(X.top(plan(o), NOW))) && /Is your interview still to come\? Add the new time/.test(plain(H.next(plan(o), 0))), plain(X.top(plan(o), NOW)));
   P.update((s) => { s.planAt[SP.key(o)].set = true; });
-  check('after a time that was typed, both pages say that it has passed', /Your interview time has passed\. Set a new time/.test(plain(X.top(plan(o), NOW))) && /Your interview time has passed\. Set a new time/.test(plain(H.next(plan(o), 0))), plain(H.next(plan(o), 0)));
+  check('after a time that was typed, both pages say that it has passed', /Your interview time has passed\. Add the new time/.test(plain(X.top(plan(o), NOW))) && /Your interview time has passed\. Add the new time/.test(plain(H.next(plan(o), 0))), plain(H.next(plan(o), 0)));
   P.update((s) => { delete s.planAt[SP.key(o)].set; });
   check('a tap on the time left starts a new clock', /data-clock="1d"/.test(X.change(plan(o), NOW)) && /data-clock="4h"/.test(X.change(plan(o), NOW)));
 }

@@ -139,6 +139,12 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   {
     const eve = reader({ time: '2d', start: day(1, '19:00'), hours: 39 }), kinds = () => eve.list().filter((s) => s.day === 0).map((s) => s.kind), first = kinds(); eve.set(1, 45); eve.wait(day(2, '19:00')); const last = kinds();
     check('in a last evening why this job comes between the sets', !first.includes('employer') && last.indexOf('employer') > 0 && last.indexOf('employer') < last.lastIndexOf('set'), first.join(' ') + ' | ' + last.join(' '));
+    // Not when a set asks for the reason, and not in the only evening there is: then it takes time from the sets, and brings nothing new.
+    const other = reader({ job: 'devops', time: '2d', start: day(1, '19:00'), hours: 39 }), asked = other.plan().sets.slice(0, other.plan().enough).some((s) => s.refs.includes('hire#manager'));
+    other.set(1, 45); other.wait(day(2, '19:00')); const late = other.list().filter((s) => s.day === 0).map((s) => s.kind);
+    check('... but not when a set asks for the reason', asked && late.includes('set') && !(late.indexOf('employer') >= 0 && late.indexOf('employer') < late.lastIndexOf('set')), asked + ' ' + late.join(' '));
+    const one = reader({ time: '1d', start: day(1, '18:00'), hours: 16 }); one.plan(); one.set(1, 45); const only1 = one.list().filter((s) => s.day === 0).map((s) => s.kind);
+    check('... and not in the only evening', only1.includes('set') && !(only1.indexOf('employer') >= 0 && only1.indexOf('employer') < only1.lastIndexOf('set')), only1.join(' '));
   }
   check('why this job comes after the last set', today.findIndex((s) => s.kind === 'employer') > today.findIndex((s) => s.id === 'set:' + r.p.enough), ids(today));
   check('in the evening the questions of the day come once more, the last step of the day', today[today.length - 1].kind === 'repeat' && today[today.length - 1].name === 'Repeat today\'s questions' && hourOf(today[today.length - 1].at) === 20 && today[today.length - 1].n === CLOCK.again, say(today[today.length - 1]));
@@ -301,7 +307,7 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   check('the line at the top counts all of it, without the breaks', plain(h.top).includes('About ' + r.w.Prep.mins(l.work) + ' with repeats and your stories.'), plain(h.top));
   check('a repeat is a link when it is its turn, and not before', !/again=/.test(h.list));
   const guess = reader({}); guess.w.StudyPlan.setInterview(guess.o, 0); guess.w.StudyPlan.startClock(guess.o, MORNING);
-  check('a time that is only a guess can be set, and the list says that it is one', /Interview: tomorrow, about 10:00 AM\. Set the exact time/.test(plain(draw(guess).top)) && !/exact/.test(plain(h.top)) && /Interview about 10:00 AM/.test(plain(draw(guess).list)) && !/about/.test(text), plain(draw(guess).top));
+  check('a time that is only a guess can be set, and the list says that it is one', /Interview: tomorrow, about 10:00 AM\. Add the exact time/.test(plain(draw(guess).top)) && !/exact/.test(plain(h.top)) && /Interview about 10:00 AM/.test(plain(draw(guess).list)) && !/about/.test(text), plain(draw(guess).top));
   const some2 = reader({}), third = some2.plan().sets[2];
   third.refs.forEach((ref) => some2.rate(ref, true, MORNING)); some2.wait(MORNING);
   check('a set that was read before its turn has its time, and says so', new RegExp('3 Set 3: ' + third.title + ' Answers read 1?\\d:\\d\\d [AP]M').test(plain(draw(some2).list)), plain(draw(some2).list).slice(0, 400));

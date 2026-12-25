@@ -232,7 +232,7 @@ main.one > h1 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 
     var x = FOR[what || ''];
     return '<div class="cols"><div><span class="lab">The job</span><div id="job">' + job(p, what) + '</div>' +
       '<div id="round"' + (hasRound(p.job) ? '' : ' hidden') + '><span class="lab" id="l-kind">The round</span>' + buttons(window.PLANS.kinds, 'kind', p.kind, 'rounds') + '</div></div><div>' +
-      (!x.all ? '' : '<span class="lab" id="l-time">Time left</span>' + buttons(window.PLANS.times, 'time', p.time) + '<div id="focus">' + focus(p) + '</div><p class="does" id="does" role="status">' + result(p) + '</p>') +
+      (!x.all ? '' : '<span class="lab" id="l-time">Time until the interview</span>' + buttons(window.PLANS.times, 'time', p.time) + '<div id="focus">' + focus(p) + '</div><p class="does" id="does" role="status">' + result(p) + '</p>') +
       '</div><div class="end"><p class="say" id="say" role="status"></p><p class="hint" id="sum">' + esc(chosen(p, what)) + '</p><button type="button" class="btn big primary" id="make">' + x.go + '</button></div></div>';
   }
   function title(p) {
@@ -248,7 +248,7 @@ main.one > h1 { margin-bottom: 1.1rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 
     var line = !n ? 'Add a topic or an interview.' : over ? n.lead + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.' : n.line;
     return '<section class="nextup"><p class="eyebrow">Next: ' + esc(title(p)) + '</p><h2>' + esc(head) + '</h2><p>' + (c ? P.manyMark(esc(line), c.kind, c.d, c) : esc(line)) + '</p>' + ((n && n.segs) || '') + (c ? P.manyField(c.kind, c.d, { max: c.max, small: true }) : '') +
       '<div class="go">' + (href ? '<a class="btn primary big"' + (c ? P.manyLink(c.kind) : '') + (n ? X.overLink(p.o, n) : '') + ' href="' + esc(href) + '">' + (over ? 'Continue' : esc(n.label)) + '</a>' : '') + (n ? X.extras(p.o, n) : '') + '<a class="quiet" href="' + esc(A.href.plan(p.o)) + '">Whole plan</a></div>' +
-      (SP.over(p.o) ? '<p class="again">' + (SP.typed(p.o) ? 'Your interview time has passed.' : 'Is your interview still to come?') + ' <a class="quiet" href="' + esc(A.href.plan(p.o)) + '#at">Set a new time</a></p>' : '') +
+      (SP.over(p.o) ? '<p class="again">' + (SP.typed(p.o) ? 'Your interview time has passed.' : 'Is your interview still to come?') + ' <a class="quiet" href="' + esc(A.href.plan(p.o)) + '#at">Add the new time</a></p>' : '') +
       (due && (over || n.kind === 'set') ? '<p class="again">' + A.repeat(due, p.o) + '</p>' : '') + '</section>';
   }
   // The whole page. plan: Ask.plan() of the plan opened last, or null. p: the choices. also, change: the plan that gets a second interview, or

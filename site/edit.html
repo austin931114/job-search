@@ -151,8 +151,8 @@ button.t u { color: var(--accent); text-decoration-thickness: 1px; text-underlin
   // The rest of the line after something was turned off.
   function after(n, e) { var d = n - e.p.enough; return !e.p.sets.length ? 'Now the plan is empty.' : d > 0 ? 'Your plan has ' + plural(d, 'set') + ' less.' : 'Other questions take its place.'; }
   function reports(says, often) { return says + ': at least ' + often.n + ' of ' + often.of + ' reports name it.'; }
-  function gives(t) { return t.n ? plural(t.n, 'question') + ', the first in set ' + t.set : t.set ? 'Only in the extra sets' : 'No room for it in this time'; }
-  function where(e, x) { return !x.set ? 'No room for it in this time' : x.set > e.p.enough ? 'In the extra sets' : 'In set ' + x.set; }
+  function gives(t) { return t.n ? plural(t.n, 'question') + ', the first in set ' + t.set : t.set ? 'Only in the extra sets' : 'Not enough time for it'; }
+  function where(e, x) { return !x.set ? 'Not enough time for it' : x.set > e.p.enough ? 'In the extra sets' : 'In set ' + x.set; }
   function setOne(e, id, level) {
     var was = one(e, id).level, n = e.p.enough, t = ofOne(id), often = level === 'off' && A.often(e.o, id);
     if (was === level) return;

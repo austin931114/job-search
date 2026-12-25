@@ -865,7 +865,8 @@ function work(t, how) {
     check('... but two hours later the link starts a new one', / 1 of \d/.test(place(open(link, box))[0]) && kept(box).length === 2, kept(box).length);
   });
   same('End before the first answer leads back to Practice, and nothing is kept', kinds.slice(0, 2).map(([, link]) => { const box = fresh(), t = open(link, box); t.click('#quit'); return [/^practice\.html/.test(t.went), listed(box)]; }), [[true, 0], [true, 0]]);
-  const m = open(kinds[2][1], fresh()); mock(m, 'g', 9);
+  const m = open(kinds[2][1], fresh()), blind = open(kinds[2][1], fresh()); mock(m, 'g', 9); mock(blind, 'g', 0);
+  same('praise needs a tick: without one the page says that only the buttons know', [m.at('.score p'), blind.at('.score p')], ['All of them. Well done.', 'By your own rating. Tick the points that you said, and this page shows what was missing.']);
   check('once more is a new practice', m.all('.nextup a').length > 0 && m.all('.nextup a').every((a) => !/[?&]flow=/.test(a.href)), m.all('.nextup a').map((a) => a.href).join(' '));
 }
 

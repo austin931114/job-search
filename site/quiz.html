@@ -520,7 +520,7 @@ Prep.ready(function (R) {
     Gloss.brief(!locked); // before the answer, term taps show only the definition
     Gloss.hold(locked ? [] : askedTerms(q, seen), function () { lookedUp(item); });
     var hidden = s.recall && !item.revealed && !item.checked;
-    if (hidden) $('qHint').textContent = 'Answer from memory first: say it or write it down. Then show the options.';
+    if (hidden) $('qHint').textContent = 'Answer from memory first, out loud or in your head. Then show the options.';
     if (locked) $('qHint').textContent = '';
     (hidden ? [] : item.order).forEach(function (idx, pos) {
       var b = P.el('button', { 'class': 'opt', type: 'button' });

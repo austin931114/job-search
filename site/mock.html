@@ -226,16 +226,18 @@
     // Got it, but with less than half of the points ticked: the schedule brings it back like a Not yet (Ask.thin).
     var thin = had.filter(A.thin);
     had = had.filter(function (y) { return thin.indexOf(y) < 0; });
+    // Nothing ticked in the whole session: then only the buttons say how it went, and the page can't show what was missing.
+    var blind = all.some(function (y) { return A.q(y.ref).points.length; }) && !all.some(function (y) { return y.pts; });
     var slow = Math.round(all.reduce(function (s, y) { return s + (y.secs || 0); }, 0) / all.length);
     // A technical round often ends with a task: one of the same topics, when there is one.
     var t = S.set && plan ? { set: S.set, plan: plan } : { topic: topics.slice(0, 3) }, task = (!plan || A.plan(plan).kind === 'tech') && A['case'](A.cases(t)[0] || '');
     main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Mock interview</span></div>' +
       '<div class="score"><h1 tabindex="-1">You had ' + (had.length + thin.length) + ' of ' + all.length + '</h1><p>' +
-      (!not.length ? (thin.length ? 'All of them, but some answers were short.' : 'All of them. Well done.') : again(refsOf(not))) +
+      (!not.length ? (thin.length ? 'All of them, but some answers were short.' : blind ? 'By your own rating. Tick the points that you said, and this page shows what was missing.' : 'All of them. Well done.') : again(refsOf(not))) +
       (slow > AMBER ? ' You took ' + clock(slow) + ' for an answer. Aim for less than 2 minutes.' : '') + '</p></div>' +
       (not.length ? '<section class="over again"><ol class="rows2">' + not.map(row).join('') + '</ol></section>' : '') +
       (thin.length ? '<section class="over"><h2>Got it, but more than half was left out</h2><p class="hint">' + again(refsOf(thin)) + '</p><ol class="rows2">' + thin.map(row).join('') + '</ol></section>' : '') + go(refs, topics) +
-      (task ? '<p class="more"><a href="' + esc(A.href['case'](t)) + '">One more: ' + esc(task.kindName.charAt(0).toLowerCase() + task.kindName.slice(1)) + '</a></p>' : '') +
+      (task ? '<p class="more"><a href="' + esc(A.href['case'](t)) + '">One task: ' + esc(task.kindName.charAt(0).toLowerCase() + task.kindName.slice(1)) + '</a></p>' : '') +
       (had.length ? '<section class="over"><h2>The ones you had</h2><ol class="rows2">' + had.map(row).join('') + '</ol></section>' : '');
     window.scrollTo(0, 0);
     if (!back1) main.querySelector('h1').focus({ preventScroll: true });

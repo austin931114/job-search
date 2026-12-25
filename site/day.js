@@ -9,7 +9,7 @@
 //   a repeat      first thing after a night, when enough missed questions wait, before a long break, and in the evening
 //   your stories  in turn with the sets, spread over the whole plan. Who has not written them yet does that first, after the first set
 //   a set         when it fits before the evening and before the interview, and leaves the time for your stories
-//   why this job  when no set is left to come, but in a last evening after the first set of it
+//   why this job  when no set is left to come. In a last evening earlier, when no set asks for it (missing)
 //   the end       right before the interview: the questions once more, your stories, the cheat sheet, a break, and the page "Last 10 minutes"
 //
 //   Day.list(p, now)  [{ id, kind, min, at, day, name, line, href, label, set, n }], p from Ask.plan(o). at: when it begins, in ms. day: 0 for
@@ -265,6 +265,14 @@
       step({ id: y.id, kind: 'employer', min: min, name: y.name, line: y.line, href: said ? A().href.mock({ refs: y.refs, plan: p.o }) + '&step=' + y.id : A().href.plan(p.o) + '#about', label: said ? 'Start' : 'Open' }, 1.5);
     }
 
+    // Whoever can study only in the evening stops before the sets are done, and never gets to why this job. So in the last of several evenings
+    // it comes after a set, in 10 minutes. But not when a set asks for the reason, as in most plans, and not in the only evening there is: then
+    // the sets are worth more.
+    function missing() {
+      var why = talks[0].id === 'employer' && (talks[0].refs || [])[0];
+      return why && gone > 0 && (k || older.length > 0) && !all.some(function (s) { return s.refs.indexOf(why) >= 0; });
+    }
+
     // So many minutes of a step, when it and what comes with it (all) have only this room left: at least the least, or 0.
     function short(min, room, all, least) { return min <= room && all <= room ? min : room < least ? 0 : Math.min(min, down(room), Math.max(least, five(min * room / all))); }
 
@@ -302,8 +310,7 @@
         // The minutes for a part of the stories (a) and for the employer (b). When the time gets short, both get shorter by the same share.
         var a = short(each, left - cost(each) + each, untold + talking, 10), y = talks.length ? talks[0].min : 0, b = short(y, left - cost(y, 1.5) + y, talking, 5);
         if (behind && (more ? cost(each) <= left : a)) stories(more ? each : a);
-        // In a last evening it comes between the sets, not after them: who stops earlier than the clock thinks would never get to it.
-        else if (!more && !w.last && !on && b && fits && left < 240 && gone > talksOf(p, time).length - talks.length) talk(b);
+        else if (!more && !w.last && !on && b && fits && left < 240 && missing()) talk(Math.min(b, 10));
         else if (fits) set();
         else if (s && more) break;
         else if (each && a) stories(a);
