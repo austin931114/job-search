@@ -1,6 +1,9 @@
 // Reads one job posting as data: title, place, full text, pay and posting date.
-// tools/prescreen.mjs and tools/board-sweep.mjs use it. It writes nothing except a
+// tools/prescreen.mjs, tools/board-sweep.mjs and tools/form-gates.mjs use it. It writes nothing except a
 // 12-hour copy of each posting in the system's temporary folder.
+//
+// For Greenhouse it also gives the required questions that are answered from a list (`gates`), and the
+// number of the job behind the post (`jobId`), which several posts of one job share.
 //
 // Greenhouse, Ashby, Lever, BambooHR and Paylocity keep the pay in a field of its own, which the
 // text often leaves out. Reading that field is what tells a $160,000 job from one without pay.
@@ -89,6 +92,17 @@ const usd = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
 const list = (parts) => [...new Set(parts.filter(Boolean))].join(' · ');
 const day = (value) => { const d = new Date(value ?? NaN); return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10); };
 
+// A required question answered by picking from a list can reject an application on the answer alone, before a
+// person reads it (research/77-job-search-improvements-2026-12-24.md, section 3.1). Greenhouse sends each
+// question with its field type and its choices: [{ label, many, options }].
+const CLOSED_FIELD = /^multi_value_(?:single|multi)_select$/;
+export function closedQuestions(questions) {
+  return (questions ?? []).filter((q) => q?.required).flatMap((q) => {
+    const field = (q.fields ?? []).find((f) => CLOSED_FIELD.test(f?.type ?? ''));
+    return field ? [{ label: String(q.label ?? '').trim(), many: field.type === 'multi_value_multi_select', options: (field.values ?? []).map((v) => String(v?.label ?? '').trim()).filter(Boolean) }] : [];
+  });
+}
+
 export function fromGreenhouse(j) {
   return {
     title: j.title,
@@ -98,6 +112,11 @@ export function fromGreenhouse(j) {
     pay: (j.pay_input_ranges ?? []).map((p) => `${usd(p.min_cents / 100)} - ${usd(p.max_cents / 100)} ${p.title ?? ''}`.trim()).join('\n'),
     posted: day(j.first_published ?? j.updated_at),
     questions: (j.questions ?? []).map((q) => q.label).filter(Boolean),
+    gates: closedQuestions(j.questions),
+    // The number of the job behind the post. Several posts of one job share it. A post without one is a
+    // prospect post ("Join our talent community"), with no job behind it.
+    jobId: j.internal_job_id == null ? null : String(j.internal_job_id),
+    prospect: Object.hasOwn(j, 'internal_job_id') && j.internal_job_id === null,
   };
 }
 export function fromAshby(board, id) {
