@@ -74,8 +74,9 @@ const NAMES = {
 };
 
 // unexplained(html, areas): the short forms on a page that it never explains. What explains one is its long form: behind it or in front of it ("AMI
-// (Amazon Machine Image)", "Amazon Machine Image (AMI)"), or beside it in the name of a concept or in the first cell of a line. areas: whose NAMES count.
-function unexplained(html, areas) {
+// (Amazon Machine Image)", "Amazon Machine Image (AMI)"), beside it in the name of a concept or in the first cell of a line, or in the words of the
+// same sentence (inWords). areas: whose NAMES count. longs(w): the long forms of a short form in these areas.
+function unexplained(html, areas, longs) {
   const page = html.replace(/<code>[\s\S]*?<\/code>|<span class="lv[\s\S]*?<\/span>/g, ' '), text = plain(page).replace(/Power BI/g, ' '), fine = new Set(areas.flatMap((a) => split(NAMES[a])));
   // A line may also start with the long form: "TTL. Time to live: a limit".
   const names = [...page.matchAll(/<p class="ch">[\s\S]*?<\/p>(?=([\s\S]{0,200}))|<th[\s\S]*?<\/th>|<dt>[\s\S]*?<\/dt>|<h[34][\s\S]*?<\/h[34]>/g)].map((m) => plain(m[0]) + ' ' + plain(m[1] || '').replace(/^\s*What it is:/, '').split(':')[0]);
@@ -87,8 +88,10 @@ function unexplained(html, areas) {
     return i >= l.length;
   };
   return [...new Set((text.match(/\b[A-Z][A-Z0-9&]*[A-Z0-9]s?\b/g) || []).map((w) => w.replace(/s$/, '')))].filter((w) => !/^[A-Z]\d+$/.test(w) && !PLAIN.has(w) && !fine.has(w) &&
-    !new RegExp('\\b' + w + "(?:['’]?s)? \\([A-Za-z]|\\(" + w + 's?\\)').test(text) && !names.some((n) => new RegExp('\\b' + w + 's?\\b').test(n) && spelled(w, n)));
+    !new RegExp('\\b' + w + "(?:['’]?s)? \\([A-Za-z]|\\(" + w + 's?\\)').test(text) && !names.some((n) => new RegExp('\\b' + w + 's?\\b').test(n) && spelled(w, n)) && !(longs ? longs(w) : []).some((l) => inWords(text, w, l)));
 }
+// "CMS, the federal Medicare and Medicaid agency, pays ...": one sentence with both, the short form and the long one.
+const inWords = (text, w, long) => text.split(/[.?!] /).some((s) => new RegExp('\\b' + w + 's?\\b').test(s) && s.toLowerCase().includes(long.toLowerCase()));
 
 // The words of a short line that the text of its concept does not have. A small word, another form of a word, or the month of a date is none of them.
 function strange(C, id, line) {
@@ -208,10 +211,10 @@ function problems(W, area, draft) {
 
   // short forms, with every concept of the area on one sheet
   groups.forEach((g) => {
-    const l = [...new Set(g.list.flatMap((t) => split(D.topics[t.id])))], done = C.speller(g.id, l), out = {};
+    const l = [...new Set(g.list.flatMap((t) => split(D.topics[t.id])))], done = C.speller(g.id, l), long = C.longs(g.id), out = {};
     const told = l.map((id) => C.card(id, '15').name.replace(/`/g, ''));
     const all = l.flatMap((id) => at(id, '60').map((p) => done(p.pieces.map((x) => x.text).join(' ')))).concat(rows.filter((x) => l.includes(x.id)).flatMap((x) => C.cells(x).map(done))).join(' ').replace(/`[^`]*`|Power BI/g, ' ');
-    (all.match(/\b[A-Z][A-Z0-9]+s?\b/g) || []).map((w) => w.replace(/s$/, '')).forEach((w) => { if (!/^[A-Z]\d+$/.test(w) && !PLAIN.has(w) && !split(NAMES[g.id]).includes(w) && !told.some((n) => n.split(/\W+/).includes(w)) && !new RegExp('\\b' + w + "(?:['’]?s)? \\(|\\(" + w + 's?\\)').test(all)) out[w] = true; });
+    (all.match(/\b[A-Z][A-Z0-9]+s?\b/g) || []).map((w) => w.replace(/s$/, '')).forEach((w) => { if (!/^[A-Z]\d+$/.test(w) && !PLAIN.has(w) && !split(NAMES[g.id]).includes(w) && !told.some((n) => n.split(/\W+/).includes(w)) && !(own(long, w) && inWords(all, w, long[w])) && !new RegExp('\\b' + w + "(?:['’]?s)? \\(|\\(" + w + 's?\\)').test(all)) out[w] = true; });
     say('a short form is never explained (name its word in short, or its long form and where that stands in forms)', Object.keys(out));
   });
   say('a word in short does not exist or has no long form', Object.keys(D.short).filter((a) => !area || a === area).flatMap((a) => split(D.short[a])).filter((id) => !C.word(id) || !C.word(id).full));

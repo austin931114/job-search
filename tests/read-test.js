@@ -92,6 +92,11 @@ check('... and behind both parts of a word such as "IAM-protected"', C.speller('
 check('... and not as a part of another name', spell('EC2/S3 and EC2-S3.') === 'EC2/S3 and EC2-S3.', spell('EC2/S3 and EC2-S3.'));
 check('several of them have a long form for several, and one that owns something has it behind the ending', spell('Two SLAs and an SLA.') === 'Two SLAs (service level agreements) and an SLA.' && spell('RFPs.') === 'RFPs (requests for proposal).' && spell("CISA's list.") === "CISA's (Cybersecurity and Infrastructure Security Agency) list.", [spell('Two SLAs and an SLA.'), spell('RFPs.'), spell("CISA's list.")]);
 check('... and the name Power BI stays as it is', spell('Power BI is one of the BI tools.') === 'Power BI is one of the BI (business intelligence) tools.', spell('Power BI is one of the BI tools.'));
+// A sentence that says the long form in its own words needs no second one: "CMS (federal Medicare and Medicaid agency), the federal ..." was on the sheet.
+const TWICE = [['net', 'IP, the Internet Protocol, works at layer 3.'], ['biz', 'CMS, the federal Medicare and Medicaid agency, pays a plan more.'], ['data', '**KPI** means key performance indicator.'], ['buying', 'S&OP, sales and operations planning, usually repeats monthly.']];
+check('... and not when the sentence says it itself', TWICE.every(([area, s]) => C.speller(area, [])(s) === s), TWICE.map(([area, s]) => C.speller(area, [])(s)));
+check('... but only when both stand in one sentence', C.speller('biz', [])('CMS pays. The federal Medicare and Medicaid agency pays.').startsWith('CMS (federal'), C.speller('biz', [])('CMS pays. The federal Medicare and Medicaid agency pays.'));
+check('... but a word that only looks like it is no explanation', spell('An NS record holds the name servers.') === 'An NS (Name server) record holds the name servers.', spell('An NS record holds the name servers.'));
 check('... and only with a meaning from its own area', spell('A POST request over DX.') === 'A POST request over DX.' && C.speller('no-such-area', [])('An ALB.') === 'An ALB.', spell('A POST request over DX.'));
 say = C.speller('data', []);
 check('a name keeps its words, and the long form stands beside it', say.beside('SCD type 2') === 'Slowly changing dimension' && say.beside('SCD type 2') === '' && say('An SCD.') === 'An SCD.', C.speller('data', []).beside('SCD type 2'));

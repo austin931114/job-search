@@ -310,6 +310,11 @@
     var m = /^(.+?)( (?:for|of|to|in) .+)$/.exec(long) || [long, long, ''];
     return (/s$/.test(m[1]) ? m[1] : /[^aeiou]y$/.test(m[1]) ? m[1].slice(0, -1) + 'ies' : m[1] + 's') + m[2];
   }
+  // Does one sentence have both, the short form and its long form? "CMS, the federal Medicare and Medicaid agency, pays ..." needs no second one.
+  function explains(s, short, long) {
+    var r = new RegExp('\\b' + long.replace(/[^A-Za-z0-9 ]/g, '\\$&') + '\\b', 'i');
+    return s.split(/[.?!] /).some(function (x) { return x.indexOf(short) >= 0 && r.test(x); });
+  }
   // speller(area, ids): a function for one page or one area of it. It gives a text back with the long form behind each short form that the
   // page shows for the first time: "an ALB (Application Load Balancer)". ids: concepts that stand there and explain theirs beside the name.
   // Its beside(name) gives only the long forms, for a name or the first cell of a line: "slowly changing dimension" for "SCD type 2".
@@ -324,7 +329,7 @@
           // Not in the name Power BI. In a sentence also not in "TCP/IP" or "SYN-ACK", and not in front of a bracket with a number: "HTTPS (443)".
           if (!own(by, one) || own(told, one) || (one === 'BI' && /Power $/.test(x.slice(0, at))) || (!isName && (/[\/-]/.test(before) || /^[\/-]\w|^ \([^A-Za-z]/.test(after)))) return w;
           told[one] = true;
-          return /^ \(/.test(after) || (before === '(' && after.charAt(0) === ')') ? w : f(w, one === name ? by[one] : several(by[one]));
+          return /^ \(/.test(after) || (before === '(' && after.charAt(0) === ')') || explains(s, one, by[one]) ? w : f(w, one === name ? by[one] : several(by[one]));
         });
       }).join('');
     }
@@ -882,5 +887,5 @@
   // there(p): true when a pointer names something that can be left out: a sentence, a row, or a whole list, table or example (se#rfp.ex).
   function there(p) { var m = /^([^\s.]+)\.(\w+)(?::(\d+))?$/.exec(p), x = m && source(m[1]), f = x && x[m[2]]; return !!(read(p).length || (f && (!m[3] || f[m[3] - 1]))); }
 
-  window.Concepts = { advises: advises, spoken: spoken, talks: talks, there: there, KINDS: KINDS, kindOf: kindOf, partsFor: partsFor, view: view, pick: pick, lines: lines, cells: cells, choices: choices, needs: needs, nameOf: nameOf, rest: rest, title: title, sheet: sheet, PARTS: PARTS, VERSIONS: VERSIONS, shows: shows, read: read, sentences: sentences, word: word, card: card, speller: speller, areaOf: areaOf };
+  window.Concepts = { advises: advises, spoken: spoken, talks: talks, there: there, KINDS: KINDS, kindOf: kindOf, partsFor: partsFor, view: view, pick: pick, lines: lines, cells: cells, choices: choices, needs: needs, nameOf: nameOf, rest: rest, title: title, sheet: sheet, PARTS: PARTS, VERSIONS: VERSIONS, shows: shows, read: read, sentences: sentences, word: word, card: card, longs: longs, speller: speller, areaOf: areaOf };
 })();

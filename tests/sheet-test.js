@@ -198,15 +198,16 @@ check('no table of an area has two lines with the same name', !odd.length, [...n
 
 // ---------------------------------------------------------------- the word limits
 // The limits hold for everything that stands on the page: names, labels, tags, tables and links.
-const long = [], broken = [], short = {};
+const long = [], broken = [], short = {}, LONG = (areas) => (w) => areas.map((a) => C.longs(a)[w]).filter(Boolean);
 PLANS.forEach((p) => C.VERSIONS.forEach((v) => {
   try {
     const html = R.list({ o: p.o, v, mine: {}, sheet: p.s }), x = nw(bareText(html));
     if (v.words && x > v.words) long.push(p.name + ' ' + v.id + ': ' + x);
-    if (v.words) unexplained(html, p.s.areas.map((a) => a.id)).forEach((w) => { short[w] = (short[w] || 0) + 1; });
+    if (v.words) unexplained(html, p.s.areas.map((a) => a.id), LONG(p.s.areas.map((a) => a.id))).forEach((w) => { short[w] = (short[w] || 0) + 1; });
   } catch (e) { broken.push(p.name + ' ' + v.id + ': ' + e.message); }
 }));
 check('all three versions of every plan can be drawn', !broken.length, broken);
+check('a sentence can explain a short form in its own words, and two sentences can\'t', !unexplained('<p>CMS, the federal Medicare and Medicaid agency, pays.</p>', ['biz'], LONG(['biz'])).length && unexplained('<p>CMS pays. The federal Medicare and Medicaid agency pays.</p>', ['biz'], LONG(['biz'])).join() === 'CMS');
 check('... and 15 and 60 min explain each short form that they show', !Object.keys(short).length, Object.keys(short).sort((a, b) => short[b] - short[a]).map((w) => w + ' ' + short[w]).join(', '));
 check('the row on the start page and in My plan names the lengths that there are', C.VERSIONS.every((v) => W.Ask.sheetRow(AWS).includes(v.name)), W.Ask.sheetRow(AWS));
 check('in every plan of ' + JOBS.length + ' jobs, 15 min has 1,500 words at most and 60 min 10,000', JOBS.length >= 23 && V('15').words === 1500 && V('60').words === 10000 && !long.length, long);
