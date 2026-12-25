@@ -33,7 +33,7 @@ Vultr prints no interview steps on its careers page or in the posting (read 2026
 | 2 | Peer interview | Video; no puzzles | A peer (here, likely an architect or a delivery TPM) | Not reported | [11] [candidate reports only]; peer type [inferred from JD] |
 | 3 | Hiring manager | Video | Hiring manager (here, likely the Director, Data Center Architecture) | Not reported; one listed question on a conflict with another engineer | [11] [candidate reports only]; the manager's title [inferred from JD] [2] |
 | 4 | Director | Video | A director or more senior leader | Not reported | [11] [candidate reports only] |
-| - | Case or written exercise | No reports either way; an intake and tracking plan is the likely topic if one appears | None | None | [12] [inferred from JD] |
+| - | Case or written exercise | Not reported; an intake and tracking plan is the likely topic if one appears | None | None | none; [12] [inferred from JD] |
 | 5 | Background check | Only after an accepted offer | None | Not a test | [2] [14] |
 
 Typical: 4 interviews in about 2 weeks (January 2026); about 3 weeks in a 2023 report (older); a March 2026 candidate was disappointed with the professionalism of the process [candidate reports only] (search summaries, read 2026-12-23; [11]). The posting went up on 2026-11-11 and was still listed on 2026-12-23 ([1] [2]).

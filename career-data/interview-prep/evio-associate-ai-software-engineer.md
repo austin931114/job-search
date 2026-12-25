@@ -30,7 +30,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application review | Automated or AI-assisted tools may help review applications and detect fraud, with people involved; review in the first week of January | Recruiting team | Fit to the posting | employer page (as of 2026-12-17; [1]) |
 | 2 | Recruiter or HR call | Phone or video, never text only; length not reported | Recruiter or HR | Fit, level, timing | employer pages (as of 2026-12-23; [1] [3]) |
-| 3 | Technical round | Not reported: platform, length, and live or take-home are unknown | Engineers; Technology is led by a Head of Technology | Not reported; the posting points to Python, SQL, APIs and tests | employer pages ([1] [10]); no report |
+| 3 | Technical round | Not reported: platform, length, and live or take-home are unknown | Engineers; Technology is led by a Head of Technology | Not reported; the posting points to Python, SQL, APIs and tests | none; [inferred from JD]; employer pages ([1] [10]) for who and what |
 | 4 | Final or leader round | Not reported | Not reported | Not reported | No source |
 | 5 | Online test or take-home | Not reported | | | No source |
 

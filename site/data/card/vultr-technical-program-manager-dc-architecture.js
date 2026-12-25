@@ -47,9 +47,10 @@ window.CARD["vultr-technical-program-manager-dc-architecture"] = {
    ],
    [
     "Case or written exercise",
-    "No reports either way; an intake and tracking plan is the likely topic if one appears",
+    "Not reported; an intake and tracking plan is the likely topic if one appears",
     "None",
-    "None"
+    "None",
+    "Not reported"
    ],
    [
     "Background check",

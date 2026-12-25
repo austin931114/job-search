@@ -35,10 +35,12 @@ window.CARD["ecrs-implementation-database-specialist"] = {
     "Online test or exercise",
     "Not reported",
     "Not reported",
-    "Likely Excel and data handling [inferred from JD]"
+    "Likely Excel and data handling [inferred from JD]",
+    "Not reported"
    ],
    [
     "Take-home",
+    "Not reported",
     "Not reported",
     "Not reported",
     "Not reported"

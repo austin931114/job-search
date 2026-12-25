@@ -46,7 +46,8 @@ window.CARD["alarmcom-devops-engineer"] = {
     "Take-home",
     "Not reported; the research could not confirm one either way",
     "",
-    ""
+    "",
+    "Not reported"
    ],
    [
     "Panel or final round",

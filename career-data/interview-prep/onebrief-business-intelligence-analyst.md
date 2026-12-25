@@ -31,8 +31,8 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 | 1 | Recruiter call | Phone or video; length not reported | Recruiter | Role and pay; likely also remote work and the form's clearance question [inferred] | [7] [candidate reports only]; form [1] [2] |
 | 2 | Fit call (some loops) | Video; length not reported | Not reported | Personality fit; situational questions | [8] [9] [candidate reports only] |
 | 3 | Technical step | Engineers: live coding in CoderPad. This job: not reported (live SQL or a take-home, no reports either way) | Not reported | SQL, data quality and metrics [inferred from JD] | [7] [10] [candidate reports only]; [1] |
-| 4 | Hiring manager | Not reported | Business Operations, the job's department | Your catalog plan; scoping vague questions | [inferred from JD] [1] |
-| 5 | Partner-team talks | Not reported | Product, Engineering, Finance, Customer Relations or Sales | ARR and retention definitions; pricing and packaging | [inferred from JD] [1] |
+| 4 | Hiring manager | Not reported | Business Operations, the job's department | Your catalog plan; scoping vague questions | none; [inferred from JD] [1] |
+| 5 | Partner-team talks | Not reported | Product, Engineering, Finance, Customer Relations or Sales | ARR and retention definitions; pricing and packaging | none; [inferred from JD] [1] |
 
 ## What each round tests, and how to prepare (More important)
 

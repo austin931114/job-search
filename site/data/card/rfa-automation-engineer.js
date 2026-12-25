@@ -33,25 +33,29 @@ window.CARD["rfa-automation-engineer"] = {
     "Recruiter screen",
     "Not reported",
     "A recruiter",
-    "MSP background, scripting, pay, on-site meetings"
+    "MSP background, scripting, pay, on-site meetings",
+    "Not reported"
    ],
    [
     "Hiring manager",
     "Not reported",
     "Likely an automation lead; the CTO's group runs engineering",
-    "Automation design, AI guardrails"
+    "Automation design, AI guardrails",
+    "Not reported"
    ],
    [
     "Technical talk or exercise",
     "Not reported; could be a PowerShell script, an RMM policy, a SOAR playbook or an AI triage design",
     "Engineers",
-    "Safe automation at scale"
+    "Safe automation at scale",
+    "Not reported"
    ],
    [
     "Senior leader or client-facing talk",
     "Not reported",
     "A senior leader",
-    "Client communication, judgment"
+    "Client communication, judgment",
+    "Not reported"
    ]
   ]
  },

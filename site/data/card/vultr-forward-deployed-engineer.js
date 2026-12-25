@@ -47,9 +47,10 @@ window.CARD["vultr-forward-deployed-engineer"] = {
    ],
    [
     "Online test, lab or take-home",
-    "No reports either way",
+    "Not reported",
     "None",
-    "None"
+    "None",
+    "Not reported"
    ],
    [
     "Background check",

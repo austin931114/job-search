@@ -32,7 +32,8 @@ window.CARD["productsup-delivery-consultant"] = {
     "Hiring manager",
     "Not reported for this job",
     "Likely a Professional Services manager",
-    "Data skills, care, escalation"
+    "Data skills, care, escalation",
+    "Not reported for this job"
    ],
    [
     "Practical task (likely)",

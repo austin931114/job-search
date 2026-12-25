@@ -29,7 +29,7 @@ No report exists for this job; the steps below combine the posting with reports 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter screen | Recorded video or phone; length not reported | Recruiter | Background, pay, travel, why education | [21] [candidate reports only] |
-| 2 | Hiring manager | Recorded video; not reported | Probably a client success leader or the Director of Strategic Accounts | Account ownership, renewals, commercial judgment | [1] [inferred from JD] |
+| 2 | Hiring manager | Not reported; Penn Foster records all its video interviews | Probably a client success leader or the Director of Strategic Accounts | Account ownership, renewals, commercial judgment | none; [1] [inferred from JD] |
 | 3 | Second leader or panel | Recorded video; not reported | A senior director (product marketing, 2026) | Cross-team work, executive presence | [21] [candidate reports only] |
 | 4 | Presentation (possible) | Mock business review or 30-60-90 plan | Panel | Preparation, outcomes, renewal plan | [23]; no reports either way at Penn Foster |
 | 5 | Offer and checks | Background check (employment, education, criminal where allowed); remote I-9 "may require an in-person identity verification step" | Recruiter, HR | Eligibility | [1] |

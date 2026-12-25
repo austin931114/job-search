@@ -20,33 +20,38 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
   "rows": [
    [
     "Recruiter or talent screen",
-    "About 30 minutes; links come through Ashby, Canvas's applicant system",
+    "Not reported; likely about 30 minutes, with links through Ashby, Canvas's applicant system",
     "A recruiter",
-    "Background, why healthcare, remote setup, pay, start date"
+    "Background, why healthcare, remote setup, pay, start date",
+    "Not reported"
    ],
    [
     "Hiring manager talk",
     "Not reported",
     "Likely the support lead",
-    "Ranking 10 to 20 open issues; writing for clinicians and developers"
+    "Ranking 10 to 20 open issues; writing for clinicians and developers",
+    "Not reported"
    ],
    [
     "Troubleshooting exercise",
     "Live or take-home: not reported; a live, paired session is plausible, as in Canvas's one published hiring note for another job",
     "Not reported; an engineer or the support lead is plausible",
-    "A stack trace, a log query, read-only SQL, API status codes and JSON, an escalation write-up"
+    "A stack trace, a log query, read-only SQL, API status codes and JSON, an escalation write-up",
+    "Not reported"
    ],
    [
     "Panel or team talks",
     "Not reported",
     "Engineering, customer success or implementation",
-    "Working with engineers; care for customers"
+    "Working with engineers; care for customers",
+    "Not reported"
    ],
    [
     "Senior leader talk",
     "Possible; not reported",
     "A senior leader",
-    "Motivation and fit, as is common at a small company"
+    "Motivation and fit, as is common at a small company",
+    "Not reported"
    ]
   ]
  },

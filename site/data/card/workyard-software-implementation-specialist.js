@@ -37,19 +37,22 @@ window.CARD["workyard-software-implementation-specialist"] = {
     "Hiring manager (inferred)",
     "Not reported",
     "Probably whoever leads customer success [inferred]",
-    "How you run an onboarding, several customers at once, a hard case [inferred from JD]"
+    "How you run an onboarding, several customers at once, a hard case [inferred from JD]",
+    "Not reported"
    ],
    [
     "Practical part (inferred)",
     "Perhaps a mock kickoff call, a support ticket or a short case",
     "Probably the customer success team [inferred]",
-    "Mapping data, finding a fault, explaining it [inferred from JD]"
+    "Mapping data, finding a fault, explaining it [inferred from JD]",
+    "Not reported"
    ],
    [
     "Last talk (inferred)",
     "Not reported",
     "Perhaps a founder; the company has about 70 people",
-    "Feedback to the product team, fit [inferred]"
+    "Feedback to the product team, fit [inferred]",
+    "Not reported"
    ]
   ]
  },

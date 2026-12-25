@@ -31,7 +31,7 @@ No round count is reported for IT; one guide guesses 4 or 5 rounds over 2 to 4 w
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application screen | Ashby form; two required yes or no questions (MDM on macOS; Google Workspace administration with an identity provider) | None | The core tools | [3] |
 | 2 | Recruiter call | Phone or video; length not reported | Recruiter | Background, time zone, pay | [14], [15] (probably May 2026) [candidate reports only] |
-| 3 | Hiring manager | Video; not reported | Probably the IT Operations Lead | Queue judgment, Mac and identity basics | [1] [inferred from JD] |
+| 3 | Hiring manager | Not reported | Probably the IT Operations Lead | Queue judgment, Mac and identity basics | none; [1] [inferred from JD] |
 | 4 | Practical troubleshooting | Not reported for IT; engineers get a full screen share, their own tools and AI, and a change halfway | IT and Security staff | Fault finding out loud | [7]; no reports either way for IT |
 | 5 | Final talk | Not reported | Security or People | Ownership, remote work | [inferred from JD] |
 | 6 | Offer | Not reported | Recruiter | Pay tier, equity | [5] |

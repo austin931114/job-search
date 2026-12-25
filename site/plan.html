@@ -444,8 +444,8 @@ main.one > .segs { margin: 0 0 1.1rem; }
     var t = x.text, k = x.kind.id, sheets = SP.sheets(x.job.id, k).filter(function (s) { return s.what; }), h = '', steps, ask, all;
     function line(name, s, max) { s = known(s); return s ? '<span>' + esc(name + clip(s, max)) + '</span>' : ''; }
     function para(name, s) { return s ? '<p><b>' + name + '</b> ' + esc(s) + '</p>' : ''; }
-    steps = (t ? stepsOf(t, k) : []).slice(0, 3).map(function (r) { return { name: clip(tidy(r[0]), 90), more: line('', r[1], 150) + line('You meet: ', r[2], 90) + line('They look at: ', r[3], 170) }; });
-    if (steps.some(function (s) { return s.more; })) h += '<ul class="about">' + steps.map(function (s) { return '<li><b>' + esc(s.name) + '</b>' + s.more + '</li>'; }).join('') + '</ul>';
+    steps = (t ? stepsOf(t, k) : []).slice(0, 3).map(function (r) { return { name: clip(tidy(r[0]), 90), no: r[4], more: line('', r[1], 150) + line('You meet: ', r[2], 90) + line('They look at: ', r[3], 170) }; });
+    if (steps.some(function (s) { return s.more; })) h += '<ul class="about">' + steps.map(function (s) { return '<li><b>' + esc(s.name) + '</b>' + (s.no ? '<span>' + esc(s.no) + '</span>' : '') + s.more + '</li>'; }).join('') + '</ul>';
     else if (sheets.length) {
       h += '<ul class="about">' + sheets.slice(0, 2).map(function (s) { return '<li><b>' + esc(tidy(s.name)) + '</b>' + line('', s.time, 120) + line('', plainOf(s.what), 280) + '</li>'; }).join('') + '</ul>' +
         (sheets.length > 2 ? '<p>It can also be: ' + esc(sheets.slice(2).map(function (s) { return tidy(s.name); }).join('; ')) + '.</p>' : '');
@@ -458,7 +458,8 @@ main.one > .segs { margin: 0 0 1.1rem; }
     ask = ask.filter(function (s) { return !/\bmy\b|\bbased in\b/i.test(s); }).slice(0, 4);
     if (ask.length) h += '<h3>Ask them</h3><ul>' + ask.map(function (s) { return '<li>' + esc(clip(s, 200)) + '</li>'; }).join('') + '</ul>';
     all = t ? t.steps.rows : [];
-    return h + (all.length ? '<h3>Every step at ' + esc(x.card.employer) + '</h3><ol>' + all.map(function (r) { var f = known(r[1]); return '<li><b>' + esc(tidy(r[0])) + '</b>' + (f ? '. ' + esc(clip(f, 140)) : '') + '</li>'; }).join('') + '</ol>' : '');
+    return h + (all.length ? '<h3>Every step at ' + esc(x.card.employer) + '</h3><ol>' + all.map(function (r) { var f = known(r[1]); return '<li><b>' + esc(tidy(r[0])) + '</b>' + (r[4] ? '. ' + esc(r[4]) : '') + (f ? '. ' + esc(clip(f, 140)) : '') + '</li>'; }).join('') + '</ol>' +
+      (all.some(function (r) { return r[4]; }) ? '<p>A step marked "Not reported" may not exist. Ask the recruiter which steps there are.</p>' : '') : '');
   }
   function about(p) {
     var xs = interviews(p);

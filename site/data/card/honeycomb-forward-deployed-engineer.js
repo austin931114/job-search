@@ -21,9 +21,10 @@ window.CARD["honeycomb-forward-deployed-engineer"] = {
   "rows": [
    [
     "Recruiter screen",
-    "Call; format and length not reported",
+    "Not reported for this title",
     "Recruiter",
-    "Fit, motivation, pay"
+    "Fit, motivation, pay",
+    "Not reported for this title"
    ],
    [
     "Hiring manager talk",

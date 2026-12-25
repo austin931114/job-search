@@ -40,9 +40,10 @@ window.CARD["yugabyte-technical-support-engineer"] = {
    ],
    [
     "Written exercise, maybe",
-    "Unconfirmed; peer: 3 SQL support questions",
+    "Not reported; another database company asked 3 SQL support questions (2020)",
     "None during the work",
-    "Notes, an escalation, SQL"
+    "Notes, an escalation, SQL",
+    "Not reported"
    ],
    [
     "Final",

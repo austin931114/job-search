@@ -27,9 +27,10 @@ window.CARD["penn-foster-group-client-success-manager-veterinary"] = {
    ],
    [
     "Hiring manager",
-    "Recorded video; not reported",
+    "Not reported; Penn Foster records all its video interviews",
     "Probably a client success leader or the Director of Strategic Accounts",
-    "Account ownership, renewals, commercial judgment"
+    "Account ownership, renewals, commercial judgment",
+    "Not reported"
    ],
    [
     "Second leader or panel",

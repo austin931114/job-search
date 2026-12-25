@@ -23,22 +23,26 @@ window.CARD["nash-technical-support-specialist"] = {
     "Recruiter screen",
     "Not reported",
     "Not reported",
+    "Not reported",
     "Not reported"
    ],
    [
     "Technical interview",
     "Not reported for support; a backend engineer had video interviews with coding and system design (2025)",
     "Not reported",
-    "Not reported"
+    "Not reported",
+    "Not reported for support"
    ],
    [
     "Ticket, troubleshooting or incident exercise",
     "Not reported for support; a backend engineer had a take-home project (2025)",
     "Not reported",
-    "Not reported"
+    "Not reported",
+    "Not reported for support"
    ],
    [
     "Final or hiring manager interview",
+    "Not reported",
     "Not reported",
     "Not reported",
     "Not reported"

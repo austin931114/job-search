@@ -53,7 +53,8 @@ window.CARD["nice-product-solution-consultant"] = {
     "Final round",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ]
   ]
  },

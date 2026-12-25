@@ -41,7 +41,8 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
     "Take-home",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ],
    [
     "Panel or final round",

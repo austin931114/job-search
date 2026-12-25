@@ -465,3 +465,12 @@ All ten are done since December 24, 2026. Numbers 1, 3 to 5 and 7 to 9 are in co
 8. **`interview/incident-topics.js:604` and `t/aitools.js:108` and `:110`:** the corrected command and search words for secrets in a log.
 9. **`interview/dataeng-topics-4.js:342`, `:344` and `:347`:** the reader's line number, and a check for "nan" and "inf".
 10. Done: **three new texts in the area hire:** applying again, team and level after the last round, and an offer that depends on a contract (gaps 6 to 8).
+
+## Added 2026-12-24: interview steps that no source names
+
+98 of the 695 steps on the employer cards have no source: no candidate and no page of the employer names them. They are on 48 of the 125 cards. My plan listed them like all the others, because it leaves out the words "not reported". Now it shows "Not reported" at each of them, and a line below the list says that such a step may not exist.
+
+- **How a step gets the mark:** its Evidence cell is empty, begins with "none", "no" or "not reported", or only says "[inferred from JD]". The rule is `unreported` in `tools/card-digest.js`, and `tools/card-template.md` tells writers how to use it. 65 steps had such a cell.
+- **35 cells were corrected first.** 34 of them named a source that doesn't have the step: a posting without a word about it, reports that don't mention it, or the interviews of another company. The other one is the opposite case: a report on another job at the same employer names the step, so it has no mark.
+- **Checked:** every step that has no candidate report as its source, and every cell with a word of doubt, such as "inferred" or "other roles". The doubtful ones were compared with the rest of the card, the saved posting in `career-data/jds/` and the question banks.
+- **Not checked:** the other steps that cite a candidate report. There was no new search on the web, so "Not reported" means that the sources of the cards, read by December 23, 2026, don't have the step.

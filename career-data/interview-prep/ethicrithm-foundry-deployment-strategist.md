@@ -26,12 +26,12 @@ Typical: not known for Ethicrithm. Palantir, not Ethicrithm: weeks to months (as
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter or first call | Palantir: 1 to 2 calls of 30 to 45 minutes | Recruiter | Why this firm, what you believe, background | Palantir, not Ethicrithm: [7]; [8]; [10] |
-| 2 | Strategist screen | Palantir: 30 to 45 minutes on projects and hypothetical cases | A current strategist | Judgment, clarity | Palantir, not Ethicrithm: [7]; [5] |
-| 3 | Technical screen (some loops) | Palantir: an SQL comprehension test, an online test with SQL, API and data structure questions, or live SQL | Engineer or none | Data fluency | Palantir, not Ethicrithm: [7] |
-| 4 | Decomposition | Palantir: 45 to 90 minutes, the core round | Strategist or engineer | Break a vague problem into data and a plan | Palantir, not Ethicrithm: [7]; [8]; [5] |
-| 5 | Learning round | Palantir: about 45 to 60 minutes in a query language or tool you have never seen | Engineer | Speed of learning, recovery after correction | Palantir, not Ethicrithm: [7]; [8]; [9]; [14] |
-| 6 | Behavioral and hiring manager | Palantir: 1 to 2 hiring manager calls of 30 to 60 minutes | Hiring manager | Weaknesses, stories, fit | Palantir, not Ethicrithm: [7]; [8] |
+| 1 | Recruiter or first call | Palantir: 1 to 2 calls of 30 to 45 minutes | Recruiter | Why this firm, what you believe, background | none; Palantir, not Ethicrithm: [7]; [8]; [10] |
+| 2 | Strategist screen | Palantir: 30 to 45 minutes on projects and hypothetical cases | A current strategist | Judgment, clarity | none; Palantir, not Ethicrithm: [7]; [5] |
+| 3 | Technical screen (some loops) | Palantir: an SQL comprehension test, an online test with SQL, API and data structure questions, or live SQL | Engineer or none | Data fluency | none; Palantir, not Ethicrithm: [7] |
+| 4 | Decomposition | Palantir: 45 to 90 minutes, the core round | Strategist or engineer | Break a vague problem into data and a plan | none; Palantir, not Ethicrithm: [7]; [8]; [5] |
+| 5 | Learning round | Palantir: about 45 to 60 minutes in a query language or tool you have never seen | Engineer | Speed of learning, recovery after correction | none; Palantir, not Ethicrithm: [7]; [8]; [9]; [14] |
+| 6 | Behavioral and hiring manager | Palantir: 1 to 2 hiring manager calls of 30 to 60 minutes | Hiring manager | Weaknesses, stories, fit | none; Palantir, not Ethicrithm: [7]; [8] |
 
 A Palantir option, not reported at Ethicrithm: a short recorded demo of a Foundry or AIP workflow (under 4 minutes) sent with the application (as of 2026-08; [7]).
 

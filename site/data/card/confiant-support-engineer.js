@@ -23,37 +23,43 @@ window.CARD["confiant-support-engineer"] = {
     "Recruiter screen",
     "Not reported",
     "Recruiter",
-    "Background, level III or IV, time zone, on-call"
+    "Background, level III or IV, time zone, on-call",
+    "Not reported"
    ],
    [
     "Hiring manager",
     "Not reported",
     "A manager from Customer Operations",
-    "Support experience, the queue, incidents"
+    "Support experience, the queue, incidents",
+    "Not reported"
    ],
    [
     "Practical exercise",
     "Not reported; live or take-home: reproduce a malvertising redirect, read a HAR file and ad markup, judge a flagged creative",
     "Team members",
-    "Investigation and judgment"
+    "Investigation and judgment",
+    "Not reported"
    ],
    [
     "Written update",
     "Not reported; a customer or incident update",
     "Not reported",
-    "Clear, calm writing"
+    "Clear, calm writing",
+    "Not reported"
    ],
    [
     "Demo or whiteboard",
     "The posting asks that you can demonstrate and whiteboard Confiant's products; the format is not reported",
     "Not reported",
-    "Explaining the product"
+    "Explaining the product",
+    "Not reported"
    ],
    [
     "Talk with Security",
     "Possible, since the posting names Security as the escalation partner",
     "Security team",
-    "Security judgment"
+    "Security judgment",
+    "Not reported"
    ]
   ]
  },

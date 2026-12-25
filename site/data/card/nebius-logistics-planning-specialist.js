@@ -29,7 +29,8 @@ window.CARD["nebius-logistics-planning-specialist"] = {
     "Online test",
     "not reported for jobs outside engineering",
     "",
-    ""
+    "",
+    "Not reported for jobs outside engineering"
    ],
    [
     "Interviews with the team",
@@ -41,7 +42,8 @@ window.CARD["nebius-logistics-planning-specialist"] = {
     "Take-home or practical task",
     "not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ],
    [
     "Final meeting",

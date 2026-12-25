@@ -42,7 +42,8 @@ window.CARD["ellkay-epmo-ai-business-analyst"] = {
     "Take-home or case",
     "Not reported",
     "Not reported",
-    "Possibly a working session on an Asana workflow or a dashboard [inferred from JD]"
+    "Possibly a working session on an Asana workflow or a dashboard [inferred from JD]",
+    "Not reported"
    ],
    [
     "Director",

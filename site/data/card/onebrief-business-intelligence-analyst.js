@@ -43,13 +43,15 @@ window.CARD["onebrief-business-intelligence-analyst"] = {
     "Hiring manager",
     "Not reported",
     "Business Operations, the job's department",
-    "Your catalog plan; scoping vague questions"
+    "Your catalog plan; scoping vague questions",
+    "Not reported"
    ],
    [
     "Partner-team talks",
     "Not reported",
     "Product, Engineering, Finance, Customer Relations or Sales",
-    "ARR and retention definitions; pricing and packaging"
+    "ARR and retention definitions; pricing and packaging",
+    "Not reported"
    ]
   ]
  },

@@ -28,8 +28,8 @@ Typical: not reported for engineering roles. A Glassdoor overview described as d
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter screen | not reported | not reported | not reported; likely why Bold Orange, travel to Minneapolis, pay [inferred from JD] | none found |
-| 2 | Technical interview | not reported | not reported; likely the practice lead or a senior engineer [inferred from JD] | Snowflake, dbt, SQL and one RAG build [inferred from JD] | [1] employer page |
-| 3 | Client-style round | not reported; the job asks for presentations and demos, so a short one is possible [inferred from JD] | not reported | Client communication [inferred from JD] | [1] employer page |
+| 2 | Technical interview | not reported | not reported; likely the practice lead or a senior engineer [inferred from JD] | Snowflake, dbt, SQL and one RAG build [inferred from JD] | none; [inferred from JD]; [1] employer page |
+| 3 | Client-style round | not reported; the job asks for presentations and demos, so a short one is possible [inferred from JD] | not reported | Client communication [inferred from JD] | none; [inferred from JD]; [1] employer page |
 | 4 | Culture conversation or final | not reported | not reported for engineering; in one January 2025 report (role not named), the last of up to 5 rounds was with the CEO [candidate reports only] | Culture [inferred from JD] | [1] [3] employer pages; [15] candidate report |
 
 - Applications go through Lever ([2]). No AI help is allowed in any interview ([1]).

@@ -60,7 +60,8 @@ window.CARD["talkdesk-associate-solutions-engineer"] = {
     "Online test or coding",
     "Not reported in any account from 2023 to 2026",
     "None",
-    "None"
+    "None",
+    "Not reported"
    ]
   ]
  },

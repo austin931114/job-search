@@ -28,13 +28,15 @@ window.CARD["fieldguide-implementation-analyst"] = {
     "Hiring manager or team interview",
     "Not reported",
     "The role reports to the Director of Implementation",
+    "Not reported",
     "Not reported"
    ],
    [
     "SQL or Excel test",
     "Not reported at Fieldguide",
     "",
-    ""
+    "",
+    "Not reported at Fieldguide"
    ],
    [
     "Coding round",

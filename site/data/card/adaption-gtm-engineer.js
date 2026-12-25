@@ -28,31 +28,36 @@ window.CARD["adaption-gtm-engineer"] = {
     "Intro call",
     "not reported",
     "A recruiter, a founder or a GTM lead",
-    "Motivation, pace, fit"
+    "Motivation, pace, fit",
+    "Not reported"
    ],
    [
     "Deep dive on what you built",
     "not reported",
     "not reported",
-    "Pipelines and agents you shipped"
+    "Pipelines and agents you shipped",
+    "Not reported"
    ],
    [
     "Practical exercise",
     "not reported; perhaps an enrichment and scoring design, a small build in Python or Clay, or a live build with Claude Code",
     "not reported",
-    "The GTM data stack and AI-native building"
+    "The GTM data stack and AI-native building",
+    "Not reported"
    ],
    [
     "Team and values talks, possibly an SF visit",
     "not reported",
     "The team; a founding hire at a small startup often meets the CEO",
-    "The How We Work values"
+    "The How We Work values",
+    "Not reported"
    ],
    [
     "References",
     "not reported",
     "not reported",
-    "not reported"
+    "not reported",
+    "Not reported"
    ]
   ]
  },

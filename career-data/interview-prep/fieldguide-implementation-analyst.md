@@ -29,7 +29,7 @@ Typical: not known for this title. A senior software engineer's process took abo
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | First screen | Call; length not reported | Recruiter or interviewer | Role fit; time for your questions | [9] candidate report (forward deployed engineer, 2026) |
-| 2 | Hiring manager or team interview | Not reported | The role reports to the Director of Implementation | Not reported | [1] employer page (reporting line only, as of 2026-12-18) |
+| 2 | Hiring manager or team interview | Not reported | The role reports to the Director of Implementation | Not reported | none; [1] employer page (reporting line only, as of 2026-12-18) |
 | 3 | SQL or Excel test | Not reported at Fieldguide | | | No Fieldguide source; see the round notes |
 | 4 | Coding round | Engineers only: one LeetCode-style medium problem (2025); an onsite coding round in CoderPad on a provided code repository (2026) | Engineer | Coding | [10] candidate report (senior software engineer, 2025); [21] 1point3acres post (staff AI engineer, 2026) |
 | 5 | Founder or leader call | Not reported for this title; a CTO reference call before applying (senior engineer, 2024) | CTO | Not reported | [11] candidate report |

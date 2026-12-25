@@ -33,8 +33,9 @@ window.CARD["machinify-migration-discovery-analyst"] = {
    ],
    [
     "Hiring manager interview",
-    "Video; content not reported",
+    "Not reported; interviews at Machinify run by video",
     "Likely the Director, Value Creation and Integration [inferred from JD]",
+    "Not reported",
     "Not reported"
    ],
    [
@@ -47,7 +48,8 @@ window.CARD["machinify-migration-discovery-analyst"] = {
     "Panel or final round",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ]
   ]
  },

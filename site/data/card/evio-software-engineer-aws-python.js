@@ -35,19 +35,22 @@ window.CARD["evio-software-engineer-aws-python"] = {
     "Technical rounds",
     "Not reported: platform, length, live or take-home unknown",
     "Engineers; Technology is led by a Head of Technology",
-    "Not reported; the posting points to SQL, Python and AWS data design"
+    "Not reported; the posting points to SQL, Python and AWS data design",
+    "Not reported"
    ],
    [
     "Online test or take-home",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ],
    [
     "Final or leader round",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ]
   ]
  },

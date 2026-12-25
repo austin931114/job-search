@@ -31,7 +31,7 @@ Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own nu
 | 1 | Recruiter screen | Call | Recruiter | Motivation, hours, pay, on-call | 2021 report opened with motivation [25]; posting [1] |
 | 2 | Behavioral or hiring manager | Video | Support manager [inferred] | Ownership, asking for help, notes | 2021 report: behavioral first [25] |
 | 3 | Troubleshooting, 1 or 2 rounds | Video; a live lab is not reported | Support engineers [inferred] | Logs, find and grep, SQL, replication, certificates | 2021 report: technical second [25]; peer scenario [28] |
-| 4 | Written exercise, maybe | Unconfirmed; peer: 3 SQL support questions | None during the work | Notes, an escalation, SQL | Peer 2020 [28]; posting [1] |
+| 4 | Written exercise, maybe | Not reported; another database company asked 3 SQL support questions (2020) | None during the work | Notes, an escalation, SQL | none; peer 2020 [28]; posting [1] |
 | 5 | Final | Not reported | A support leader or executive [inferred] | Fit, judgment | A VP round in a 2025 SDET loop [26] (other role); a director in a 2026 peer loop, not re-read [28] |
 
 ## What each round tests, and how to prepare (More important)

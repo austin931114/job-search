@@ -30,7 +30,7 @@ Typical: not reported for this title; no candidate report was found for any anal
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application questions | Referral, US work authorization, sponsorship, US residence; no salary question | None | Eligibility | employer page (as of 2026-12-23; [2]) |
 | 2 | Recruiter screen | Video (Machinify may ask for the camera on with the background visible); length not reported; in a 2022 software engineer loop, an intro call on background and favorite projects | Recruiter | Fit and location | employer page, format only (as of 2026-12-01; [6]); candidate report, software engineer (as of 2022-11; [23]) |
-| 3 | Hiring manager interview | Video; content not reported | Likely the Director, Value Creation and Integration [inferred from JD] | Not reported | employer page (as of 2026-12-18; [1]) |
+| 3 | Hiring manager interview | Not reported; interviews at Machinify run by video | Likely the Director, Value Creation and Integration [inferred from JD] | Not reported | none; [inferred from JD]; employer page (as of 2026-12-18; [1]) |
 | 4 | Work sample or assessment | Possible; kind and length not reported; interviews are meant to feel close to real work | Not reported | Not reported | employer pages: says they may be used (as of 2026-12-01; [6]); "How we hire" (as of 2026-12-23, date read; [22]) |
 | 5 | Panel or final round | Not reported | | | No source |
 

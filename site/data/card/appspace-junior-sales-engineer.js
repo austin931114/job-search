@@ -40,7 +40,8 @@ window.CARD["appspace-junior-sales-engineer"] = {
     "Take-home",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ],
    [
     "Mock demo",

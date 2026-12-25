@@ -54,7 +54,7 @@ Typical: {N} rounds after the application; about {X to Y} weeks from application
 | 4 | Take-home | ... | ... | ... | ... |
 | 5 | Panel or final round | ... | ... | ... | ... |
 
-Write "not reported" for a step that no source mentions, and leave out a step the employer does not use. Do not invent steps. If no report covers this exact title, say which nearby roles at the same employer the steps come from.
+Write "not reported" for a step that no source mentions, and leave out a step the employer does not use. Do not invent steps. Begin the Evidence cell of a step with "none" when neither a candidate nor a page of the employer names it, also when the posting made you think of it: "none; [inferred from JD]; [1]". My plan then shows the step as "Not reported". If no report covers this exact title, say which nearby roles at the same employer the steps come from.
 
 County governments only: give the public hiring steps in order: the application and its supplemental questions, the minimum qualifications screen, how the eligibility (referral) list is made and how long it lasts, any exam or skills test, the structured panel interview (panel size, the same questions for every candidate, benchmark answers), how answers are scored and ranked, veterans' preference if any, the reference, background and other checks, the conditional offer, and the rule for starting pay.
 

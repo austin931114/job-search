@@ -41,13 +41,15 @@ window.CARD["american-forests-data-systems-administrator"] = {
     "Practical exercise",
     "not reported; possibly design an Airtable base, clean a messy table, or plan a sync",
     "not reported",
-    "Data design"
+    "Data design",
+    "Not reported"
    ],
    [
     "Final talk with leadership",
     "not reported",
     "not reported",
-    "not reported"
+    "not reported",
+    "Not reported"
    ]
   ]
  },

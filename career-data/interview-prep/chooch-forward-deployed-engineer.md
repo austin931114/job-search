@@ -27,7 +27,7 @@ Typical: not published. The steps below are inferred, three to five rounds; time
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Intro call | Not reported | A recruiter or the hiring manager [inferred from JD] | Background, travel, why this job | [inferred from JD]; [1] employer page (travel) |
+| 1 | Intro call | Not reported | A recruiter or the hiring manager [inferred from JD] | Background, travel, why this job | none; [inferred from JD]; [1] employer page (travel) |
 | 2 | Technical deep dive | Not reported | Engineers or the hiring manager [inferred from JD] | Django and DRF, PostgreSQL plans and indexes, React and TypeScript, CI/CD, Helm | [inferred from JD] |
 | 3 | Practical exercise | Not reported; live or take-home unknown | Not reported | Fixing or extending an existing codebase safely, or reviewing a pull request | [inferred from JD] |
 | 4 | Customer scenario | Not reported | Not reported | Requirements from a hospital supply-chain lead, or an incident | [inferred from JD] |

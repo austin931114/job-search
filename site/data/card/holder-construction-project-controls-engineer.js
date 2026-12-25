@@ -30,7 +30,8 @@ window.CARD["holder-construction-project-controls-engineer"] = {
     "Online test",
     "not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ],
    [
     "Interviews with the team and leaders",
@@ -42,7 +43,8 @@ window.CARD["holder-construction-project-controls-engineer"] = {
     "Take-home or practical test",
     "not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ],
    [
     "Checks after the offer",

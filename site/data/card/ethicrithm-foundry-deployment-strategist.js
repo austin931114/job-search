@@ -22,37 +22,43 @@ window.CARD["ethicrithm-foundry-deployment-strategist"] = {
     "Recruiter or first call",
     "Palantir: 1 to 2 calls of 30 to 45 minutes",
     "Recruiter",
-    "Why this firm, what you believe, background"
+    "Why this firm, what you believe, background",
+    "Not reported"
    ],
    [
     "Strategist screen",
     "Palantir: 30 to 45 minutes on projects and hypothetical cases",
     "A current strategist",
-    "Judgment, clarity"
+    "Judgment, clarity",
+    "Not reported"
    ],
    [
     "Technical screen (some loops)",
     "Palantir: an SQL comprehension test, an online test with SQL, API and data structure questions, or live SQL",
     "Engineer or none",
-    "Data fluency"
+    "Data fluency",
+    "Not reported"
    ],
    [
     "Decomposition",
     "Palantir: 45 to 90 minutes, the core round",
     "Strategist or engineer",
-    "Break a vague problem into data and a plan"
+    "Break a vague problem into data and a plan",
+    "Not reported"
    ],
    [
     "Learning round",
     "Palantir: about 45 to 60 minutes in a query language or tool you have never seen",
     "Engineer",
-    "Speed of learning, recovery after correction"
+    "Speed of learning, recovery after correction",
+    "Not reported"
    ],
    [
     "Behavioral and hiring manager",
     "Palantir: 1 to 2 hiring manager calls of 30 to 60 minutes",
     "Hiring manager",
-    "Weaknesses, stories, fit"
+    "Weaknesses, stories, fit",
+    "Not reported"
    ]
   ]
  },

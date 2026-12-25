@@ -48,13 +48,15 @@ window.CARD["micron-ai-product-engineer"] = {
     "Take-home",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ],
    [
     "Final round",
     "Not reported for this title",
     "",
-    ""
+    "",
+    "Not reported for this title"
    ]
   ]
  },

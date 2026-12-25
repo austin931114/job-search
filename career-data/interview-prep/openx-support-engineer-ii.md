@@ -31,8 +31,8 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 | 1 | Recruiter screen | Call; length not reported | Recruiter | Support years, ad tech, pay, hours | All 2025 to 2026 engineering loops opened with one [20] to [23]; posting [1] |
 | 2 | Hiring manager | Video call | A Support Engineering manager | Queue work against SLAs, a hard case, tools you built | Engineering loops [20], [23]; topics inferred from JD [1] |
 | 3 | Technical round, maybe two | Video call; live SQL or browser work not reported | Support engineers or solutions architects [inferred] | SQL, discrepancies, HTTP, developer tools, ad tech | One coding round in 2025 [23]; JD [1]; 2025 posting [6] |
-| 4 | Partner email or mock call | Not reported | Not reported | Writing and calls with partners | Inferred from JD only [1] |
-| 5 | Final | Not reported | A senior leader [inferred] | Values, ownership, learning speed | Inferred [1], [3] |
+| 4 | Partner email or mock call | Not reported | Not reported | Writing and calls with partners | none; inferred from JD only [1] |
+| 5 | Final | Not reported | A senior leader [inferred] | Values, ownership, learning speed | none; inferred [1], [3] |
 
 ## What each round tests, and how to prepare (More important)
 

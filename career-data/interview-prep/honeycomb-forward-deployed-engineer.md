@@ -26,7 +26,7 @@ Typical: 4 to 6 steps; about 4 weeks in one New York report (date not shown; [5]
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | Call; format and length not reported | Recruiter | Fit, motivation, pay | not reported for this title |
+| 1 | Recruiter screen | Not reported for this title | Recruiter | Fit, motivation, pay | not reported for this title |
 | 2 | Hiring manager talk | One report: talks with managers before the exercise | FDE manager | Experience, customer work | [5] [candidate reports only, 1 of 3] |
 | 3 | Exercise | A coding challenge in a fixed time window from a GitHub repo, returned as a zip or private pull request; the SRE team uses a pull request review instead; one report: about 1.5 hours; a prep site: a 48-hour window with AI allowed | None | Time management, steady progress, judgment | [3] [4] employer statements; [5]; [7] |
 | 4 | Debrief of the exercise | Live, about 60 minutes (prep site) | Two team members | Your approach and the unfinished parts | [3]; [7] |

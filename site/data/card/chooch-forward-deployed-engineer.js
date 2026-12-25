@@ -23,31 +23,36 @@ window.CARD["chooch-forward-deployed-engineer"] = {
     "Intro call",
     "Not reported",
     "A recruiter or the hiring manager [inferred from JD]",
-    "Background, travel, why this job"
+    "Background, travel, why this job",
+    "Not reported"
    ],
    [
     "Technical deep dive",
     "Not reported",
     "Engineers or the hiring manager [inferred from JD]",
-    "Django and DRF, PostgreSQL plans and indexes, React and TypeScript, CI/CD, Helm"
+    "Django and DRF, PostgreSQL plans and indexes, React and TypeScript, CI/CD, Helm",
+    "Not reported"
    ],
    [
     "Practical exercise",
     "Not reported; live or take-home unknown",
     "Not reported",
-    "Fixing or extending an existing codebase safely, or reviewing a pull request"
+    "Fixing or extending an existing codebase safely, or reviewing a pull request",
+    "Not reported"
    ],
    [
     "Customer scenario",
     "Not reported",
     "Not reported",
-    "Requirements from a hospital supply-chain lead, or an incident"
+    "Requirements from a hospital supply-chain lead, or an incident",
+    "Not reported"
    ],
    [
     "Leadership talk",
     "Not reported",
     "The CEO or another leader [inferred from JD]",
-    "Judgment and fit with a small company"
+    "Judgment and fit with a small company",
+    "Not reported"
    ]
   ]
  },

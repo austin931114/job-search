@@ -36,6 +36,7 @@ window.CARD["freestar-data-support-engineer"] = {
     "Technical or SQL round",
     "Not reported",
     "Not reported",
+    "Not reported",
     "Not reported"
    ],
    [

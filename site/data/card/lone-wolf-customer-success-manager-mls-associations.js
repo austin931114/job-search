@@ -36,7 +36,8 @@ window.CARD["lone-wolf-customer-success-manager-mls-associations"] = {
     "Presentation or success plan (possible)",
     "Not reported",
     "Not reported",
-    "Board-level presentation, success planning"
+    "Board-level presentation, success planning",
+    "Not reported"
    ],
    [
     "Final round",

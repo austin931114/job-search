@@ -48,7 +48,8 @@ window.CARD["hilton-analyst-workforce-insights-analytics"] = {
     "Online Excel or SQL test",
     "not reported by candidates; a third-party prep site's AI-generated practice page, which says it is not a verified candidate account, mentions on-the-spot problem solving with complex data sets and gives no length or platform",
     "not reported",
-    "Excel and SQL"
+    "Excel and SQL",
+    "Not reported"
    ],
    [
     "Offer",

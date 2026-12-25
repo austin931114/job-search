@@ -30,9 +30,9 @@ Typical: not published ([1] [5]). Glassdoor shows an average of 12 days for the 
 |---|---|---|---|---|---|
 | 1 | Application | Ashby form, no account needed | Nobody | Fit on paper | [1] |
 | 2 | Recruiter screen (inferred) | A call; the engineering candidate had one first (April 2026) | A recruiter | Implementation experience, Central time hours, pay [inferred from JD] | [14] |
-| 3 | Hiring manager (inferred) | Not reported | Probably whoever leads customer success [inferred] | How you run an onboarding, several customers at once, a hard case [inferred from JD] | [1] |
-| 4 | Practical part (inferred) | Perhaps a mock kickoff call, a support ticket or a short case | Probably the customer success team [inferred] | Mapping data, finding a fault, explaining it [inferred from JD] | [1] [18] |
-| 5 | Last talk (inferred) | Not reported | Perhaps a founder; the company has about 70 people | Feedback to the product team, fit [inferred] | [3] [4] |
+| 3 | Hiring manager (inferred) | Not reported | Probably whoever leads customer success [inferred] | How you run an onboarding, several customers at once, a hard case [inferred from JD] | none; [1] |
+| 4 | Practical part (inferred) | Perhaps a mock kickoff call, a support ticket or a short case | Probably the customer success team [inferred] | Mapping data, finding a fault, explaining it [inferred from JD] | none; [1] [18] |
+| 5 | Last talk (inferred) | Not reported | Perhaps a founder; the company has about 70 people | Feedback to the product team, fit [inferred] | none; [3] [4] |
 
 - Why a practical part is likely: of 24 employers of implementation engineers, consultants and specialists that the site counted, 12 use a case, a take-home or a work sample, 11 a recruiter screen, 7 a presentation and 3 a mock customer call ([18]).
 - Ask in the first call: how many steps there are, whether there is an exercise, and how the week splits between new customers and support.

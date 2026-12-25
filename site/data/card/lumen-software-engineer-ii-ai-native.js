@@ -47,7 +47,8 @@ window.CARD["lumen-software-engineer-ii-ai-native"] = {
     "Take-home",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ]
   ]
  },

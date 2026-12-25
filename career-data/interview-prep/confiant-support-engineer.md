@@ -31,7 +31,7 @@ Typical: not reported for support. Glassdoor snippets give six months (a Jr Engi
 | 2 | Hiring manager | Not reported | A manager from Customer Operations | Support experience, the queue, incidents | [inferred from JD] |
 | 3 | Practical exercise | Not reported; live or take-home: reproduce a malvertising redirect, read a HAR file and ad markup, judge a flagged creative | Team members | Investigation and judgment | [inferred from JD] |
 | 4 | Written update | Not reported; a customer or incident update | Not reported | Clear, calm writing | [inferred from JD] |
-| 5 | Demo or whiteboard | The posting asks that you can demonstrate and whiteboard Confiant's products; the format is not reported | Not reported | Explaining the product | [1]; format [inferred from JD] |
+| 5 | Demo or whiteboard | The posting asks that you can demonstrate and whiteboard Confiant's products; the format is not reported | Not reported | Explaining the product | none; [1]; format [inferred from JD] |
 | 6 | Talk with Security | Possible, since the posting names Security as the escalation partner | Security team | Security judgment | [inferred from JD] |
 
 - AI in hiring: Confiant may use AI and machine learning tools to help screen applications against the job's criteria; people review, and the tools make no decisions. A New York City notice gives residents 10 business days to decide whether to go on (as of 2026-12-22; [1]).

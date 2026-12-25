@@ -29,7 +29,7 @@ Typical: not published, and no candidate report exists for Evio Pharmacy Solutio
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application review | Resume plus the form's one AWS question; automated or AI-assisted tools may help, with people involved | Recruiting team | Years on AWS, the named services, claims data | [1] [3] employer pages |
 | 2 | Recruiter or HR call | Phone or video, never text only; length not reported | Recruiter or HR | Fit, AWS history, claims data, pay | [1] employer page |
-| 3 | Technical rounds | Not reported: platform, length, live or take-home unknown | Engineers; Technology is led by a Head of Technology | Not reported; the posting points to SQL, Python and AWS data design | [8] employer page; no report |
+| 3 | Technical rounds | Not reported: platform, length, live or take-home unknown | Engineers; Technology is led by a Head of Technology | Not reported; the posting points to SQL, Python and AWS data design | none; [inferred from JD]; [8] employer page for who |
 | 4 | Online test or take-home | Not reported | | | No source |
 | 5 | Final or leader round | Not reported | | | No source |
 

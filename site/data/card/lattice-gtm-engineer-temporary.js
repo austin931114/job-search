@@ -27,9 +27,10 @@ window.CARD["lattice-gtm-engineer-temporary"] = {
    ],
    [
     "Hiring manager",
-    "Video; length not reported",
+    "Not reported",
     "Probably a revenue operations leader [inferred]",
-    "GTM knowledge, roadmap thinking, building"
+    "GTM knowledge, roadmap thinking, building",
+    "Not reported"
    ],
    [
     "Take-home or build (possible)",

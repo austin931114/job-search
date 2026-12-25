@@ -34,10 +34,12 @@ window.CARD["evio-associate-ai-software-engineer"] = {
     "Technical round",
     "Not reported: platform, length, and live or take-home are unknown",
     "Engineers; Technology is led by a Head of Technology",
-    "Not reported; the posting points to Python, SQL, APIs and tests"
+    "Not reported; the posting points to Python, SQL, APIs and tests",
+    "Not reported"
    ],
    [
     "Final or leader round",
+    "Not reported",
     "Not reported",
     "Not reported",
     "Not reported"
@@ -46,7 +48,8 @@ window.CARD["evio-associate-ai-software-engineer"] = {
     "Online test or take-home",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ]
   ]
  },

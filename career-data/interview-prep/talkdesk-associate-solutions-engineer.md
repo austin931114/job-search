@@ -33,7 +33,7 @@
 | 4 | Challenge/Panel | Talkdesk: many roles include it, "a glimpse of you in action!"; reports: a demo on a Talkdesk instance for a made-up client, or a 90-minute case | Panel | Discovery, a demo tied to the client's pain, objections | [2]; [13] [14] [candidate reports only] |
 | 5 | Sales director (possible) | Not described | Sales director | Not reported | [13] [candidate reports only] |
 | 6 | Offer | A verbal offer from the recruiter, then a written offer | Recruiter | Not a test | [2] |
-| - | Online test or coding | Not reported in any account from 2023 to 2026 | None | None | [12] [13] [14] [candidate reports only] |
+| - | Online test or coding | Not reported in any account from 2023 to 2026 | None | None | none in [12] [13] [14] [candidate reports only] |
 
 Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 ([12]) to more than 2 months in an undated account that ended in a headcount cancellation; another reviewer waited long after hours of work on a panel demo [candidate reports only] (search summaries, read 2026-12-23; [13]). Talkdesk's page gives no timelines (read 2026-12-23; [2]), and Blind holds no Talkdesk interview detail (seen 2026-12-23; not re-read: blocked; [15]).
 

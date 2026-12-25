@@ -28,7 +28,8 @@ window.CARD["microsoft-site-procurement-manager"] = {
     "Online test",
     "Not reported for this role",
     "",
-    ""
+    "",
+    "Not reported for this role"
    ],
    [
     "Interview conversations",

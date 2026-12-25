@@ -10,7 +10,8 @@
 //
 // What it takes from each card, and nothing else:
 //   the header       Tracker (number, score, status) and Study first
-//   the 15-minute version, the table of the interview steps without its # and Evidence columns, the five questions to ask,
+//   the 15-minute version, the table of the interview steps without its # and Evidence columns (a step that no source names
+//   gets the words "Not reported" as a fifth value), the five questions to ask,
 //   and the study list (tier and subject ids) with its job family.
 // From the site itself: the employer's market subject (market), when a study guide section names the card's file in its
 // cards field and one subject reads that section (site/data/guide/gaps-markets.js and the group market of subjects.js).
@@ -76,6 +77,15 @@ function field(lines, name) {
   return l ? l.slice(name.length + 5).trim() : '';
 }
 
+// A step that no source names: its Evidence cell is empty, begins with "none", "no" or "not reported", or only says that the step
+// is inferred. The page has to say so, or the reader prepares for a round that may not exist. What it gives is the text for the
+// page, with the card's own words on which job is meant ("Not reported for this role"), or '' for a step that has a source.
+function unreported(format, evidence) {
+  if (!/^(?:|(?:none|no|not reported)\b.*|\[inferred[^\]]*\])$/i.test(String(evidence || '').trim())) return '';
+  const m = /\bnot reported ((?:for|at) [^;.:,|]+)/i.exec(format + '; ' + evidence);
+  return 'Not reported' + (m ? ' ' + m[1].trim() : '');
+}
+
 // ------------------------------------------------------------ one card
 function read(file) {
   const text = fs.readFileSync(path.join(CARDS, file), 'utf8'), lines = text.split(/\r?\n/);
@@ -86,6 +96,7 @@ function read(file) {
   const st = section(lines, 'Interview steps'), rows = st.filter((l) => /^\s*\|/.test(l)).map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
   const table = rows.filter((r) => !r.every((c) => /^:?-{2,}:?$/.test(c) || c === ''));
   const cols = table.length ? table[0].map((h, i) => (/^#$|^evidence$/i.test(h) ? -1 : i)).filter((i) => i >= 0) : [];
+  const at = (re) => (table[0] || []).findIndex((h) => re.test(h)), format = at(/^format/i), evidence = at(/^evidence$/i);
   // The study list: "- More important: [name](../../site/subject.html?id=x) `x`: why" (one line may name two subjects).
   const topics = section(lines, 'Site topics to study'), study = [];
   let job = '';
@@ -102,7 +113,7 @@ function read(file) {
     tracker: Number(t[1]) || 0, score: t[2] || '', status: t[3] || '', job,
     first: subjectIds(field(lines, 'Study first')),
     short: bullets(section(lines, 'The 15-minute version')),
-    steps: { rows: table.slice(1).map((r) => cols.map((i) => clean(r[i] || ''))) },
+    steps: { rows: table.slice(1).map((r) => cols.map((i) => clean(r[i] || '')).concat(evidence < 0 ? [] : unreported(r[format] || '', r[evidence]) || [])) },
     ask: bullets(section(lines, 'Five questions to ask')).map((q) => q.replace(/\s*\[[^\]]*\]\s*$/, '')),
     study
   };
@@ -156,7 +167,7 @@ function outOfDate(want) {
   return Object.keys(want).filter((f) => !fs.existsSync(path.join(ROOT, f)) || fs.readFileSync(path.join(ROOT, f), 'utf8') !== want[f]).concat(stale(want));
 }
 
-module.exports = { read, all, draw, drawOne, files, outOfDate, clean, OUT, DIR };
+module.exports = { read, all, draw, drawOne, files, outOfDate, clean, unreported, OUT, DIR };
 
 if (require.main === module) {
   const args = process.argv.slice(2), cards = all(), want = files(cards);

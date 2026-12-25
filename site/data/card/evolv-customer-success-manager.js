@@ -42,13 +42,15 @@ window.CARD["evolv-customer-success-manager"] = {
     "Online test",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ],
    [
     "Presentation, mock QBR or take-home",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ]
   ]
  },

@@ -29,7 +29,7 @@ Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 intervi
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter screen | Phone; length not reported | Recruiter | Background, SaaS experience, pay, shifts | [16], [18], [20] [candidate reports only] |
-| 2 | Hiring manager | Not reported | Likely a Client Care manager | Troubleshooting, case ownership, writing | [inferred from JD] |
+| 2 | Hiring manager | Not reported | Likely a Client Care manager | Troubleshooting, case ownership, writing | [13] [candidate reports only, a Product Manager loop]; who and what [inferred from JD] |
 | 3 | Panel or one-on-ones | Several rounds (2026) | Peers, the direct manager, a department leader, sometimes the head of HR | Background fit, SaaS and event experience | [16], [18] [candidate reports only] |
 | 4 | Work exercise (possible) | Solutions Consultants: a work product (2026); an assignment presented to a director (2024); a Product Manager: a panel presentation (2026) | A director, or a panel | Decision making, clear presentation | [13], [16] [candidate reports only]; no reports either way for this job |
 | 5 | Background check, maybe a drug test | After the offer | None | Checks | [13] |

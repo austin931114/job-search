@@ -31,7 +31,7 @@ Typical: not reported for this role. Of the two Dune reports with steps, the 202
 | 3 | Online test | Not reported | Not reported | Not reported | none found |
 | 4 | Practical exercise [inferred from JD] | A DuneSQL query, a dashboard, a demo, a coverage statement, or a mock customer call | Likely the SE Lead or senior SEs | SQL, Python, APIs, onchain data, clear explanation | [1] [2]; the engineering loops used pair programming and system design [12], or a couple of technical rounds [16] |
 | 5 | Take-home | Not reported | Not reported | Not reported | none found |
-| 6 | Talks with the team [inferred from JD] | Not reported | Account Executives, Customer Success, Engineering or Product | Working across groups | [1] |
+| 6 | Talks with the team [inferred from JD] | Not reported | Account Executives, Customer Success, Engineering or Product | Working across groups | none; [1] |
 | 7 | Founder call | Not reported for this role; both reports with steps end with leadership: the founders (2024) or the CEO or CTO (French-language review) | A founder, the CEO or the CTO | Why onchain finance; ambition | [12] [16] candidate reports |
 
 - The 2024 engineering report also mentions a question on CRUD APIs ([12] [candidate reports only]).

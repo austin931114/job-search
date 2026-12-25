@@ -28,7 +28,8 @@ window.CARD["baublebar-analytics-engineer"] = {
     "Online test",
     "not reported",
     "not reported",
-    "not reported"
+    "not reported",
+    "Not reported"
    ],
    [
     "Hiring manager and technical interviews",
@@ -40,7 +41,8 @@ window.CARD["baublebar-analytics-engineer"] = {
     "SQL exercise or take-home",
     "not reported; ask the recruiter",
     "not reported",
-    "not reported"
+    "not reported",
+    "Not reported"
    ],
    [
     "Final round",

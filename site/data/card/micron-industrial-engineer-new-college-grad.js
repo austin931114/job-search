@@ -47,7 +47,8 @@ window.CARD["micron-industrial-engineer-new-college-grad"] = {
     "Take-home",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ]
   ]
  },

@@ -26,9 +26,9 @@ Typical: about 3 to 5 talks after the application; time from application to offe
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter or talent screen | About 30 minutes; links come through Ashby, Canvas's applicant system | A recruiter | Background, why healthcare, remote setup, pay, start date | [inferred from JD]; [1] |
-| 2 | Hiring manager talk | Not reported | Likely the support lead | Ranking 10 to 20 open issues; writing for clinicians and developers | [inferred from JD]; [1] |
-| 3 | Troubleshooting exercise | Live or take-home: not reported; a live, paired session is plausible, as in Canvas's one published hiring note for another job | Not reported; an engineer or the support lead is plausible | A stack trace, a log query, read-only SQL, API status codes and JSON, an escalation write-up | [inferred from JD]; [1]; [24] employer page (another job) |
+| 1 | Recruiter or talent screen | Not reported; likely about 30 minutes, with links through Ashby, Canvas's applicant system | A recruiter | Background, why healthcare, remote setup, pay, start date | none; [inferred from JD]; [1] |
+| 2 | Hiring manager talk | Not reported | Likely the support lead | Ranking 10 to 20 open issues; writing for clinicians and developers | none; [inferred from JD]; [1] |
+| 3 | Troubleshooting exercise | Live or take-home: not reported; a live, paired session is plausible, as in Canvas's one published hiring note for another job | Not reported; an engineer or the support lead is plausible | A stack trace, a log query, read-only SQL, API status codes and JSON, an escalation write-up | none; [inferred from JD]; [1]; [24] employer page (another job) |
 | 4 | Panel or team talks | Not reported | Engineering, customer success or implementation | Working with engineers; care for customers | [inferred from JD] |
 | 5 | Senior leader talk | Possible; not reported | A senior leader | Motivation and fit, as is common at a small company | [inferred from JD] |
 

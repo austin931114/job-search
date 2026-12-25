@@ -35,6 +35,7 @@ window.CARD["dune-solutions-engineer"] = {
     "Online test",
     "Not reported",
     "Not reported",
+    "Not reported",
     "Not reported"
    ],
    [
@@ -47,13 +48,15 @@ window.CARD["dune-solutions-engineer"] = {
     "Take-home",
     "Not reported",
     "Not reported",
+    "Not reported",
     "Not reported"
    ],
    [
     "Talks with the team [inferred from JD]",
     "Not reported",
     "Account Executives, Customer Success, Engineering or Product",
-    "Working across groups"
+    "Working across groups",
+    "Not reported"
    ],
    [
     "Founder call",

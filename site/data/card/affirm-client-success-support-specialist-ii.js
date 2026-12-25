@@ -48,7 +48,8 @@ window.CARD["affirm-client-success-support-specialist-ii"] = {
     "Online test",
     "not reported in either search, so no reports either way; the evaluation report expects no coding test",
     "none",
-    "not reported"
+    "not reported",
+    "Not reported"
    ]
   ]
  },

@@ -42,13 +42,15 @@ window.CARD["openx-support-engineer-ii"] = {
     "Partner email or mock call",
     "Not reported",
     "Not reported",
-    "Writing and calls with partners"
+    "Writing and calls with partners",
+    "Not reported"
    ],
    [
     "Final",
     "Not reported",
     "A senior leader [inferred]",
-    "Values, ownership, learning speed"
+    "Values, ownership, learning speed",
+    "Not reported"
    ]
   ]
  },

@@ -41,7 +41,8 @@ window.CARD["appian-software-engineer-ii-customer-networking"] = {
     "Take-home",
     "Not reported",
     "",
-    ""
+    "",
+    "Not reported"
    ],
    [
     "Final round: values interview with an executive",

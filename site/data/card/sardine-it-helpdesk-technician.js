@@ -35,9 +35,10 @@ window.CARD["sardine-it-helpdesk-technician"] = {
    ],
    [
     "Hiring manager",
-    "Video; not reported",
+    "Not reported",
     "Probably the IT Operations Lead",
-    "Queue judgment, Mac and identity basics"
+    "Queue judgment, Mac and identity basics",
+    "Not reported"
    ],
    [
     "Practical troubleshooting",
@@ -49,7 +50,8 @@ window.CARD["sardine-it-helpdesk-technician"] = {
     "Final talk",
     "Not reported",
     "Security or People",
-    "Ownership, remote work"
+    "Ownership, remote work",
+    "Not reported"
    ],
    [
     "Offer",

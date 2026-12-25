@@ -363,5 +363,21 @@ none('no card shows a note for its writer', notes);
 none('at most one screen of text for a round', long1);
 none('every round says something', empty);
 
+// A step that no source names says so, in both lists, and no other step does. The words come from the Evidence column of the card.
+const unreported = require('../tools/card-digest.js').unreported, wrong = [];
+same('the evidence decides if a step is marked, and the card says for which job', [['Not reported', 'none found'], ['not reported', ''], ['Possible', '[inferred from JD]'], ['Not reported for this role; engineers have one', 'none; [1]'], ['A call', 'not reported for this title'],
+  ['Not reported', 'No source for support; [11] candidate report'], ['Not reported', '[1] employer page'], ['Not reported', '[4]; [inferred from JD]'], ['Video', 'November 2024 [19]']].map((x) => unreported(x[0], x[1])),
+  ['Not reported', 'Not reported', 'Not reported', 'Not reported for this role', 'Not reported for this title', 'Not reported', '', '', '']);
+W.CARDS.forEach((c) => {
+  const t = W.CARD[c.id], rows = t.steps.rows, name = (r) => '<b>' + P.esc(X.tidy(r[0])), marked = (li) => /<\/b>(\. |<span>)Not reported/.test(li);
+  KINDS.forEach((k) => {
+    const h = X.about(plan(cardPlan(c.id, k, '1h'))).split('<h3>Every step at'), every = h[1].match(/<li>.*?<\/li>/g) || [];
+    rows.forEach((r, i) => { if (marked(every[i]) !== !!r[4]) wrong.push(c.id + ' ' + k + ', every step: ' + r[0]); });
+    if (/may not exist/.test(h[1]) !== rows.some((r) => r[4])) wrong.push(c.id + ' ' + k + ', the line below the steps');
+    X.stepsOf(t, k).slice(0, 3).forEach((r) => { (h[0].match(/<li>.*?<\/li>/g) || []).filter((li) => li.indexOf(name(r).slice(0, 60)) > 0).forEach((li) => { if (marked(li) !== !!r[4]) wrong.push(c.id + ' ' + k + ', this round: ' + r[0]); }); });
+  });
+});
+none('a step that no source names says "Not reported", and no other step does', wrong);
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

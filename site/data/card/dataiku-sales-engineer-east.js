@@ -39,6 +39,7 @@ window.CARD["dataiku-sales-engineer-east"] = {
     "Online test",
     "Not reported",
     "Not reported",
+    "Not reported",
     "Not reported"
    ],
    [

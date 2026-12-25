@@ -23,19 +23,22 @@ window.CARD["bold-orange-snowflake-data-engineer"] = {
     "Recruiter screen",
     "not reported",
     "not reported",
-    "not reported; likely why Bold Orange, travel to Minneapolis, pay [inferred from JD]"
+    "not reported; likely why Bold Orange, travel to Minneapolis, pay [inferred from JD]",
+    "Not reported"
    ],
    [
     "Technical interview",
     "not reported",
     "not reported; likely the practice lead or a senior engineer [inferred from JD]",
-    "Snowflake, dbt, SQL and one RAG build [inferred from JD]"
+    "Snowflake, dbt, SQL and one RAG build [inferred from JD]",
+    "Not reported"
    ],
    [
     "Client-style round",
     "not reported; the job asks for presentations and demos, so a short one is possible [inferred from JD]",
     "not reported",
-    "Client communication [inferred from JD]"
+    "Client communication [inferred from JD]",
+    "Not reported"
    ],
    [
     "Culture conversation or final",

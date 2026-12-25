@@ -33,7 +33,7 @@ Vultr prints no interview steps on its careers page or in the posting (read 2026
 | 2 | Peer interview | Video; no puzzles | A peer engineer | Technical depth | [11] [candidate reports only] |
 | 3 | Hiring manager | Video | Hiring manager | Not reported; one listed question on a conflict with another engineer | [11] [candidate reports only] |
 | 4 | Director | Video | A director | Not reported | [11] [candidate reports only] |
-| - | Online test, lab or take-home | No reports either way | None | None | none |
+| - | Online test, lab or take-home | Not reported | None | None | none |
 | 5 | Background check | Only after an accepted offer | None | Not a test | [1] [2] employer pages |
 
 Typical: 4 interviews in about 2 weeks (January 2026); about 3 weeks in a 2023 report (older); a March 2026 candidate was disappointed with the professionalism of the process [candidate reports only] (search summaries, read 2026-12-23; [11]). The team is new and its manager will hire most of it (as of 2026-12-22; [2]), so the loop may move fast.

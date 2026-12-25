@@ -40,6 +40,7 @@ window.CARD["coresite-data-center-capacity-analyst"] = {
     "Take-home",
     "Not reported",
     "Not reported",
+    "Not reported",
     "Not reported"
    ],
    [

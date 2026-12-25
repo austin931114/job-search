@@ -31,7 +31,7 @@ Typical number of rounds and time to offer: no reports either way (as of 2026-12
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application screen | Lever; AI tools may assist; people make final decisions | Not applicable | Your CV against the posting's tool list | [2]; the keyword point [inferred] |
 | 2 | Recruiter screen | Not reported | A recruiter | MSP background, scripting, pay, on-site meetings | [inferred from JD] |
-| 3 | Hiring manager | Not reported | Likely an automation lead; the CTO's group runs engineering | Automation design, AI guardrails | [inferred from JD]; CTO's remit [5] |
+| 3 | Hiring manager | Not reported | Likely an automation lead; the CTO's group runs engineering | Automation design, AI guardrails | none; [inferred from JD]; CTO's remit [5] |
 | 4 | Technical talk or exercise | Not reported; could be a PowerShell script, an RMM policy, a SOAR playbook or an AI triage design | Engineers | Safe automation at scale | [inferred from JD] |
 | 5 | Senior leader or client-facing talk | Not reported | A senior leader | Client communication, judgment | [inferred from JD] |
 

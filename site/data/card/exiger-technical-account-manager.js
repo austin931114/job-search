@@ -46,7 +46,8 @@ window.CARD["exiger-technical-account-manager"] = {
     "Take-home",
     "Not reported for client delivery roles",
     "",
-    ""
+    "",
+    "Not reported for client delivery roles"
    ]
   ]
  },
