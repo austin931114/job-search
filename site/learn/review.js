@@ -11,7 +11,8 @@
 //          comes back 10 minutes after the miss, then 1 hour and 4 hours after each right answer, until it has been
 //          answered right 3 times in a row. A question right the first time comes back once, 4 hours later. In the
 //          last 3 hours before the interview, every question missed in those 48 hours comes back once more.
-//          The end-of-session repeat of a miss counts here, because it comes some minutes later and is real recall.
+//          The end-of-session repeat of a miss counts here, because it comes some minutes later and is real recall. Got it on
+//          the first reading of an answer (read: true) doesn't: nothing was said from memory yet.
 // The numbers are design choices, not fitted to this learner; research/54-learning-skills-2026-12-23.md gives the
 // sources. Tests with feedback beat rereading. Practise to 3 right recalls (Rawson and Dunlosky 2011). Spaced beats
 // massed at every delay studied, and the best gap grows with the delay: about 20 to 40 percent of a 1-week delay
@@ -87,7 +88,7 @@
       var t = time(e.at);
       o.lastAt = Math.max(o.lastAt, t);
       if (isMiss(e)) { o.streak = 0; o.lastMissAt = t; if (t >= from && t < at) o.missedInWindow = true; }
-      else o.streak++;
+      else if (!e.read) o.streak++;
     });
     if (!es.length) return o; // unseen: new questions are a choice of their own, not a review
     var wait = 0;
@@ -249,13 +250,13 @@
 
   // said(log, local): the answers said out loud, by key ("network#t-dns", "sec:dns"), oldest first: the say entries of the
   // answer log, and the ones a browser kept only in its own storage (state.said, before 2026-12-23).
-  // Each: { r: 'got', 'partly' or 'missed', at, secs, of, pts }. An answer said again in the same voice quiz (repeat) is left
+  // Each: { r: 'got', 'partly' or 'missed', at, secs, of, pts, mode }. mode: 'read' was the first reading. An answer said again in the same voice quiz (repeat) is left
   // out: right after hearing the model answer, it shows little about tomorrow.
   function said(log, local) {
     var by = {};
     function add(k, x) { if (x && x.r && x.at) (by[k] = by[k] || []).push(x); }
     Object.keys(local || {}).forEach(function (k) { (local[k] || []).forEach(function (x) { add(k, x); }); });
-    (log || []).forEach(function (e) { if (e && e.kind === 'say' && !e.repeat && e.id && e.rate) add(e.id, { r: e.rate, at: e.at, secs: e.secs, of: e.of, pts: e.pts }); });
+    (log || []).forEach(function (e) { if (e && e.kind === 'say' && !e.repeat && e.id && e.rate) add(e.id, { r: e.rate, at: e.at, secs: e.secs, of: e.of, pts: e.pts, mode: e.mode }); });
     Object.keys(by).forEach(function (k) {
       by[k].sort(function (a, b) { return time(a.at) - time(b.at); });
       // One rating kept in both places is one rating.

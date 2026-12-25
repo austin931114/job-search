@@ -142,8 +142,8 @@ check('without a time, the page offers to set one', /No interview time yet\. Set
 check('first comes "learn"', p.next.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /Read the cheat sheet and the answers, then a mock interview\./.test(X.next(p)) && /This plan has the cheat sheet, 25 questions to read, 25 to say out loud, 10 quiz questions and 2 tasks\./.test(plain(X.body(p, NOW))) && /^practice\.html\?set=1&job/.test(hrefs(X.next(p))[1]), X.next(p));
 check('"Practice this set" starts it at once', /^practice\.html\?set=2&go=1&/.test(hrefs(X.foot(p, p.sets[1])).filter((x) => /^practice/.test(x)).join()), hrefs(X.inside(p, p.sets[1])).join(' '));
 A.mark(tech, 1, 'learned'); p = plan(tech);
-check('then the mock interview of the same set', /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /You learned it\. Now a mock interview/.test(X.next(p)), hrefs(X.next(p))[0]);
-check('a learned set says so in the list, and has 10 minutes left on both pages', /^(Today )?1 Set 1: [^:]* Learned Now 2 Set 2:/.test(plain(sets(list(p)))) && p.sets[0].left === 10 && /Now a mock interview, about 10 min\./.test(plain(X.next(p))) && /Now a mock interview, about 10 min\./.test(plain(H.next(p, 0))), plain(sets(list(p))).slice(0, 200) + ' ' + p.sets[0].left);
+check('then the mock interview of the same set', /^practice\.html\?set=1&go=1&job=aws-support&kind=tech&time=1d/.test(hrefs(X.next(p))[0]) && /You read the answers\. Now a mock interview/.test(X.next(p)), hrefs(X.next(p))[0]);
+check('a set that was read says so in the list, and has 10 minutes left on both pages', /^(Today )?1 Set 1: [^:]* Answers read Now 2 Set 2:/.test(plain(sets(list(p)))) && p.sets[0].left === 10 && /Now a mock interview, about 10 min\./.test(plain(X.next(p))) && /Now a mock interview, about 10 min\./.test(plain(H.next(p, 0))), plain(sets(list(p))).slice(0, 200) + ' ' + p.sets[0].left);
 A.mark(tech, 1, 'mocked'); p = plan(tech);
 check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.test(hrefs(X.next(p))[0]) && /1 of 5 sets done\. About 2 h 35 min left\./.test(plain(X.top(p, NOW))), plain(X.top(p, NOW)));
 {
@@ -187,7 +187,7 @@ check('the start page says the same', H.next(p, 0).includes(over) && /^plan\.htm
 A.mark(call, y.more[0].num, 'learned'); p = plan(call);
 check('once such a set is begun, it is the next step', p.next.set === y.more[0].num && !(X.next(p) + H.next(p, 0)).includes(over) && X.top(p, NOW).includes(over + '.'));
 h = plain(sets(visible(list(p))));
-check('it is the next one in the list, and the other extra sets stand below it, without the ones that are done', new RegExp('^(Today )?' + y.more[0].num + ' Set ' + y.more[0].num + ': [^:]* Learned .*Extra: \\d+ sets?, [^S]*Set ').test(h) && y.sets.every((s) => !h.includes('Set ' + s.num + ':')), h.slice(0, 300));
+check('it is the next one in the list, and the other extra sets stand below it, without the ones that are done', new RegExp('^(Today )?' + y.more[0].num + ' Set ' + y.more[0].num + ': [^:]* Answers read .*Extra: \\d+ sets?, [^S]*Set ').test(h) && y.sets.every((s) => !h.includes('Set ' + s.num + ':')), h.slice(0, 300));
 p = plan(hour); p.sets.forEach((s) => A.mark(hour, s.num, 'mocked')); rest(hour); p = plan(hour);
 p.sets[0].refs.slice(0, 2).forEach((r) => A.rate(r, 'again')); h = X.next(plan(hour));
 check('when every set is done: a full mock interview, and the questions rated Not yet', /Your set is done/.test(h) && /2 questions rated Not yet/.test(h) && hrefs(h).some((x) => /mock\.html\?refs=[^&]+,[^&]+&/.test(x)), plain(h));

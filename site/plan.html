@@ -221,7 +221,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
     var xs = interviews(p), x = xs[0], m = mixOf(p), y = own(p), done = y.sets.filter(isDone).length, extra = y.more.filter(isDone).length, on = extra ? y.more : y.sets, S = p.at ? steps(p, now) : [], all = S.work || 0, late = all ? S.late.length : 0, fit = y.sets.length - done - late;
     var also = [['repeat', 'repeats'], ['story', 'your stories']].filter(function (k) { return S.some(function (s) { return s.kind === k[0]; }); }).map(function (k) { return k[1]; });
     var time = 'bout ' + P.mins(all || y.sets.reduce(function (a, s) { return a + s.left; }, 0)), what = (also.length ? ' with ' + also.join(' and ') : '') + '.';
-    var room = !fit ? ' There is no time left for ' + (done ? 'another one.' : 'one of them.') : ' You have time for ' + (done ? fit + ' more' : fit > 1 ? 'the first ' + fit : 'the first one') + ', a' + time + what;
+    var room = !fit ? ' There is no time left for ' + (done ? 'another one.' : y.sets.length > 1 ? 'any of them.' : 'it.') : ' You have time for ' + (done ? fit + ' more' : fit > 1 ? 'the first ' + fit : 'the first one') + ', a' + time + what;
     var line = !p.sets.length ? '' : done === y.sets.length ? p.doneName + (extra ? ', and ' + extra + ' extra' : '') + '.' + (all ? ' A' + time + ' left' + what : '')
       : done ? done + ' of ' + plural(y.sets.length, 'set') + ' done.' + (late ? room : ' A' + time + ' left' + what)
       : plural(y.n, 'question') + ' in ' + plural(y.sets.length, 'set') + (y.sets.length > 1 ? ', the most asked first' : '') + '.' + (late ? room : ' A' + time + what +
@@ -282,7 +282,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
   function missed(s) { return s.refs.filter(function (r) { return A.state(r) === 'again'; }).length; }
   // at: when it begins, or 0. Under its title stands how far it is.
   function row(p, s, sel, off, at) {
-    var n = s.done ? missed(s) : 0, go = !s.done && window.Practice.goingOn(p.o, s), far = go ? window.Practice.progress(go.f).count : !s.done && s.learned ? 'Learned' : '';
+    var n = s.done ? missed(s) : 0, go = !s.done && window.Practice.goingOn(p.o, s), far = go ? window.Practice.progress(go.f).count : !s.done && s.learned ? 'Answers read' : '';
     return '<li id="set-' + s.num + '" class="' + (n ? 'again' : s.done ? 'done' : p.next && !p.roundDone && p.next.set === s.num ? 'now' : '') + '"' + (off ? ' hidden' : '') + '><a href="#set-' + s.num + '"' + data('show', s.num) + (sel === s.num ? ' aria-current="true"' : '') + '><span class="tick" aria-hidden="true">' + s.num + '</span>' +
       '<span class="t"><span class="sr-only">Set ' + s.num + ': </span>' + esc(s.title) + (far ? '<small>' + far + '</small>' : '') + '</span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : at ? '<span class="m at' + (at === 'Now' ? ' act' : '') + '">' + at + '</span>' : '') + '</a></li>';
   }

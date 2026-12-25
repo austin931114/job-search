@@ -314,8 +314,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function first(r) {
     var n = r.refs.length, i = Math.max(open(r), 0), better = second(r.refs), way = howLink(r, 'quiet');
     // A set that is learned has the same next step here, on the plan page and on its last screen.
-    if (r.kind === 'set' && setNow(r).learned && r.refs.every(function (ref) { return A.state(ref) !== 'new'; })) return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1><p class="lead">' + (A.setDone(r.o, r.set.num) ? 'This set is done: ' : 'You learned it: ') + score(r.refs) + '.</p>' +
-      (part(r) || afterSet(r)) + '<p class="howto"><a class="quiet" href="' + esc(to(r, 0)) + '" data-go="0">' + (n === 1 ? 'Learn the question again' : 'Learn the ' + n + ' questions again') + '</a></p>' + rows(r.refs.map(function (ref, j) { return row(r, ref, j, better); }));
+    if (r.kind === 'set' && setNow(r).learned && r.refs.every(function (ref) { return A.state(ref) !== 'new'; })) return topline(r) + '<h1 tabindex="-1">' + esc(r.name) + '</h1><p class="lead">' + (A.setDone(r.o, r.set.num) ? 'This set is done. ' : 'You read the answers. ') + score(r.refs) + '.</p>' +
+      (part(r) || afterSet(r)) + '<p class="howto"><a class="quiet" href="' + esc(to(r, 0)) + '" data-go="0">' + (n === 1 ? 'Read the answer again' : 'Read the ' + n + ' answers again') + '</a></p>' + rows(r.refs.map(function (ref, j) { return row(r, ref, j, better); }));
     var all = r.kind === 'set' ? (n === 1 ? 'This question is the whole set.' : 'These ' + n + ' questions are the whole set.') + (r.plan.test ? ' Then comes a quick quiz.' : (n === 1 ? ' Then it comes in a mock interview' : ' Then the same ' + n + ' come in a mock interview') + ', about ' + P.mins(A.minutes('say', r.refs)) + '.')
       : r.kind === 'list' ? 'Read each answer, then rate yourself. What you miss goes to Review.'
       : n === 1 ? 'This is the question that interviews ask ' + about(r.name) + '.' : 'These ' + n + ' questions are what interviews ask ' + about(r.name) + '.';
@@ -642,7 +642,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // null while its files are loading.
   function last(r, o, m) {
     var states = r.refs.map(function (ref) { return A.state(ref); }), better = second(r.refs), n = r.refs.length, left = states.indexOf('new'), more = states.filter(function (s) { return s === 'new'; }).length, set = r.kind === 'set', done = set && A.setDone(r.o, r.set.num), p = done && A.plan(r.o), h, on, k;
-    h = topline(r) + '<div class="last"><h1 tabindex="-1">' + (more === n ? esc(r.name) : more ? (n - more) + ' of ' + n + ' questions done' : done ? 'Set ' + r.set.num + ' is done' : set ? 'You learned set ' + r.set.num : plural(n, 'question') + ' done') + '</h1>' +
+    h = topline(r) + '<div class="last"><h1 tabindex="-1">' + (more === n ? esc(r.name) : more ? (n - more) + ' of ' + n + ' questions done' : done ? 'Set ' + r.set.num + ' is done' : set ? 'You read set ' + r.set.num : plural(n, 'question') + ' done') + '</h1>' +
       '<p class="lead">' + (more === n ? plural(n, 'question') + ', about ' + P.mins(A.minutes('read', r.refs, r.depth)) : esc(set && !more ? r.set.title : r.name) + (/[.?!]$/.test(r.name) ? ' ' : n > 1 || /:/.test(r.name) ? '. ' : ': ') + score(r.refs) + '.' + (p && p.enough > 1 && r.set.num <= p.enough ? ' ' + p.sets.filter(function (s) { return s.done && !s.later; }).length + ' of ' + p.enough + ' sets done.' : '')) + '</p>';
     if (more === n) h += '<p><a class="btn primary big" href="' + esc(to(r, 0)) + '" data-go="0">Start</a></p>';
     else if (more) h += next(more === 1 ? 'The last question' : 'The other ' + more + ' questions', 'About ' + P.mins(A.minutes('read', r.refs.filter(function (ref, i) { return states[i] === 'new'; }), r.depth)), to(r, left), 'Continue with question ' + (left + 1), left);
@@ -844,7 +844,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function rate(r) {
     if (!Q || !shown || from() || Date.now() < wait) return;
     var back = state().back, o = L.after(L.order(R, state()), r !== 'got');
-    A.rate(Q.ref, r, returned() && L.soon(Q.ref) ? { repeat: true } : null);
+    // The first time, the answer is new to the reader: Got it says that it was understood, not that it was said from memory (learn/review.js).
+    A.rate(Q.ref, r, returned() && L.soon(Q.ref) ? { repeat: true } : A.state(Q.ref) === 'new' ? { mode: 'read' } : null);
     K.toast(said(Q.ref, r === 'got', !back && o.seq.indexOf(R.at, o.pos) >= 0));
     if (back || o.pos >= o.seq.length) go(R.refs.length); else go(o.seq[o.pos], o);
   }

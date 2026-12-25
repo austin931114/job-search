@@ -1259,7 +1259,7 @@
   // many of their own weak answers, and the ticks say more than the button. Nothing ticked says nothing (the old pages saved that too).
   function thin(x) { return !!(x && x.of && x.pts && x.pts.length && x.pts.length * 2 < x.of); }
   function heard(ref, r, at, repeat, x) {
-    if (at) HEARD.push({ kind: 'quiz', id: ref, ok: r === 'got' && !thin(x), at: at, repeat: !!repeat });
+    if (at) HEARD.push({ kind: 'quiz', id: ref, ok: r === 'got' && !thin(x), at: at, repeat: !!repeat, read: !!x && x.mode === 'read' });
     if (!repeat) note(ref, r, at);
   }
   // Starting again (owner, 2026-12-24): state.resetAt = { key: when }. An answer given before that moment stays in the log and in Review,

@@ -67,7 +67,7 @@
     head.href = setHref(o, s.num, true); head.label = n ? 'Continue' : 'Start';
     if (n) head.segs = progress(n.f).segs;
     head.line = n ? progress(n.f).line
-      : s.learned && first !== 'read' ? 'You learned it. Now ' + waysText(s, ways) + ', about ' + P.mins(s.left) + '.'
+      : s.learned && first !== 'read' ? 'You read the answers. Now ' + waysText(s, ways) + ', about ' + P.mins(s.left) + '.'
       : many(s.refs.length, 'question') + ', about ' + P.mins(s.left || s.minutes) + '. ' + A().capital(waysText(s, ways)) + '.';
     return head;
   }

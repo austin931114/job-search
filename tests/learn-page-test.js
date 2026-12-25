@@ -426,11 +426,21 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   t.click('.btn.primary');
   s.refs.forEach(() => t.rate('got'));
   const card = (x) => [x.at('.nextup h2'), x.at('.nextup h2 + p') || text(x.box.querySelector('.nextup').kids[2]), primary(x.box), x.box.querySelector('.nextup a').getAttribute('href')];
-  same('at its end the mock interview with the same questions is next', [t.at('h1'), t.at('.last .lead')].concat(card(t)), ['You learned set 1', s.title + '. Got it: ' + n + ' of ' + n + '.', 'Mock interview', 'The same ' + n + ' questions, out loud, about 10 min', ['Start the mock interview'], 'mock.html?set=1&' + plan + '&role=support']);
+  same('at its end the mock interview with the same questions is next', [t.at('h1'), t.at('.last .lead')].concat(card(t)), ['You read set 1', s.title + '. Got it: ' + n + ' of ' + n + '.', 'Mock interview', 'The same ' + n + ' questions, out loud, about 10 min', ['Start the mock interview'], 'mock.html?set=1&' + plan + '&role=support']);
   // One next step for a set that is learned: on its first screen, on its last one, and on the plan page (what: 'mock').
   const again = () => goto('learn.html?set=1&' + plan + '&role=support', t.local);
-  same('its first screen has the same next step now, and a way to learn it again', [card(again()), again().at('.howto'), again().w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).next], [card(t), 'Learn the ' + n + ' questions again', { set: 1, what: 'mock' }]);
+  same('its first screen has the same next step now, and a way to read it again', [card(again()), again().at('.howto'), again().w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).next], [card(t), 'Read the ' + n + ' answers again', { set: 1, what: 'mock' }]);
   check('the set is ticked as learned', t.w.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1d' }).sets[0].learned);
+  {
+    // Reading an answer is not saying it from memory. So the first right answer of the mock interview brings a question back after 4 hours.
+    const x = goto('learn.html?set=1&' + plan + '&role=support'), A = x.w.Ask, o = { job: 'aws-support', kind: 'tech', time: '1d' }, ref = s.refs[0], modes = () => x.w.Prep.load().log.filter((e) => A.refOf(e.id) === ref).map((e) => e.mode || '');
+    x.w.StudyPlan.setInterview(o, x.w.Date.now() + 24 * 3600000);
+    x.click('.btn.primary').rate('got');
+    const read = A.comes(ref); x.wait(15 * 60000); A.rate(ref, 'got', { secs: 60 });
+    same('Got it on the first reading is marked, and one right answer later the question still comes back today', [modes(), read, A.comes(ref)], [['read', ''], 'in 4 hours', 'in 4 hours']);
+    const y = goto('learn.html?set=1&' + plan + '&role=support&q=' + encodeURIComponent(ref) + '&go=1', x.local).wait(5 * 3600000); if (y.has('[data-act]') || y.has('.btn.primary')) { if (!y.has('[data-act]')) y.click('.btn.primary'); y.rate('got'); }
+    same('... and Got it on a later reading counts as said', y.w.Prep.load().log.filter((e) => A.refOf(e.id) === ref).map((e) => e.mode || ''), ['read', '', '']);
+  }
   t.w.Ask.mark({ job: 'aws-support', kind: 'tech', time: '1d' }, 1, 'mocked'); t.load();
   same('after the mock interview the next set is next', [t.at('h1'), (/\d+ of \d+ sets done\.$/.exec(t.at('.last .lead')) || [''])[0]].concat(card(t)), ['Set 1 is done', '1 of ' + P.enough + ' sets done.', 'Set 2: ' + P.sets[1].title, P.sets[1].refs.length + ' questions, about ' + W.Prep.mins(P.sets[1].minutes) + '. Read the answers, then a task and a mock interview.', ['Start'], 'practice.html?set=2&go=1&' + plan + '&role=support']);
   // A reader who did set 2 first: set 1 is next. It begins with the cheat sheet, so its card starts the whole set (practice.js).

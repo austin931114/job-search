@@ -12,8 +12,9 @@
 //           ask       the questions to ask them
 //           check     the short cheat sheet, and a check of what stayed. From 15 minutes on, set 1 begins with the sheet (sheetFirst in
 //                     ask.js), so 15 of these minutes are in the minutes of set 1
-//           again     for each question of a set, its repeats later on
-//         The sets of questions get the rest. ask.js puts as many into the plan as fit.
+//           again     for each question of a set, its repeats later on: what was missed, the evening, the morning of the interview
+//         The sets of questions get the rest. ask.js puts as many into the plan as fit. When the repeats get longer, work and again go up
+//         together, so that no plan gets more or fewer sets by it.
 // clock   when these things happen, for the list of a plan with its times (day.js). Research note 73 gives most of the numbers (sections 1.5,
 //         3 and 4) and calls them habit and opinion: no study measured the best length of a block or the best hour to stop.
 //           from, to         a day of study goes from 9:00 to 21:00. evening: the questions of the day come once more from 20:00 on. late: an
@@ -21,7 +22,7 @@
 //           block, rest      a break of 10 minutes after about 50 minutes of work. pause: 10 minutes without an answer were a break too
 //           meal, mealAfter  a break of an hour after about 170 minutes
 //           miss, due        which answers will be missed is not known before: one in 3 is counted. A repeat comes when 5 questions wait
-//           again, fresh     at most 15 questions in the repeat of the evening, and at most 25 new ones in a day while other days follow, and always in a plan
+//           again, fresh     at most 25 questions in the repeat of the evening, and at most 25 new ones in a day while other days follow, and always in a plan
 //                            without a limit
 //           old              how many questions of the days before come again in one day, so that new sets still fit
 //           story, tell      a part of the minutes for your stories is about 25 long, and one story takes 4
@@ -33,7 +34,9 @@
 //           keep             for so many hours a story that was told and a step that was ticked count. After that they were for another interview
 //           quiet            no new set in these minutes before the interview, once half of the sets are done
 //           close            the minutes right before the interview, in this order: the questions once more, your stories, the cheat sheet, a
-//                            break, and the page "Last 10 minutes"
+//                            break, and the page "Last 10 minutes". Before a morning interview the evening (again) and this repeat are all
+//                            the repeats there are. At 15 questions and 20 minutes, a reader who was played through the plans had 6 of 21
+//                            questions right at three separate times, and at 25 questions and 40 minutes 20 of 21
 // rounds  for each job family, the rounds of data/paths.js that each kind covers, the most weighted first. An empty test
 //         means the family has no online test: the plan then uses the general online test subjects (anyTest). left names
 //         the rounds that no plan covers on purpose, such as the Mandarin check, which only some employers hold.
@@ -70,19 +73,19 @@ window.PLANS = {
     { id: 'all', name: 'No limit', days: 0, all: true }
   ],
   day: {
-    recruiter: { '1h': { work: 50, stories: 4, employer: 5, ask: 3, check: 0, again: 0.5 }, '4h': { work: 180, stories: 20, employer: 25, ask: 10, check: 5, again: 1.5 }, '1d': { work: 230, stories: 35, employer: 30, ask: 15, check: 10, again: 2.5 }, '2d': { work: 260, stories: 65, employer: 30, ask: 15, check: 10, again: 2.5 } },
-    test: { '1h': { work: 50, stories: 0, employer: 8, ask: 0, check: 5, again: 0.5 }, '4h': { work: 180, stories: 0, employer: 10, ask: 0, check: 15, again: 1.5 }, '1d': { work: 345, stories: 0, employer: 15, ask: 0, check: 30, again: 2.5 }, '2d': { work: 590, stories: 0, employer: 15, ask: 0, check: 55, again: 3.5 } },
-    tech: { '1h': { work: 50, stories: 13, employer: 3, ask: 2, check: 5, again: 0.5 }, '4h': { work: 180, stories: 28, employer: 8, ask: 5, check: 15, again: 1.5 }, '1d': { work: 345, stories: 60, employer: 15, ask: 12, check: 30, again: 2.5 }, '2d': { work: 590, stories: 80, employer: 22, ask: 12, check: 55, again: 3.5 } },
-    final: { '1h': { work: 50, stories: 5, employer: 4, ask: 4, check: 0, again: 0.5 }, '4h': { work: 180, stories: 25, employer: 13, ask: 12, check: 13, again: 1.5 }, '1d': { work: 345, stories: 45, employer: 30, ask: 25, check: 30, again: 2.5 }, '2d': { work: 590, stories: 75, employer: 40, ask: 30, check: 55, again: 3.5 } }
+    recruiter: { '1h': { work: 50, stories: 4, employer: 5, ask: 3, check: 0, again: 0.5 }, '4h': { work: 180, stories: 20, employer: 25, ask: 10, check: 5, again: 1.5 }, '1d': { work: 250, stories: 35, employer: 30, ask: 15, check: 10, again: 4 }, '2d': { work: 280, stories: 65, employer: 30, ask: 15, check: 10, again: 4 } },
+    test: { '1h': { work: 50, stories: 0, employer: 8, ask: 0, check: 5, again: 0.5 }, '4h': { work: 180, stories: 0, employer: 10, ask: 0, check: 15, again: 1.5 }, '1d': { work: 385, stories: 0, employer: 15, ask: 0, check: 30, again: 4 }, '2d': { work: 630, stories: 0, employer: 15, ask: 0, check: 55, again: 4.5 } },
+    tech: { '1h': { work: 50, stories: 13, employer: 3, ask: 2, check: 5, again: 0.5 }, '4h': { work: 180, stories: 28, employer: 8, ask: 5, check: 15, again: 1.5 }, '1d': { work: 380, stories: 60, employer: 15, ask: 12, check: 30, again: 4 }, '2d': { work: 628, stories: 80, employer: 22, ask: 12, check: 55, again: 4.5 } },
+    final: { '1h': { work: 50, stories: 5, employer: 4, ask: 4, check: 0, again: 0.5 }, '4h': { work: 180, stories: 25, employer: 13, ask: 12, check: 13, again: 1.5 }, '1d': { work: 375, stories: 45, employer: 30, ask: 25, check: 30, again: 4 }, '2d': { work: 625, stories: 75, employer: 40, ask: 30, check: 55, again: 4.5 } }
   },
   clock: {
     from: 9, to: 21, evening: 20, late: 23, short: 6,
     block: 50, rest: 10, pause: 10, meal: 60, mealAfter: 170,
-    miss: 3, due: 5, again: 15, fresh: 25, old: { '1h': 0, '4h': 10, '1d': 25, '2d': 25 },
+    miss: 3, due: 5, again: 25, fresh: 25, old: { '1h': 0, '4h': 10, '1d': 25, '2d': 25 },
     story: 25, tell: 4, tales: 10, write: 15, guess: 10,
     keep: { '1h': 2, '4h': 6, '1d': 36, '2d': 60, all: 720 },
     quiet: { '1h': 15, '4h': 60, '1d': 180, '2d': 180 },
-    close: { '1h': { repeat: 5, last: 10 }, '4h': { repeat: 20, story: 5, ready: 10, last: 10 }, '1d': { repeat: 20, story: 10, sheet: 15, ready: 10, last: 10 }, '2d': { repeat: 20, story: 10, sheet: 15, ready: 10, last: 10 } }
+    close: { '1h': { repeat: 5, last: 10 }, '4h': { repeat: 20, story: 5, ready: 10, last: 10 }, '1d': { repeat: 40, story: 10, sheet: 15, ready: 10, last: 10 }, '2d': { repeat: 40, story: 10, sheet: 15, ready: 10, last: 10 } }
   },
   // Subjects of these groups (data/subjects.js) that a card names but no round of its family has, by kind.
   groupKinds: { talk: 'recruiter final', hire: 'recruiter final', market: 'recruiter final', screens: 'test' },

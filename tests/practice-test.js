@@ -238,7 +238,7 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   check('first learn set 1, with the time that the plan page shows for the set', a.set === 1 && a.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support/.test(a.href) && a.line === '5 questions, about ' + w.Prep.mins(sets[0].minutes) + '. Read the cheat sheet and the answers, then a mock interview.' && w.Prep.mins(sets[0].minutes) === '45 min', JSON.stringify(a));
   sets[0].refs.forEach((r) => Q.rate(r, 'got'));
   const b = S.next(o);
-  check('then its mock interview, with the time that is left of the set', b.set === 1 && b.what === 'mock' && /^practice\.html\?set=1&go=1&/.test(b.href) && b.line === 'You learned it. Now a mock interview, about 10 min.', JSON.stringify(b));
+  check('then its mock interview, with the time that is left of the set', b.set === 1 && b.what === 'mock' && /^practice\.html\?set=1&go=1&/.test(b.href) && b.line === 'You read the answers. Now a mock interview, about 10 min.', JSON.stringify(b));
   Q.mark(o, 1, 'mocked');
   const c = S.next(o);
   check('then set 2', c.set === 2 && c.what === 'learn', JSON.stringify(c));
@@ -252,7 +252,7 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
   if (Q.plan(test).test) {
     Q.plan(test).sets[0].refs.forEach((r) => Q.rate(r, 'got'));
     const e = S.next(test);
-    check('for an online test: the quick quiz of the set', e.what === 'quiz' && /^practice\.html\?set=1&go=1&/.test(e.href) && e.line === 'You learned it. Now a quick quiz, about 15 min.', JSON.stringify(e));
+    check('for an online test: the quick quiz of the set', e.what === 'quiz' && /^practice\.html\?set=1&go=1&/.test(e.href) && e.line === 'You read the answers. Now a quick quiz, about 15 min.', JSON.stringify(e));
   }
   const call = Object.assign({}, o, { kind: 'recruiter' });
   Q.plan(call).sets.filter((s) => !s.later).forEach((s) => Q.mark(call, s.num, 'mocked'));

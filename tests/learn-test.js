@@ -115,6 +115,14 @@ attempt('short schedule: 10 minutes, 1 hour, 4 hours, done after 3 right, a last
     got.every(Boolean), 'failed steps: ' + got.map((g, i) => g ? null : i + 1).filter(Boolean).join(', '));
 });
 
+attempt('Got it on the first reading of an answer is not yet said from memory', () => {
+  const at = NOW + 20 * H, t0 = NOW - 30 * MIN, sh = (es, t) => Learn.state(es, { now: t, interviewAt: at }).short, read = e('r', t0, true, { read: true }), said = (min) => e('r', t0 + min * MIN, true);
+  const one = sh([read], t0 + H), two = sh([read, said(15)], t0 + H), three = sh([read, said(15), said(300)], t0 + 6 * H);
+  check('Got it on the first reading of an answer is not yet said from memory',
+    one.nextDue === t0 + 4 * H && !two.done && two.nextDue === t0 + 15 * MIN + 4 * H && three.done === true && Learn.state([read], { now: NOW }).status === 'learning',
+    JSON.stringify([one, two, three]));
+});
+
 attempt('the last round: only for who asks for it, only for the questions of the plan, and once', () => {
   const at = NOW + 20 * H, old = ['a', 'b'].map((id) => [9, 8, 5, 2].map((d) => e(id, NOW - d * D, true))).flat(), opt = { now: NOW, interviewAt: at };
   const mine = (log) => Learn.states(log, Object.assign({ lastRound: (id) => id === 'a' }, opt)), st = mine(old), redo = (s) => Learn.redo(s, ['a', 'b'], opt);

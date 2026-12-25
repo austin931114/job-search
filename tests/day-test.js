@@ -285,15 +285,15 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   const draw = (r, st) => { const X = r.w.PlanPage || (r.w.draws('plan.html'), r.w.PlanPage); return { list: X.list(r.plan(), st || {}, r.now), top: X.top(r.plan(), r.now) }; };
   const r = reader({}), l = r.list(), h = draw(r), text = plain(h.list), time = (s) => new Date(s.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   check('each step has its time in the list, and the first one says Now', /^Today 1 Set 1: [^:]* Now /.test(text) && l.slice(1).every((s) => text.includes(time(s))), text.slice(0, 200));
-  check('breaks, repeats and stories say how long they take', /Break, 10 min 1\d:\d\d AM/.test(text) && /My stories, 25 min 1\d:\d\d AM/.test(text) && /Long break, 1 h 1\d:\d\d PM/.test(text) && /Repeat today's questions, 30 min 8:00 PM/.test(text) && /Free until 8:00 PM/.test(text), text);
-  check('the next day has its name, and the interview ends the list', /Tomorrow Repeat the questions, 20 min 7:55 AM .* Last 10 minutes 8:50 AM Interview 9:00 AM/.test(text), text.slice(-300));
+  check('breaks, repeats and stories say how long they take', /Break, 10 min 1\d:\d\d AM/.test(text) && /My stories, 25 min 1\d:\d\d AM/.test(text) && /Long break, 1 h 1\d:\d\d PM/.test(text) && /Repeat today's questions, 50 min 8:00 PM/.test(text) && /Free until 8:00 PM/.test(text), text);
+  check('the next day has its name, and the interview ends the list', /Tomorrow Repeat the questions, 40 min 7:35 AM .* Last 10 minutes 8:50 AM Interview 9:00 AM/.test(text), text.slice(-300));
   check('the line at the top counts all of it, without the breaks', plain(h.top).includes('About ' + r.w.Prep.mins(l.work) + ' with repeats and your stories.'), plain(h.top));
   check('a repeat is a link when it is its turn, and not before', !/mock\.html/.test(h.list));
   const guess = reader({}); guess.w.StudyPlan.setInterview(guess.o, 0); guess.w.StudyPlan.startClock(guess.o, MORNING);
   check('a time that is only a guess can be set, and the list says that it is one', /Interview: tomorrow, about 10:00 AM\. Set the exact time/.test(plain(draw(guess).top)) && !/exact/.test(plain(h.top)) && /Interview about 10:00 AM/.test(plain(draw(guess).list)) && !/about/.test(text), plain(draw(guess).top));
   const some2 = reader({}), third = some2.plan().sets[2];
   third.refs.forEach((ref) => some2.rate(ref, true, MORNING)); some2.wait(MORNING);
-  check('a set that was learned before its turn has its time, and says so', new RegExp('3 Set 3: ' + third.title + ' Learned 1?\\d:\\d\\d [AP]M').test(plain(draw(some2).list)), plain(draw(some2).list).slice(0, 400));
+  check('a set that was read before its turn has its time, and says so', new RegExp('3 Set 3: ' + third.title + ' Answers read 1?\\d:\\d\\d [AP]M').test(plain(draw(some2).list)), plain(draw(some2).list).slice(0, 400));
   const some = reader({ hours: 3 }), late = draw(some), lead = (x) => plain(/<p class="lead">([\s\S]*?)<\/p>/.exec(draw(x).top)[1]);
   check('sets without time have their own heading', /No time left for these \d Set \d: /.test(plain(late.list)), plain(late.list));
   check('... and the line at the top says how many still have time', /^25 questions in 5 sets, the most asked first\. You have time for the first 2, about 2 h \d+ min with repeats and your stories\.$/.test(lead(some)), lead(some));
