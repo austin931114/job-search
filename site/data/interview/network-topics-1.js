@@ -41,7 +41,7 @@
         code: "curl -s -o /dev/null -w \"name %{time_namelookup}  tcp %{time_connect}  tls %{time_appconnect}  first byte %{time_starttransfer}\\n\" https://www.example.com"
       },
       breaks: [
-        "Each step has its own error. \"Could not resolve host\": the name, DNS. A timeout: a route or a firewall. A certificate warning: TLS. A 403 or a 502: something answered, so the way there works.",
+        "Each step has its own error. \"Could not resolve host\": the name, DNS. A timeout while connecting: a route or a firewall. A certificate warning: TLS. A 403 or a 502: something answered, so the way there works.",
         "The second try can skip steps, because the address is saved or the connection is still open. So \"now it works\" does not prove that the first steps are fine."
       ],
       checks: ["This command shows where the time goes. Every time counts from the start:"],
@@ -85,7 +85,7 @@
         ]
       },
       breaks: [
-        "**Looking in the wrong half.** A timeout comes from below, from a route or a firewall. With a 403 or a 502, a server has answered, so the way there works. Look at the app.",
+        "**Looking in the wrong half.** A timeout while connecting comes from below, from a route or a firewall. With a 403 or a 502, a server has answered, so the way there works. Look at the app.",
         "Network layer: no route. You see a timeout.",
         "Transport layer: nothing listens on the port. You see \"connection refused\".",
         "Application layer: an answer arrives, but it is an error such as 403 or 502."
@@ -97,13 +97,13 @@
         { q: "At which layer do a switch, a router and a load balancer work?", a: "A switch works at layer 2 with MAC addresses, and a router at layer 3 with IP addresses. A Network Load Balancer works at layer 4, and an Application Load Balancer at layer 7, because it reads the HTTP request. That tells you which errors each one can make: only a layer 7 device can answer with a 502. [[man-kbridge rfc-1812 nlb-introduction alb-introduction]]" }
       ],
       q: "Explain the OSI model, and how you use it to troubleshoot.",
-      a: "The OSI model splits a connection into seven layers. From the bottom: physical, data link, network, transport, session, presentation and application. So the cable is at the bottom, and the web request is at the top. I use it to cut the problem in half. I test the port first, because that is the middle. If the port connects, the addresses, the routes and the firewalls are fine. Then I look at the certificate, the web answer and the app. If the port does not connect, I look at the route and the firewalls. It also helps me to read errors. A timeout belongs to the lower layers. A 403 or a 502 belongs to the top. So I do not waste time on security groups when the server has already answered. I learned the website path in this order: DNS, load balancer, network ACL and security group, instance, web server, app, database. That is the same idea with AWS names.",
+      a: "The OSI model splits a connection into seven layers. From the bottom: physical, data link, network, transport, session, presentation and application. So the cable is at the bottom, and the web request is at the top. I use it to cut the problem in half. I test the port first, because that is the middle. If the port connects, the addresses, the routes and the firewalls are fine. Then I look at the certificate, the web answer and the app. If the port does not connect, I look at the route and the firewalls. It also helps me to read errors. A timeout while connecting belongs to the lower layers. A 403 or a 502 belongs to the top. So I do not waste time on security groups when the server has already answered. I learned the website path in this order: DNS, load balancer, network ACL and security group, instance, web server, app, database. That is the same idea with AWS names.",
       basis: "know",
-      short: "Seven layers, from the bottom: physical, data link, network, transport, session, presentation and application. I use them to cut a problem in half. I test the port first, because that's the middle. If it connects, addresses, routes and firewalls are fine, so I look up: the certificate, the HTTP answer, the app. If it doesn't, I look down at routes and firewalls. A timeout is low, and a 403 or a 502 comes from the top.",
+      short: "Seven layers, from the bottom: physical, data link, network, transport, session, presentation and application. I use them to cut a problem in half. I test the port first, because that's the middle. If it connects, addresses, routes and firewalls are fine, so I look up: the certificate, the HTTP answer, the app. If it doesn't, I look down at routes and firewalls. A timeout while connecting is low, and a 403 or a 502 comes from the top.",
       points: [
         "Name the seven layers once, then use them to split the problem.",
         "Test the port first, because it sits in the middle.",
-        "A timeout points to the lower layers.",
+        "A timeout while connecting points to the lower layers.",
         "A 403 or 502 means a server already answered.",
         "Switch is layer 2, router layer 3, ALB layer 7."
       ],
@@ -1127,11 +1127,11 @@
       q: "Describe a simple VPC for a web app.",
       a: "I take one VPC with a range that nobody else in the company uses. I use at least two Availability Zones, so that one can fail. In each zone I make a public and a private subnet. The public subnets have a route to the internet gateway. The load balancer lives there, and the NAT gateways too. The app servers live in the private subnets, and the database as well. Nobody on the internet can start a connection to them. If they need updates, they go out through the NAT gateway. The security groups build on each other. The load balancer accepts port 443 from everyone. The app accepts its port only from the load balancer's group. The database accepts its port only from the app's group. I have run a web service in containers on one EC2 instance. This design is the next step from there: no single machine that everything depends on.",
       basis: "work",
-      short: "A VPC is a private network in AWS. I spread it over two Availability Zones, which are separate data centers, so one can fail. Each has a public subnet with a way to the internet. The load balancer stands there, and the NAT gateway, the way out for the rest. The app and the database are in private subnets, so nobody reaches them directly from outside. Security groups, the firewall rules, form a chain: the app accepts only the load balancer, and the database only the app.",
+      short: "A VPC is a private network in AWS. I spread it over two Availability Zones, each with its own data centers, so one can fail. Each has a public subnet, with a route to the internet gateway. It holds the load balancer and the NAT gateway, the way out for the rest. The app and the database are in private subnets, so nobody reaches them directly from outside. Security groups, the firewall rules, form a chain: the app accepts only the load balancer, and the database only the app.",
       points: [
         "A range that overlaps no other network.",
         "At least two Availability Zones.",
-        "Public subnets: the load balancer and NAT gateways.",
+        "Public subnets: a route to the internet gateway, the load balancer and the NAT gateways.",
         "Private subnets: the app servers and the database.",
         "Security groups refer to each other in a chain."
       ],

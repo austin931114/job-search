@@ -419,7 +419,7 @@ const buttons = (h) => (h.match(/<button[^>]*>[^<]*/g) || []).map((x) => ({ name
   check('one control with three choices, and Normal is on', (row(l0, 'dns').match(/data-level/g) || []).length === 3 && on('dns') === 'normal' && />More<.*>Normal<.*>Off</.test(row(l0, 'dns')), row(l0, 'dns'));
   check('it says why the topic is there, and what it gives', /^From the job\. \d+ questions?, the first in set \d+\.$/.test(plain(/<small>(.*?)<\/small>/.exec(row(l0, 'dns'))[1])), plain(row(l0, 'dns')));
   const first = AX.plan(std), effect = (p) => p.enough + ' sets, ' + p.sets.slice(0, p.enough).reduce((n, s) => n + s.refs.length, 0) + ' questions';
-  check('the bar shows the sets and the time', plain(X.dock(e)).indexOf(effect(first)) === 0 && /about 3 h/.test(X.dock(e)) && /<a class="btn primary[^>]*>Done</.test(X.dock(e)) && /data-undo[^>]* disabled/.test(X.dock(e)), plain(X.dock(e)));
+  check('the bar shows the sets, and no time: My plan has the one that counts', plain(X.dock(e)).indexOf(effect(first)) === 0 && !/about \d/.test(X.dock(e)) && /<a class="btn primary[^>]*>Done</.test(X.dock(e)) && /data-undo[^>]* disabled/.test(X.dock(e)), plain(X.dock(e)));
   check('one main button, and nothing is saved by looking', (h.match(/class="btn primary/g) || []).length === 1 && !Object.keys(SX.mixes()).length);
 
   // A tap on the choice that is on already changes nothing, so it makes no plan of your own.

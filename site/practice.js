@@ -107,6 +107,11 @@
     if (!exact && h < 6) return 'in about ' + (h < 0.9 ? Math.max(5, Math.round(h * 12) * 5) + ' minutes' : many(Math.round(h), 'hour'));
     return (d === 0 ? 'today' : d === 1 ? 'tomorrow' : new Date(t).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + (exact ? ', ' : ', about ') + clock(t);
   }
+  // When the next repeat of a plan comes, as My plan shows it: "at about 2:05 PM". '' when none comes before the interview.
+  function repeatAt(o) {
+    var now = Date.now(), p = A().plan(o), d = p && window.Day.list(p, now).filter(function (s) { return s.kind === 'repeat'; })[0], k = d ? nights(d.at, now) : 0;
+    return !d ? '' : (k === 1 ? 'tomorrow ' : k ? 'on ' + new Date(d.at).toLocaleDateString('en-US', { weekday: 'long' }) + ' ' : '') + 'at about ' + clock(d.at);
+  }
   // A name inside a sentence. SQL keeps its capitals.
   function low(s) { return /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
   // The name of a step inside a sentence: "set 4, Linux and logs", "a repeat of today's questions", "my stories".
@@ -205,6 +210,21 @@
       Object.keys(l).sort(function (a, b) { return live(l[b]) - live(l[a]) || used(l[b]) - used(l[a]); }).slice(60).forEach(function (k) { if (k !== id) delete l[k]; });
     });
     return steps[0].href;
+  }
+  // The address of this page, without the practice that it is a part of: to start the same choice once more.
+  function here() { return (location.pathname.split('/').pop() + location.search).replace(/[?&]flow=[^&]*$/, ''); }
+  // A practice that a link started (the end of a topic, Review, History, My plan) is kept like every other one: after a reload, in another tab
+  // and on another device it goes on where it was left. The same link goes on with it too, for an hour. A page calls it before it reads its place.
+  function alone(name) {
+    if (P.params.get('flow')) return;
+    var at = here(), l = P.load().flows || {}, to;
+    Object.keys(l).forEach(function (id) {
+      var h = l[id].steps[0].href;
+      if (l[id].steps.length === 1 && h.replace(/[?&]flow=[^&]*$/, '') === at && live(l[id]) && Date.now() - used(l[id]) < 3600000) to = h;
+    });
+    to = to || startFlow([{ name: name, line: '', label: 'Continue', href: at }], null, name);
+    P.params.set('flow', /[?&]flow=([^&]+)/.exec(to)[1]);
+    history.replaceState(history.state, '', to + location.hash);
   }
   function plainOf(o) { return { mix: o.mix, card: o.card, job: o.job, kind: o.kind, time: o.time, role: o.role }; }
   // done: { 0: true }, the parts that are done, in any order: the reader can jump between them (steps.js). at: the same in older ones.
@@ -805,7 +825,7 @@
 
   function inParts() { var x = flowNow(); return !!x && (x.f.steps.length > 1 || !!x.f.set); }
   window.Practice = {
-    plan: plan, setOf: setOf, resetButton: resetButton, next: next, nights: nights, whenText: whenText, stepCard: stepCard, extras: extras, overLink: overLink, onOver: onOver, startFlow: startFlow, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, panel: panel, areas: areas, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, sheetHref: sheetHref, ahead: ahead, over: over, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
+    plan: plan, setOf: setOf, resetButton: resetButton, next: next, nights: nights, whenText: whenText, repeatAt: repeatAt, stepCard: stepCard, extras: extras, overLink: overLink, onOver: onOver, startFlow: startFlow, alone: alone, here: here, flowCard: flowCard, inSet: inSet, inParts: inParts, plans: plans, flowNow: flowNow, partDone: partDone, setHref: setHref, hold: hold, held: held, going: going, sheet: sheet, closeSheet: closeSheet, panel: panel, areas: areas, progress: progress, fresh: fresh, swap: swap, goingOnNow: goingOnNow, planName: planName, setWays: setWays, sheetHref: sheetHref, ahead: ahead, over: over, waysLeft: waysLeft, waysText: waysText, partOf: partOf, goingOn: goingOn, card: card, nextCard: nextCard, quizHref: quizHref, mockHref: mockHref, pick: pick, best: best, rest: rest, notYet: notYet,
     brief: brief, sentence: sentence, leftOut: leftOut, keep: keep, day: day, sessions: sessions, results: results, many: many, uniq: uniq, short: short, names: names,
     TYPES: TYPES, typeName: typeName, typeHref: typeHref, kinds: kinds, setKinds: setKinds, taskResults: taskResults, kindList: kindList, offers: offers, topicPicker: topicPicker, lastTopics: lastTopics, asked: asked
   };

@@ -92,6 +92,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   check('no short answer is longer than a minute', !bad.long.length, some(bad.long));
   check('every question has 3 to 5 key points', !bad.points.length, some(bad.points));
   check('every question says how often it was asked', !bad.freq.length, some(bad.freq));
+  { const x = full('?role=support'), o = { job: 'aws-support', kind: 'tech', time: '1d', role: 'support' }, r = x.Ask.q('network#dns', o).freq; check('... also when nothing asked for the plan before', r > 0 && r === (x.Ask.plan(o), x.Ask.q('network#dns', o).freq), r); }
   check('the HTML of every answer is whole', !bad.html.length, some(bad.html));
   check('no answer shows the tags, timers and buttons of the old pages', !bad.old.length, some([...new Set(bad.old)]));
   // A pattern may have a short answer of its own (short in data/interview/). It goes before the first sentences of its first question.

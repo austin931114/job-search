@@ -149,6 +149,8 @@ check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.te
 {
   // A set that was gone through, with answers rated Not yet, says so. The green tick comes when they are all Got it.
   const r = p.sets[0].refs, line = () => part(list(plan(tech)), /(<li id="set-1"[\s\S]*?<\/a>)/), seg = () => part(X.top(plan(tech), NOW), /class="segs"[^>]*>(<i[^>]*>)/);
+  // Whoever knows a new set already can take only its mock interview (My plan, a tap on the set). A set that is done has no such link.
+  same('the panel of each new set offers only its mock interview', plan(tech).sets.map((s) => hrefs(X.inside(plan(tech), s)).filter((x) => /&how=mock$/.test(x)).map((x) => x.replace(/&job.*&how/, '&how')).join()), plan(tech).sets.map((s, k) => (k ? 'practice.html?set=' + s.num + '&go=1&how=mock' : '')));
   r.forEach((x) => A.rate(x, 'got')); check('a set with all answers Got it has the green tick', /class="done"/.test(line()) && !/Not yet/.test(line()) && /class="on"/.test(seg()), line());
   r.slice(0, 2).forEach((x) => A.rate(x, 'again'));
   check('a done set with 2 answers rated Not yet says so, and has no green tick', /class="again"/.test(line()) && /, done, *2 Not yet/.test(plain(line())) && /class="again"/.test(seg()), line());
@@ -222,7 +224,7 @@ h = X.top(plan(o), NOW);
 check('My plan has a button "Edit topics" near the top', /<a class="btn" href="edit\.html\?mix=[^"]*&amp;time=1d[^"]*">Edit topics<\/a>/.test(h) && /<a class="btn" href="edit\.html\?job=aws-support&amp;kind=tech&amp;time=1d/.test(X.top(plan(tech), NOW)), h);
 {
   const mine = X.change(plan(o), NOW), standard = X.change(plan(job('support', 'tech', '1d')), NOW), url = X.address(plan(o)), back = SP.ofLink(new URLSearchParams(url.split('?')[1]));
-  check('a plan can be copied, and so can its link', [mine, standard].every((h) => />Copy link<\/button>/.test(h) && />Copy this plan<\/button>/.test(h)));
+  check('a plan can be copied, and so can its link', [mine, standard].every((h) => />For another device<\/button>/.test(h) && />For a similar job<\/button>/.test(h)));
   check('only a plan of your own can be deleted', /data-delete/.test(mine) && !/data-delete/.test(standard));
   same('the link opens the same choices', [url.split('?')[0], back.time, Object.assign({}, back.m, { name: '', at: '' })], ['plan.html', o.time, Object.assign({}, SP.mixOf(o.mix), { name: '', at: '', auto: undefined })]);
   same('the link of a standard plan is its address', X.address(plan(job('support', 'tech', '1d'))), A.href.plan(job('support', 'tech', '1d')));

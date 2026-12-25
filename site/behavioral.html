@@ -535,7 +535,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
     more += '<div id="tools"' + (x ? '' : ' hidden') + '>' + (q.talk ? '' : '<p class="tools">' + openLink(x ? x.id : 's:' + pid) + '</p>') + feedback(my) + '</div>';
     function have(y, i) { return '<li' + (i < FEW ? '' : ' hidden') + '><button type="button" data-use="' + esc(y.id) + '"><span class="t"><b>' + esc(y.name) + '</b><small>' + esc(fitsLine(b, y)) + '</small></span></button></li>'; }
     // The notes come first, because they are about this story. With nothing written yet, an example helps most.
-    put(top(at.back, at.name, at.where) + '<article class="q two"><div><p class="freq f' + q.freq + '">' + freq(q.freq) + '</p><h1>' + esc(q.ask) + '</h1>' +
+    put(top(at.back, at.name, at.where) + '<article class="q two"><div>' + (q.freq ? '<p class="freq f' + q.freq + '">' + freq(q.freq) + '</p>' : '') + '<h1>' + esc(q.ask) + '</h1>' +
       (o.value ? '<p class="hint"><b>' + esc(o.value.name) + '.</b> ' + fmt(o.value.text || o.value.quote || '') + '</p>' : '') +
       '<p class="hint"><b>They want to hear:</b> ' + esc(q.want) + '</p>' +
       (!x && said ? said : !x && !may && S.think[kind.id] ? '<p class="hint"><b>Think of</b> ' + esc(S.think[kind.id]) + '</p>' : '') +

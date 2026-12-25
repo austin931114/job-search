@@ -24,6 +24,7 @@ header.top { position: sticky; }
 
 /* The question: how often, and the switch */
 .q .qtop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.75rem; margin: -0.5rem 0 0.25rem; }
+.q .qtop .mode { margin-left: auto; }
 .mode { display: inline-flex; margin-right: -0.6rem; }
 .mode button { min-height: 44px; padding: 0 0.6rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 0.88rem; }
 .mode button[aria-pressed="true"] { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
@@ -597,7 +598,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // question of a run and nobody rates it: its one button leads back to this place, such as "Back to my quiz".
   function question(r, q, shown, again, from) {
     var n = r.refs.length, ask = q.ask;
-    return topline(r, from ? 'Read again' : again ? 'Question ' + (r.at + 1) + ' again' : (r.extra ? 'More questions: ' : 'Question ') + (r.at + 1) + ' of ' + n, !!from) + '<article class="q"><div class="qtop"><p class="freq f' + q.freq + '">' + esc(q.freqText) + '</p>' +
+    return topline(r, from ? 'Read again' : again ? 'Question ' + (r.at + 1) + ' again' : (r.extra ? 'More questions: ' : 'Question ') + (r.at + 1) + ' of ' + n, !!from) + '<article class="q"><div class="qtop">' + (q.freq ? '<p class="freq f' + q.freq + '">' + esc(q.freqText) + '</p>' : '') +
       '<div class="mode" role="group" aria-label="How to read">' + [['quick', 'Quick review'], ['deep', 'Deep dive']].map(function (m) { return '<button type="button" data-depth="' + m[0] + '" aria-pressed="' + (r.depth === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
       '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' + (shown ? '' : '<div class="look iv"></div>') +
       (shown ? K.tools(q.ref) + '<div class="answer iv' + (q.ref.indexOf('#') < 0 ? ' text' : '') + '" tabindex="-1" aria-label="Answer"><p class="muted" role="status">Loading.</p></div>'
@@ -836,9 +837,9 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     K.toast(said(Q.ref, r === 'got', !back && o.seq.indexOf(R.at, o.pos) >= 0));
     if (back || o.pos >= o.seq.length) go(R.refs.length); else go(o.seq[o.pos], o);
   }
-  // What a rating does, in one line.
+  // What a rating does, in one line. In a plan its day decides when the question comes back, so the line names no time.
   function said(ref, got, soon) {
-    var t = A.comes(ref);
+    var t = R.o && !window.StudyPlan.over(R.o) ? '' : A.comes(ref);
     return got && A.state(ref) === 'got' ? 'Got it.' + (t ? ' It comes back ' + t + '.' : '') : got ? 'Better. It stays in Review for one more try.' : 'Saved in Review.' + (soon ? ' You get it again in a few questions.' : '');
   }
   // The switch between a quick review and a deep dive is for this question only. The plan's own choice is "How deep" on My plan.

@@ -28,7 +28,7 @@
   function dot(s, i) { return '<button type="button" data-q="' + i + '"' + (s === 'now' ? ' aria-current="step"' : '') + ' aria-label="Number ' + (i + 1) + (NAME[s] ? ', ' + NAME[s] : '') + '"><i' + (s ? ' class="' + s + '"' : '') + '>' + (s === 'on' ? '\u2713' : i + 1) + '</i></button>'; }
   function segs(states) {
     var far, x = parted(), line = states.length < 2 ? '' : '<span class="segs" role="group" aria-label="All questions">' + states.map(dot).join('') + '</span>';
-    return '<div class="track">' + (x && (far = window.Practice.progress(x.f).parts) ? '<nav class="ptabs" aria-label="Parts">' + x.f.steps.map(function (s, i) {
+    return '<div class="track">' + (x && x.f.steps.length > 1 && (far = window.Practice.progress(x.f).parts) ? '<nav class="ptabs" aria-label="Parts">' + x.f.steps.map(function (s, i) {
       var g = far[i], done = g.done;
       return '<a href="' + esc(s.href) + '"' + (i === x.i ? ' aria-current="step"' : '') + '>' + esc(s.name) + (done ? ' <small class="ok">Done</small>' : g.n && i !== x.i ? ' <small>' + g.n + ' of ' + g.states.length + '</small>' : '') + '</a>';
     }).join('') + '</nav>' : '') + line + '</div>';

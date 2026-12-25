@@ -374,6 +374,7 @@ Prep.ready(function (R) {
   function done() { return session.filter(Boolean); }
   function menu() { window.Steps.use({ at: idx, one: 'task', go: function (i) { idx = i; show(); }, items: queue.map(function (it, i) { return { text: P.esc(it.title), topic: topicsOf(it.id)[0] ? X.short(topicsOf(it.id)[0]) : '', state: stateOf(i) }; }) }); }
   // The tasks of a practice (Practice.startFlow) are kept with it: the reader can leave, and go on later on any device.
+  if (go === '1') X.alone('Tasks');
   var KEEP = !!X.flowNow();
   var opening = true; // the first tasks of this page: later ones are new
   function keep() {
@@ -661,7 +662,7 @@ Prep.ready(function (R) {
     var early = nextTask() >= 0 || !session[idx];
     window.Steps.use(null, queue.map(function (it, i) { return stateOf(i); }));
     session = done();
-    if (!session.length) { toStart(); return; }
+    if (!session.length) { X.hold(null); location.replace(P.href('practice.html')); return; } // nothing to show: back to the choices
     if (!early) X.hold(null);
     var not = session.filter(function (r) { return !full(r); }), right = session.length - not.length, total = session.length;
     var topics = X.uniq(session.map(function (r) { return topicsOf(r.id)[0]; }).filter(Boolean));

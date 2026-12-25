@@ -135,6 +135,11 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
     jobs.forEach((job) => { ['tech', 'final', 'recruiter'].forEach((kind) => { const h = hrefs({ job, kind }), want = kind === 'tech' ? /^mock\.html\?refs=hire%23manager,hire%23ask&step=employer$/ : kind === 'final' ? /^mock\.html\?refs=hire%23manager&step=employer mock\.html\?refs=hire%23ask&step=ask$/ : /^mock\.html\?refs=hire%23manager&step=employer plan\.html\S+#about$/; if (!want.test(h.join(' '))) odd.push(job + ' ' + kind + ' ' + h.join(' ')); }); });
     check('"Why this job" and "Your questions" open their questions, for every job and round', !odd.length, odd.slice(0, 2).join(' | '));
   }
+  // Two evenings, and the interview the next morning: whoever stops at nine has practiced it too. The first evening has only sets and stories.
+  {
+    const eve = reader({ time: '2d', start: day(1, '19:00'), hours: 39 }), kinds = () => eve.list().filter((s) => s.day === 0).map((s) => s.kind), first = kinds(); eve.set(1, 45); eve.wait(day(2, '19:00')); const last = kinds();
+    check('in a last evening why this job comes between the sets', !first.includes('employer') && last.indexOf('employer') > 0 && last.indexOf('employer') < last.lastIndexOf('set'), first.join(' ') + ' | ' + last.join(' '));
+  }
   check('why this job comes after the last set', today.findIndex((s) => s.kind === 'employer') > today.findIndex((s) => s.id === 'set:' + r.p.enough), ids(today));
   check('in the evening the questions of the day come once more, the last step of the day', today[today.length - 1].kind === 'repeat' && today[today.length - 1].name === 'Repeat today\'s questions' && hourOf(today[today.length - 1].at) === 20 && today[today.length - 1].n === CLOCK.again, say(today[today.length - 1]));
   same('the last morning', [last[0].name, ids(last)], ['Repeat the questions', 'repeat story:last sheet ready last']);

@@ -130,7 +130,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
   var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, M = window.StudyMap, esc = P.esc, main = document.getElementById('main');
   // The cheat sheet is a part of the first set of a plan only (set.sheet).
   var HOW = [['sheet', 'Cheat sheet', 'One line for each topic of your plan. Read it once, so that you know the words.'], ['read', 'Read the answers', 'Questions with their answers. Start here with a new topic.'], ['mock', 'Mock interview', 'Answer out loud or in your head, then rate yourself.'],
-    ['quiz', 'Quick quiz', 'Multiple choice, to check the facts.'], ['tasks', 'Tasks', 'Find a fault, plan a query or answer a customer.']];
+    ['quiz', 'Quick quiz', 'Multiple choice, to check the facts. Works where you can\'t speak.'], ['tasks', 'Tasks', 'Find a fault, plan a query or answer a customer.']];
   var FIRST = { read: 5, mock: 5, quiz: 10, tasks: 5 }, KEY = { read: 'read', mock: 'mock', quiz: 'quiz', tasks: 'task' };
   // The way back from a session can show the page as it was: load it again, with the new results.
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
@@ -260,7 +260,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
         else if (!several) put(w.how, '', P.manyField(key(w.how), first(w.how), w.o));
         else put(w.how, P.manyField(key(w.how), first(w.how), { max: w.n || undefined, small: true, label: nameOf(w.how) + ': how many' }).replace(/<label>([^<]*) </, '<label><span class="sr-only">$1</span><') + (w.n ? '<span>' + (each(w) ? 'of each' : 'of ' + total(w)) + '</span>' : ''));
       });
-      $('there').textContent = empty ? 'Choose one topic or more.' : loading ? 'Loading.' : none ? (st.from === 'missed' ? (A.since(0).length ? 'Nothing missed here. Well done.' : 'Nothing here yet. What you rate Not yet comes here.') : 'There is nothing of this kind on these topics. Choose another way, or more topics.')
+      $('there').textContent = empty ? 'Choose one topic or more.' : !ways.length ? 'Choose a way to practice.' : loading ? 'Loading.' : none ? (st.from === 'missed' ? (A.since(0).length ? 'Nothing missed here. Well done.' : 'Nothing here yet. What you rate Not yet comes here.') : 'There is nothing of this kind on these topics. Choose another way, or more topics.')
         : !several && whole(w.how) ? 'The whole set. You can change the size of a set in your plan.'
         : several ? 'One after another.' + (st.hows.indexOf('read') >= 0 && st.hows.indexOf('mock') >= 0 ? ' The mock interview asks what you read.' : '')
         : (w.n ? X.many(total(w), w.o.one) + ' to choose from' + (st.from === 'topics' ? ', on ' + X.many(st.topics.length, 'topic') : '') + '. ' + (each(w) ? 'The number is for each kind.' : order(w.how)) : '');
@@ -305,10 +305,10 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
         if (st.from !== 'set') free = st.hows;
         st.from = b.getAttribute('data-from'); if (st.from === 'set') set = A.plan(plan).sets[num - 1]; st.hows = st.from === 'set' ? X.setWays(set) : free.length ? free : [test ? 'quiz' : 'mock']; save(); draw(); if (st.from === 'topics' && !st.topics.length) $('picker').scrollIntoView({ block: 'nearest' }); }
       else if (b.hasAttribute('data-how')) {
-        // One way always stays chosen, beside the cheat sheet. They run in the order of the page. In a set the tasks come between reading and
-        // saying (mixer in ask.js).
+        // A set always keeps one way, beside the cheat sheet. Elsewhere the last one can go too, so that a tap on another way brings only that one.
+        // They run in the order of the page. In a set the tasks come between reading and saying (mixer in ask.js).
         var h = b.getAttribute('data-how'), on = st.hows.indexOf(h) >= 0;
-        if (on && h !== 'sheet' && ways().length === 1) return;
+        if (on && h !== 'sheet' && st.from === 'set' && ways().length === 1) return;
         st.hows = (st.from === 'set' && !test ? ['sheet', 'read', 'tasks', 'mock', 'quiz'] : HOW.map(function (y) { return y[0]; })).filter(function (y) { return y === h ? !on : st.hows.indexOf(y) >= 0; });
         if (h === 'sheet') { set.sheet = !on; P.update(function (s) { s.practice = s.practice || {}; if (on) s.practice.setSheet = false; else delete s.practice.setSheet; }); }
         save(st.from === 'set' && h !== 'sheet'); draw();
@@ -326,8 +326,10 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       else if (b.id === 'listen') { save(); heard = true; location.href = start(); }
     });
     // &go=1: the button "Start" of the plan. It starts the set at once, or goes on where it was left.
-    var go = set && P.params.get('go') === '1', on = go && X.goingOn(plan, set);
-    function leave() { var to; st.hows = X.waysLeft(set); to = start(); if (to) location.replace(to); else { go = false; st.hows = X.setWays(set); draw(); } }
+    // &how=mock: only the mock interview, for a reader who knows the answers already (My plan, a set).
+    var go = set && P.params.get('go') === '1', on = go && X.goingOn(plan, set), only = go && P.params.get('how') === 'mock' && X.partOf(set, 'mock') && ['mock'];
+    if (only) st.hows = only;
+    function leave() { var to; st.hows = only || X.waysLeft(set); to = start(); if (to) location.replace(to); else { go = false; st.hows = X.setWays(set); draw(); } }
     if (on) { location.replace(on.step.href); return; }
     if (go && st.hows.indexOf('tasks') < 0) { leave(); if (go) return; }
     if (!go) draw();

@@ -477,7 +477,8 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
     const own = pick(job, kind), set = goto('learn.html?set=1&job=' + job + '&kind=' + kind + '&time=1d&role=support', own), L1 = set.w.LearnPage.run(set.w.LearnPage.read('?set=1&job=' + job + '&kind=' + kind + '&time=1d')).refs, list = set.box.querySelectorAll('.rows2 small').map((e) => /Asked[\w ]+/.exec(text(e)));
     L1.forEach((ref, i) => {
       const id = A.topicOf(ref), at = (x) => goto(x + '&role=support', own), row = at('learn.html?topic=' + id).box.querySelectorAll('.rows2 a').filter((e) => e.getAttribute('href').indexOf('q=' + encodeURIComponent(ref) + '&') > 0)[0];
-      const four_ = [list[i] ? list[i][0].trim() : 'Likely', at('learn.html?set=1&job=' + job + '&kind=' + kind + '&time=1d&q=' + encodeURIComponent(ref)).at('.freq'), row ? (/Asked[\w ]+/.exec(text(row.querySelector('small'))) || ['Likely'])[0].trim() : '', at('learn.html?topic=' + id + '&q=' + encodeURIComponent(ref)).at('.freq')].filter(Boolean);
+      // A question that no report names has no tag.
+      const four_ = [list[i] ? list[i][0].trim() : 'none', at('learn.html?set=1&job=' + job + '&kind=' + kind + '&time=1d&q=' + encodeURIComponent(ref)).at('.freq') || 'none', row ? (/Asked[\w ]+/.exec(text(row.querySelector('small'))) || ['none'])[0].trim() : '', at('learn.html?topic=' + id + '&q=' + encodeURIComponent(ref)).at('.freq') || 'none'].filter(Boolean);
       labels.push(four_[0]);
       if (uniq(four_).length > 1) differ.push(job + ' ' + kind + ' ' + ref + ': ' + four_.join(', '));
     });

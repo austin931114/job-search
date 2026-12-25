@@ -264,8 +264,12 @@ main.one > .segs { margin: 0 0 1.1rem; }
   function foot(p, s, open) {
     return '<a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">' + (!s.done && window.Practice.goingOn(p.o, s) ? 'Continue' : 'Practice this set') + '</a><button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button>' + (A.started(p.o, s.num) ? '<button type="button" class="linkish"' + data('reset', s.num) + '>Reset this set</button>' : '') + place(p, s, open);
   }
+  // Who knows a set already is asked at once. What was not known comes back with the repeats.
+  function askOnly(p, s) {
+    return !window.Practice.partOf(s, 'mock') || s.parts.length < 2 || s.done || A.started(p.o, s.num) ? '' : ' Know them already? <a href="' + esc(window.Practice.setHref(p.o, s.num, true) + '&how=mock') + '">Only the mock interview</a>';
+  }
   function inside(p, s) {
-    return '<p class="mixed">' + esc(A.capital(window.Practice.waysText(s, window.Practice.setWays(s)))) + '. About ' + P.mins(s.minutes) + '.</p><ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul>';
+    return '<p class="mixed">' + esc(A.capital(window.Practice.waysText(s, window.Practice.setWays(s)))) + '. About ' + P.mins(s.minutes) + '.' + askOnly(p, s) + '</p><ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul>';
   }
   // Moves the set one place, or keeps it as the first one (move in ask.js). One button, and after a tap on it (open) the three choices.
   function place(p, s, open) {
@@ -360,12 +364,12 @@ main.one > .segs { margin: 0 0 1.1rem; }
         '<p class="mixed">' + (xs.length ? 'One plan for both. The questions take turns.' : 'Its questions join your plan.') + '</p><p><button type="button" class="btn"' + data('go', startHref(p, 'also')) + '>Pick the interview</button></p></div>' +
       (A.started(o) ? '<div class="setting" id="reset"><span class="lab">Start again</span><p class="mixed">All questions, quizzes and tasks on the topics of this plan are new again. The plan stays as it is.</p><p><button type="button" class="btn" data-reset="">Reset this plan</button></p></div>' : '') +
       (m ? '<div class="setting" id="name"><label class="lab" for="planName">Name of this plan</label><div class="line"><input type="text" id="planName" maxlength="60" value="' + esc(m.name) + '"><button type="button" class="btn" data-rename>Save</button></div></div>' : '') +
-      '<div class="setting" id="copy"><span class="lab">For another device, or for a similar job</span><div class="line"><button type="button" class="btn" data-link>Copy link</button><button type="button" class="btn" data-copy>Copy this plan</button>' + (m ? '<button type="button" class="linkish" data-delete>Delete this plan</button>' : '') + '</div><div id="linked" role="status"></div></div>' +
+      '<div class="setting" id="copy"><span class="lab">Copy this plan</span><div class="line"><button type="button" class="btn" data-link>For another device</button><button type="button" class="btn" data-copy>For a similar job</button>' + (m ? '<button type="button" class="linkish" data-delete>Delete this plan</button>' : '') + '</div><div id="linked" role="status"></div></div>' +
       '<div class="setting"><span class="lab">Another plan</span><p class="mixed">This one stays as it is.</p><p><button type="button" class="btn"' + data('go', P.href(P.START, '', o.role) + '#other') + '>Prepare for another interview</button></p></div>', true) + '</div>';
   }
   // The address that opens this plan on another device: for a plan of your own, with its choices in it (StudyPlan.linkOf).
   function address(p) { var m = mixOf(p); return m ? 'plan.html?' + SP.linkOf(m, p.o.time) : A.href.plan(p.o); }
-  // What a tap on "Copy link" shows. copied: false when the browser does not copy by itself.
+  // What a tap on "For another device" shows. copied: false when the browser does not copy by itself.
   function linked(url, copied) { return '<p class="mixed">' + (copied ? 'Copied. Open it on the other device.' : 'Copy this link, and open it on the other device.') + '</p><input type="text" readonly aria-label="The link to this plan" value="' + esc(url) + '">'; }
   function chip(attr, value, name, sign, say) { return '<button type="button"' + data(attr, value) + ' aria-label="' + esc(say + ': ' + name) + '">' + esc(name) + ' <span class="x" aria-hidden="true">' + sign + '</span></button>'; }
 
@@ -605,7 +609,7 @@ Ask.ready(function () {
     t.scrollIntoView({ block: 'center' });
     if (field) t.focus({ preventScroll: true });
   }
-  // "Copy link". On this computer the page may have the address localhost, which no other device can open. Then the server says its name, and it
+  // "For another device". On this computer the page may have the address localhost, which no other device can open. Then the server says its name, and it
   // does so before the tap, because Safari copies only right after one.
   var origin = location.origin;
   if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) fetch('/api/host').then(function (r) { return r.json(); }).then(function (x) { origin = x.origin || origin; }).catch(function () {});
@@ -628,7 +632,7 @@ Ask.ready(function () {
     if (P.broken) return; // the plan may be fine: only its data is missing, and common.js says so
     var last = SP.last(), c = last && last.card && SP.card(last.card), job = last && StudyMap.job(c ? c.job : last.job);
     if (last && last.mix && !SP.mixOf(last.mix)) last = null;
-    // A link from another device (Copy link): it makes the plan here, or finds the one that has the same choices.
+    // A link from another device ("For another device", above): it makes the plan here, or finds the one that has the same choices.
     var from = SP.ofLink(P.params);
     if (from) { location.replace(Ask.href.plan({ mix: Focus.make(from.m), time: from.time })); return; }
     if (P.params.get('share')) say('This link holds no plan', 'Copy it again: on the other device, in My plan, under Change.', P.START, 'Make a plan');

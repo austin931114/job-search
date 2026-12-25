@@ -69,7 +69,7 @@
   var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, K = window.Marks, esc = P.esc, q = P.params, main = document.getElementById('main');
   // Above a 30-second answer that is no fact to learn (Ask.q shortKind), in the words of learn.html.
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
-  var AMBER = 120, HOUR = 3600000, KEEP = 'mock' + location.search;
+  var AMBER = 120, HOUR = 3600000, KEEP;
   // Nobody answers an interview question in less than this many seconds, so it can't be Got it.
   var SHORT = 5;
   function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
@@ -85,6 +85,7 @@
     if (x.set && plan && A.plan(plan).test) { location.replace(X.quizHref({ set: x.set, plan: plan })); return; }
     if (!plan && !x.set && !x.topics && !x.refs && !x.again && !x.mine && !X.pick(x, null)) { location.replace(P.href('practice.html')); return; }
     x.of = x.again || x.mine ? SP.here() : null; // only what belongs to this plan
+    X.alone('Mock interview'); KEEP = 'mock' + location.search;
     if (resume()) { S.run = P.startRun(S.run); A.load(refsOf(S.list), function () { if (S.done) end(true); else show(); }, { src: false }); return; }
     var c = X.pick(x, plan);
     if (!c || !c.refs.length) { nothing(); return; }
@@ -186,7 +187,7 @@
       A.rate(y.ref, y.r, { secs: y.secs, of: y.of, pts: y.pts, repeat: y.again ? true : undefined });
       window.Stories.said(y.ref, y.r, y.secs);
       // The last screen says itself how it went.
-      if (S.list.some(function (z) { return !z.r; }) || (y.r === 'again' && !y.again)) K.toast(y.r === 'again' ? 'Saved in Review.' + (y.again ? '' : ' You get it once more at the end.') : A.state(y.ref) !== 'got' ? 'Better. It stays in Review for one more try.' : 'Got it.' + (A.comes(y.ref) ? ' It comes back ' + A.comes(y.ref) + '.' : ''));
+      if (S.list.some(function (z) { return !z.r; }) || (y.r === 'again' && !y.again)) K.toast(y.r === 'again' ? 'Saved in Review.' + (y.again ? '' : ' You get it once more at the end.') : A.state(y.ref) !== 'got' ? 'Better. It stays in Review for one more try.' : 'Got it.' + (!mine() && A.comes(y.ref) ? ' It comes back ' + A.comes(y.ref) + '.' : ''));
       if (y.r === 'again' && !y.again) S.list.push({ ref: y.ref, again: true });
     }
   }
@@ -202,9 +203,12 @@
     var a = A.q(y.ref), later = S.list.filter(function (z) { return z.again && z.ref === y.ref; })[0];
     return '<li><a href="' + esc(A.href.topic(a.topic, a.ref)) + '"><span class="t"><b>' + esc(a.ask) + '</b>' + (later && later.r === 'got' ? '<small>Got it on the second try</small>' : '') + add(y) + '</span><span class="m read">Read it</span></a></li>';
   }
-  // When the missed ones come back. A second try that went well moves a question from 10 minutes to an hour, so they can differ.
+  // When the missed ones come back. In a plan its day decides, and not the schedule of the question. Without one, a second try that went well
+  // moves a question from 10 minutes to an hour, so they can differ.
+  function mine() { var o = plan || x.of; return o && !SP.over(o) ? o : null; }
   function again(refs) {
-    var same = X.uniq(refs.map(function (r) { return A.comes(r); })).length === 1;
+    var one = refs.length === 1, t = mine() && X.repeatAt(mine()), same = X.uniq(refs.map(function (r) { return A.comes(r); })).length === 1;
+    if (mine()) return (one ? 'This one is' : 'These ' + refs.length + ' are') + ' in Review now. ' + (t ? 'Your next repeat is ' + t + '.' : 'No repeat comes before the interview, so read ' + (one ? 'it' : 'them') + ' once more now.');
     return (refs.length === 1 ? 'This one comes back ' : 'These ' + refs.length + ' come back' + (same ? ' ' : ', the first one ')) + A.comes(refs) + '.';
   }
   // back: the screen comes again after a reload or on the way back, so nothing is saved twice.
@@ -238,7 +242,7 @@
   }
   // The one thing to do next: the next step of the plan, or the same choice again with other questions.
   function go(refs, topics) {
-    var here = location.pathname.split('/').pop() + location.search, left = plan || x.refs ? 0 : X.rest(x, null, refs), names = X.names(x.topics || topics);
+    var here = X.here(), left = plan || x.refs ? 0 : X.rest(x, null, refs), names = X.names(x.topics || topics);
     if (X.flowCard()) return X.flowCard();
     if (left) return X.card('Next', x.mine ? 'More to review' : x.again ? 'More that you rated Not yet' : x.topics ? names : 'Most asked for my job', '', here, 'Again with ' + P.manyWords('mock', x.n, { max: left, one: x.again || x.mine ? 'question' : 'new question' }), { kind: 'mock', d: x.n, max: left, one: x.again || x.mine ? 'question' : 'new question' });
     if (x.mine) return X.card('Next', 'Your review list', 'What you missed, marked and highlighted.', P.href('review.html'), 'Back to Review');

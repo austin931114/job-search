@@ -471,6 +471,7 @@ Prep.ready(function (R) {
   function openItem(it) { return session.mode === 'practice' ? !it.checked : !it.picked.length; }
   function stateOf(it) { return openItem(it) ? '' : session.mode !== 'practice' ? 'done' : isRight(it) && !it.guess ? 'on' : 'again'; }
   // The quiz of a practice (Practice.startFlow) is kept with it: the reader can leave, and go on later on any device.
+  if (P.params.get('start') === '1') X.alone('Quick quiz');
   var KEEP = !!X.flowNow(), mark = '';
   var opening = true; // the first quiz of this page: later ones are new
   function keep() {
@@ -716,7 +717,7 @@ Prep.ready(function (R) {
     var firsts = s.items.filter(function (it) { return !it.repeat; });
     var answered = firsts.filter(function (it) { return s.mode === 'practice' ? it.checked : it.picked.length; });
     if (s.mode === 'test') answered.forEach(record);
-    if (!answered.length) { toStart(); return; }
+    if (!answered.length) { X.hold(null); location.replace(P.href('practice.html')); return; } // nothing to show: back to the choices
     // The score, with lucky guesses apart: a guess counts as missed, so the topics count what you knew (right without guessing).
     var byTopic = {}, names = {}, tl = window.Learn.tally(answered.map(function (it) { return { ok: isRight(it), guess: it.guess, conf: it.conf }; }));
     answered.forEach(function (it) {
@@ -923,7 +924,7 @@ Prep.ready(function (R) {
   if (want) setTopics(want === 'all' ? offered() : list);
   if (m) document.querySelector('input[name="mode"][value="' + m + '"]').checked = true;
   HOW = P.manyRead(c);
-  // Clean the address but keep the role and the scope, so a reload shows the start screen.
+  // An address that starts nothing is cleaned, but keeps the role and the scope: a reload shows the start screen.
   ['topics', 'list', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round', 'card', 'kind', 'mix', 'time', 'set'].forEach(function (k) { params.delete(k); });
   if (sc === 'role') params.delete('scope');
   params.set('role', P.role);

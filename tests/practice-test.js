@@ -348,7 +348,11 @@ const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'tr
   same('after the mock interview comes the quick quiz', [m.at('.nextup .eyebrow'), m.at('.nextup .primary'), m.one('.nextup .primary').getAttribute('href')], ['Next: part 3 of 4', 'Start 3 questions', steps()[2].href]);
   check('the same page outside of such a practice has no such card', open(steps()[1].href.replace(/&flow=.*/, ''), t.box).w.Practice.flowCard() === '');
   t.click('[data-how="read"]'); t.click('[data-how="quiz"]'); t.click('[data-how="mock"]'); t.click('[data-how="tasks"]');
-  same('one way always stays', t.all('[data-how]').filter((b) => b.getAttribute('aria-pressed') === 'true').length, 1);
+  const chosen = (y) => y.all('[data-how]').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-how')).join();
+  same('the last way can go too: then the page asks for one, and the next tap brings only that one', [chosen(t), t.at('#there'), t.one('#start').disabled, (t.click('[data-how="quiz"]'), chosen(t)), t.one('#start').disabled], ['', 'Choose a way to practice.', true, 'quiz', false]);
+  t.click('[data-how="quiz"]'); same('... and the next visit begins with the mock interview', chosen(open('practice.html?role=support', t.box)), 'mock');
+  const inSet = open('practice.html?set=2&' + PLAN + '&role=support'); ['read', 'tasks', 'mock'].forEach((h) => inSet.click('[data-how="' + h + '"]')); same('a set always keeps one way', chosen(inSet), 'mock');
+  t.click('[data-how="tasks"]');
   t.click(t.all('[data-kind]').find((b) => b.getAttribute('aria-pressed') !== 'true'));
   same('two kinds of tasks are two parts', [t.at('#start'), (leads(t), steps().length)], ['Start the 2 parts', 2]);
 }
@@ -405,14 +409,19 @@ function mock(t, how, ticks) {
   same('the first rating counts', re.at('.score h1'), 'You had ' + (n - 1) + ' of ' + n);
   check('the missed one names the points to add', /Got it on the second try/.test(re.at('.over li')) && /Add next time/.test(re.at('.over li')), re.at('.over li'));
   check('its link opens the answer', /^learn\.html\?topic=/.test(re.one('.over a').href), re.one('.over a').href);
-  same('a second try that went well comes back in an hour, as the schedule says', re.at('.score p'), 'This one comes back in 1 hour.');
+  // In a plan the last screen names the next repeat that My plan shows, and no time of the schedule: the day of the plan decides.
+  const repeat = (p) => { const s = p.w.Day.list(p.w.Ask.plan(o), p.w.Date.now()).filter((d) => d.kind === 'repeat')[0]; return ' in Review now. Your next repeat is at about ' + new Date(s.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '.'; };
+  same('a second try that went well is asked again with the next repeat of the plan', re.at('.score p'), 'This one is' + repeat(re));
   const two = open(address), many = open(address); mock(two, 'aaggggg', 0); mock(many, 'aaaaaaaaaaaa', 0);
-  same('two that went well the second time', two.at('.score p'), 'These 2 come back in 1 hour.');
-  same('all of them Not yet, twice', many.at('.score p'), 'These ' + n + ' come back in 10 minutes.');
+  same('two that went well the second time', two.at('.score p'), 'These 2 are' + repeat(two));
+  same('all of them Not yet, twice', many.at('.score p'), 'These ' + n + ' are' + repeat(many));
   const mixed = open(address); mock(mixed, 'aagggga', 0);
-  same('one of the two went well the second time', mixed.at('.score p'), 'These 2 come back, the first one in 10 minutes.');
+  same('one of the two went well the second time', mixed.at('.score p'), 'These 2 are' + repeat(mixed));
   const few = open(address); mock(few, 'g', 1);
-  same('Got it with 1 key point ticked comes back like a Not yet, and the last screen says so', [few.at('.score h1'), few.at('.over h2'), few.at('.over .hint')], ['You had ' + n + ' of ' + n, 'Got it, but more than half was left out', 'These ' + n + ' come back in 10 minutes.']);
+  same('Got it with 1 key point ticked comes back like a Not yet, and the last screen says so', [few.at('.score h1'), few.at('.over h2'), few.at('.over .hint')], ['You had ' + n + ' of ' + n, 'Got it, but more than half was left out', 'These ' + n + ' are' + repeat(few)]);
+  // Without a plan the schedule of the question says it, and an interview an hour from now leaves no room for a repeat.
+  const free = open('mock.html?refs=' + ['network#dns', 'network#open'].map(encodeURIComponent).join(',') + '&role=support'); mock(free, 'aaaa', 0);
+  same('without a plan: when they come back', free.at('.score p'), 'These 2 come back in 10 minutes.');
   const log = re.state.log.filter((e) => e.kind === 'say');
   same('each rating is saved once, the second round as a repeat', [log.length, log.filter((e) => e.repeat).length], [n + 1, 1]);
   same('the set is marked as done', [open('practice.html?role=support', box).w.Ask.plan(o).sets[0].mocked, re.state.quizHistory.length], [true, 1]);
@@ -837,6 +846,36 @@ function work(t, how) {
   const again = open(steps[1].href, box); check('an open quiz goes on after a visit to another part', again.body.querySelectorAll('#qTrack i').length >= 5 && !!again.body.querySelector('#qFeedback').firstChild, again.at('#qProgress'));
   again.click('#next'); play(again, 'r'); same('the last part first: the set is not done, and the first part is next', [set().done, again.at('.nextup .eyebrow')], [false, 'Next: part 1 of 2']);
   const l = open(steps[0].href, box); mock(l, 'g', 0); check('with both parts it is done', set().done && /^Set 1 is done/.test(l.at('.nextup .eyebrow')), l.at('.nextup'));
+}
+
+// ---------------------------------------------------------------- a practice that a link started is kept like every other one (alone in practice.js)
+{
+  const kept = (box) => { const l = JSON.parse(box.local['prepSite.v1']).flows; return Object.keys(l).map((id) => l[id].steps[0].href); }, listed = (box) => open('practice.html?role=support', box).w.Practice.goingOnNow().length, fresh = () => ({ local: {}, session: {} });
+  const two = full.w.SCEN.filter((x) => x.type === 'judge' || x.type === 'mc').slice(3, 5).map((x) => x.id);
+  const kinds = [
+    ['quiz', 'quiz.html?subjects=dns,tls&count=5&start=1&role=support', (t) => { if (visible(t.body.querySelector('#reveal'))) t.click('#reveal'); t.click('.opt'); t.click('[data-conf="sure"]'); t.click('#next'); }, (t) => [t.at('#qProgress'), t.at('#qText')], /^Question 2 of 5 /],
+    ['round of tasks', 'scenarios.html?ids=' + two.join() + '&start=1&role=support', (t) => { const l = t.all('#body .jopt'); if (l.length) { t.click(l[0].querySelector('[data-k="most"]')); t.click(l[1].querySelector('[data-k="least"]')); } else t.click('#body .opt'); t.click('#submit'); t.click(t.all('#next').length ? '#next' : '#notYet'); }, (t) => [t.at('#pos'), taskOn(t).id], /^Task 2 of 2/],
+    ['mock interview', 'mock.html?topic=dns&n=5&role=support', (t) => { answered(t); t.click('[data-r="got"]'); }, (t) => [t.at('.where'), t.at('h1')], /^Question 2 of \d /]];
+  kinds.forEach(([name, link, first, place, second]) => {
+    const box = fresh(), t = open(link, box), before = listed(box); first(t); const at = place(t);
+    check(name + ': the second one is open', second.test(at.join(' ')), at.join(' '));
+    same('... it is listed once something is answered, and goes on at the same place after a reload and in another tab', [before, listed(box), place(open(kept(box)[0], box)), (box.session = {}, place(open(kept(box)[0], box)))], [0, 1, at, at]);
+    same('... and so it does when the same link is tapped again', [place(open(link, box)), kept(box).length], [at, 1]);
+    const s = JSON.parse(box.local['prepSite.v1']), id = Object.keys(s.flows)[0]; s.flows[id].u = Date.now() - 2 * 3600000; box.local['prepSite.v1'] = JSON.stringify(s); box.session = {};
+    check('... but two hours later the link starts a new one', / 1 of \d/.test(place(open(link, box))[0]) && kept(box).length === 2, kept(box).length);
+  });
+  same('End before the first answer leads back to Practice, and nothing is kept', kinds.slice(0, 2).map(([, link]) => { const box = fresh(), t = open(link, box); t.click('#quit'); return [/^practice\.html/.test(t.went), listed(box)]; }), [[true, 0], [true, 0]]);
+  const m = open(kinds[2][1], fresh()); mock(m, 'g', 9);
+  check('once more is a new practice', m.all('.nextup a').length > 0 && m.all('.nextup a').every((a) => !/[?&]flow=/.test(a.href)), m.all('.nextup a').map((a) => a.href).join(' '));
+}
+
+// ---------------------------------------------------------------- a set that the reader knows already: only its mock interview (My plan, a set)
+{
+  const box = { local: {}, session: {} }, at = PLAN + '&role=support', go = open('practice.html?set=2&go=1&how=mock&' + at, box), t = open(go.went, box), set2 = () => open('practice.html?' + at, box).w.Ask.plan(o).sets[1];
+  check('it asks at once, without a row for the parts', /^mock\.html\?set=2&/.test(go.went) && t.at('.where') === 'Question 1 of ' + set2().refs.length && !t.body.querySelector('.ptabs'), go.went);
+  mock(t, 'gaggggg', 0);
+  same('and the set is done, with what was not known in Review', [set2().done, /^This one is in Review now\. Your next repeat is /.test(t.at('.score p')), t.w.Ask.plan(o).sets[1].refs.filter((r) => t.w.Ask.state(r) === 'again').length], [true, true, 1]);
+  same('without how=mock the set begins with reading', /^learn\.html/.test(open('practice.html?set=3&go=1&' + at, { local: {}, session: {} }).went), true);
 }
 
 // ---------------------------------------------------------------- several plans and practices at the same time (going in practice.js)

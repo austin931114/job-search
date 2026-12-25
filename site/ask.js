@@ -918,8 +918,10 @@
   // The last plan is kept by ref (LAST), and so is the one in the address (HERE), because a page asks for many questions in a row.
   var LAST = { o: null, by: null }, HERE = null;
   function count(ref, o) {
+    var l;
     if (o === undefined && window.PLANS) o = HERE = HERE || SP().here();
-    if (o && (LAST.o !== o || !LAST.by)) { LAST = { o: o, by: table() }; list(o).forEach(function (x) { LAST.by[x.ref] = x; }); }
+    // The list first: when it is made new, it clears LAST.
+    if (o && (LAST.o !== o || !LAST.by)) { l = list(o); LAST = { o: o, by: table() }; l.forEach(function (x) { LAST.by[x.ref] = x; }); }
     return (o && LAST.by[ref]) || { ref: ref, n: asked(ref).n, freq: best(ref) };
   }
 
@@ -1385,10 +1387,16 @@
   // With an interview in the next 48 hours: 10 minutes after Not yet, then 1 hour and 4 hours after each Got it, until it went well 3
   // times in a row, and once 4 hours after a first Got it. Else 10 minutes after Not yet, and 1, 3 and 7 days after Got it. In the last
   // 36 hours before the interview, each question of its plan comes once more (last: how many of the list are here for that).
-  // o: only what belongs to this plan (within). Without it, all questions.
+  // o: only what belongs to this plan (within), and in the order of the plan, the most asked first: a repeat takes only some of them, and on
+  // the last day more wait than there is time for. Without it, all questions.
   function due(now, o) {
     if (!SAID) useLog();
-    return dueOf(HEARD, clocks(now || Date.now()), o ? within(o).has : Boolean);
+    var l = dueOf(HEARD, clocks(now || Date.now()), o ? within(o).has : Boolean), last = l.last, place = table();
+    if (!o) return l;
+    list(o).forEach(function (x, i) { place[x.ref] = i; });
+    l = l.map(function (r, i) { return [state(r) === 'again' ? 0 : 1, r in place ? place[r] : 1e4 + i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+    l.last = last;
+    return l;
   }
   function dueOf(log, c, has) {
     var L = window.Learn, st = L.states(log, c), when = table(), wait = L.SETTINGS.short.missSteps[0] * 60000, out;

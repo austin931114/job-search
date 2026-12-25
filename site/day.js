@@ -9,7 +9,7 @@
 //   a repeat      first thing after a night, when enough missed questions wait, before a long break, and in the evening
 //   your stories  in turn with the sets, spread over the whole plan. Who has not written them yet does that first, after the first set
 //   a set         when it fits before the evening and before the interview, and leaves the time for your stories
-//   why this job  when no set is left to come
+//   why this job  when no set is left to come, but in a last evening after the first set of it
 //   the end       right before the interview: the questions once more, your stories, the cheat sheet, a break, and the page "Last 10 minutes"
 //
 //   Day.list(p, now)  [{ id, kind, min, at, day, name, line, href, label, set, n }], p from Ask.plan(o). at: when it begins, in ms. day: 0 for
@@ -302,6 +302,8 @@
         // The minutes for a part of the stories (a) and for the employer (b). When the time gets short, both get shorter by the same share.
         var a = short(each, left - cost(each) + each, untold + talking, 10), y = talks.length ? talks[0].min : 0, b = short(y, left - cost(y, 1.5) + y, talking, 5);
         if (behind && (more ? cost(each) <= left : a)) stories(more ? each : a);
+        // In a last evening it comes between the sets, not after them: who stops earlier than the clock thinks would never get to it.
+        else if (!more && !w.last && !on && b && fits && left < 240 && gone > talksOf(p, time).length - talks.length) talk(b);
         else if (fits) set();
         else if (s && more) break;
         else if (each && a) stories(a);

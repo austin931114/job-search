@@ -12,8 +12,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
  {
   "id": "utilization-basics", "term": "Utilization", "topic": "osbasics",
   "match": ["utilization", "utilisation"],
-  "short": "How busy something is, in percent. At 100% it has no time left, so new work has to wait.",
-  "more": "A CPU or a disk near 100% for minutes is a likely reason for a slow server.",
+  "short": "How busy something is, in percent. A CPU at 100% has no time left, so new work has to wait.",
+  "more": "A CPU near 100% for minutes is a likely reason for a slow server. An SSD can be 100% busy and still take more work, so look at its wait time (`await`).",
   "vs": "Load counts the tasks that run or wait for their turn. Utilization is how much of the time a part is busy.",
   "see": ["cpu-basics", "load-average"], "topics": ["osbasics"], "roles": ["support", "devops", "solutions", "data-ai", "analyst", "bi-ae"], "from": ["new"]
  },

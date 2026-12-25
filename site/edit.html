@@ -245,7 +245,7 @@ button.t u { color: var(--accent); text-decoration-thickness: 1px; text-underlin
     var a = areaOf(e, g.id), ids = a ? shown(e, a) : [], on = ids.filter(function (id) { return isOn(e, id); }), n = on.reduce(function (k, id) { return k + topicIn(e, id).n; }, 0);
     var rest = g.list.filter(function (s) { return ids.indexOf(s.id) < 0; });
     return { id: g.id, name: g.name, head: head || '',
-      side: !ids.length ? plural(g.list.length, 'topic') : !on.length ? 'Off' : on.length < ids.length ? on.length + ' of ' + plural(ids.length, 'topic') : plural(on.length, 'topic') + (n ? ', ' + plural(n, 'question') : ''),
+      side: !ids.length ? plural(g.list.length, 'topic') : !on.length ? 'Off' : (on.length < ids.length ? on.length + ' of ' + plural(ids.length, 'topic') : plural(on.length, 'topic')) + (e.p.sets.length ? ', ' + plural(n, 'question') : ''),
       end: '<button type="button" class="switch" role="switch" aria-checked="' + !!on.length + '" aria-label="' + esc(g.name) + '" data-all="' + g.id + '"></button>',
       html: function () { return e.topic && M.groupOf(e.topic).id === g.id ? topic(e, g) : '<ul class="topics">' + ids.map(function (id) { return row(e, id); }).join('') + (ids.length && rest.length ? '<li class="hd">Not in this plan</li>' : '') + rest.map(function (s) { return other(s.id, s.can); }).join('') + '</ul>'; },
       foot: function () { return foot(e); } };
@@ -267,9 +267,9 @@ button.t u { color: var(--accent); text-decoration-thickness: 1px; text-underlin
     return M.findSubjects(text).slice(0, 8).map(function (x) { return e.t[x.s.id] || e.kept[x.s.id] ? row(e, x.s.id) : other(x.s.id, x.at ? 'Has: ' + x.at : x.s.can); }).join('') || '<li class="muted">No topic has this name. Try a shorter word.</li>';
   }
   function effect(e) {
-    var y = e.p.sets.slice(0, e.p.enough), n = 0, min = 0;
-    y.forEach(function (s) { n += s.refs.length; min += s.minutes; });
-    return n ? plural(y.length, 'set') + ', ' + plural(n, 'question') + ', about ' + P.mins(min) : 'No questions. Turn a topic on.';
+    // No time here: My plan has the one that counts, with the repeats and the stories.
+    var y = e.p.sets.slice(0, e.p.enough), n = y.reduce(function (k, s) { return k + s.refs.length; }, 0);
+    return n ? plural(y.length, 'set') + ', ' + plural(n, 'question') : 'No questions. Turn a topic on.';
   }
   // What the plan is now, what the last tap did, and Undo: in the bar of the page, and in that of the sheet on a phone.
   function tell(e) { return '<p><b>' + effect(e) + '</b><span role="status">' + esc(e.say) + '</span></p><button type="button" class="btn" data-undo' + (e.was.length ? '' : ' disabled') + '>Undo</button>'; }
