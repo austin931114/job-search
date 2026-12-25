@@ -22,7 +22,6 @@ This report covers four areas of the study site: `ai`, `design`, `pm` and `biz`.
   - Left out, because a plan without a date would get one set longer, and the owner doesn't want that: the link of row TAM-44 (support), and one question of the Epsilon report, what the candidate knew about the company (business operations).
   - The new texts were compared with their sources a second time on the same day, and what that found is corrected.
   - Still open: the points under "Not confirmed".
-- **Still open:** the three points under Optional, gap 4 for business analysts, and the rest of the list "Useful".
 - **The facts hold up well.** 1,385 checks were made, against official pages, papers, laws or by calculation. 24 points need a change: 9 medium, 15 low, none high. Ten of them were right once and are outdated now.
 - **No quiz question has a wrong answer key.** All 589 were read. One can't be answered on its own.
 - **The arithmetic in the design answers is right.** I recomputed all estimates myself. The only two calculation errors are in two writing tasks, one for project managers and one for analysts.

@@ -793,6 +793,48 @@ window.SCEN = (window.SCEN || []).concat([
     ]
   },
   {
+    "id": "dct-r05",
+    "type": "rank",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-rack",
+    "title": "Put a new server into service",
+    "scenario": "A new 2U server has arrived. The ticket names its place in the rack, its power feeds and its network connections. Put the steps in order, first to last.",
+    "items": [
+      {
+        "t": "Check the ticket against the rack: are the place and the network connections free, do both power feeds have room, and can the rack carry the weight?",
+        "why": "If something doesn't fit, you find out before anything is lifted."
+      },
+      {
+        "t": "Unpack the server, look for damage, and compare its serial number and its parts with the order.",
+        "why": "A wrong or damaged server goes back now, not after it hangs in the rack."
+      },
+      {
+        "t": "Attach both rails at the same height, lift the server in with enough people or a lift, and fasten it.",
+        "why": "HPE asks for at least two people for any server. Lenovo asks for three with its 2U server SR650 V3."
+      },
+      {
+        "t": "Connect one power cord to feed A and one to feed B, then the cables for the network and for the management controller, and label both ends of each one.",
+        "why": "With one supply on each feed, the server keeps running when a feed fails."
+      },
+      {
+        "t": "Switch the server on, and check the lights, both power supplies, each network link and the event log.",
+        "why": "The hardware is ready only when all of them are good. Lenovo's checklist checks the lights at this point."
+      },
+      {
+        "t": "Set the address of the management controller, write the serial number, the place and the connections into the record, and hand the server over.",
+        "why": "From now on, others can reach the server without walking to it, and the next technician finds it."
+      }
+    ],
+    "e": "Check, unpack, rack, cable, switch on, hand over. A mistake costs least before the server hangs in the rack. The firmware and the operating system come after this, often over the network.",
+    "src": "https://pubs.lenovo.com/sr650-v3/server_setup_checklist",
+    "from": [
+      "datacenter-supply-check:r05"
+    ]
+  },
+  {
     "id": "sup-r04",
     "type": "rank",
     "roles": [

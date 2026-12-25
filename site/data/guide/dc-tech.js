@@ -368,7 +368,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**How do you rack a new 2U server?** I check power, ports and weight capacity, set both rails in the same U, and lift with a second person. The front faces the cold aisle. Heavy gear goes low.",
+          "**How do you rack a new 2U server?** I check power, ports and weight capacity, set both rails in the same U, and lift it with at least one more person. The maker's manual says how many. The front faces the cold aisle. Heavy gear goes low.",
           "**Which copper cable do you use, and how do you label it?** Cat6A for 10 gigabit, because it carries that over the full 100 meters, and Cat6 only over about 55. Each end gets a label that names both ends of the cable. After the work I update the record, so that the next person can follow the cable without pulling it.",
           "**A rack PDU breaker tripped. What do you do?** I check what lost power: servers with one cord are down, and those with two run on the other side. I report it, and nobody switches it back on yet. I look for the cause: too much load, or a fault, such as a burnt smell. Once the circuit is known to be safe, the person allowed to do it resets it by the site's procedure. If it trips again, I stop and call for help.",
           "**Why close empty rack units?** A blanking panel stops hot exhaust from looping back to the server inlets and raising their temperature."
