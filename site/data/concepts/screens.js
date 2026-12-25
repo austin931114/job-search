@@ -4,7 +4,7 @@ window.CONCEPTS.add('screens', {
     'oa-start': 'online-assessment sc-invitation sc-pace sc-station retake-cooldown accommodation-request second-camera',
     'oa-code': 'sc-codesignal sc-hackerrank hidden-test-case partial-credit sc-exact-sql sc-cs-data suspicion-score sc-ai-task',
     'oa-code-other': 'sc-karat sc-codility sc-testgorilla sc-cp-screen sc-cp-live',
-    'oa-speed': 'cognitive-aptitude-test sc-ccat sc-pi sc-wonderlic sc-shl adaptive-test norm-group percentile-score',
+    'oa-speed': 'cognitive-aptitude-test number-series syllogism sc-ccat sc-pi sc-wonderlic sc-shl adaptive-test norm-group percentile-score',
     'oa-self': 'sc-personality work-style-assessment work-sample-simulation forced-choice sc-pi-behavior game-based-assessment sc-sjt sc-ai-skills',
     'oa-video': 'one-way-video-interview sc-hirevue ai-interviewer skills-assessment bias-audit',
     'oa-ai': 'interview-ai-policy proctoring similarity-check sc-detect sc-disclose',
@@ -33,6 +33,8 @@ window.CONCEPTS.add('screens', {
     'sc-cp-live': 'Live coding pad that you share with an interviewer',
     'cognitive-aptitude-test': 'Short timed reasoning test: verbal, math, logic and spatial items',
     'sc-ccat': '50 questions in 15 minutes; a wrong answer costs nothing',
+    'number-series': 'Compare neighbors: same step, growing step, multiplied, or two series in turn',
+    syllogism: 'Valid means the conclusion must follow, even if the statements are untrue',
     'sc-pi': '50 items in 12 minutes; only right answers count',
     'sc-wonderlic': '50 cognitive items in 12 minutes, then motivation and personality',
     'sc-shl': 'Adaptive: the next item depends on your last answer',
@@ -89,6 +91,8 @@ window.CONCEPTS.add('screens', {
 
     'cognitive-aptitude-test': { how: '1', ex: 'more:3', vs: '1-2', not: 'a personality questionnaire' },
     'sc-ccat': { name: 'CCAT', full: 'Criteria Cognitive Aptitude Test', what: 'oa#ccat.what:1', how: 'oa#ccat.what:2 oa#ccat.checks:2', ex: 'oa#ccat.checks:5', vs: '-', texts: 'oa#ccat' },
+    'number-series': { how: '1-4', ex: '2', vs: '-', not: 'a syllogism' },
+    syllogism: { how: '1 3', ex: '2-3', vs: '1', not: 'a true conclusion' },
     'sc-pi': { name: 'PI Cognitive Assessment', what: 'oa#picog.what:1', how: 'oa#picog.what:2 oa#picog.points:5', ex: 'oa#picog.checks:2', vs: '-', texts: 'oa#picog' },
     'sc-wonderlic': { name: 'Wonderlic Select', what: 'oa#wonderlic.what:1', how: 'oa#wonderlic.what:2-3', ex: 'oa#wonderlic.checks:4', vs: '-', texts: 'oa#wonderlic' },
     'sc-shl': { name: 'SHL Verify', what: 'oa#shl.what:1', how: 'oa#shl.what:2-3', ex: 'oa#shl.more:1/2', vs: '-', texts: 'oa#shl' },
@@ -166,7 +170,9 @@ window.CONCEPTS.add('screens', {
         ['60', 'sc-hackerrank', 'HackerRank Python', '10 seconds and 512 MB per case', 'oa#hackerrank.table:2'],
         ['60', 'minimum-qualifications', 'One year at Fairfax', '2,080 hours', 'oa#county.points:4'],
         ['full', 'sc-testgorilla', 'TestGorilla extra time', 'up to 90%', 'oa#testgorilla.table:3'],
-        ['full', 'sc-cp-screen', 'CoderPad full screen', '10-second grace period', 'oa#coderpad.table:2']
+        ['full', 'sc-cp-screen', 'CoderPad full screen', '10-second grace period', 'oa#coderpad.table:2'],
+        ['60', 'number-series', 'Number series 5, 15, 45, 135', 'Each number is 3 times the one before, so the next is 405', 'number-series.ex:3'],
+        ['60', 'number-series', 'Number series 10, 3, 12, 6, 14, 9', 'Two series take turns, so the next number is 16', 'number-series.ex:4']
       ]
     },
     commands: [],
@@ -180,7 +186,8 @@ window.CONCEPTS.add('screens', {
       ['60', 'partial-credit', 'No guessing penalty and partial credit', 'partial-credit.vs:1-2'],
       ['60', 'minimum-qualifications', 'Minimum and preferred qualifications', 'minimum-qualifications.vs:1-2'],
       ['full', 'supplemental-questions', 'Knockout and supplemental question', 'supplemental-questions.vs:1-2'],
-      ['full', 'second-camera', 'Webcam and second camera', 'second-camera.vs:1-2']
+      ['full', 'second-camera', 'Webcam and second camera', 'second-camera.vs:1-2'],
+      ['60', 'syllogism', 'Valid and sound argument', 'syllogism.more:1 syllogism.vs:2']
     ]
   }
 });

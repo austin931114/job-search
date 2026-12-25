@@ -4,7 +4,7 @@ window.CONCEPTS.add('industry', {
     'ind-how': 'in-business in-results in-number in-change in-rule in-competitors in-riskfactors',
     'ind-fin': 'in-payments interchange in-lending combined-ratio net-charge-off synthetic-identity in-adverse model-risk payment-stablecoin rltc',
     'ind-dc': 'in-capacity neocloud flat-rate-power contracted-capacity minimum-demand-charge capacity-auction hbm take-or-pay',
-    'ind-health': 'in-claims medical-loss-ratio prior-authorization x12-transactions cpt-code value-based-care risk-adjustment fhir in-hipaachanges in-hc-changes',
+    'ind-health': 'in-claims medical-loss-ratio prior-authorization x12-transactions cpt-code value-based-care risk-adjustment star-ratings hedis fhir in-hipaachanges in-hc-changes',
     'ind-saas': 'in-saas nrr saas-gross-margin usage-pricing outcome-pricing seat-compression in-soc2report data-processing-agreement in-euai',
     'ind-gov': 'in-publicmoney fiscal-year continuing-resolution public-grant outcome-measure book-to-bill in-adaweb cmmc',
     'ind-sec': 'in-secmoney cve kev remediation-sla in-soc-iso fedramp cmmc in-secchanges third-party-risk',
@@ -40,6 +40,8 @@ window.CONCEPTS.add('industry', {
     'prior-authorization': 'Health plan\'s approval before some services are given',
     'x12-transactions': 'HIPAA files: 270/271 coverage, 278 prior authorization, 837 claim, 835 payment',
     'risk-adjustment': 'Raises or lowers plan payment by how sick members are',
+    'star-ratings': 'Medicare\'s grade for private plans; 4 stars bring health plans a bonus',
+    hedis: 'Standard quality measures that let people compare US health plans',
     fhir: 'HL7 standard: health data as resources over a REST API',
     'in-hipaachanges': 'As of December 2026: Privacy Rule final, Security Rule only proposed',
     'in-hc-changes': 'Medicare Advantage 2027 rates up only 2.48 percent; enhanced ACA subsidies ended',
@@ -132,6 +134,8 @@ window.CONCEPTS.add('industry', {
     'prior-authorization': { how: 'industry#hc-money.points:4', ex: '1', vs: '1-2', not: 'a claim denial' },
     'x12-transactions': { what: '1', how: 'ex:1', ex: '-', vs: '1-2', not: 'FHIR', texts: 'industry#hc-data' },
     'risk-adjustment': { what: 'short:1', how: 'short:2', ex: '1-2', vs: '1', not: 'an HCC' },
+    'star-ratings': { how: '1', ex: 'test:1', vs: '1', not: 'HEDIS' },
+    hedis: { how: '1-2', ex: '1', vs: '1', not: 'the Star Ratings' },
     fhir: { what: '1', how: 'industry#hc-data.what:2', ex: '1', vs: '1', not: 'HL7 v2' },
     'in-hipaachanges': { name: 'HIPAA rule changes', what: 'industry#hc-rules.points:1', how: 'industry#hc-rules.points:2 industry#hc-rules.points:4', ex: 'industry#hc-rules.points:5', vs: '-', texts: 'industry#hc-rules' },
     'in-hc-changes': { name: 'Healthcare money changes of 2025 and 2026', what: 'industry#hc-new.points:1', how: 'industry#hc-new.points:2', ex: 'industry#hc-new.points:4', vs: '-', texts: 'industry#hc-new' },
@@ -286,7 +290,8 @@ window.CONCEPTS.add('industry', {
         ['15', 'fhir', 'CMS requires four FHIR APIs from', 'January 1, 2027', 'industry#hc-data.what:2'],
         ['60', 'prior-authorization', 'Since 2026: Medicare Advantage and Medicaid plans decide prior authorization within', '72 hours urgent, 7 days standard', 'industry#hc-rules.table:3'],
         ['60', 'in-claims', 'PMPM (per member per month)', 'Total cost divided by member months', 'industry#hc-money.table:2'],
-        ['60', 'in-hipaachanges', 'HIPAA Privacy Rule changes: compliance by', 'July 19, 2027', 'industry#hc-rules.points:4']
+        ['60', 'in-hipaachanges', 'HIPAA Privacy Rule changes: compliance by', 'July 19, 2027', 'industry#hc-rules.points:4'],
+        ['60', 'star-ratings', 'Bonus for a Medicare Advantage plan', 'At 4 stars or more: the benchmark usually rises by 5 percentage points', 'star-ratings.more:1']
       ],
       saas: [
         ['15', 'nrr', 'Median public NRR', '109%, December 18, 2026', 'industry#saas-money.table:1'],
@@ -333,7 +338,8 @@ window.CONCEPTS.add('industry', {
       ['full', 'ecpm', 'CPM and eCPM', 'ecpm.vs:1'],
       ['full', 'design-build', 'Design-build and design-bid-build', 'design-build.vs:1'],
       ['full', 'usage-pricing', 'Seat and usage pricing', 'usage-pricing.vs:1-2'],
-      ['60', 'in-results', 'Public and private employer', 'Public: read its latest results. Private: read its newest press releases.', 'industry#answer.checks:1/1']
+      ['60', 'in-results', 'Public and private employer', 'Public: read its latest results. Private: read its newest press releases.', 'industry#answer.checks:1/1'],
+      ['60', 'hedis', 'HEDIS and Star Ratings', 'hedis.vs:1']
     ]
   }
 });

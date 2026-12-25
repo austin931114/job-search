@@ -352,5 +352,42 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "devops:ansible"
     ]
+  },
+  {
+    "id": "git-branch",
+    "term": "Git branch",
+    "topic": "pipetools",
+    "match": [
+      "Git branch",
+      "Git branches",
+      "feature branch"
+    ],
+    "short": "A name that points to one commit, and moves along with each new commit you make on it.",
+    "more": "A new branch is cheap, because Git stores only a name and the ID of one commit, and copies no project files. `HEAD` is Git's note of the branch you are on, and `git switch NAME` changes it and updates your files. `git merge NAME` brings the commits of that branch into the current one. Deleting a branch deletes no commits: those that another branch or a tag reaches stay, and the others can be brought back by their ID until Git's cleanup removes them.",
+    "ex": "`git switch -c fix-login` creates a branch and moves you to it. After the merge, `git branch -d fix-login` deletes the name. If you deleted it too early with `-D`, Git printed the commit, as in `(was fcffd94)`, and `git branch fix-login fcffd94` brings the branch back.",
+    "vs": "A tag points to a commit too, but a tag usually stays there, and the branch you are on moves with each new commit. The branch on the server is separate: `git push origin --delete fix-login` deletes it there.",
+    "test": "Git's cleanup deletes only commits that no branch, tag or reflog reaches any more.",
+    "see": [
+      "merge-conflict",
+      "git-reflog",
+      "protected-branch",
+      "merge-request"
+    ],
+    "topics": [
+      "pipetools"
+    ],
+    "roles": [
+      "support",
+      "devops",
+      "data-ai"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:git-branch"
+    ],
+    "imp": {
+      "support": "less",
+      "devops": "more",
+      "data-ai": "less"
+    }
   }
 ]);

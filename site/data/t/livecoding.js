@@ -410,5 +410,43 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai": "less",
       "solutions": "less"
     }
+  },
+  {
+    "id": "sorting-algorithms",
+    "term": "Sorting algorithms",
+    "topic": "livecoding",
+    "match": [
+      "sorting algorithm",
+      "sorting algorithms",
+      "merge sort",
+      "quicksort",
+      "heapsort"
+    ],
+    "short": "Methods that put items in order, such as merge sort, quicksort and heapsort; they differ in speed, memory and stability.",
+    "more": "For n items, merge sort and heapsort need O(n log n) steps even in the worst case; quicksort can need O(n²) with bad pivots. The pivot is the item that quicksort uses to split the list into smaller and larger items. A stable sort keeps items with equal keys in their old order: merge sort does, quicksort and heapsort usually don't. Python's `sorted()` is Timsort, a stable merge sort that gains from order already in the data.",
+    "ex": "On 1,000 items that were sorted already, quicksort with the first item as pivot made 499,500 comparisons, merge sort about 5,000 and Python's `sorted()` 999 (counted in Python 3.12).",
+    "vs": "Binary search finds an item in a list that is already sorted, and a sorting algorithm makes that order. Stable is about ties; in place means that the items stay in the same memory.",
+    "test": "For quicksort with the first item as pivot, a list that is already sorted is the worst case. A random pivot protects against it.",
+    "see": [
+      "big-o",
+      "py-sort-stability",
+      "heap",
+      "binary-search"
+    ],
+    "topics": [
+      "livecoding",
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:sorting-algorithms"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "solutions": "less"
+    }
   }
 ]);

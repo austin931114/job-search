@@ -998,5 +998,100 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "from": [
    "oa-2026-12-23:second-camera"
   ]
+ },
+ {
+  "id": "number-series",
+  "term": "Number series",
+  "topic": "oatests",
+  "match": [
+   "number series",
+   "number sequence",
+   "number sequences"
+  ],
+  "short": "A reasoning task that shows numbers made by a hidden rule and asks for the next or the missing one.",
+  "more": "Write down the step from each number to the next. Equal steps continue, and steps with a pattern of their own continue that pattern. If the numbers grow very fast, divide each one by the one before it. If they go up and down, read every second number, because two series may take turns. Test the rule on every number before you use it.",
+  "ex": "In 4, 11, 18, 25 each step adds 7, so the next number is 32. In 30, 32, 36, 42, 50 the steps are 2, 4, 6 and 8, so 10 comes next, which gives 60. In 5, 15, 45, 135 each number is 3 times the one before, so the next is 405. In 10, 3, 12, 6, 14, 9 two series take turns (10, 12, 14 and 3, 6, 9), so the next number is 16.",
+  "vs": "A number series gives you the results and you find the rule, while a syllogism gives you the rules and asks what must follow. The same task also exists with shapes in place of numbers.",
+  "test": "In a study, series whose steps follow a rule of their own, such as 3, 7, 15, 31 (steps 4, 8, 16), were harder on average than series with one rule.",
+  "see": [
+   "cognitive-aptitude-test",
+   "syllogism",
+   "adaptive-test"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "from": [
+   "missing-concepts-2026-12-24:number-series"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "more",
+   "devops": "less",
+   "bi-ae": "more"
+  }
+ },
+ {
+  "id": "syllogism",
+  "term": "Syllogism",
+  "topic": "oatests",
+  "match": [
+   "syllogism",
+   "syllogisms"
+  ],
+  "short": "Two statements that you take as true and one conclusion, with the question whether the conclusion must follow.",
+  "more": "A syllogism is valid when the conclusion can't be false while both statements are true. It doesn't matter whether the statements are true in real life. To test one, look for a single case where both statements hold and the conclusion fails: one such case makes it invalid. \"All A are B\" doesn't mean that all B are A, and \"some\" says nothing about the whole group.",
+  "ex": "Valid: all managers have a badge, and nobody with a badge is a visitor, so no manager is a visitor. Invalid: all managers have a badge, and all drivers have a badge, so all drivers are managers. A driver can have a badge without being a manager.",
+  "vs": "A true conclusion doesn't prove that the argument is valid, because it can be true by luck. A valid argument with true statements is called sound.",
+  "test": "If all A are B and some B are C, it doesn't follow that some A are C.",
+  "see": [
+   "cognitive-aptitude-test",
+   "number-series",
+   "adaptive-test"
+  ],
+  "topics": [
+   "oatests"
+  ],
+  "roles": [
+   "support",
+   "pm",
+   "analyst",
+   "solutions",
+   "data-ai",
+   "dc-capacity",
+   "dc-tech",
+   "devops",
+   "bi-ae"
+  ],
+  "from": [
+   "missing-concepts-2026-12-24:syllogism"
+  ],
+  "imp": {
+   "support": "more",
+   "pm": "more",
+   "analyst": "more",
+   "solutions": "more",
+   "data-ai": "more",
+   "dc-capacity": "more",
+   "dc-tech": "more",
+   "devops": "less",
+   "bi-ae": "more"
+  }
  }
 ]);

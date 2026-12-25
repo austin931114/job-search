@@ -2,7 +2,7 @@
 window.CONCEPTS.add('ai', {
   topics: {
     rag: 'rag embedding rag-chunking vector-database hybrid-search am-rerank permission-filter grounding am-ragfail am-query am-parse am-fresh',
-    agents: 'ai-agent workflow-or-agent tool-use agentic-loop indirect-prompt-injection am-guard human-approval least-privilege-agent step-limit am-memory am-context am-multi',
+    agents: 'ai-agent workflow-or-agent tool-use agentic-loop indirect-prompt-injection am-guard human-approval least-privilege-agent step-limit agent-memory am-context am-multi',
     'mcp-build': 'mcp am-mcproles am-mcptools json-rpc stdio-transport streamable-http input-schema am-mcpsafe tool-annotation server-discover mcp-inspector',
     aieval: 'eval-set grader llm-as-judge hallucination am-faith recall-at-k regression-set outcome-check error-analysis rubric judge-bias pass-at-k',
     'ai-live': 'am-success am-prod am-monitor agent-tracing ab-test guardrail-metric drift',
@@ -36,7 +36,7 @@ window.CONCEPTS.add('ai', {
     'human-approval': 'Person approves or rejects a sensitive action before it happens',
     'least-privilege-agent': 'Only the tools, data and permissions the agent needs',
     'step-limit': 'Maximum steps, minutes and dollars for one run',
-    'am-memory': 'Short-term: what the run needs; long-term: what should outlive it',
+    'agent-memory': 'Kept within one conversation (short-term), and for later ones (long-term)',
     'am-context': 'Choosing what goes into the one window the model reads',
     'am-multi': 'For independent parts of the work; cost many more tokens',
     mcp: 'Open protocol connecting AI applications to tools and data sources',
@@ -152,7 +152,7 @@ window.CONCEPTS.add('ai', {
     'human-approval': { how: '3', ex: '1', vs: '1-2', not: 'a prompt instruction to ask first' },
     'least-privilege-agent': { how: '1', ex: '1', vs: '1-2', not: 'content filtering' },
     'step-limit': { how: '1-2', ex: '1', vs: '1-2', not: 'an approval', texts: 'aieng#a-fail' },
-    'am-memory': { name: 'Memory and state of an agent', what: 'aieng#a-state.what:1-2', how: 'aieng#a-state.points:1', ex: 'aieng#a-state.more:1/1', vs: 'aieng#a-state.what:3 +aieng#a-state.more:3/2-3', not: 'the audit log', texts: 'aieng#a-state', also: 'audit-log' },
+    'agent-memory': { how: '4', ex: '1-2', vs: '1', not: 'RAG', texts: 'aieng#a-state', also: 'audit-log' },
     'am-context': { name: 'Context engineering', what: 'aieng#a-context.what:2 aieng#a-context.what:1', how: 'aieng#a-context.points:1 +aieng#a-context.points:2', ex: 'aieng#a-context.points:3', vs: '-', texts: 'aieng#a-context aieng#d-store' },
     'am-multi': { name: 'Several agents', what: 'aieng#a-multi.what:2-3', how: 'aieng#a-multi.points:3 +aieng#a-multi.points:4', ex: 'aieng#a-multi.more:1/1-3', vs: '-', texts: 'aieng#a-multi' },
     // mcp-build
@@ -331,7 +331,8 @@ window.CONCEPTS.add('ai', {
       ['60', 'overfitting', 'Overfitting and underfitting', 'underfitting.vs:1-2'],
       ['60', 'random-forest', 'Bagging and boosting', 'bagging.vs:1'],
       ['60', 'roc-auc', 'ROC AUC and PR AUC', 'roc-auc.vs:1'],
-      ['full', 'data-leakage', 'Leakage and overfitting', 'data-leakage.vs:1-2']
+      ['full', 'data-leakage', 'Leakage and overfitting', 'data-leakage.vs:1-2'],
+      ['60', 'agent-memory', 'Short-term and long-term memory of an agent', 'agent-memory.more:1-2']
     ]
   }
 });

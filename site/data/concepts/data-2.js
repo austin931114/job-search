@@ -9,7 +9,7 @@ window.CONCEPTS.add('data', {
     excel: 'absolute-reference xlookup sumifs pivot excel-table numbers-stored-as-text power-query dx-duplicates dx-two-keys dx-workbook-check dx-excel-macro importrange',
     stats: 'ab-test oec guardrail-metric power dx-sample-size sample-ratio-mismatch dx-peeking multiple-testing dx-ab-readout dx-interference dx-stratified dx-did',
     'stats-basics': 'median-value dx-std-dev p-value confidence-interval regression dx-correlation dx-choose-test dx-bayes dx-logistic dx-survival kaplan-meier follow-up-window',
-    bizcase: 'dx-why-moved metric-tree unit-economics break-even sizing-estimate dx-product-case funnel-conversion payback-period dx-npv dx-expected-value dx-income-statement dx-cannibalization'
+    bizcase: 'dx-why-moved metric-tree unit-economics contribution-margin break-even sizing-estimate dx-product-case payback-period dx-npv dx-expected-value dx-income-statement dx-cannibalization'
   },
   lines: {
     spark: 'Processes large data sets in parallel across a cluster',
@@ -108,6 +108,7 @@ window.CONCEPTS.add('data', {
     'dx-why-moved': 'Clarify, check data, split the number, find what moved, recommend',
     'metric-tree': 'Splits a number into parts that multiply or add up',
     'unit-economics': 'Revenue and cost for one unit, such as one order',
+    'contribution-margin': 'Price minus variable cost: what each sale adds to cover fixed costs',
     'break-even': 'Volume where revenue covers costs: fixed cost divided by unit margin',
     'sizing-estimate': 'Rough number built by multiplying stated assumptions',
     'dx-product-case': 'Clarify goal and user, size it, pick a metric, recommend',
@@ -222,6 +223,7 @@ window.CONCEPTS.add('data', {
     'dx-why-moved': { name: 'Finding what moved a number', what: 'bi#case.what:1', how: 'bi#case.deep:7', ex: 'bi#case.points:3', vs: '-', texts: 'bi#case' },
     'metric-tree': { also: 'mece mix-shift', how: '1', ex: '1', vs: '1-2', not: 'a list of causes' },
     'unit-economics': { how: 'test:1', ex: '1', vs: '1', texts: 'analytics#c-capacity analytics#c-deals' },
+    'contribution-margin': { how: '1', ex: '1-2', vs: '1', not: 'gross margin' },
     'break-even': { name: 'Break-even', what: '1', how: 'analytics#c-breakeven.what:1', ex: '1', vs: 'payback-period.vs:1-2', not: 'the payback period', texts: 'analytics#c-breakeven' },
     'sizing-estimate': { name: 'Market sizing estimate', how: 'test:1', ex: '1', vs: '1', not: 'a forecast' },
     'dx-product-case': { name: 'Product case', what: 'analytics#pr-case.what:1', how: 'analytics#pr-case.what:2', ex: 'analytics#pr-case.points:2/2', vs: '-', texts: 'analytics#pr-case analytics#favproduct' },
@@ -261,7 +263,8 @@ window.CONCEPTS.add('data', {
         ['60', 'dx-std-dev', 'Standard error', 'standard deviation divided by the square root of the sample size', 'analytics#st-sd.next:1/1'],
         ['full', 'dx-logistic', 'Odds', 'p / (1 - p)', 'analytics#st-logistic.what:1'],
         ['full', 'dx-npv', 'Capital recovery factor', 'i(1 + i)^n / ((1 + i)^n - 1)', 'analytics#c-return.more:2/1'],
-        ['full', 'dx-bayes', 'P(A given B)', 'P(B given A) x P(A) / P(B)', 'analytics#st-bayes.more:2/2']
+        ['full', 'dx-bayes', 'P(A given B)', 'P(B given A) x P(A) / P(B)', 'analytics#st-bayes.more:2/2'],
+        ['60', 'contribution-margin', 'Contribution margin ratio', 'Price minus the variable cost, divided by the price', 'contribution-margin.more:2']
       ],
       limits: [
         ['15', 'hdfs', 'HDFS block', '128 MB by default, 3 copies', 'sup-hadoop.points:1'],
@@ -304,7 +307,8 @@ window.CONCEPTS.add('data', {
       ['60', 'confidence-interval', 'p-value and confidence interval', 'analytics#st-pvalue.what:2'],
       ['full', 'hbase', 'Hive and HBase', 'hbase.vs:1-2'],
       ['15', 'xlookup', 'XLOOKUP and VLOOKUP', 'XLOOKUP takes an exact match by default. VLOOKUP takes an approximate one unless you set FALSE.', 'xlookup.short:1 xlookup.more:1'],
-      ['60', 'excel-table', 'Excel table and plain range', 'A table grows when you add rows. Formulas built on a plain range miss rows added below it.', 'excel-table.short:1 excel-table.vs:1']
+      ['60', 'excel-table', 'Excel table and plain range', 'A table grows when you add rows. Formulas built on a plain range miss rows added below it.', 'excel-table.short:1 excel-table.vs:1'],
+      ['60', 'contribution-margin', 'Contribution margin and gross margin', 'contribution-margin.vs:1']
     ]
   }
 });

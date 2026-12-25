@@ -1,15 +1,15 @@
 // The cheat sheet: Data centers and hardware. The fields are explained at the top of site/data/concepts.js.
 window.CONCEPTS.add('dc', {
   topics: {
-    'dc-build': 'dh-commissioning dh-levels long-lead dh-energization dh-loadbank dh-ist dh-script dh-gonogo dh-issues dh-turnover ofci',
+    'dc-build': 'dh-commissioning dh-levels long-lead dh-energization dh-loadbank dh-ist dh-script dh-gonogo dh-issues dh-turnover structured-cabling ofci',
     'dc-power': 'dh-chain ups generator ats pdu n-plus-1 two-n tier pue hot-aisle crac liquid-cooling',
     'dc-plant': 'refrigeration-cycle ups static-bypass generator dh-genfreq breaker chilled-water cooling-tower wet-bulb wet-stacking dh-cmms blowdown',
     'dc-capacity': 'dh-limits rack-unit power-density usable-capacity contracted-capacity stranded-capacity dh-sellable capacity-forecast cage cross-connect dcim',
     'dc-data': 'bms epms scada dh-alarm bms-point historian interval-data billing-demand design-phases',
-    'dc-supply': 'supply-lead-time back-schedule safety-stock mrp dh-bom net-requirement purchase-order shortage-report expediting incoterms fob',
+    'dc-supply': 'supply-lead-time back-schedule safety-stock inventory-turns mrp dh-bom net-requirement purchase-order shortage-report expediting incoterms fob',
     hw: 'server hot-swap psu dimm ecc drive raid smart nic bmc post dh-diag',
     gpu: 'dh-gpu dh-links infiniband roce xid-error dh-xidsteps dcgm row-remapping gpu-device-plugin mig gpu-time-slicing dh-cluster',
-    'hw-safety': 'dh-stop loto esd fiber optic mop dh-fire ab-feed iec-c13-c19 sanitize dh-wiring cat6a',
+    'hw-safety': 'dh-stop loto esd fiber optic mop dh-fire ab-feed iec-c13-c19 sanitize structured-cabling cat6a',
     'dc-work': 'cross-connect remote-hands rma'
   },
   lines: {
@@ -75,6 +75,8 @@ window.CONCEPTS.add('dc', {
     'shortage-report': 'ERP list of parts whose supply does not cover demand',
     expediting: 'Pushing an order to arrive sooner',
     fob: 'US: shipping point puts transit risk on buyer, destination on seller',
+    incoterms: 'Eleven ICC terms that split costs, risks and delivery duties',
+    'inventory-turns': 'Cost of goods sold divided by average inventory',
     server: 'Mounts in a 19-inch rack, sized in rack units',
     'hot-swap': 'Removing or installing a part while the server keeps running',
     psu: 'Turns AC from the PDU into DC for the server',
@@ -106,8 +108,8 @@ window.CONCEPTS.add('dc', {
     sanitize: 'Makes drive data unrecoverable: clear, purge or destroy',
     'ab-feed': 'Two independent power paths to each rack, so one can fail',
     'iec-c13-c19': 'C13 and C14: most servers; C19 and C20: high-power ones',
-    'dh-wiring': 'Two wire orders; use the same one at both ends',
     cat6a: '10GBASE-T: Cat6A up to 100 m, Cat6 only about 55 m',
+    'structured-cabling': 'Fixed cables between patch panels; changes happen in the short patch cords',
     fiber: 'Single-mode for long reach, multimode for short reach',
     optic: 'Plug-in module that turns electrical signals into light for fiber',
     'dh-fire': 'Smoke detectors, pre-action sprinklers, gas in some rooms; signals: alarm, supervisory, trouble'
@@ -180,6 +182,8 @@ window.CONCEPTS.add('dc', {
     'shortage-report': { how: '1', ex: '1', vs: '-', also: 'supply-gap' },
     expediting: { how: '1', ex: '1', vs: '-' },
     fob: { how: 'dcc-supply.trap:3/2', ex: '1', vs: 'fob.more:1', not: 'Incoterms FOB' },
+    incoterms: { how: '2-3', ex: '1', vs: '1-2', not: 'payment terms', also: 'fob ltl freight-class demurrage hts bill-of-lading' },
+    'inventory-turns': { how: '1-2', ex: '1', vs: '1', not: 'days of supply' },
 
     server: { how: '1-2', ex: '1', vs: '1', not: 'a blade server', also: 'cpu heatsink backplane riser cmos fru' },
     'hot-swap': { how: '1-2', ex: '1', vs: '1', not: 'cold swap', texts: 'dct-hw' },
@@ -214,8 +218,8 @@ window.CONCEPTS.add('dc', {
     sanitize: { how: '1-2', ex: '1', vs: '1', not: 'deleting files' },
     'ab-feed': { how: '1-2', ex: '1', vs: '-', texts: 'dct-rack', also: 'blanking branch-circuit eighty-percent three-phase power-factor' },
     'iec-c13-c19': { how: '1', ex: '1', vs: '1', not: 'C19 and C20' },
-    'dh-wiring': { name: 'T568A and T568B wiring', what: 'network#cable.what:1-2', how: 'network#cable.what:3-4', ex: 'network#cable.points:1', vs: '-', texts: 'network#cable' },
-    cat6a: { how: '1-2', ex: '1', vs: '1', not: 'fiber' },
+    cat6a: { how: '1 3', ex: '1', vs: '1', not: 'fiber', texts: 'network#cable' },
+    'structured-cabling': { how: '2', ex: '1', vs: '1', not: 'point-to-point cabling' },
     fiber: { how: 'dct-fiber.trap:2/2-3', ex: 'fiber.more:1-2', vs: '1', not: 'copper cable', texts: 'dct-fiber', also: 'patch-cord mpo bend-radius' },
     optic: { how: 'dct-fiber.trap:1/2-3', ex: '1', vs: '1', not: 'a DAC cable' },
     'dh-fire': { name: 'Fire systems in a data hall', what: 'dco-fire.short:1-3', how: 'dco-fire.short:4-7', ex: 'supervisory-signal.ex:1-2', vs: 'pre-action.vs:1', not: 'a wet pipe sprinkler', texts: 'dco-fire', also: 'pre-action clean-agent supervisory-signal thermal-runaway' }
@@ -235,6 +239,7 @@ window.CONCEPTS.add('dc', {
     ESDA: ['ESD Association', 'https://www.esda.org/'],
     NFPA: ['National Fire Protection Association', 'https://www.nfpa.org/'],
     SATA: ['Serial ATA', 'sas-sata.short:1'],
+    DOM: ['digital optical monitoring', 'https://juniper.net/documentation/en_US/junos/topics/reference/command-summary/show-interfaces-diagnostics-optics-ex-series.html'],
     SAS: ['Serial Attached SCSI', 'sas-sata.short:1'],
     AC: ['alternating current', 'https://www.energy.gov/articles/war-currents-ac-vs-dc-power'],
     DC: ['direct current', 'https://www.energy.gov/articles/war-currents-ac-vs-dc-power'],
@@ -270,7 +275,9 @@ window.CONCEPTS.add('dc', {
         ['60', 'mrp', 'Net requirement', 'net-requirement.short'],
         ['60', 'ups', 'kW', 'kVA × power factor', 'kw.more:1'],
         ['60', 'dh-genfreq', 'Frequency of a generator', 'Turns per minute × poles ÷ 120', 'dco-gen.points:2/1'],
-        ['full', 'ab-feed', 'Three-phase kVA', 'three-phase.more:1']
+        ['full', 'ab-feed', 'Three-phase kVA', 'three-phase.more:1'],
+        ['15', 'inventory-turns', 'Inventory turns', 'Cost of goods sold divided by the average inventory', 'inventory-turns.more:1'],
+        ['60', 'inventory-turns', 'Days of supply', 'As a yearly average, 365 divided by the inventory turns', 'inventory-turns.vs:1']
       ],
       numbers: [
         ['15', 'rack-unit', 'Rack unit, 1U', '1.75 inches', 'rack-unit.short'],
@@ -279,7 +286,8 @@ window.CONCEPTS.add('dc', {
         ['60', 'pue', 'Industry average PUE', 'pue.more:3'],
         ['full', 'interval-data', 'Fifteen-minute intervals in a day', '96, except on daylight saving days', 'ginf-dcdata.points:3/1'],
         ['60', 'iec-c13-c19', 'C13 and C19 ratings', 'iec-c13-c19.more:2-3'],
-        ['full', 'dh-links', 'ginf-gpu.table:13']
+        ['full', 'dh-links', 'ginf-gpu.table:13'],
+        ['60', 'structured-cabling', 'Fixed part of a Cat6A channel', 'At most 90 m, and 100 m with its cords', 'structured-cabling.more:2']
       ],
       raid: [
         ['15', 'raid', 'RAID 0', 'No redundancy', 'raid.more:1'],
@@ -335,7 +343,8 @@ window.CONCEPTS.add('dc', {
       ['60', 'mig', 'MIG and time-slicing', 'mig.vs:1'],
       ['60', 'fob', 'FOB shipping point and destination', 'dcc-supply.next:3/1-3'],
       ['full', 'drive', 'SAS and SATA', 'sas-sata.more:1'],
-      ['full', 'fiber', 'Single-mode and multimode', 'fiber.short']
+      ['full', 'fiber', 'Single-mode and multimode', 'fiber.short'],
+      ['60', 'structured-cabling', 'Permanent link and channel', 'structured-cabling.more:2']
     ]
   }
 });

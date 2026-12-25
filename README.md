@@ -326,6 +326,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/80-review-and-stories-layout-2026-12-24.md` | The layout of Review and My stories on a phone, an iPad and a computer: what was measured, what the sources say, and what was built |
 | `research/81-technical-sets-final-loop-2026-12-24.md` | Technical questions in the final loop: which jobs have them and how often, the evidence for each job, what they bring in a test with new reports, and what is open |
 | `research/82-buyer-and-technician-questions-2026-12-24.md` | Two questions for buyers (category strategy, savings) and one for technicians (cross-connects, remote hands, returned parts): what candidates report, the sources, and what is open |
+| `research/83-missing-concepts-2026-12-24.md` | The 26 basic concepts that no word explained, from JSON, HTML and Git branch to should-cost, HEDIS and FERPA: each fact with its official source and a quote, what ran on a computer, what the second readers corrected, and what is open |
 
 ## How reliable the content is
 

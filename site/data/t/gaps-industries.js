@@ -6916,5 +6916,41 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "gaps-industries-2026-12-23:vast-error-codes"
     ]
+  },
+  {
+    "id": "route-planning",
+    "term": "Route planning",
+    "topic": "shipping",
+    "match": [
+      "route planning",
+      "route optimization",
+      "vehicle routing problem",
+      "vehicle routing"
+    ],
+    "short": "Deciding which vehicle visits which stops, and in which sequence, usually so that the total distance or cost is as low as possible.",
+    "more": "Testing every sequence works only up to about a dozen stops: from a fixed start, 10 stops have 3,628,800 possible sequences, but 20 stops about 2.4 billion billion. So software looks for a good plan, and may stop before it has proved that no better one exists. A real plan also has limits: the load of each vehicle, the time windows of the customers, and the working hours and breaks of the drivers. When the total load is more than all vehicles can carry at once, some drive twice, or stops are left out.",
+    "ex": "Six stops need 180 boxes, and one van holds 100. So the plan needs two vans or two trips, for example with 100 and 80 boxes. A computer that tests one billion sequences per second would need about 77 years for 20 stops.",
+    "vs": "The traveling salesman problem (TSP) is the case with one vehicle. Route planning usually has several vehicles, with limits: the vehicle routing problem (VRP). A routing guide is something else, often the shipper's ordered list of carriers for each lane (from one place to another).",
+    "test": "Routing software sometimes returns a plan that is good but not the best, as Google says of its OR-Tools.",
+    "see": [
+      "dispatch-strategy",
+      "routing-guide",
+      "tms",
+      "big-o"
+    ],
+    "topics": [
+      "shipping"
+    ],
+    "roles": [
+      "dc-capacity",
+      "support"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:route-planning"
+    ],
+    "imp": {
+      "dc-capacity": "more",
+      "support": "less"
+    }
   }
 ]);

@@ -11,7 +11,7 @@ window.CONCEPTS.add('pm', {
     changes: 'change-order pj-rfi submittal change-event pj-pco change-order-request pj-change-log pj-cost-report pj-cost-to-complete schedule-of-values pay-application retainage',
     procore: 'pj-procore-levels pj-permissions-template pj-permission-levels pj-granular pj-project-template pj-procore-access',
     'pm-sysdesign': 'pj-sysdesign pj-durable-log pj-event-time idempotency-key pj-seat-hold ds-fanout shadow-run pj-staged-rollout pj-precision-recall pj-auction pj-streaming',
-    'pm-techbasics': 'pj-master-data golden-record pj-lineage pj-stored-procedure pj-cloud-models pj-threat-model pj-trust-boundary pj-impedance power-factor pj-board-debug',
+    'pm-techbasics': 'technical-debt pj-master-data golden-record pj-lineage pj-stored-procedure pj-cloud-models pj-threat-model pj-trust-boundary pj-impedance power-factor pj-board-debug',
     'program-sense': 'pj-program pj-workstream pj-program-metrics pj-phasing pj-roadmap break-even payback-period pj-evt pj-ramp pj-first-article',
     'pm-implement': 'pj-test-levels pj-test-plan user-acceptance-test parallel-run cutover pj-mock-cutover pj-go-no-go rollback pj-point-of-no-return hypercare pj-champion',
     'pm-capital': 'pj-owners-rep mep long-lead pj-occupied certificate-of-occupancy pj-closeout pj-substantial-completion pj-lien-waiver space-utilization desk-sharing-ratio stacking-plan move-management'

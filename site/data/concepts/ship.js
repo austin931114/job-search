@@ -9,7 +9,7 @@ window.CONCEPTS.add('ship', {
     'ecs-eks': 'ecs task-definition ecr fargate task-execution-role task-role ecs-circuit-breaker eks access-entry irsa k8s-rbac sh-monolith',
     pipeline: 'sh-pipeline github-actions github-oidc lock-file sh-cache sh-failed-build flaky-test codepipeline codebuild codedeploy gitops jenkinsfile',
     ci: 'sh-circleci circleci-executor resource-class circleci-context circleci-orb self-hosted-runner provisioning-profile bamboo-plan bamboo-deployment-project',
-    git: 'sh-commit sh-fetch sh-rebase merge-conflict git-revert git-reset git-reflog',
+    git: 'sh-commit git-branch sh-fetch sh-rebase merge-conflict git-revert git-reset git-reflog',
     terraform: 'iac terraform-state terraform-plan sh-half-apply state-lock terraform-backend config-drift terraform-import terraform-module tainted refresh-only ansible',
     cfn: 'sh-cloudformation cfn-stack change-set rollback-complete update-rollback-failed deletion-policy stack-policy nested-stack cdk stackset',
     monitoring: 'sh-metric sh-log trace golden-signals sli slo error-budget sh-alert prometheus datadog-agent apm-agent universal-forwarder',
@@ -99,6 +99,7 @@ window.CONCEPTS.add('ship', {
     'bamboo-plan': 'Builds in stages: jobs in parallel, tasks in order',
     'bamboo-deployment-project': 'Deploys a plan\'s artifacts as a release to environments',
     'sh-commit': 'One saved version in Git\'s history of your code',
+    'git-branch': 'Movable name for a commit, so making one costs almost nothing',
     'sh-fetch': 'Fetch only downloads; pull also joins it with your branch',
     'sh-rebase': 'Merge ties both lines of commits together; rebase puts yours on top',
     'merge-conflict': 'Two people changed the same lines, and Git can\'t decide',
@@ -246,6 +247,7 @@ window.CONCEPTS.add('ship', {
     'bamboo-deployment-project': { how: '1-2', ex: '1', vs: '-' },
     // git
     'sh-commit': { name: 'Commit', what: 'devops#git.what:1', how: 'devops#git.deep:3/1', ex: '-', vs: '-' },
+    'git-branch': { how: '1', ex: '1-2', vs: '1', not: 'a tag' },
     'sh-fetch': { name: 'Fetch and pull', what: 'devops#gitsync.what:1-2', how: 'devops#gitsync.points:2', ex: '-', vs: '-', texts: 'devops#gitsync' },
     'sh-rebase': { name: 'Merge and rebase', what: 'devops#gitsync.what:3', how: 'devops#gitsync.points:3 devops#gitsync.points:4', ex: '-', vs: '-' },
     'merge-conflict': { what: '1-2', how: '1-2', ex: '1', vs: '1', not: 'a clean merge', texts: 'devops#conflict' },
@@ -418,7 +420,9 @@ window.CONCEPTS.add('ship', {
       ['15', 'git-revert', 'devops#git.cmds:1'],
       ['60', 'git-reflog', 'devops#git.cmds:4'],
       ['60', 'sh-fetch', 'devops#gitsync.cmds:2'],
-      ['full', 'sh-failed-build', 'devops#failed.cmds:1']
+      ['full', 'sh-failed-build', 'devops#failed.cmds:1'],
+      ['15', 'git-branch', '`git switch -c fix-login`', 'Creates a branch and moves you to it', 'git-branch.ex:1'],
+      ['60', 'git-branch', '`git branch -d fix-login`', 'Deletes the name of a merged branch', 'git-branch.ex:2']
     ],
     pairs: [
       ['15', 'sh-container', 'Container and virtual machine', 'linux#container.points:1'],
@@ -436,7 +440,8 @@ window.CONCEPTS.add('ship', {
       ['15', 'slo', 'SLI, SLO and SLA', 'devops#slo.what:1-3'],
       ['60', 'trace-sampling', 'Head and tail sampling', 'trace-sampling.more:1-2'],
       ['full', 'custom-resource-definition', 'CRD and controller', 'custom-resource-definition.vs:1'],
-      ['60', 'sh-half-apply', 'Terraform and CloudFormation after a failure', 'devops#cfn.points:1-2']
+      ['60', 'sh-half-apply', 'Terraform and CloudFormation after a failure', 'devops#cfn.points:1-2'],
+      ['60', 'git-branch', 'Branch and tag in Git', 'git-branch.vs:1']
     ]
   }
 });

@@ -213,6 +213,12 @@ check('in every plan of ' + JOBS.length + ' jobs, 15 min has 1,500 words at most
 console.log('      AWS support, technical round: ' + ['15', '60'].map((v) => v + ' min ' + nw(bareText(R.list(ctx(AWS, v)))) + ' of ' + V(v).words + ' words').join(', '));
 check('15 min for AWS support tells TCP from UDP', R.list(ctx(AWS, '15')).includes('TCP and UDP'));
 check('... and 60 min a refused connection from a timeout, the gateway errors from each other, and 401 from 403', ['Refused and timeout', 'HTTP 502', 'HTTP 503', 'HTTP 504', '401 and 403'].every((x) => R.list(ctx(AWS, '60')).includes('<th scope="row">' + x + '<')));
+// The concepts that nothing on the site explained before research/83, each in a plan that needs it.
+const ADDED = { 'swe tech': 'json html css dom git-branch sorting-algorithms technical-debt', 'support tech': 'json dom git-branch', 'data-analyst tech': 'database-view subquery contribution-margin ach hedis star-ratings ferpa',
+  'ai-eng tech': 'agent-memory', 'procure tech': 'should-cost spend-analysis category-strategy inventory-turns bullwhip-effect eight-disciplines', 'logistics tech': 'route-planning', 'bizops tech': 'sales-cycle', 'dc-tech tech': 'structured-cabling',
+  'ai-eng test': 'number-series syllogism' };
+odd = Object.keys(ADDED).flatMap((p) => { const has = planOf(p).areas.flatMap((a) => shown(a, 'full')); return split(ADDED[p]).filter((id) => !C.word(id) || !has.includes(id)).map((id) => p + ': ' + id); });
+check('26 concepts that were missing are words now, and on the sheets of the jobs that need them', !odd.length && new Set(Object.values(ADDED).flatMap(split)).size === 26, odd);
 got = area(planOf('aws-support final'), 'talk').rows.filter((r) => r.table === 'facts' && C.shows('60', r.from)).map((r) => C.cells(r));
 check('the final round of an Amazon job names all 16 Leadership Principles, each with one line', W.WORKSTYLES.lp.length === 16 && W.WORKSTYLES.lp.every((x) => got.some((c) => c[0] === x.name && c[1] === x.text)), got.map((c) => c[0]));
 check('... and 15 min has the names of those that support work needs most', ['Customer Obsession', 'Ownership', 'Dive Deep', 'Earn Trust'].every((n) => said('tk-principles', '15').join().includes(n)), said('tk-principles', '15'));

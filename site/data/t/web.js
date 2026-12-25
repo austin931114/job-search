@@ -1784,5 +1784,112 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "more": "Standard stops the common attacks on the network and transport layers. Advanced costs extra and adds more detection. With Business or Enterprise Support, AWS's experts help too (as of December 2026). Neither of them makes caching and rate limits unnecessary.",
   "vs": "Shield is about floods on the network. AWS WAF looks at web requests: what is in them, and how many come.",
   "test": "Flood of SYN packets: Shield. Flood of searches: WAF, cache, rate limit."
+ },
+ {
+  "id": "html",
+  "term": "HTML",
+  "full": "HyperText Markup Language",
+  "topic": "web",
+  "match": [
+   "HTML",
+   "HyperText Markup Language"
+  ],
+  "short": "The markup language that gives a web page its content and structure: headings, paragraphs, links, images.",
+  "more": "A page is a tree of elements. Most of them have a start tag, content and an end tag, as in `<p>Hello</p>`. Attributes in the start tag control how an element works: in a link, `href` holds the address. The browser reads the HTML and builds the DOM (Document Object Model) from it, the tree of the page in memory. Browsers ignore small syntax errors in HTML instead of refusing the page.",
+  "ex": "`<a href=\"/cart\">Cart</a>` is a link: `a` is the element, `href` the attribute with the address, and `Cart` the text that people see. `<img src=\"shoe.jpg\" alt=\"Red shoe\">` has no end tag, because an image element can't hold content.",
+  "vs": "HTML says what each part of a page is. CSS (Cascading Style Sheets) sets how the page looks, and JavaScript sets what it does.",
+  "test": "\"HTML5\" isn't an exact name any more: the Mozilla docs call it a buzzword for modern web technologies. The standard itself is the HTML Living Standard.",
+  "see": [
+   "css",
+   "dom",
+   "ssr",
+   "xss"
+  ],
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support",
+   "data-ai"
+  ],
+  "from": [
+   "missing-concepts-2026-12-24:html"
+  ],
+  "imp": {
+   "support": "less",
+   "data-ai": "less"
+  }
+ },
+ {
+  "id": "css",
+  "term": "CSS",
+  "full": "Cascading Style Sheets",
+  "topic": "web",
+  "match": [
+   "CSS",
+   "Cascading Style Sheets"
+  ],
+  "short": "The language of rules that set how a web page looks: fonts, colors, spacing.",
+  "more": "When two rules of a site set the same property of an element, the cascade decides in steps: `!important`, inline styles, layers, specificity, and at a full tie the later rule wins. Specificity is three counts, compared from left to right: IDs, then classes (with attributes and pseudo-classes), then element names (with pseudo-elements). One ID beats any number of classes. The Mozilla docs advise against `!important` as a way to win over specificity.",
+  "ex": "`#buy { color: green; }` beats a later `.btn.big { color: red; }` on the same button, because one ID counts more than two classes. In Chrome's developer tools, the Styles pane crosses out the line that lost, and the Computed tab shows the value in use.",
+  "vs": "HTML says what a part of the page is, and CSS says how it looks. A `style` attribute in the HTML is CSS too, and it beats all normal rules in the style sheets.",
+  "test": "In Chrome's Styles pane, a line that is crossed out lost against another rule, is invalid, or was turned off by hand. An invalid line also has a warning icon.",
+  "see": [
+   "html",
+   "dom",
+   "devtools"
+  ],
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support",
+   "data-ai"
+  ],
+  "from": [
+   "missing-concepts-2026-12-24:css"
+  ],
+  "imp": {
+   "support": "less",
+   "data-ai": "less"
+  }
+ },
+ {
+  "id": "dom",
+  "term": "DOM",
+  "full": "Document Object Model",
+  "topic": "web",
+  "match": [
+   "DOM",
+   "Document Object Model"
+  ],
+  "short": "The tree of a web page that the browser keeps in memory, and that scripts can read and change.",
+  "more": "The browser builds the DOM from the HTML and uses it, together with the CSS, to show the page. When JavaScript adds, removes or changes a node, the DOM differs from the HTML that the server sent. View Page Source shows the HTML as the server sends it, and the Elements panel of Chrome's developer tools shows the DOM as it is now. The browser also adds what the HTML left out, such as `<tbody>` in a table.",
+  "ex": "The server sends `<div id=\"app\"></div>`, and a script writes `3 items` into it. View Page Source shows the empty `div`, and the Elements panel shows the text.",
+  "vs": "The HTML source is the text that the server sent, and the DOM is what the page is now. The DOM isn't part of JavaScript: the browser offers it to scripts as a Web API.",
+  "test": "A text that is on the screen but not in View Page Source was probably added by a script. What you change in the tree of the Elements panel is gone after a reload.",
+  "see": [
+   "html",
+   "devtools",
+   "spa",
+   "ssr"
+  ],
+  "topics": [
+   "web",
+   "webbase"
+  ],
+  "local": true,
+  "cased": true,
+  "roles": [
+   "support",
+   "data-ai"
+  ],
+  "from": [
+   "missing-concepts-2026-12-24:dom"
+  ],
+  "imp": {
+   "support": "more",
+   "data-ai": "less"
+  }
  }
 ]);

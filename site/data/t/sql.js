@@ -1571,5 +1571,85 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "imp": {
       "bi-ae": "less"
     }
+  },
+  {
+    "id": "database-view",
+    "term": "Database view",
+    "topic": "sql",
+    "match": [
+      "database view",
+      "database views",
+      "SQL view",
+      "SQL views",
+      "CREATE VIEW"
+    ],
+    "short": "A saved query with a name that you read like a table, while the rows stay in the tables below it.",
+    "more": "A normal view stores the query and not the rows, so the database runs the query again each time somebody reads the view. A materialized view also stores the result, so reading is often much faster. In PostgreSQL that result is from the moment when the view was created or last refreshed (`REFRESH MATERIALIZED VIEW`), while Snowflake always shows current rows, and BigQuery does by default. A materialized view fits a slow query that is read often and whose result rarely changes. A view can also show people some rows or columns without giving them access to the tables.",
+    "ex": "`CREATE VIEW open_orders AS SELECT id, amount FROM orders WHERE status = 'open';` saves the query under the name `open_orders`. When a new open order arrives, `SELECT * FROM open_orders;` shows it at once, with no refresh.",
+    "vs": "A materialized view stores the rows of the result, and a normal view stores only the query, so it always shows the current rows. A CTE (common table expression) has a name too, but lives only inside one query. MySQL has materialized views only in its cloud service HeatWave (since 9.5), and SQL Server calls its version an indexed view.",
+    "test": "A normal view doesn't make a slow query faster, because the query still runs each time.",
+    "see": [
+      "cte",
+      "dbt-materialization",
+      "subquery"
+    ],
+    "topics": [
+      "sql",
+      "databases"
+    ],
+    "roles": [
+      "solutions",
+      "analyst",
+      "bi-ae",
+      "data-ai"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:database-view"
+    ],
+    "imp": {
+      "solutions": "less",
+      "analyst": "more",
+      "bi-ae": "more",
+      "data-ai": "less"
+    }
+  },
+  {
+    "id": "subquery",
+    "term": "Subquery",
+    "topic": "sql",
+    "match": [
+      "subquery",
+      "subqueries",
+      "inner query"
+    ],
+    "short": "A query in parentheses inside another query, which uses the result as one value, a list or a table.",
+    "more": "A plain subquery needs nothing from the outer query, so the database can run it once and reuse the result. A correlated subquery uses a column of the outer row, so by its logic it runs again for each outer row. The database can sometimes turn it into a join. A join fits when you need columns from both tables, and `EXISTS` when you only ask if a matching row is there. A CTE (common table expression) fits when a step is long or is needed twice.",
+    "ex": "`SELECT name FROM staff WHERE salary > (SELECT AVG(salary) FROM staff);` lists everybody who earns more than the average. With `FROM staff s` outside and `WHERE dept = s.dept` inside, the subquery is correlated, and the query compares each person with the average of their own department.",
+    "vs": "A CTE is a subquery with a name, written before the main query with `WITH`, so several parts can read it. A join repeats an outer row when several rows match, while `IN` and `EXISTS` only keep the row or drop it.",
+    "test": "`NOT IN` returns no rows when the list holds a `NULL`, and `NOT EXISTS` still works.",
+    "see": [
+      "cte",
+      "sql-exists",
+      "sql-anti-join",
+      "database-view"
+    ],
+    "topics": [
+      "sql"
+    ],
+    "roles": [
+      "solutions",
+      "analyst",
+      "bi-ae",
+      "data-ai"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:subquery"
+    ],
+    "imp": {
+      "solutions": "more",
+      "analyst": "more",
+      "bi-ae": "more",
+      "data-ai": "less"
+    }
   }
 ]);

@@ -1,15 +1,15 @@
 // The cheat sheet: Business knowledge, part 1. The fields are explained at the top of site/data/concepts.js.
 window.CONCEPTS.add('biz', {
   topics: {
-    salesops: 'sales-pipeline bz-funnel win-rate pipeline-coverage sales-quota forecast-category stage-conversion weighted-pipeline forecast-error sales-velocity ana-rpo',
+    salesops: 'sales-pipeline bz-funnel sales-cycle win-rate pipeline-coverage sales-quota forecast-category stage-conversion weighted-pipeline forecast-error sales-velocity ana-rpo',
     'crm-data': 'bz-lead bz-account bz-duplicates survivorship-rule validation-rule sandbox bz-bulk required-field record-owner upsert account-hierarchy',
     'crm-admin': 'bz-org permission-set salesforce-flow record-type deal-pipeline renewal-opportunity bz-crm-move report-type open-rate gong winit',
     routing: 'bz-routing territory speed-to-lead round-robin bz-capacity quota-attainment ramp-time',
     'ops-case': 'bz-bottleneck bz-crm-sql soql gross-margin operating-model golden-case fill-rate',
-    'gtm-build': 'bz-enrichment ideal-customer-profile intent-signal lead-scoring gtm-engineer enrichment-waterfall pql abm bz-email-health ab-test gtm-motion',
+    'gtm-build': 'bz-enrichment ideal-customer-profile intent-signal lead-scoring gtm-engineer enrichment-waterfall pql abm bz-email-health sales-cycle ab-test gtm-motion',
     attribution: 'attribution-model bz-single-touch bz-multi-touch sourced-pipeline incrementality-test data-driven-attribution conversion-window utm-parameters campaign-influence',
     'growth-ops': 'bookings-billings-revenue construction-backlog capture-plan pwin gate-review bz-leader-update bz-gov-pipeline color-team idiq sam-gov usaspending',
-    payments: 'four-party bz-issuer bz-acquirer bz-card-network authorization interchange bz-card-chargeback reg-ii payment-stablecoin',
+    payments: 'four-party bz-issuer bz-acquirer bz-card-network authorization interchange ach bz-card-chargeback reg-ii payment-stablecoin',
     credit: 'fico pd-lgd-ead bz-debit-credit bz-card-economics score-cutoff vintage roll-rate net-charge-off dti ltv cecl model-risk',
     'id-fraud': 'bz-identity-fraud bz-kyc synthetic-identity bz-account-takeover first-party-fraud third-party-fraud document-verification step-up-verification sanctions-screening fraud-label device-intelligence first-payment-default',
     'fraud-score': 'confusion-matrix precision-recall review-rate score-band-table retro-study ks-statistic gini-score false-positive-ratio score-lift outcome-seasoning reject-inference'
@@ -19,6 +19,7 @@ window.CONCEPTS.add('biz', {
     'sales-pipeline': 'All open deals of a salesperson: size, stage, expected date',
     'bz-funnel': 'Follows possible customers by stage, first contact to signed deal',
     'win-rate': 'Won deals divided by closed deals, won or lost',
+    'sales-cycle': 'Time from qualified lead or new deal to close, averaged in days',
     'pipeline-coverage': 'Open pipeline divided by the period\'s revenue target',
     'forecast-category': 'Groups deals by confidence, such as Best Case, Commit, Closed',
     'stage-conversion': 'Share of deals entering a stage that reach the next',
@@ -95,6 +96,7 @@ window.CONCEPTS.add('biz', {
     'bz-acquirer': 'Merchant\'s bank: pays the merchant, charges the merchant discount',
     'bz-card-network': 'Routes authorization and settlement, sets interchange, earns network fees',
     authorization: 'Issuer\'s approval or decline in real time, before money moves',
+    ach: 'US bank transfers in batches; a settled debit can still come back',
     interchange: 'Fee the merchant\'s bank pays the card issuer per purchase',
     'bz-card-chargeback': 'Card payment the bank reverses after a dispute',
     'reg-ii': 'Federal Reserve rule on debit interchange and routing',
@@ -137,6 +139,7 @@ window.CONCEPTS.add('biz', {
     'sales-pipeline': { how: '1', vs: '1-2', not: 'a data pipeline' },
     'bz-funnel': { name: 'Sales funnel', what: 'revops#funnel.what:1', how: 'revops#funnel.what:2-3', ex: '-', vs: '-', texts: 'revops#funnel' },
     'win-rate': { what: '1', how: 'revops#winrate.what:2', ex: '1', vs: '1', texts: 'revops#winrate' },
+    'sales-cycle': { how: '2', ex: '1', vs: '1', not: 'the sales pipeline' },
     'pipeline-coverage': { what: 'short:1', how: 'test:1 short:2', ex: '1', vs: '1', not: 'a weighted pipeline', texts: 'revops#coverage' },
     'forecast-category': { how: 'revops#forecast.what:2', ex: '1', vs: '1', not: 'a stage', texts: 'revops#forecast' },
     'stage-conversion': { how: 'test:1-2', ex: '1', vs: '-' },
@@ -220,6 +223,7 @@ window.CONCEPTS.add('biz', {
     'bz-acquirer': { name: 'Acquirer', what: 'ana-pay.points:3', how: 'ana-pay.points:4', ex: '-', vs: '-' },
     'bz-card-network': { name: 'Card network', what: 'ana-pay.points:2', how: 'ana-pay.points:5', ex: '-', vs: '-' },
     authorization: { name: 'Card authorization', how: 'psk-commerce.trap:1/2', ex: '1', vs: '1', not: 'settlement', texts: 'psk-commerce' },
+    ach: { how: '1', ex: '1-2', vs: '1', not: 'a wire transfer' },
     interchange: { how: 'analytics#debitcredit.checks:1', ex: '1', vs: '1', not: 'network fees' },
     'bz-card-chargeback': { name: 'Card chargeback', what: 'chargeback.vs:1', how: 'design#wallet.breaks:4/1-2', ex: '-', vs: '-' },
     'four-party': { how: 'ana-pay.short:1-3', ex: '1', vs: '1', not: 'a three-party network' },
@@ -309,7 +313,9 @@ window.CONCEPTS.add('biz', {
       limits: [
         ['60', 'bz-org', 'se#sfdc.table:2'],
         ['full', 'bz-org', 'se#sfdc.table:3'],
-        ['full', 'bz-org', 'se#sfdc.table:8']
+        ['full', 'bz-org', 'se#sfdc.table:8'],
+        ['60', 'ach', 'Same Day ACH', 'At most $1 million per payment, and $10 million from September 17, 2027', 'ach.test:1'],
+        ['60', 'ach', 'ACH debit returned for lack of funds', 'Until business opens on the second banking day after settlement', 'ach.more:3']
       ],
       numbers: [
         ['60', 'bz-card-chargeback', 'Visa VAMP ratio: merchant flagged at', '1.5% and 1,500 counts', 'industry#fin-pay.table:5'],
@@ -342,7 +348,9 @@ window.CONCEPTS.add('biz', {
       ['full', 'bookings-billings-revenue', 'Bookings, billings and revenue', 'bookings-billings-revenue.short:1'],
       ['full', 'gate-review', 'Color team and gate review', 'gate-review.vs:1-2'],
       ['60', 'fill-rate', 'Win rate and fill rate', 'fill-rate.vs:1'],
-      ['60', 'bz-enrichment', 'Enrichment and signal', 'revops#enrich.what:1-2']
+      ['60', 'bz-enrichment', 'Enrichment and signal', 'revops#enrich.what:1-2'],
+      ['60', 'ach', 'ACH credit and debit', 'ach.more:1'],
+      ['60', 'sales-cycle', 'Sales pipeline and sales cycle', 'sales-cycle.vs:1']
     ]
   }
 });

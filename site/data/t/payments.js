@@ -120,5 +120,41 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "analyst-prep:authorization"
     ]
+  },
+  {
+    "id": "ach",
+    "term": "ACH",
+    "full": "Automated Clearing House",
+    "topic": "payments",
+    "match": [
+      "ACH",
+      "Automated Clearing House"
+    ],
+    "short": "The US network through which banks send each other batches of electronic credits and debits.",
+    "more": "A credit pushes money to an account, and a debit pulls money from an account. Debits settle on the same or the next banking day, credits normally within two banking days. A settled debit can still come back as a return: for lack of funds until business opens on the second banking day after settlement, and for an unauthorized debit from a consumer account for about 60 calendar days. The bank that sends a payment into the network is the ODFI (Originating Depository Financial Institution), and the bank that receives it is the RDFI (Receiving Depository Financial Institution).",
+    "ex": "A gym pulls $40 from a member's account by ACH debit. The debit settles on Monday although the account is empty, so it can come back to the gym's bank until business opens on Wednesday, and the $40 goes back. If the member states in writing that the debit was never authorized, the return can come for about 60 days.",
+    "vs": "A wire transfer over Fedwire, the service of the Federal Reserve Banks, is final at once, while ACH payments go in batches and a debit can be returned. A card payment gets a yes or no from the card's bank during the purchase, but the result of an ACH debit comes only after a delay.",
+    "test": "Same Day ACH takes at most $1 million per payment, and $10 million from September 17, 2027.",
+    "see": [
+      "authorization",
+      "interchange"
+    ],
+    "topics": [
+      "payments"
+    ],
+    "cased": true,
+    "roles": [
+      "analyst",
+      "support",
+      "data-ai"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:ach"
+    ],
+    "imp": {
+      "analyst": "more",
+      "support": "less",
+      "data-ai": "less"
+    }
   }
 ]);

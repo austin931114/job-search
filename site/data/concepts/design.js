@@ -16,6 +16,7 @@ window.CONCEPTS.add('design', {
   lines: {
     'trade-off': 'More of one good thing, and you pay with another',
     'ds-steps': 'Ask about the need, follow one record, draw, break, choose',
+    polling: 'Asks an API again and again whether something is new',
     'non-functional-requirement': 'How fast, how safe, how often it may fail',
     'ds-clarify': 'Need, people, volume, freshness, other systems, rules, who runs it, success',
     'ds-trace': 'Follow one record from start to finish before drawing parts',
@@ -131,6 +132,7 @@ window.CONCEPTS.add('design', {
 
     // connect
     'ds-receiver': { name: 'Webhook receiver', what: 'design#webhooks.points:1', how: 'design#webhooks.points:2-3', ex: 'design#webhooks.breaks:1/1-3', vs: '-', texts: 'design#webhooks', also: 'webhook-signature claim-check' },
+    polling: { how: '1-2', ex: '1-2', vs: '1', not: 'a webhook' },
     'ds-sync': { name: 'Two-system sync', what: 'design#sync.what:1', how: 'design#sync.points:1-3', ex: 'design#sync.deep:1', vs: '-', texts: 'design#sync', also: 'soft-delete upsert' },
     'record-matching': { how: '1-2', ex: '1-2', vs: '1-2', not: 'an update-or-insert', also: 'link-table' },
     'system-comparison': { how: 'design#reconcile.what:2 design#reconcile.points:3', ex: '1', vs: '1-2', not: 'monitoring', texts: 'design#reconcile' },

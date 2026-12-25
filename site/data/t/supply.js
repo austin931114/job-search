@@ -706,5 +706,73 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "supply-2026-12-23:supply-gap"
     ]
+  },
+  {
+    "id": "bullwhip-effect",
+    "term": "Bullwhip effect",
+    "topic": "supply",
+    "match": [
+      "bullwhip effect",
+      "bullwhip",
+      "whiplash effect",
+      "whipsaw effect",
+      "Forrester effect"
+    ],
+    "short": "The tendency of orders to swing more with each step up the supply chain, away from the end customer, even when sales hardly change.",
+    "more": "A company tends to read a larger order from its customer as a sign of more demand, and to order even more to raise its own stock. Lee, Padmanabhan and Whang (1997) name four causes: forecasts updated from orders, orders placed in batches, changing prices, and customers who order too much when goods are short. Sharing sales data, smaller and more frequent orders, steadier prices and shorter lead times reduce the effect. A study of 4,689 US companies from 1974 to 2008 found the effect in about two thirds of them.",
+    "ex": "Weekly sales in a shop rise from 100 to 110, and the shop keeps two weeks of sales in stock. So it orders 130, and its wholesaler, with the same rule, orders 190. The shop replaces the 110 that it sold, and raises its stock from 200 to 220. The wholesaler replaces 130, and raises its stock from 200 to 260. Sales rose by 10%, the wholesaler's orders by 90%.",
+    "vs": "Seasonal demand is a swing in what customers really buy, and the bullwhip effect is an extra swing in the orders between companies.",
+    "test": "A factory can see wild orders although shoppers buy at an almost steady rate.",
+    "see": [
+      "safety-stock",
+      "forecast-error",
+      "reorder-point"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:bullwhip-effect"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    }
+  },
+  {
+    "id": "inventory-turns",
+    "term": "Inventory turns",
+    "topic": "supply",
+    "match": [
+      "inventory turns",
+      "inventory turn",
+      "inventory turnover",
+      "stock turn",
+      "stock turnover"
+    ],
+    "short": "How many times a company sells and replaces its average stock in a period, usually one year.",
+    "more": "Inventory turns are the cost of goods sold divided by the average inventory. The formula uses cost and not sales, because stock is valued at cost too, while sales include the margin. More turns tie up less money, but too little stock can lead to stockouts and lost sales. Turns that go down can mean too much stock, or goods that sell slowly.",
+    "ex": "A company sells goods that cost $12 million in a year, and holds $2 million of stock on average: 6 turns, or about 61 days (365 / 6). With sales of $18 million, dividing sales by the stock would give 9, which makes the stock look faster than it is.",
+    "vs": "Days of supply, as a yearly average, are 365 divided by the inventory turns. Some industry data divide sales, not cost, by the stock, so compare only numbers that use the same formula.",
+    "test": "A supermarket turns its stock fast, because many of its products are perishable, and a builder of expensive sailboats turns it slowly. The highest number isn't always the best: a very small stock can cost sales.",
+    "see": [
+      "safety-stock",
+      "eoq",
+      "gross-margin"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:inventory-turns"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    }
   }
 ]);

@@ -1176,5 +1176,38 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "qbank-2026-12-23:sf-external-id"
     ]
+  },
+  {
+    "id": "sales-cycle",
+    "term": "Sales cycle",
+    "topic": "salesops",
+    "match": [
+      "sales cycle",
+      "sales cycles",
+      "sales cycle length"
+    ],
+    "short": "The steps that turn a prospect into a customer, up to the close, and the time that a deal takes, measured in days.",
+    "more": "The length of the sales cycle is the average number of days that a deal needs from the start to the close. Each tool starts the clock at its own point: HubSpot when the deal is created, Salesforce's training site when a seller qualifies the lead. Some reports count only won deals, others won and lost ones, so two numbers compare only under the same rule. In sales velocity (revenue per day) the length is the divisor, so a shorter cycle means more revenue per day if nothing else changes.",
+    "ex": "Three deals closed after 20, 30 and 70 days, so the average sales cycle is 40 days (120 / 3). With 60 qualified deals of $5,000 and a 20% win rate, sales velocity is $1,500 a day (60 x $5,000 x 20% / 40). With a cycle of 30 days, the same deals would bring $2,000 a day.",
+    "vs": "The sales pipeline is the list of open deals, and the sales cycle is the steps and the time that one deal needs to close.",
+    "test": "Before you compare two numbers, find out when the clock starts and which deals are counted.",
+    "see": [
+      "sales-velocity",
+      "sales-pipeline",
+      "sales-stage",
+      "win-rate"
+    ],
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:sales-cycle"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   }
 ]);

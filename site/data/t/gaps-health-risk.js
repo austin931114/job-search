@@ -3864,5 +3864,40 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "from": [
    "gaps-health-risk-2026-12-23:sensitive-personal-information"
   ]
+ },
+ {
+  "id": "ferpa",
+  "term": "FERPA",
+  "full": "Family Educational Rights and Privacy Act",
+  "topic": "privacy-laws",
+  "match": [
+   "FERPA",
+   "Family Educational Rights and Privacy Act"
+  ],
+  "short": "The US federal law that gives parents, and students from age 18 or in college, rights over education records and over who may see them.",
+  "more": "A school needs written consent to share personal data from education records, with some exceptions. One is a software company that does a job of the school staff, under the school's direct control and as its yearly FERPA notice allows. The company may use the data only for that job, and may not sell them or reuse them for its own purposes. FERPA covers schools and colleges that get money from US Department of Education programs, so private elementary and secondary schools are generally not covered.",
+  "ex": "A school district gives a cafeteria software company student names and other school records to run meal accounts. The company may not sell these data or use them for ads.",
+  "vs": "HIPAA (the US health privacy law) protects records of health plans and providers, and FERPA protects the records that a school keeps about students. The health records that a public school nurse keeps about a student are usually FERPA records, so the HIPAA Privacy Rule doesn't cover them. HIPAA requires a written contract with a vendor that handles health data. FERPA's exception for companies doesn't, but schools usually sign one.",
+  "test": "Data that can no longer identify a student are not under FERPA, so a company may use them for other purposes, unless its contract forbids it.",
+  "see": [
+   "hipaa",
+   "business-associate-agreement",
+   "data-processing-agreement",
+   "de-identification"
+  ],
+  "topics": [
+   "privacy-laws"
+  ],
+  "roles": [
+   "data-ai",
+   "analyst"
+  ],
+  "from": [
+   "missing-concepts-2026-12-24:ferpa"
+  ],
+  "imp": {
+   "data-ai": "less",
+   "analyst": "more"
+  }
  }
 ]);

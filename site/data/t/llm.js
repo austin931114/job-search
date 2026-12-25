@@ -1338,5 +1338,41 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "data-ai-verify:exhaustive-knn"
     ]
+  },
+  {
+    "id": "agent-memory",
+    "term": "Agent memory",
+    "topic": "llm",
+    "match": [
+      "agent memory",
+      "memory of an agent"
+    ],
+    "short": "What an AI agent keeps within one conversation (short-term memory), and what it keeps for later ones (long-term memory).",
+    "more": "Short-term memory is the state of one conversation, mostly its messages. Long-term memory is stored outside that state and can be read in later conversations. In LangGraph, a checkpointer saves the state of one thread (one conversation), and a store keeps data across threads. The model reads only what fits its context window, so in a long conversation old messages are cut or summarized, and what must last goes to long-term memory. Wrong or planted facts in long-term memory come back in later conversations, so check what is written and delete old entries.",
+    "ex": "In March a customer tells an AI support agent that the company uses PostgreSQL 17. In May, in a new chat, the agent reads this from long-term memory. The messages of the March chat are short-term memory, and belong only to that chat.",
+    "vs": "RAG (retrieval-augmented generation) looks up documents for the answer, and agent memory keeps who the user is and what happened before. The context window isn't memory that lasts: it holds only the text that the model can read for the current answer.",
+    "test": "LangGraph's `InMemorySaver` keeps the state in RAM, so everything is lost when the process restarts.",
+    "see": [
+      "context-window",
+      "agentic-loop",
+      "rag",
+      "ai-agent"
+    ],
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions",
+      "support"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:agent-memory"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "solutions": "more",
+      "support": "less"
+    }
   }
 ]);

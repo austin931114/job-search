@@ -143,7 +143,7 @@
       id: "a-state", group: "agents", imp: "more",
       title: "Memory and state: what the agent keeps, and where",
       why: "It comes up in most agent design answers: inside design rounds at Distyl and Cisco [[distyl cisco]], and as live coding at Sierra [[sierra_ai]]. Infosys asked why LangGraph, whose main gain is saved state [[infosys_agent]]. One posting asks for audit trails and a person in the loop [[depth]].",
-      what: "Short-term memory is what the current run needs: the messages, the facts found and the step count. Long-term memory is what should outlive the run, such as a user's preferences. The audit log is a separate record of every step that nobody edits.",
+      what: "Short-term memory is what the current conversation or run needs: the messages, the facts found and the step count. Long-term memory is what should outlive it, such as a user's preferences. The audit log is a separate record of every step that nobody edits.",
       terms: ["audit-log", "context-window", "agent-tracing"],
       see: "aieng#t-a-design",
       table: { head: ["What", "Lives in", "Kept for"], rows: [

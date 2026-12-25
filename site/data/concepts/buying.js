@@ -2,16 +2,15 @@
 window.CONCEPTS.add('buying', {
   topics: {
     vendors: 'procure-to-pay request-for-information request-for-proposal request-for-quotation bid-leveling tco by-contracts statement-of-work purchase-order three-way-match supplier-scorecard batna',
-    spend: 'category-strategy cost-avoidance tco dual-sourcing',
+    spend: 'spend-analysis category-strategy should-cost cost-avoidance tco dual-sourcing',
     ie: 'wafer-fab tool-qualification bottleneck by-tools takt-time oee die-yield x-factor littles-law critical-ratio control-limits dmaic',
-    'sc-case': 'mece sizing-estimate break-even',
-    demand: 'by-naive forecast-error mape by-smoothing by-tracking-signal by-sop safety-stock by-range by-regression by-arima by-forest by-time-test',
-    'ship-data': 'ltl bill-of-lading incoterms tms by-tender freight-audit accessorial by-otif visibility-platform predicted-eta dock-appointment rma',
-    'last-mile': 'by-lastmile by-quotes dispatch-strategy by-job by-events proof-of-delivery webhook idempotency-key by-reassign',
+    'sc-case': 'mece sizing-estimate break-even should-cost eight-disciplines',
+    demand: 'by-naive forecast-error mape by-smoothing by-tracking-signal by-sop safety-stock bullwhip-effect by-range by-regression by-arima by-time-test',
+    'ship-data': 'ltl bill-of-lading tms by-tender route-planning freight-audit accessorial by-otif visibility-platform predicted-eta dock-appointment rma',
+    'last-mile': 'by-lastmile by-quotes dispatch-strategy route-planning by-job by-events proof-of-delivery webhook idempotency-key by-reassign',
     'trade-risk': 'sub-tier-supplier dual-sourcing by-screening sdn-list fifty-percent-rule entity-list uflpa ear eccn hts country-of-origin landed-cost'
   },
   lines: {
-    incoterms: 'Eleven ICC terms that split costs, risks and delivery duties',
     'procure-to-pay': 'Requisition, approval, PO, receipt, invoice, match, payment',
     'request-for-information': 'Asks vendors for information only; no award intended yet',
     'request-for-proposal': 'States requirements and evaluation factors, asks for full proposals',
@@ -39,6 +38,9 @@ window.CONCEPTS.add('buying', {
     'control-limits': 'Usually at 3 sigma; show whether a process is stable',
     dmaic: 'Six Sigma method for improving an existing process',
     mece: 'Parts do not overlap and together cover everything',
+    'should-cost': 'Material, labor, overhead and fair profit, added up by the buyer',
+    'spend-analysis': 'Collect, clean, sort, analyze: who buys what, from whom, for how much',
+    'eight-disciplines': 'Contain the problem, find its root cause, fix it, prevent a repeat',
     'by-naive': 'Next week equals last week: the benchmark to beat',
     'forecast-error': 'Actual minus forecast; percentage usually taken on the actual',
     mape: 'Average of absolute forecast errors as a percentage of actuals',
@@ -46,10 +48,10 @@ window.CONCEPTS.add('buying', {
     'by-tracking-signal': 'Sum of errors divided by average error size; shows bias',
     'by-sop': 'Usually monthly planning: demand, supply, financial reviews, then executives approve one plan',
     'safety-stock': 'Reorder point = expected lead-time demand plus safety stock for variation',
+    'bullwhip-effect': 'Small changes in sales can become big order swings up the chain',
     'by-range': 'Low, base and high case; one number hides the uncertainty',
     'by-regression': 'Straight line between demand and a driver such as customers',
     'by-arima': 'Predicts a series from its own past values and errors',
-    'by-forest': 'Average of many decision trees, each on a random sample',
     'by-time-test': 'Train on the past, test on the latest months',
     ltl: 'Several shippers share one trailer; usually 1 to 6 pallets each',
     'bill-of-lading': 'Carrier\'s receipt for freight: shipper, consignee, origin, destination, packages',
@@ -65,6 +67,7 @@ window.CONCEPTS.add('buying', {
     'by-lastmile': 'Final leg to the customer\'s door, often within hours',
     'by-quotes': 'Prices and estimated pickup and dropoff times from eligible providers',
     'dispatch-strategy': 'Rules that choose which provider gets a job, and when',
+    'route-planning': 'Which vehicle visits which stops, in which sequence, within all limits',
     'by-job': 'Nash: dispatched orders become jobs; each provider attempt is a task',
     'by-events': 'One standard status list, sent to merchants as webhooks',
     'proof-of-delivery': 'Evidence of delivery: signature, photo, PIN code or barcode scan',
@@ -83,7 +86,6 @@ window.CONCEPTS.add('buying', {
     'landed-cost': 'Price plus shipping, insurance, duties, taxes and fees'
   },
   cards: {
-    'incoterms': { how: '2-3', ex: '1', vs: '1-2', not: 'payment terms', also: 'fob ltl freight-class demurrage hts bill-of-lading' },
     'procure-to-pay': { how: 'dcc-proc.points:1 dcc-proc.points:5', ex: '1', vs: '1-2', texts: 'dcc-proc dcc-bids chg-vendors', also: 'addendum retainage performance-bond' },
     'request-for-information': { how: '1-2', ex: '1', vs: '1-2' },
     'request-for-proposal': { how: '1-2', ex: '1', vs: '1', also: 'weighted-scorecard best-value-tradeoff' },
@@ -114,6 +116,9 @@ window.CONCEPTS.add('buying', {
     dmaic: { how: '1', ex: '1', vs: '-', also: 'five-whys root-cause' },
 
     mece: { how: 'vs:1', ex: '1', vs: '-', texts: 'dcc-case' },
+    'should-cost': { how: '1', ex: '1-3', vs: '1', not: 'price analysis' },
+    'spend-analysis': { how: '1', ex: '1-2', vs: '1', not: 'procure to pay' },
+    'eight-disciplines': { how: '1', ex: '1-2', vs: '1', not: '5 Whys' },
 
     'by-naive': { name: 'Naive forecast', what: 'dcc-demand.points:1', how: 'analytics#arima.more:4/4', ex: '-', vs: '-', texts: 'dcc-demand' },
     'forecast-error': { name: 'Forecast error', what: 'short:1', how: 'short:2', ex: '1', vs: '1', not: 'MAPE' },
@@ -122,10 +127,10 @@ window.CONCEPTS.add('buying', {
     'by-tracking-signal': { name: 'Tracking signal', what: 'dcc-demand.next:2/1', how: 'dcc-demand.next:2/2-3', ex: '-', vs: '-' },
     'by-sop': { name: 'S&OP', full: 'sales and operations planning', what: 'dcc-demand.next:4', how: 'dcc-mrp.next:3/3', ex: '-', vs: '-' },
     'safety-stock': { how: 'more:1-2', ex: '1', vs: '1', also: 'reorder-point eoq supply-lead-time abc cycle-count' },
+    'bullwhip-effect': { how: '1', ex: '1-2', vs: '1', not: 'seasonal demand' },
     'by-range': { name: 'Forecast as a range', what: 'dcc-forecast.trap:1/3', how: 'dcc-forecast.trap:1/2', ex: '-', vs: '-' },
     'by-regression': { name: 'Regression on a driver', what: 'dcc-demand.next:5/1', how: 'dcc-demand.next:5/2', ex: '-', vs: '-' },
     'by-arima': { name: 'ARIMA', what: 'analytics#arima.what:1', how: 'analytics#arima.next:1/1-2', ex: '-', vs: 'analytics#arima.what:2', not: 'a random forest', texts: 'analytics#arima' },
-    'by-forest': { name: 'Random forest for a forecast', what: 'analytics#arima.checks:3', how: 'analytics#arima.points:3/2', ex: '-', vs: '-' },
     'by-time-test': { name: 'Test in time order', what: 'analytics#arima.points:4/2', how: 'analytics#arima.more:4/3', ex: '-', vs: '-' },
 
     ltl: { what: 'short:1', how: 'more:1', ex: '1', vs: '1', not: 'parcel', also: 'freight-class' },
@@ -143,6 +148,7 @@ window.CONCEPTS.add('buying', {
     'by-lastmile': { name: 'Last-mile delivery', what: 'gi-sh-lastmile.deep:1/1', how: 'gi-sh-lastmile.deep:1/2', ex: '-', vs: '-', texts: 'gi-sh-lastmile' },
     'by-quotes': { name: 'Delivery quotes', what: 'gi-sh-lastmile.deep:3/1', how: 'gi-sh-lastmile.points:4', ex: '-', vs: '-' },
     'dispatch-strategy': { what: 'short:1', how: 'short:2', ex: '1', vs: '1', not: 'selecting a quote by hand' },
+    'route-planning': { how: '3', ex: '1-2', vs: '1-2', not: 'the traveling salesman problem' },
     'by-job': { name: 'Order, job and task', what: 'gi-sh-lastmile.points:1', how: 'gi-sh-lastmile.deep:2', ex: '-', vs: '-' },
     'by-events': { name: 'Courier status events', what: 'gi-sh-lastmile.short:2', how: 'gi-sh-lastmile.points:3', ex: 'gi-sh-lastmile.trap:2/2', vs: '-' },
     'proof-of-delivery': { how: 'ex:1', ex: '-', vs: '1', not: 'a delivered status' },
@@ -199,7 +205,8 @@ window.CONCEPTS.add('buying', {
         ['15', 'mape', 'Weighted MAPE', 'Total absolute error divided by total actual demand', 'dcc-demand.trap:1/3'],
         ['60', 'x-factor', 'X-factor', 'Actual cycle time divided by theoretical cycle time', 'x-factor.short'],
         ['60', 'critical-ratio', 'Critical ratio', 'Time left until the due date ÷ time still needed', 'critical-ratio.short:1'],
-        ['full', 'wafer-fab', 'Total uptime (SEMI E10)', '(productive + standby + engineering) / total time', 'semi-e10.more:2']
+        ['full', 'wafer-fab', 'Total uptime (SEMI E10)', '(productive + standby + engineering) / total time', 'semi-e10.more:2'],
+        ['60', 'should-cost', 'Should-cost', 'Material, labor and a share of overhead, then a reasonable profit', 'should-cost.more:1']
       ],
       numbers: [
         ['60', 'x-factor', 'One tool at 80% and 90% utilization', 'x-factor 5.0 and 10.0', 'pm-fab.next:1/2'],
@@ -207,7 +214,8 @@ window.CONCEPTS.add('buying', {
         ['60', 'by-tracking-signal', 'Tracking signal', 'Outside about −4 to 4, the forecast is biased', 'dcc-demand.next:2/2'],
         ['full', 'safety-stock', '95% cycle service level', 'z = 1.65', 'safety-stock.more:2'],
         ['15', 'fifty-percent-rule', 'OFAC\'s 50 Percent Rule', 'A company owned 50 percent or more in total, directly or indirectly, by blocked persons is blocked', 'fifty-percent-rule.short:1'],
-        ['full', 'wafer-fab', 'ISO 14644-1 Class 5', 'At most 3,520 particles of 0.5 micrometers or larger per cubic meter', 'cleanroom.more:1']
+        ['full', 'wafer-fab', 'ISO 14644-1 Class 5', 'At most 3,520 particles of 0.5 micrometers or larger per cubic meter', 'cleanroom.more:1'],
+        ['60', 'route-planning', 'Possible sequences of 10 stops', '3,628,800 from a fixed start', 'route-planning.more:1']
       ],
       codes: [
         ['60', 'by-tender', 'EDI 204', 'Tender offered to a carrier', 'gi-sh-tms.points:3'],
@@ -217,7 +225,9 @@ window.CONCEPTS.add('buying', {
         ['full', 'freight-audit', 'EDI 820', 'Payment order and remittance advice', 'gi-sh-tms.deep:9/1'],
         ['60', 'eccn', '3A090', 'Advanced GPUs', 'eccn.ex:1'],
         ['60', 'eccn', '4A090', 'Servers and boards that contain advanced GPUs', 'eccn.ex:1'],
-        ['full', 'eccn', 'EAR99', 'Fits no ECCN', 'eccn.test:1 eccn.test:3']
+        ['full', 'eccn', 'EAR99', 'Fits no ECCN', 'eccn.test:1 eccn.test:3'],
+        ['60', 'eight-disciplines', '8D step D3', 'Contain it: a temporary step that protects the customer', 'eight-disciplines.more:1-2'],
+        ['60', 'eight-disciplines', '8D steps D5 and D6', 'Choose and test the permanent fix, put it in place', 'eight-disciplines.more:2']
       ]
     },
     commands: [],
@@ -233,7 +243,12 @@ window.CONCEPTS.add('buying', {
       ['60', 'tms', 'TMS and WMS', 'tms.vs:1'],
       ['60', 'proof-of-delivery', 'Delivered status and proof of delivery', 'proof-of-delivery.vs:1'],
       ['15', 'eccn', 'ECCN and HTS code', 'eccn.vs:1'],
-      ['60', 'entity-list', 'Entity List and SDN List', 'sdn-list.vs:1']
+      ['60', 'entity-list', 'Entity List and SDN List', 'sdn-list.vs:1'],
+      ['60', 'should-cost', 'Should-cost and price analysis', 'should-cost.vs:1'],
+      ['60', 'spend-analysis', 'Spend analysis and maverick spend', 'spend-analysis.short:1 spend-analysis.more:5'],
+      ['60', 'category-strategy', 'Sourcing one item and category strategy', 'category-strategy.vs:1-2'],
+      ['60', 'eight-disciplines', '8D and DMAIC', 'eight-disciplines.vs:2'],
+      ['60', 'route-planning', 'Route planning and routing guide', 'route-planning.short:1 route-planning.vs:3']
     ]
   }
 });

@@ -2,7 +2,7 @@
 window.CONCEPTS.add('db', {
   topics: {
     sql: 'sql sql-where sql-join left-join group-by having sql-null join-fan-out cte window-function sql-logical-order db-retention',
-    'sql-more': 'db-selfjoin sql-exists union-all conditional-aggregation sql-lag-lead db-debug sql-recursive-cte gaps-and-islands db-strings',
+    'sql-more': 'subquery db-selfjoin sql-exists union-all conditional-aggregation sql-lag-lead db-debug sql-recursive-cte gaps-and-islands database-view db-strings',
     'db-slow': 'db-slowcase db-index sequential-scan explain planner-statistics composite-index covering-index clustered-index n-plus-1-query db-cpu',
     'db-locks': 'transaction acid db-lock head-blocker deadlock isolation-level lost-update idle-in-transaction pg-vacuum',
     'db-connect': 'db-cant-connect db-login connection-pooling max-connections db-timeouts rds-proxy connection-leak',
@@ -22,6 +22,8 @@ window.CONCEPTS.add('db', {
     'sql-null': 'Missing or unknown value; even `NULL = NULL` is not true',
     'join-fan-out': 'Row duplication when one row joins to several; inflates sums',
     cte: 'Named subquery written with `WITH`, read like a table',
+    subquery: 'Query inside a query; correlated means it uses the outer row',
+    'database-view': 'Saved query read like a table; stores the query, not the rows',
     'window-function': 'Computes a value from related rows while keeping every row',
     'sql-logical-order': 'FROM, WHERE, GROUP BY, HAVING, window functions, SELECT, ORDER BY, LIMIT',
     'db-retention': 'People who came back divided by people who signed up',
@@ -119,6 +121,8 @@ window.CONCEPTS.add('db', {
     'sql-null': { what: '1', how: '1', ex: '1-2', vs: '-', also: 'three-valued-logic coalesce sql-null-ordering' },
     'join-fan-out': { what: '1', how: '2-3', ex: '1', vs: '1', texts: 'coding#fanout bi#sql', also: 'one-to-many-join fact-grain composite-key' },
     cte: { what: '1', how: '1', ex: '1', vs: '1-2', not: 'a subquery' },
+    subquery: { how: '1-2', ex: '1', vs: '1', not: 'a CTE' },
+    'database-view': { how: '1-2', ex: '1', vs: '2', not: 'a CTE' },
     'window-function': { what: '1', how: '1 dai-sql.points:2', ex: '1', vs: '1-2', not: 'GROUP BY', texts: 'db#window dai-sql coding#nth', also: 'row-number sql-rank dense-rank sql-partition-by sql-window-frame sql-qualify' },
     'sql-logical-order': { what: '1', how: '1-2', ex: '1', vs: '1', not: 'the order of execution', also: 'sql-order-by-limit' },
     'db-retention': { name: 'Monthly retention', what: 'bi#comeback.what:1-2', how: 'bi#comeback.what:3 bi#comeback.points:2', ex: '-', vs: '-', texts: 'bi#comeback coding#dates sol-ch-dates', also: 'half-open-range' },
@@ -242,7 +246,8 @@ window.CONCEPTS.add('db', {
         ['60', 'sql', 'What each clause does', '`WHERE` filters rows, `GROUP BY` forms groups, `HAVING` filters groups, `JOIN` combines tables, `ORDER BY` sorts', 'sql.test:1'],
         ['60', 'sql-null', '`COUNT(*)`', 'Counts every row, but `COUNT(column)` skips `NULL` values', 'sql-null.test:3'],
         ['60', 'window-function', 'Scores 90, 90, 80 in `row_number()`, `rank()`, `dense_rank()`', '1, 2, 3 and 1, 1, 3 and 1, 1, 2', 'db#window.table:1 db#window.table:2 db#window.table:3'],
-        ['60', 'sql-exists', '`NOT IN` if the list contains one NULL', 'Returns nothing at all', 'sql-exists.vs:1']
+        ['60', 'sql-exists', '`NOT IN` if the list contains one NULL', 'Returns nothing at all', 'sql-exists.vs:1'],
+        ['60', 'database-view', 'Materialized view in PostgreSQL', 'From when it was created or last refreshed: `REFRESH MATERIALIZED VIEW`', 'database-view.more:3']
       ],
       defaults: [
         ['15', 'isolation-level', 'Default isolation', 'PostgreSQL, SQL Server and Oracle: Read Committed. MySQL: Repeatable Read', 'isolation-level.more:1 isolation-level.more:3 db#names.table:6'],
@@ -322,7 +327,9 @@ window.CONCEPTS.add('db', {
       ['full', 'db-snapshot', 'Incremental and differential backup', 'db#backup.next:5/1-2'],
       ['full', 'db-lock', 'Deadlock and lock escalation', 'lock-escalation.vs:1'],
       ['60', 'pitr', 'RPO and RTO', 'RPO: how much recent data may be lost. RTO: how long it may be down.', 'db#backup.table:1 db#backup.table:2'],
-      ['60', 'db-cant-connect', 'Timeout and refused', 'db#cantconnect.points:2-3']
+      ['60', 'db-cant-connect', 'Timeout and refused', 'db#cantconnect.points:2-3'],
+      ['60', 'database-view', 'Normal and materialized view', 'database-view.vs:1'],
+      ['60', 'subquery', 'Plain and correlated subquery', 'subquery.more:1-2']
     ]
   }
 });

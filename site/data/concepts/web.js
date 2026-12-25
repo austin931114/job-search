@@ -1,9 +1,9 @@
 // The cheat sheet: Web, APIs and sign-in. The fields are explained at the top of site/data/concepts.js.
 window.CONCEPTS.add('web', {
   topics: {
-    browser: 'origin-web cors preflight cookie session-web samesite devtools spa ssr wb-fetch har wb-slow-page',
-    frontend: 'wb-semantic event-loop wb-closure wb-react wb-web-storage server-sent-events readable-stream abortcontroller angular-signal dependency-injection npm-scripts es-module',
-    api: 'wb-api rest-api pagination wb-rate-limit wb-retry idempotent idempotency-key webhook webhook-signature polling graphql soap-web',
+    browser: 'origin-web cors preflight cookie session-web samesite devtools dom spa wb-fetch har wb-slow-page',
+    frontend: 'html css dom wb-semantic event-loop wb-closure wb-react wb-web-storage server-sent-events abortcontroller angular-signal npm-scripts',
+    api: 'wb-api rest-api json pagination wb-rate-limit wb-retry idempotent idempotency-key webhook webhook-signature graphql soap-web',
     django: 'wb-django middleware urlconf queryset select-related wb-migration data-migration drf-serializer celery openapi',
     'api-fault': 'http-status-code wb-compare-calls http-401 http-403 wb-slow-api integration-latency wb-gateway-codes curl-verbose p99 access-log request-id wb-ai-slow',
     apigw: 'api-gateway apigw-route api-stage proxy-integration apigw-http-api api-authorizer usage-plan wb-apigw-throttle wb-apigw-timeout wb-apigw-cors wb-binary websocket',
@@ -24,25 +24,25 @@ window.CONCEPTS.add('web', {
     'session-web': 'Server\'s memory of a signed-in user; cookie usually holds its ID',
     samesite: 'Whether requests from another site get the cookie: `Strict`, `Lax`, `None`',
     devtools: 'Show a page\'s requests, headers, timing and script errors',
+    dom: 'Live tree of the page in the browser; scripts can change it',
     spa: 'Loads one HTML page, then JavaScript draws every screen',
-    ssr: 'Server builds the HTML for each page before sending it',
     'wb-fetch': 'One main thread: a slow task freezes clicks and scrolling',
     har: 'Saved copy of the browser\'s Network list; can have tokens',
     'wb-slow-page': 'Because of the network, server, download size or browser work',
+    html: 'Markup that gives a web page its content and structure',
+    css: 'Sets how a page looks; more specific rules beat later ones',
     'wb-semantic': 'Elements chosen by meaning, not by look',
     'event-loop': 'One thread: plain code first, then microtasks, then timers',
     'wb-closure': 'Function together with the variables around where it was written',
     'wb-react': 'Function returning what to show; hooks keep things between its calls',
     'wb-web-storage': 'Local has no end date; session ends with the tab',
     'server-sent-events': 'One-way stream of text events from server to browser',
-    'readable-stream': 'Reads a `fetch` reply piece by piece while it downloads',
     abortcontroller: 'Cancels a `fetch` or other async work through its `signal`',
     'angular-signal': 'Value wrapper that tells Angular when the value changes',
-    'dependency-injection': 'Framework hands a class the objects it needs',
     'npm-scripts': 'Named commands in `package.json`, run with `npm run`',
-    'es-module': 'JavaScript\'s standard module format: `import` and `export`, not `require()`',
     'wb-api': 'Set of requests that a service accepts',
     'rest-api': 'Each thing has a URL; HTTP methods act on it',
+    json: 'Text format for data: string, number, true or false, null, object, array',
     pagination: 'Returns a long list in pages, over several requests',
     'wb-rate-limit': 'Client sent more requests in a period than the server accepts',
     'wb-retry': 'Waits longer before each try, adding a random bit',
@@ -50,7 +50,6 @@ window.CONCEPTS.add('web', {
     'idempotency-key': 'Unique value that lets the server spot a retried `POST`',
     webhook: 'Service sends your URL a request when an event happens',
     'webhook-signature': 'Body hash with a shared secret, proves the real sender',
-    polling: 'Asks an API again and again whether something is new',
     graphql: 'Asks for exactly the fields you need, at one address',
     'soap-web': 'Older, strict way to call a service, with XML messages',
     'wb-django': 'Python web framework with ORM, views, templates, admin and migrations',
@@ -169,11 +168,13 @@ window.CONCEPTS.add('web', {
     'session-web': { how: 'web#web-cookies.deep:5/2', ex: 'sticky-session.ex:1', vs: 'sticky-session.short:1', not: 'sticky sessions' },
     samesite: { how: 'web#web-cookies.breaks:1/3-4', ex: 'test:2', vs: '-', also: 'third-party-cookie' },
     devtools: { ex: '2', vs: '1', not: 'a HAR file', texts: 'web#web-devtools' },
-    spa: { how: 'web#web-render.deep:1', ex: 'web#web-render.breaks:1', vs: 'web#web-render.what:2', not: 'server-side rendering', texts: 'web#web-render' },
-    ssr: { what: 'short:1', how: 'web#web-render.deep:3-4', ex: 'short:2', vs: 'web#web-render.what:1', not: 'a single-page app' },
+    dom: { how: '2', ex: '1-2', vs: '1', not: 'the HTML source' },
+    spa: { how: 'web#web-render.deep:1', ex: 'web#web-render.breaks:1', vs: 'web#web-render.what:2', not: 'server-side rendering', texts: 'web#web-render', also: 'ssr' },
     'wb-fetch': { name: 'JavaScript in a web page', what: 'web#code-js.what:1', how: 'web#code-js.what:2', ex: 'web#code-js.breaks:2/1-2', vs: '-', texts: 'web#code-js', also: 'source-map' },
     har: { how: 'web#web-devtools.checks:1/2-3', ex: 'web#web-devtools.more:2/2', vs: '-' },
     'wb-slow-page': { name: 'Slow web page', what: 'web#web-perf.what:1', how: 'web#web-perf.what:2', ex: 'web#web-perf.breaks:1/2-3', vs: '-', texts: 'web#web-perf' },
+    html: { how: '1-2', ex: '1', vs: '1-2', not: 'CSS or JavaScript' },
+    css: { how: '1', ex: '1', vs: '1', not: 'HTML' },
 
     // frontend
     'wb-semantic': { name: 'Semantic HTML', what: 'coding#semhtml.what:1', how: 'coding#semhtml.what:2', ex: 'coding#semhtml.points:1/2', vs: '-', texts: 'coding#semhtml' },
@@ -181,25 +182,22 @@ window.CONCEPTS.add('web', {
     'wb-closure': { name: 'Closure', what: 'coding#closure.what:1', how: 'coding#closure.what:2-3', ex: 'coding#closure.points:5/2', vs: '-', texts: 'coding#closure' },
     'wb-react': { name: 'React component and hooks', what: 'coding#react.what:1', how: 'coding#react.what:2-4', ex: 'coding#react.breaks:2/3', vs: 'coding#react.next:3/1-3', not: 'a ref', texts: 'coding#react' },
     'wb-web-storage': { name: 'Local storage and session storage', what: 'ginf-frontend.points:1 ginf-frontend.points:2', how: 'ginf-frontend.points:3 ginf-frontend.points:5', ex: 'ginf-frontend.next:1/1-2', vs: 'ginf-frontend.points:4', not: 'a cookie' },
-    'server-sent-events': { how: '1', ex: '1', vs: '1-2', not: 'a WebSocket', texts: 'ginf-frontend' },
-    'readable-stream': { name: 'ReadableStream', how: '1-2', ex: '1', vs: '1', not: '`res.json()`' },
+    'server-sent-events': { how: '1', ex: '1', vs: '1-2', not: 'a WebSocket', texts: 'ginf-frontend', also: 'readable-stream' },
     abortcontroller: { how: '1', ex: '1', vs: '1', not: 'closing an `EventSource`' },
-    'angular-signal': { how: '1', ex: '1', vs: '1', not: 'a Linux signal' },
-    'dependency-injection': { how: '1', ex: '1', vs: '1', not: 'creating the object yourself' },
-    'npm-scripts': { how: '1', ex: '1', vs: '1', not: 'a shell command' },
-    'es-module': { how: '1-2', ex: '1', vs: '1', not: 'CommonJS' },
+    'angular-signal': { how: '1', ex: '1', vs: '1', not: 'a Linux signal', also: 'dependency-injection' },
+    'npm-scripts': { how: '1', ex: '1', vs: '1', not: 'a shell command', also: 'es-module' },
 
     // api
     'wb-api': { name: 'API', what: 'web#web-rest.next:4/1', how: 'rest-api.more:2 web#web-rest.what:1', ex: '-', vs: 'web#web-rest.next:4/2', not: 'an SDK' },
     'rest-api': { name: 'REST API', what: 'short', how: 'web#web-rest.points:2 rest-api.more:1', ex: '1', vs: '1', not: 'a webhook', texts: 'web#web-rest' },
+    json: { how: '1 3', ex: '1-2', vs: '1', not: 'a JavaScript object' },
     pagination: { how: '1-2', ex: '1', vs: '-' },
     'wb-rate-limit': { name: 'Rate limit and HTTP 429', what: 'http-429.short:1', how: 'sup-api.short:1 sup-api.short:2', ex: 'http-429.ex:1', vs: 'throttling.vs:1-2', not: 'a service quota', also: 'http-429' },
     'wb-retry': { name: 'Retry with backoff and jitter', what: 'web#sdk-retry.what:2', how: 'web#sdk-retry.breaks:1/2-4', ex: 'web#sdk-retry.breaks:2/2', vs: 'circuit-breaker.vs:1-2', not: 'a circuit breaker', texts: 'web#sdk-retry', also: 'exponential-backoff circuit-breaker' },
     idempotent: { name: 'Idempotent request', how: '1-2', ex: '1-2', vs: '1', not: 'an idempotency key' },
     'idempotency-key': { how: '1', ex: '1', vs: '1', not: 'a webhook event ID' },
-    webhook: { how: '1-2', ex: '1', vs: '1', not: 'polling', texts: 'sup-api' },
+    webhook: { how: '1-2', ex: '1', vs: '1', not: 'polling', texts: 'sup-api', also: 'polling' },
     'webhook-signature': { how: 'sup-api.trap:3/2-3', ex: 'ex:1', vs: '1-2', not: 'a secret header' },
-    polling: { how: '1-2', ex: '1-2', vs: '1', not: 'a webhook' },
     graphql: { what: 'short:1', how: 'web#web-styles.breaks:1/2-3', ex: '-', vs: 'web#web-styles.what:1', not: 'REST', texts: 'web#web-styles' },
     'soap-web': { what: 'short:1', how: 'short:2', ex: '1', vs: 'web#web-rest.points:3 web#web-rest.points:5', not: 'REST' },
 
@@ -374,7 +372,9 @@ window.CONCEPTS.add('web', {
         ['60', 'csrf', '403 "invalid CSRF token"', 'After a long pause, the form is old: reload the page', 'csrf.test:1-2'],
         ['15', 'wb-apigw-timeout', '504 from a REST API', 'web#apigw-timeout.what:2'],
         ['60', 'proxy-integration', '502 from API Gateway', 'On a REST API, `body` is an object and not a string', 'web#apigw-integrations.breaks:1'],
-        ['full', 'wb-gateway-codes', 'HTTP 413', 'Too large', 'web#s3-upload.points:4/1 http-429.short:1']
+        ['full', 'wb-gateway-codes', 'HTTP 413', 'Too large', 'web#s3-upload.points:4/1 http-429.short:1'],
+        ['60', 'json', '`Unexpected token \'<\'` in Node', 'A `<` stands where a value should start, so the text may be an HTML page', 'json.test:1'],
+        ['full', 'json', '`Unexpected end of JSON input`', 'The text is empty or stops too early', 'json.test:2']
       ],
       limits: [
         ['15', 'wb-apigw-timeout', 'REST API wait for the backend', '29 seconds by default', 'web#apigw-timeout.what:1'],
@@ -383,14 +383,16 @@ window.CONCEPTS.add('web', {
         ['60', 'wb-binary', 'Body for API Gateway and Lambda', 'API Gateway 10 MB, Lambda 6 MB', 'web#api-compare.breaks:3'],
         ['60', 'websocket', 'API Gateway WebSocket', 'Closes after 10 idle minutes or 2 hours', 'web#apigw-ws.points:2'],
         ['full', 'cors', 'Answer to a preflight in the browser', '5 seconds by default', 'web#web-cors.more:2/1'],
-        ['60', 'wb-web-storage', 'Local and session storage', 'Up to 5 MiB each for one origin', 'ginf-frontend.points:3']
+        ['60', 'wb-web-storage', 'Local and session storage', 'Up to 5 MiB each for one origin', 'ginf-frontend.points:3'],
+        ['60', 'json', 'Not allowed in JSON', 'Comments, trailing commas, text in single quotes', 'json.more:3']
       ],
       numbers: [
         ['15', 'wb-cognito-tokens', 'Refresh token', '30 days by default', 'web#cog-tokens.what:2'],
         ['60', 'authorization-code-grant', 'Authorization code', 'Works once, should expire within 10 minutes', 'authorization-code-grant.more:4'],
         ['60', 'cognito-trigger', 'Cognito trigger reply', 'Within 5 seconds', 'cognito-trigger.more:1'],
         ['60', 'wb-ses', 'SES sandbox', '200 emails a day, verified addresses only', 'web#email.what:2'],
-        ['full', 'multipart-upload', 'One PUT to S3', '5 GB at most', 'web#s3-upload.checks:2/1 multipart-upload.short:1']
+        ['full', 'multipart-upload', 'One PUT to S3', '5 GB at most', 'web#s3-upload.checks:2/1 multipart-upload.short:1'],
+        ['60', 'css', 'Specificity in CSS', 'Compared from left to right: IDs, then classes, then element names', 'css.more:2']
       ]
     },
     commands: [
@@ -403,7 +405,8 @@ window.CONCEPTS.add('web', {
       ['60', 'celery', '`celery -A proj worker`', 'Starts a worker', 'celery.more:2'],
       ['60', 'npm-scripts', '`npm run dev`', 'Runs the `dev` script of `package.json`', 'ginf-frontend.deep:19/1'],
       ['full', 'wb-ses', '`aws sesv2 get-account`', 'Whether the account is out of the sandbox, and its limits', 'web#email.checks:2'],
-      ['full', 'saml', '`base64 --decode`', 'Decode `SAMLResponse` on your own computer', 'web#sso.checks:2/2']
+      ['full', 'saml', '`base64 --decode`', 'Decode `SAMLResponse` on your own computer', 'web#sso.checks:2/2'],
+      ['15', 'json', '`python3 -m json.tool order.json`', 'Checks a JSON file, and names the line of the first error', 'json.ex:3']
     ],
     pairs: [
       ['15', 'authn-authz', 'Authentication and authorization', 'authn-authz.short:1-2'],
@@ -424,7 +427,10 @@ window.CONCEPTS.add('web', {
       ['full', 'select-related', '`select_related` and `prefetch_related`', 'ginf-django.trap:4/2'],
       ['full', 'rest-api', 'PUT and PATCH', 'web#web-rest.next:2/1-2'],
       ['60', 'ssl-proxying', 'Debugging proxy and office proxy', 'ssl-proxying.vs:1'],
-      ['60', 'joiner-mover-leaver', 'Access review and audit log', 'access-review.vs:1']
+      ['60', 'joiner-mover-leaver', 'Access review and audit log', 'access-review.vs:1'],
+      ['15', 'dom', 'HTML source and DOM', 'dom.vs:1'],
+      ['60', 'html', 'HTML, CSS and JavaScript', 'html.vs:1-2'],
+      ['60', 'json', 'JSON and JavaScript object', 'json.vs:1']
     ]
   }
 });

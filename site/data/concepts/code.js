@@ -1,12 +1,12 @@
 // The cheat sheet: Coding. The fields are explained at the top of site/data/concepts.js.
 window.CONCEPTS.add('code', {
   topics: {
-    'code-data': 'cd-group py-counter py-defaultdict py-csv-dictreader py-json-load cd-stream cd-clean pandas-merge-validate pandas-groupby-agg cd-rerun exponential-backoff pandas-copy-on-write',
+    'code-data': 'cd-group py-counter py-defaultdict py-csv-dictreader py-json-load cd-stream cd-clean py-sort-stability pandas-merge-validate pandas-groupby-agg cd-rerun exponential-backoff',
     'code-build': 'cd-levels clarifying-question unit-test cd-endpoint cd-compat cd-rules cd-classes cd-job cd-fanout cd-scheduler consistent-hashing cd-dated',
-    'code-puzzle': 'big-o py-hash-lookup stack-and-queue cd-tree breadth-first-search py-sort-stability binary-search two-pointers sliding-window cd-dp heap cd-linked',
+    'code-puzzle': 'big-o py-hash-lookup stack-and-queue cd-tree breadth-first-search sorting-algorithms binary-search two-pointers sliding-window cd-dp heap cd-linked',
     'python-deep': 'cd-class cd-ideas cd-inherit cd-mutable py-shallow-copy py-generator cd-decorator py-gil mutex cd-dunder py-try-else-finally cd-solid',
-    'code-read': 'stack-trace reproduce-a-bug edge-case trace-by-hand unit-test pytest-parametrize off-by-one cd-review cd-refactor cd-profiler py-logging',
-    langs: 'cd-typing cd-equals goroutine cd-slice cd-bean cd-newdelete',
+    'code-read': 'stack-trace reproduce-a-bug edge-case trace-by-hand unit-test pytest-parametrize off-by-one cd-review cd-refactor technical-debt cd-profiler py-logging',
+    langs: 'cd-typing cd-equals es-module dependency-injection goroutine cd-slice cd-bean cd-newdelete',
     scripts: 'cd-script exit-status stdout-stderr shell-pipe grep sort-uniq awk jq regular-expression pipefail inverted-index sessionization'
   },
   lines: {
@@ -21,7 +21,6 @@ window.CONCEPTS.add('code', {
     'pandas-merge-validate': 'Checks key uniqueness, so duplicates cannot multiply rows silently',
     'pandas-groupby-agg': 'Splits rows by key, returns one result row per group',
     'cd-rerun': 'Loading twice has the same effect as loading once',
-    'pandas-copy-on-write': 'In pandas 3.0, derived objects never write to their parent',
     'cd-levels': 'Task in levels: basic store, query, time, history or undo',
     'clarifying-question': 'Question whose answer changes what you build',
     'unit-test': 'Small check in code: this input must give that result',
@@ -38,6 +37,7 @@ window.CONCEPTS.add('code', {
     'stack-and-queue': 'Stack: last in, first out; queue: first in, first out',
     'cd-tree': 'Each node has at most two children, left and right',
     'breadth-first-search': 'Walks level by level, nearest first, with a queue',
+    'sorting-algorithms': 'Merge sort and heapsort guarantee O(n log n); merge sort is stable',
     'py-sort-stability': 'Sorts by `key=`; items with equal keys keep their order',
     'binary-search': 'Halves a sorted list with each look at the middle',
     'two-pointers': 'Two positions walk through a list in one pass, O(n)',
@@ -65,10 +65,13 @@ window.CONCEPTS.add('code', {
     'off-by-one': 'Loop that ends one step too early or too late',
     'cd-review': 'Read for correctness first, then risk, then clarity',
     'cd-refactor': 'Change how code is built without changing what it does',
+    'technical-debt': 'Shortcut that saves time now and costs extra work on later changes',
     'cd-profiler': 'Measures how long each function takes',
     'py-logging': 'Records events by severity; the default level is `WARNING`',
     'cd-typing': 'Java checks types before running, Python when the line runs',
     'cd-equals': 'HashMap: `hashCode` picks the bucket, `equals` finds the key',
+    'es-module': 'JavaScript\'s standard module format: `import` and `export`, not `require()`',
+    'dependency-injection': 'Framework hands a class the objects it needs',
     goroutine: 'Function that Go runs concurrently with other work',
     'cd-slice': 'Pointer, length and capacity over an array',
     'cd-bean': 'Object that Spring creates, by default a singleton',
@@ -92,9 +95,8 @@ window.CONCEPTS.add('code', {
     'cd-stream': { name: 'Streaming a large file', what: 'coding#bigfile.what:1', how: 'coding#bigfile.points:2', ex: 'coding#bigfile.points:4', vs: 'coding#bigfile.breaks:1', texts: 'coding#bigfile coding#api', also: 'py-deque' },
     'cd-clean': { name: 'Cleaning a messy table', what: 'aieng#c-clean.what:1', how: 'aieng#c-clean.what:2', ex: 'aieng#c-clean.points:5', vs: 'aieng#c-clean.breaks:1', texts: 'aieng#c-clean', also: 'pandas-nullable-int pandas-drop-duplicates pandas-na-values' },
     'pandas-merge-validate': { how: '1-2', ex: '1', vs: '1', not: 'drop_duplicates', texts: 'coding#pandas', also: 'pandas-merge-indicator' },
-    'pandas-groupby-agg': { how: '1-2', ex: '1', vs: '1', not: 'transform', also: 'pandas-pivot-table pandas-min-count' },
+    'pandas-groupby-agg': { how: '1-2', ex: '1', vs: '1', not: 'transform', texts: 'chg-code-data', also: 'pandas-pivot-table pandas-min-count pandas-copy-on-write pandas-datetime-unit' },
     'cd-rerun': { name: 'Idempotent load', what: 'coding#etl.checks:2', how: 'coding#etl.points:5', ex: 'coding#etl.next:2/2', vs: 'coding#etl.breaks:3', texts: 'coding#etl', also: 'json-lines' },
-    'pandas-copy-on-write': { how: '1-2', ex: '1', vs: '1', texts: 'chg-code-data', also: 'pandas-datetime-unit' },
 
     'cd-levels': { name: 'A build in levels', what: 'coding#stages.what:1', how: 'coding#stages.what:2-3', ex: 'coding#stages.points:2', vs: 'coding#stages.breaks:3', texts: 'coding#stages' },
     'clarifying-question': { how: '2', ex: '1', also: 'happy-path' },
@@ -114,12 +116,13 @@ window.CONCEPTS.add('code', {
     'two-pointers': { how: '1-2', ex: '1-2', vs: '1', not: 'a sliding window', texts: 'coding#twoptr devops#sre-patterns coding#matrix' },
     'binary-search': { how: '1', ex: '1-2', vs: '2', texts: 'coding#binsearch coding#trie' },
     'breadth-first-search': { how: '1-2', ex: '1-2', vs: '1-2', not: 'depth-first search', texts: 'coding#bfs coding#robot' },
+    'sorting-algorithms': { how: '1', ex: '1', vs: '1', not: 'binary search', texts: 'coding#sortkey coding#intervals', also: 'py-sort-stability' },
     'sliding-window': { what: '1', how: '2', ex: '1', vs: '1-2', not: 'fixed boxes', texts: 'coding#window coding#ratelimit', also: 'token-bucket' },
     heap: { what: 'coding#intervals.checks:2', how: 'short:2 more:2-3', ex: '1', vs: '1-2', not: 'sorting', texts: 'coding#heap coding#select' },
     'cd-dp': { name: 'Dynamic programming', what: 'coding#dp.checks:1', how: 'coding#dp.checks:2/1 coding#dp.checks:3/1', ex: 'coding#greedy.next:3/1-2', vs: 'coding#greedy.checks:1', not: 'a greedy method', texts: 'coding#dp coding#greedy coding#lcs' },
     'cd-tree': { name: 'Binary tree', what: 'coding#tree.checks:1', how: 'coding#tree.what:2', ex: 'coding#tree.points:1', vs: 'coding#tree.checks:2', not: 'a binary search tree', texts: 'coding#tree coding#backtrack devops#sre-wildcard' },
     'cd-linked': { name: 'Linked list', what: 'coding#linked.checks:1', how: 'coding#linked.what:1-2', ex: 'coding#linked.points:1', vs: 'coding#linked.checks:4', not: 'a doubly linked list', texts: 'coding#linked' },
-    'py-sort-stability': { what: '1', how: '1-2', ex: '1', vs: '1', texts: 'coding#sortkey coding#intervals' },
+    'py-sort-stability': { what: '1', how: '1-2', ex: '1', vs: '1' },
     'edge-case': { how: 'coding#warmups.points:4', ex: '1', vs: '-', texts: 'coding#warmups coding#parse coding#wordrules' },
     'trace-by-hand': { how: 'coding#cue.checks:4', ex: '-', vs: '1-2', not: 'a debugger', texts: 'coding#riddles' },
 
@@ -142,11 +145,14 @@ window.CONCEPTS.add('code', {
     'off-by-one': { how: '1-2', ex: '1-2', vs: '1-2', not: 'a wrong rule' },
     'cd-review': { name: 'Code review', what: 'coding#review.what:1', how: 'coding#review.what:2', ex: 'coding#review.points:3', vs: 'coding#review.breaks:1', texts: 'coding#review psk-review' },
     'cd-refactor': { name: 'Refactoring', what: 'coding#review.checks:1', how: 'coding#review.points:5', ex: '-', vs: 'coding#review.breaks:2' },
+    'technical-debt': { how: '1-2', ex: '1-2', vs: '1', not: 'a bug' },
     'cd-profiler': { name: 'Profiler', what: 'coding#slowcode.checks:1', how: 'coding#slowcode.what:2-4', ex: '-', vs: 'coding#slowcode.checks:2', texts: 'coding#slowcode' },
     'py-logging': { how: '1-2', ex: '1', vs: '1', not: 'print' },
 
     'cd-typing': { name: 'Type checks in Python and Java', what: 'web#code-python.what:2', how: 'coding#pyquick.next:3/3', ex: '-', vs: '-', texts: 'psk-langs' },
     'cd-equals': { name: 'equals and hashCode in Java', what: 'coding#java.what:3', how: 'coding#java.what:4 coding#java.points:4', ex: 'coding#java.breaks:1', vs: 'coding#java.what:1-2', not: '==', texts: 'coding#java' },
+    'es-module': { how: '1-2', ex: '1', vs: '1', not: 'CommonJS' },
+    'dependency-injection': { how: '1', ex: '1', vs: '1', not: 'creating the object yourself' },
     goroutine: { how: '1', ex: '1', vs: '1-2', not: 'a thread', texts: 'coding#goroutines' },
     'cd-slice': { name: 'Slice in Go', what: 'coding#gobasics.points:2', how: 'coding#gobasics.points:3-4', ex: 'coding#gobasics.points:5', vs: 'coding#gobasics.points:1', not: 'an array', texts: 'coding#gobasics' },
     'cd-bean': { name: 'Spring bean', what: 'coding#spring.checks:1', how: 'coding#spring.what:1-2', ex: 'coding#spring.points:4', vs: '-', texts: 'coding#spring' },
@@ -160,7 +166,7 @@ window.CONCEPTS.add('code', {
     'regular-expression': { how: '1-2', ex: '1', vs: '1', not: 'splitting at spaces' },
     pipefail: { how: '2', ex: 'more:1', vs: '1', not: 'set -e' },
     'stdout-stderr': { vs: '-', also: 'redirection' },
-    sessionization: { how: '1-2', ex: '1', vs: '1', not: 'a sign-in session', texts: 'devops#sre-bigdata' },
+    sessionization: { how: '1-2', ex: '1', vs: '1', not: 'a sign-in session', texts: 'devops#sre-bigdata' }
   },
   titles: { 'devops#sre-wildcard': 'Wildcard patterns: a function that grows into a design', 'devops#sre-patterns': 'Ten small puzzles and the idea behind each', 'coding#robin': 'Four bugs in a class that hands out work in turn', 'coding#cue': 'Words that tell you which method fits a puzzle', 'coding#tests': 'Tests and edge cases', 'coding#pandas': 'pandas: merge, groupby and the fan-out check', 'coding#pyquick': 'Python details: args and kwargs, lambda, rounding, the walrus', 'coding#java': 'Java: equals, hashCode, HashMap, strings, exceptions', 'psk-langs': 'Java, JavaScript and Go in short', 'sol-code': 'Small programs, a small API, and a model with its checks', 'linux#cmds': 'One command for each job', 'coding#testkinds': 'Kinds of tests and fakes' },
   short: 'ip-address http',
@@ -223,7 +229,9 @@ window.CONCEPTS.add('code', {
         ['60', 'heap', 'Add or take the smallest in a heap', 'about log n', 'heap.short:2'],
         ['60', 'heap', 'Top k with a heap', 'O(n log k); to sort everything, O(n log n)', 'coding#heap.points:4'],
         ['60', 'cd-tree', 'Tree: each node visited once', 'O(n)', 'coding#tree.points:2'],
-        ['full', 'py-sort-stability', 'Merge sort and bubble sort', 'O(n log n) and O(n^2)', 'coding#sortkey.points:4'],
+        ['60', 'sorting-algorithms', 'Merge sort and heapsort', 'O(n log n), even in the worst case', 'sorting-algorithms.more:1'],
+        ['60', 'sorting-algorithms', 'Quicksort at its worst', 'O(n²), with bad pivots', 'sorting-algorithms.more:1'],
+        ['full', 'sorting-algorithms', 'Merge sort and bubble sort', 'O(n log n) and O(n^2)', 'coding#sortkey.points:4'],
         ['full', 'breadth-first-search', 'Count the ships on a grid', 'O(rows x columns)', 'devops#sre-patterns.table:5'],
         ['full', 'two-pointers', 'Merge two sorted lists', 'O(n + m)', 'devops#sre-patterns.table:3']
       ],
@@ -271,7 +279,9 @@ window.CONCEPTS.add('code', {
       ['60', 'grep', 'grep and find', 'grep.vs:1'],
       ['full', 'cd-equals', '== and equals in Java', 'coding#java.points:1'],
       ['full', 'cd-slice', 'Array and slice in Go', 'coding#gobasics.points:1-2'],
-      ['full', 'stack-trace', 'Log line and stack trace', 'stack-trace.vs:1-2']
+      ['full', 'stack-trace', 'Log line and stack trace', 'stack-trace.vs:1-2'],
+      ['full', 'sorting-algorithms', 'Stable sort and sort in place', 'sorting-algorithms.vs:2'],
+      ['60', 'technical-debt', 'Interest and principal of technical debt', 'technical-debt.more:1-2']
     ]
   }
 });

@@ -187,5 +187,39 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "imp": {
       "analyst": "less"
     }
+  },
+  {
+    "id": "contribution-margin",
+    "term": "Contribution margin",
+    "topic": "case",
+    "match": [
+      "contribution margin",
+      "contribution margins",
+      "contribution per unit"
+    ],
+    "short": "The part of the price, or of sales, that is left after the variable costs, which grow with each unit sold.",
+    "more": "The contribution margin of each sale first helps to cover the fixed costs, such as rent, and is profit once they are covered. Per unit it is the price minus the variable cost, and divided by the price it is the contribution margin ratio. Break-even in units, where profit is zero, is the fixed costs divided by the margin per unit.",
+    "ex": "A shop sells a bike for $500, pays $300 for it and a $50 sales commission: the contribution margin is $150, or 30% of the price. With fixed costs of $12,000 a month, the shop breaks even at 80 bikes ($12,000 / $150).",
+    "vs": "Gross margin takes off the whole cost of goods sold, while contribution margin takes off only variable costs, sales commissions included. The same bike has a gross margin of $200 (40%). The formula of the US Small Business Administration for \"contribution margin\" gives the ratio, so check if a text means dollars or percent.",
+    "test": "A product with a positive contribution margin can still lose money, when too few units are sold to cover the fixed costs.",
+    "see": [
+      "break-even",
+      "unit-economics",
+      "gross-margin"
+    ],
+    "topics": [
+      "case"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:contribution-margin"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "less"
+    }
   }
 ]);

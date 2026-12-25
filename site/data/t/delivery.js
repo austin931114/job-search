@@ -377,5 +377,45 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "pm-prep:scrum-of-scrums"
     ]
+  },
+  {
+    "id": "technical-debt",
+    "term": "Technical debt",
+    "topic": "delivery",
+    "match": [
+      "technical debt",
+      "tech debt"
+    ],
+    "short": "A choice in the design or the code that is quick now, but can make later changes slower and more expensive.",
+    "more": "Later changes then take extra work, which is called the interest. The principal is the cost of building the better solution now. Teams should list such items in the backlog (the ordered list of work), and compare the cost of fixing each one with the cost of leaving it. No team can repay everything, so it should sort the items by the rework that they cause and by the features that they slow down.",
+    "ex": "To meet a date, a team copied the price rules into three services, and each price change now takes 3 days instead of 1. The interest is 2 days for each change. One shared place would cost 8 days (the principal), and pay for itself after 4 changes.",
+    "vs": "A bug is wrong behavior that users can see, while technical debt sits in the design or the code, where they don't see it. A feature that isn't built yet isn't technical debt either. Ward Cunningham, who made the comparison in 1992, later said that he never meant badly written code.",
+    "test": "Taking on debt on purpose can be right, for example to deliver an important feature sooner, as long as the team actively manages it.",
+    "see": [
+      "product-backlog",
+      "definition-of-done",
+      "toil"
+    ],
+    "topics": [
+      "delivery",
+      "livecoding"
+    ],
+    "roles": [
+      "pm",
+      "data-ai",
+      "solutions",
+      "support",
+      "devops"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:technical-debt"
+    ],
+    "imp": {
+      "pm": "more",
+      "data-ai": "more",
+      "solutions": "less",
+      "support": "less",
+      "devops": "more"
+    }
   }
 ]);

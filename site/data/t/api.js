@@ -1326,5 +1326,42 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "solutions-gtm-2026-12-23:content-negotiation"
     ]
+  },
+  {
+    "id": "json",
+    "term": "JSON",
+    "full": "JavaScript Object Notation",
+    "topic": "api",
+    "match": [
+      "JSON",
+      "JavaScript Object Notation"
+    ],
+    "short": "A text format for structured data that programs send to each other or save in files.",
+    "more": "There are six kinds of value: string, number, `true` or `false`, `null`, object and array. An object holds name and value pairs in curly brackets, and an array is an ordered list in square brackets. Comments, trailing commas, text in single quotes and names without quotes aren't allowed. RFC 8259, the internet standard for JSON, requires the text encoding UTF-8 for JSON that leaves a closed system.",
+    "ex": "`{\"id\": 7, \"tags\": [\"new\", \"sale\"], \"paid\": true, \"note\": null}` is valid. `{\"id\": 7,}` isn't, because of the comma after the last pair. `python3 -m json.tool order.json` checks a file, and names the line and column of the first error.",
+    "vs": "JSON is text, and a JavaScript object is a value inside a running program, even if both look alike. JSON has no type for dates or functions. For a date, RFC 7493 (a stricter form of JSON) recommends a string such as `2026-12-24T09:30:00Z`.",
+    "test": "In Node, `Unexpected token '<'` means that a `<` stands where a value should start, so the text may be an HTML page. `Unexpected end of JSON input` means that the text is empty or stops too early.",
+    "see": [
+      "py-json-load",
+      "json-lines",
+      "jq",
+      "content-type"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "support",
+      "solutions",
+      "data-ai"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:json"
+    ],
+    "imp": {
+      "support": "more",
+      "solutions": "more",
+      "data-ai": "less"
+    }
   }
 ]);

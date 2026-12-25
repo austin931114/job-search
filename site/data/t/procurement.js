@@ -647,7 +647,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
     "id": "category-strategy",
     "term": "Category strategy",
-    "full": "",
     "topic": "procurement",
     "match": [
       "category strategy",
@@ -656,11 +655,13 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Kraljic matrix"
     ],
     "short": "One plan for everything that a company buys from the same market, such as switchgear.",
-    "more": "Two questions decide it: how much money is in the category (financial impact), and how hard it is to get (supply risk). The table with these two questions is called the Kraljic matrix.",
+    "more": "Two questions decide it: how much money is in the category (financial impact), and how hard it is to get (supply risk). The table with these two questions is called the Kraljic matrix. The strategy starts with the needs of the business, today's spend and the supply market, before it names any supplier. It sets the goals, the way to buy, the risks and the steps, and the team should review it at least once a year.",
     "ex": "Transformers are expensive and hard to get, so the plan is two or three makers, long agreements and capacity reserved early.",
-    "vs": "Sourcing one item ends with a contract. A category strategy says for a few years how all such items are bought.",
-    "test": "Take one category, and say how much money is in it, how hard it is to get, and how you buy it because of that.",
+    "vs": "Sourcing one item ends with a contract. A category strategy says for a few years how all such items are bought. In retail, category management means something else: choosing which products to stock, and how to place them on the shelves.",
+    "test": "The strategy comes first, and choosing the suppliers is a later step.",
     "see": [
+      "spend-analysis",
+      "should-cost",
       "tco",
       "dual-sourcing",
       "request-for-proposal"
@@ -671,12 +672,13 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "from": [
+      "research/66-check-datacenter-supply.md#G8",
+      "missing-concepts-2026-12-24:category-strategy"
+    ],
     "imp": {
       "dc-capacity": "more"
-    },
-    "from": [
-      "research/66-check-datacenter-supply.md#G8"
-    ]
+    }
   },
   {
     "id": "cost-avoidance",
@@ -707,5 +709,107 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "research/66-check-datacenter-supply.md#G9"
     ]
+  },
+  {
+    "id": "should-cost",
+    "term": "Should-cost",
+    "topic": "procurement",
+    "match": [
+      "should-cost",
+      "should-cost analysis",
+      "should-cost model",
+      "should-cost estimate"
+    ],
+    "short": "A buyer's own calculation of what a product or service should cost, built up from its cost elements and a fair profit.",
+    "more": "The buyer adds up the material, the labor and a share of overhead, then a reasonable profit. Overhead means indirect costs, such as buildings and utilities, that the supplier spreads over its products. In the negotiation, the buyer compares the result with the quote, and asks the supplier to explain the gap. The estimate is an argument and not a guarantee: the supplier may still keep its price.",
+    "ex": "A part needs $40 of material, $15 of labor and $20 of overhead, together $75. With a profit of 10% on this cost ($7.50), the should-cost is $82.50. The quote is $95, so the buyer asks which cost explains the gap of $12.50.",
+    "vs": "Price analysis judges the whole price, for example against other bids, and should-cost looks at the cost elements behind the price. Total cost of ownership (TCO) is different again: it also counts what the buyer pays later, such as using and disposing of the item. In US federal buying, a should-cost review is a government team's check of how efficiently a contractor works.",
+    "test": "With only one supplier there is no other bid to compare, and a should-cost still gives the buyer a number to argue with.",
+    "see": [
+      "tco",
+      "bid-leveling",
+      "batna",
+      "sole-source"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:should-cost"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    }
+  },
+  {
+    "id": "spend-analysis",
+    "term": "Spend analysis",
+    "topic": "procurement",
+    "match": [
+      "spend analysis",
+      "spend analytics",
+      "spending analysis"
+    ],
+    "short": "A study of purchase data that shows what a company buys, who buys it, from which suppliers and for how much.",
+    "more": "The steps are: collect the purchase data, clean it, sort each purchase into a category, and analyze the result. The data mostly come from accounts payable (the money that the company owes its suppliers), and also from sources such as purchase cards. Cleaning removes duplicates and errors, and puts different spellings of one supplier under one name. The result shows where many suppliers sell the same thing at different prices, so the company can buy more from fewer suppliers. Maverick spend is unauthorized spend, often with suppliers that aren't approved.",
+    "ex": "One supplier appears as Acme Corp ($40,000), Acme Corporation ($35,000) and Acme Co. ($25,000). Before cleaning, Best Tools with $60,000 looks like the largest supplier, and after cleaning Acme is first with $100,000.",
+    "vs": "Procure to pay is the process that buys and pays, and spend analysis studies the data that this process leaves behind. A category strategy comes next: the plan for one group of similar goods or services.",
+    "test": "Clean the supplier names first: one supplier under three names looks smaller than it is.",
+    "see": [
+      "procure-to-pay",
+      "category-strategy",
+      "supplier-scorecard"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:spend-analysis"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    }
+  },
+  {
+    "id": "eight-disciplines",
+    "term": "8D",
+    "full": "eight disciplines",
+    "topic": "procurement",
+    "match": [
+      "8D",
+      "8D method",
+      "8D report",
+      "eight disciplines"
+    ],
+    "short": "A team method with eight steps, common in car manufacturing, for solving a problem or a customer complaint so that it doesn't come back.",
+    "more": "8D protects the customer with a temporary containment, finds the root cause, and then puts a permanent fix in its place. The steps are: D1 build the team, D2 describe the problem, D3 contain it, D4 find the causes, D5 choose and test the permanent fix, D6 put it in place, D7 prevent a repeat, D8 recognize the team. The names of the steps differ between companies, and some versions, such as Ford's, start with D0: prepare, with an emergency response if needed.",
+    "ex": "A customer finds 12 cracked brackets in a delivery of 500. The supplier sorts its stock and the brackets on the way and at the customer (D3), and finds a worn tool and a test that misses small cracks (D4). It sets a wear limit for the tool, improves the test, proves that both work, and stops the sorting (D5 and D6). The same limit then goes to all machines that use this tool (D7).",
+    "vs": "5 Whys is one technique for finding a root cause, and a team can use it inside step D4. DMAIC (define, measure, analyze, improve, control) improves an existing process; 8D starts from one problem, and protects the customer before the cause is known.",
+    "test": "The containment in D3 isn't the solution. It ends when the permanent fix is in place and proved: from then on it only adds cost.",
+    "see": [
+      "five-whys",
+      "root-cause",
+      "dmaic",
+      "supplier-scorecard"
+    ],
+    "topics": [
+      "procurement",
+      "fab"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:eight-disciplines"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    }
   }
 ]);

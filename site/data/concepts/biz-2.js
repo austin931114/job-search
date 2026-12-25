@@ -4,13 +4,13 @@ window.CONCEPTS.add('biz', {
     health: 'hipaa phi bk-minimum-necessary business-associate-agreement de-identification bk-breach hl7-v2 fhir ehr x12-transactions',
     'hc-exchange': 'bk-claim clearinghouse claim-rejection bk-claim-denial prior-authorization cpt-code x12-999 x12-277ca timely-filing c-cda continuity-of-care-document bk-exchange-stages',
     'hc-payment': 'claim-adjudication bk-medicare-ab medicare-mac cwf eob ms-drg coordination-of-benefits pbm formulary ndc hcpcs bk-payment-integrity',
-    'hc-plans': 'bk-self-funded medical-loss-ratio bk-medicare-advantage risk-adjustment value-based-care network-adequacy npi stop-loss-insurance health-savings-account high-deductible-health-plan drug-discount-card minimum-data-set',
+    'hc-plans': 'bk-self-funded medical-loss-ratio bk-medicare-advantage star-ratings hedis risk-adjustment value-based-care network-adequacy npi health-savings-account drug-discount-card minimum-data-set',
     'hr-data': 'job-requisition time-to-fill time-to-hire offer-acceptance-rate requisition-aging bk-headcount-variance open-enrollment eligibility-file enrollment-rate minimum-group-size benefits-broker',
     gov: 'rate-per-population small-cell complementary-suppression de-identification margin-of-error acs',
     'audit-controls': 'bk-sox it-general-controls bk-control-test separation-of-duties material-weakness soc-1-report soc-2-report soc-type-1-type-2 complementary-user-entity-controls risk-and-control-matrix trial-balance pbc-list',
     'fin-records': 'sec-rule-17a-4 off-channel-communications finra-rule-3110 worm-storage legal-hold ediscovery cftc-rule-1-35',
     'sec-frameworks': 'bk-audit-evidence audit-population-sample pci-dss cardholder-data-environment roc-aoc hitrust-csf cmmc-levels cui fedramp authorization-boundary poam',
-    'privacy-laws': 'gdpr ccpa lawful-basis data-subject-access-request consumer-health-data my-health-my-data-act health-breach-notification-rule standard-contractual-clauses works-council tracking-pixel server-side-tagging'
+    'privacy-laws': 'gdpr ccpa lawful-basis data-subject-access-request consumer-health-data my-health-my-data-act health-breach-notification-rule ferpa standard-contractual-clauses works-council tracking-pixel server-side-tagging'
   },
   lines: {
     'soc-2-report': 'Outside auditor\'s report on how a company protects customers\' data',
@@ -50,9 +50,8 @@ window.CONCEPTS.add('biz', {
     'value-based-care': 'Pays providers for results and total cost, not each service',
     'network-adequacy': 'Plan must have enough providers close enough to its members',
     npi: '10-digit number that identifies a health care provider',
-    'stop-loss-insurance': 'Reimburses a self-funded employer for claims past a set amount',
+    ferpa: 'US law on who may see and share a student\'s school records',
     'health-savings-account': 'Savings for medical costs, free of federal tax; HDHP only',
-    'high-deductible-health-plan': 'Meets IRS deductible and out-of-pocket limits; needed for an HSA',
     'drug-discount-card': 'Free card with a negotiated cash price; not insurance',
     'minimum-data-set': 'Federal assessment of residents in Medicare- or Medicaid-certified nursing homes',
     'job-requisition': 'Approved request to hire, with a number of openings',
@@ -150,14 +149,13 @@ window.CONCEPTS.add('biz', {
     'bk-payment-integrity': { name: 'Payment integrity', what: 'ghr-payment-integrity.deep:1/1', how: 'ghr-payment-integrity.points:1', ex: 'ghr-payment-integrity.points:2', vs: '-', texts: 'ghr-payment-integrity' },
 
     // plans
-    'bk-self-funded': { name: 'Self-funded plan', what: 'ghr-employer-plans.points:1', how: 'industry#hc-money.more:1/2', ex: 'administrative-services-only.ex:1', vs: '-', texts: 'ghr-employer-plans', also: 'administrative-services-only third-party-administrator plan-sponsor summary-health-information' },
+    'bk-self-funded': { name: 'Self-funded plan', what: 'ghr-employer-plans.points:1', how: 'industry#hc-money.more:1/2', ex: 'administrative-services-only.ex:1', vs: '-', texts: 'ghr-employer-plans', also: 'administrative-services-only third-party-administrator plan-sponsor summary-health-information stop-loss-insurance' },
     'bk-medicare-advantage': { name: 'Medicare Advantage', what: 'medicare-mac.vs:1', how: 'industry#hc-money.more:3/2-3', ex: '-', vs: '-' },
     'value-based-care': { how: 'test:1', ex: '1', vs: '1', not: 'fee for service' },
     'network-adequacy': { how: 'ghr-network-provider.points:1', ex: '1', vs: '-', texts: 'ghr-network-provider', also: 'provider-directory' },
     npi: { what: '1', how: 'short:2', ex: '1', vs: '1', not: 'a license number', also: 'nppes taxonomy-code' },
-    'stop-loss-insurance': { how: 'ghr-employer-plans.points:2', ex: 'test:1', vs: '1', not: 'health insurance' },
-    'health-savings-account': { how: 'ghr-hsa.points:3', ex: '1', vs: '1', not: 'an FSA', texts: 'ghr-hsa' },
-    'high-deductible-health-plan': { how: 'ghr-hsa.points:5', ex: '-', vs: '1', not: 'any high deductible' },
+    ferpa: { how: '1', ex: '1-2', vs: '1', not: 'HIPAA' },
+    'health-savings-account': { how: 'ghr-hsa.points:3', ex: '1', vs: '1', not: 'an FSA', texts: 'ghr-hsa', also: 'high-deductible-health-plan' },
     'drug-discount-card': { what: '1', how: 'short:2', ex: '1', vs: '1', not: 'insurance', texts: 'ghr-discount-cards' },
     'minimum-data-set': { how: 'ghr-ltc-data.points:3', ex: '-', vs: '1', not: 'PDPM', texts: 'ghr-ltc-data', also: 'pdpm hipps-code nursing-home-census' },
 
@@ -299,7 +297,7 @@ window.CONCEPTS.add('biz', {
         ['60', 'timely-filing', 'Timely filing', 'Medicare 1 calendar year, Medicaid 12 months', 'timely-filing.short:2'],
         ['60', 'network-adequacy', 'Medicare Advantage primary care, metro county', '15 minutes or 10 miles', 'network-adequacy.short:1 network-adequacy.ex:1'],
         ['60', 'health-savings-account', 'HSA limits', '$4,400 self-only, $8,750 family for 2026', 'health-savings-account.ex:1'],
-        ['full', 'high-deductible-health-plan', 'HDHP deductible', '$1,700 self-only or $3,400 family for 2026', 'high-deductible-health-plan.short:1'],
+        ['full', 'health-savings-account', 'HDHP deductible', '$1,700 self-only or $3,400 family for 2026', 'high-deductible-health-plan.short:1'],
         ['15', 'sec-rule-17a-4', 'SEC 17a-4 communications', 'At least 3 years, the first 2 easily accessible', 'ghr-comms-records.points:1'],
         ['60', 'cftc-rule-1-35', 'CFTC records', 'Oral at least 1 year, most other records at least 5 years', 'cftc-rule-1-35.ex:1'],
         ['15', 'data-subject-access-request', 'GDPR access request', 'One month, which it can extend by two more months', 'data-subject-access-request.short:2'],
@@ -342,7 +340,8 @@ window.CONCEPTS.add('biz', {
       ['full', 'coordination-of-benefits', 'Coordination of benefits and subrogation', 'subrogation.vs:1'],
       ['full', 'consumer-health-data', 'Consumer health data and PHI', 'consumer-health-data.vs:1'],
       ['full', 'hitrust-csf', 'HITRUST and HIPAA', 'hitrust-csf.vs:1'],
-      ['60', 'bk-self-funded', 'Fully insured and self-funded', 'industry#hc-money.more:1/2']
+      ['60', 'bk-self-funded', 'Fully insured and self-funded', 'industry#hc-money.more:1/2'],
+      ['60', 'ferpa', 'HIPAA and FERPA', 'ferpa.vs:1']
     ]
   }
 });

@@ -275,5 +275,32 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "dc-it-2026-12-23:mpo"
     ]
+  },
+  {
+    "id": "structured-cabling",
+    "term": "Structured cabling",
+    "topic": "rack",
+    "match": [
+      "structured cabling"
+    ],
+    "short": "A planned cable system for a building or data center: fixed cables end at patch panels or outlets, and short patch cords make the last connection.",
+    "more": "The fixed cables stay in place, and changes are made with the patch cords at their ends. With Category 6A (Cat6A) copper cable, the fixed part (the permanent link) is at most 90 m, and the whole path with its cords (the channel) at most 100 m. Horizontal cabling runs to the outlets or server racks, and backbone cabling connects the rooms or areas that hold the patch panels. In a data center, the main distribution area holds the core switches, and horizontal distribution areas usually connect the servers to them.",
+    "ex": "A Cat6A channel is 95 m long: 85 m of fixed cable between two patch panels, plus a 5 m patch cord at each end. When the server needs another switch port, a technician moves one patch cord, and the 85 m of fixed cable stay in place.",
+    "vs": "Point-to-point cabling runs one cable directly from device to device, with no patch panel between them. A direct cable is simple for devices in the same rack or in two neighboring racks, but it often can't be reused when equipment moves.",
+    "test": "Good patch cords can hide a bad permanent link, so technicians test the fixed part on its own.",
+    "see": [
+      "patch-cord",
+      "cat6a",
+      "fiber"
+    ],
+    "topics": [
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "from": [
+      "missing-concepts-2026-12-24:structured-cabling"
+    ]
   }
 ]);
