@@ -175,7 +175,8 @@
   var ADVICE = new RegExp(['\\binterview', 'out loud', '\\b(say|think|answer|practice)\\b.{0,12} aloud\\b', '\\b(a|an|the) exam\\b', 'test questions (use|ask)', 'worth saying', 'in a live task', '\\byour answer\\b',
     '\\b(you|I) (will|may|might) (hardly )?be asked', '\\b(if|when|before|unless|as soon as) they ask\\b', '\\bthey (often )?ask( (how|why|whether|what|who|which|you|about|next|for this)\\b|:? ?["\u201c]|[:.]?$)',
     '(^|[^a-z] ?)say it (in (60 seconds|one line|one sentence|words)|openly|plainly in|like this|as you go|with its cost|back)', '\\ba good answer (names|starts|holds|takes|gives)', 'heart of a good answer', '["\u201d] is a good answer',
-    '\\bcandidates?\\b', '\\bhiring manager', '\\brecruiter\\b', '\\bpostings?\\b', '\\bthe card (expects|says|names|lists)\\b', '\\bapplied (by )?20\\d\\d', '^\\s*evidence:', '\\blists? this (question|as a)\\b', '\\bthis was asked\\b', '\\bif asked\\b', '\\bsay honestly\\b'].join('|'), 'i');
+    '\\bcandidates?\\b', '\\bhiring manager', '\\brecruiter\\b', '\\bpostings?\\b', '\\bthe card (expects|says|names|lists)\\b', '\\bapplied (by )?20\\d\\d', '^\\s*evidence:', '\\blists? this (question|as a)\\b', '\\bthis was asked\\b', '\\bif asked\\b', '\\bsay honestly\\b',
+    '\\btrap question', '^\\s*expect(:| questions\\b| a small network\\b| to (design|solve|tag)\\b)'].join('|'), 'i');
   // How a text was made, and where on this site something else stands: that is nothing to know on any topic.
   var NOTE = /\bsaved postings?\b|\b(run|collected|checked) for this (site|section|guide)\b|\b(material|guide \w+) on this site\b|^\s*(evidence|why this is here):|^\s*tags weigh\b/i;
   // These say something else: a candidate key, and a posting that only names the source of a fact.
@@ -202,6 +203,20 @@
     return NOTE.test(s) || (ADVICE.test(has(split(D().candidates), id) ? s.replace(/\bcandidate/gi, ' ') : s) && (strict || !free(id)));
   }
   function kept(l) { return l.filter(function (x) { return !dropped(x.from) && !advises(idOf(x.from), x.text || ''); }); }
+  // The last field of a word (test) says what to know, for the word page and the quiz. Two kinds of it are nothing to read: a question with its answer
+  // in brackets, and a task that names no fact ("Explain why that comparison is meaningless"). A task with a colon or a bracket has its facts there:
+  // "Know the split: AWS handles hardware". And "Know that partition count caps a group's parallelism" is a fact behind "that", so only this is shown.
+  // Where the home of the concept is a topic about the interview itself, a task is what there is to know.
+  var QUIZ = /^\s*Q:|\?["\u201d]?\s*\([^]*\)\s*$/, THAT = /^(?:Know|Say|Explain) (?:that|[^:(]*,? and that) (.+)$/;
+  var TASK = /^(?:(?:Explain|Describe|Practice|Know)\s|Name (?:an?|one|two|three|four|six|both|it|the|your|which)\b|Say (?:why|how|which|what|when|who|where|whether|if|the|your)\b|Be (?:able|ready) to\b)/;
+  function taught(id) {
+    if (QUIZ.test((word(id) || {}).test)) return [];
+    return talks(home(id)) ? read(id + '.test') : read(id + '.test').map(function (x) {
+      var m = THAT.exec(x.text);
+      if (m) return { from: x.from, was: x.text, text: m[1].charAt(0).toUpperCase() + m[1].slice(1) };
+      return TASK.test(x.text) && !/[:(]|\bbecause\b|\bsuch as\b/.test(x.text) ? null : x;
+    }).filter(Boolean);
+  }
   // The first whole sentences of a field, up to about max words, and at least one.
   function first(l, max) {
     var n = 0;
@@ -233,8 +248,7 @@
       // The line has the sentences of the part as its source.
       if (p.id === 'what' && lineOf(id, v)) return [{ from: c.what ? points(id, p, c.what).join(' ') : id + '.' + p.field, text: lineOf(id, v) }];
       if (v !== LAST && chosen(p)) return l;
-      // The last field of a few words is a question with its answer: that is for the quiz.
-      field = (p.field === 'test' && /^\s*Q:/.test((word(id) || {}).test) ? [] : read(id + '.' + p.field)).filter(function (x) { if (has(froms, x.from)) return true; if (!kept([x]).length || own(said, x.text)) return false; said[x.text] = true; return true; });
+      field = (p.field === 'test' ? taught(id) : read(id + '.' + p.field)).filter(function (x) { if (has(froms, x.from)) return true; if (!kept([x]).length || own(said, x.text) || own(said, x.was)) return false; said[x.text] = true; return true; });
       if (p.id === 'vs' && c.not) { later = field.filter(function (x) { return !has(froms, x.from); }); return l; }
       at = l.findIndex(function (x) { return field.some(function (y) { return y.from === x.from; }); });
       l = l.filter(function (x) { return !field.some(function (y) { return y.from === x.from; }); });
@@ -273,8 +287,9 @@
     var n = cardOf(id).name || (word(id) || {}).term || id;
     return has(once('capital', function () { return split(D().capital); }), id) ? n.charAt(0).toUpperCase() + n.slice(1) : n;
   }
-  // The area of a concept: that of the first topic that has it.
-  function areaOf(id) { return areaOfTopic(Object.keys(D().topics).filter(function (t) { return has(split(D().topics[t]), id); })[0]); }
+  // The home of a concept is the first topic that has it, and that gives its area.
+  function home(id) { return Object.keys(D().topics).filter(function (t) { return has(split(D().topics[t]), id); })[0]; }
+  function areaOf(id) { return areaOfTopic(home(id)); }
   // The long forms that hold in an area: those of its concepts, of their smaller words, and of the words that data/concepts.js names for it
   // (short, forms), and last those that are the same everywhere (forms.all). No others, because the same letters mean something else in
   // another field: POST is an HTTP method and a self-test.
