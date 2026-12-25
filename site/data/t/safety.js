@@ -394,5 +394,37 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "dc-ops-2026-12-24:supervisory-signal"
     ]
+  },
+  {
+    "id": "scream-test",
+    "term": "Scream test",
+    "full": "",
+    "topic": "safety",
+    "match": [
+      "scream test",
+      "scream tests"
+    ],
+    "short": "You switch off a server that looks unused, and wait to see if anybody complains.",
+    "more": "It stays in the rack for an agreed time, so that it can go on again. Only after that it is taken out.",
+    "ex": "Nobody claims a server in rack 12. It is switched off for the agreed time. On day three somebody calls, and now you know the owner.",
+    "vs": "Asking the owner comes first. The test is for what nobody claims.",
+    "test": "Switched off is not taken out: the drives stay untouched during the test.",
+    "see": [
+      "sanitize",
+      "handover"
+    ],
+    "topics": [
+      "safety",
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
   }
 ]);

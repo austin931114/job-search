@@ -3937,5 +3937,74 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": ["support", "devops"],
     "imp": { "support": "less", "devops": "less" },
     "from": ["infra-bank-2026-12-23:nfs"]
+  },
+  {
+    "id": "pxe",
+    "term": "PXE",
+    "full": "Preboot Execution Environment",
+    "topic": "linux",
+    "match": [
+      "PXE",
+      "network boot"
+    ],
+    "short": "A server starts from the network and not from its own disk.",
+    "more": "DHCP gives it an address and the name of a boot file, TFTP delivers the file, and the file starts the installer, for example.",
+    "ex": "Forty new servers start from the network and install themselves with the same answer file.",
+    "vs": "With virtual media, the BMC shows one server a disc image. PXE is for many servers.",
+    "test": "It stops before the address: cable, VLAN or DHCP. It stops after it: name of the file or TFTP.",
+    "see": [
+      "dhcp",
+      "bios-uefi",
+      "answer-file",
+      "bmc"
+    ],
+    "topics": [
+      "linux",
+      "linuxnet",
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "answer-file",
+    "term": "Answer file",
+    "full": "",
+    "topic": "linux",
+    "match": [
+      "answer file",
+      "answer files",
+      "Kickstart",
+      "autoinstall"
+    ],
+    "short": "A file with the answers to everything that an installer asks, so that nobody has to type.",
+    "more": "It names the disks, the network, the users and the packages. Red Hat calls it Kickstart, Ubuntu calls it autoinstall.",
+    "ex": "One Kickstart file on a server, and a hundred machines that read it during the installation.",
+    "vs": "An image is a finished copy of a system. An answer file describes how to install one.",
+    "test": "Check it on one server first. A mistake in the file goes to all of them.",
+    "see": [
+      "pxe"
+    ],
+    "topics": [
+      "linux",
+      "linuxnet",
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
   }
 ]);

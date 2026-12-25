@@ -142,6 +142,7 @@ window.PLANS = {
   },
   techSets: { 'aws-support': 2, 'it-gov': 2, devops: 2, 'dc-ops': 3, fde: 2, 'analytics-eng': 3, 'data-analyst': 2, 'data-eng': 2, 'data-sci': 2, 'ml-eng': 2, 'ai-eng': 2, swe: 2 },
   first: {
+    'dc-tech': { recruiter: 'hire#intro dct-shift', tech: 'dct-hire' },
     'aws-support': { final: 'hire#intro hire#manager' },
     'it-gov': { final: 'hire#intro hire#manager' },
     'devops': { final: 'hire#intro hire#manager' },

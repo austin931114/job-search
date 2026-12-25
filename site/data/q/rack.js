@@ -582,5 +582,249 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "research/66-check-datacenter-supply.md#R3"
     ]
+  },
+  {
+    "id": "rk-21",
+    "t": "rack",
+    "topics": [
+      "rack",
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A pallet of servers arrives. One box is crushed, and the driver wants your signature. What do you do?",
+    "o": [
+      "Sign, and call the carrier tomorrow",
+      "Send the whole pallet back",
+      "Write the damage on the delivery paper, take photos, and then sign",
+      "Carry the box into the data hall and test the server first"
+    ],
+    "a": [
+      2
+    ],
+    "e": "The note on the delivery paper and the photos are your proof that the box was damaged when it arrived. Then check what is inside, and report the damage the same day.",
+    "w": [
+      "A signature without a note says that everything arrived in good condition.",
+      "The other servers can be fine. One crushed box is noted and checked.",
+      "",
+      "The note on the paper comes first. And packaging stays out of the data hall."
+    ],
+    "s": "https://www.manualslib.com/manual/457142/Hp-Rp7420.html?page=31",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "rk-22",
+    "t": "rack",
+    "topics": [
+      "rack",
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "The shock label on a box has turned red. What do you do?",
+    "o": [
+      "Refuse the delivery, because the server is broken",
+      "Note it on the delivery paper, accept the box, and check what is inside",
+      "Nothing, because these labels turn red by themselves",
+      "Let the box cool down before you open it"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The maker of the label says: don't refuse the shipment, note it on the delivery receipt, and look for damage. If something is broken, keep the packaging and call the carrier.",
+    "w": [
+      "The label shows a hard hit. It doesn't show what happened inside.",
+      "",
+      "They turn red after a hard hit, so it is worth a look.",
+      "The label reacts to a hit, and not to heat."
+    ],
+    "s": "https://spotsee.io/wp-content/uploads/2018/08/shockwatch-label-mounting-instructions-1.pdf",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "rk-23",
+    "t": "rack",
+    "topics": [
+      "rack",
+      "supply"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "The record says that 4 power supplies are on the shelf. You count 3. What do you do first?",
+    "o": [
+      "Change the record to 3",
+      "Order one more",
+      "Nothing, because one part doesn't matter",
+      "Look for the reason, such as a repair that nobody booked"
+    ],
+    "a": [
+      3
+    ],
+    "e": "Look at what was taken last: a repair, a move to another shelf, a return. When the reason is clear, correct the record and note why.",
+    "w": [
+      "Then the number is right today, but the same mistake happens again.",
+      "Maybe it lies on another shelf, or a colleague is using it right now.",
+      "The next repair may count on it.",
+      ""
+    ],
+    "s": "https://www.shopify.com/blog/cycle-count",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "rk-24",
+    "t": "rack",
+    "topics": [
+      "rack",
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A rack goes out of service. One server in it has no owner, and nobody knows what it does. Your lead agrees to a test. What is the safest one?",
+    "o": [
+      "Switch it off, leave it in the rack for an agreed time, and see if anybody misses it",
+      "Take it out today, because nobody claims it",
+      "Erase its drives, and leave it switched on",
+      "Leave the whole rack running until the owner is found"
+    ],
+    "a": [
+      0
+    ],
+    "e": "If somebody complains, the server goes on again, and you know the owner. Microsoft did the same with servers that looked unused, and calls it a scream test.",
+    "w": [
+      "",
+      "If somebody needs it after all, it is gone.",
+      "If somebody needs it, the data is gone.",
+      "That can take years. The other servers can go in the meantime."
+    ],
+    "s": "https://www.microsoft.com/insidetrack/blog/microsoft-uses-a-scream-test-to-silence-its-unused-servers/",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "rk-25",
+    "t": "rack",
+    "topics": [
+      "rack",
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "You empty a rack that is full of servers. In which order do you take them out?",
+    "o": [
+      "From the bottom up, because it is easier to reach",
+      "All of them out on their rails first, then lift them off one by one",
+      "From the top down, one at a time",
+      "The oldest first, wherever they are"
+    ],
+    "a": [
+      2
+    ],
+    "e": "The weight has to stay low, so the top goes first. Only one device is pulled out at a time, and heavy ones take two people or a lift.",
+    "w": [
+      "Then the weight stays at the top, and the rack can tip over.",
+      "Several devices that are pulled out at once can tip the rack over.",
+      "",
+      "The age doesn't matter for the balance of the rack."
+    ],
+    "s": "https://www.ibm.com/docs/en/STAKKZ/safety_rack.html",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "rk-26",
+    "t": "rack",
+    "topics": [
+      "rack",
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "Your shift ends, and a repair is half done. What does a good handover look like?",
+    "o": [
+      "A line in the ticket: \"in progress\"",
+      "What is done, what is open and what nobody may touch, said face to face and written down",
+      "A call from home later, when you had time to think",
+      "None, if the next shift has experience"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A safe handover is face to face, spoken and written, and both sides are responsible for it. The other person asks questions and says the important points back.",
+    "w": [
+      "The next person doesn't learn what is unplugged, or what to expect.",
+      "",
+      "Until then, somebody can touch the wrong thing.",
+      "Experience doesn't tell them what you did in the last hour."
+    ],
+    "s": "https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "rk-27",
+    "t": "rack",
+    "topics": [
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A carrier offers you dark fiber. What do you get?",
+    "o": [
+      "A fiber that is damaged and gives no light",
+      "A link with a fixed speed that the carrier runs for you",
+      "A cable with a black jacket, for use outdoors",
+      "Strands of fiber without the equipment that sends light: you bring your own"
+    ],
+    "a": [
+      3
+    ],
+    "e": "Dark fiber is in the ground, but nothing sends light through it yet. You put your own optics at both ends, so you decide on the speed. With lit service, the carrier does that.",
+    "w": [
+      "It works. It only isn't in use yet.",
+      "This is lit service: the carrier supplies the equipment and sells a speed.",
+      "The name has nothing to do with the color of the cable.",
+      ""
+    ],
+    "s": "https://www.law.cornell.edu/cfr/text/47/51.319",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
   }
 ]);

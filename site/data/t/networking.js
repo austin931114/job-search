@@ -2897,5 +2897,209 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "aws-support-prep:openssl-s-client"
     ]
+  },
+  {
+    "id": "vlan",
+    "term": "VLAN",
+    "full": "Virtual LAN",
+    "topic": "networking",
+    "match": [
+      "VLAN",
+      "VLANs",
+      "virtual LAN"
+    ],
+    "short": "A separate network inside a switch, with a number of its own.",
+    "more": "A message to everyone (a broadcast) stays inside it. Traffic to another VLAN goes through a router, or through a switch that can route.",
+    "ex": "Customer A is in VLAN 10 and customer B in VLAN 20. Both use the same switch, and neither hears the other.",
+    "vs": "A subnet is a range of addresses. A VLAN decides which ports hear each other. Usually each VLAN has a subnet of its own.",
+    "test": "A server has a link light, but reaches nothing: check the VLAN of its switch port.",
+    "see": [
+      "trunk-port",
+      "subnet",
+      "mac-address",
+      "router"
+    ],
+    "topics": [
+      "networking",
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "trunk-port",
+    "term": "Access port and trunk port",
+    "full": "",
+    "topic": "networking",
+    "match": [
+      "trunk port",
+      "trunk ports",
+      "access port",
+      "access ports"
+    ],
+    "short": "An access port belongs to one VLAN. A trunk port carries several VLANs over one cable.",
+    "more": "On a trunk, a tag in each frame says which VLAN it belongs to. The server behind an access port doesn't notice the VLAN.",
+    "ex": "The cable between two switches is a trunk with VLANs 10, 20 and 30.",
+    "vs": "Link aggregation joins several cables into one link. A trunk puts several networks on one cable.",
+    "test": "One VLAN doesn't get through and the others do: it is missing on the trunk.",
+    "see": [
+      "vlan"
+    ],
+    "topics": [
+      "networking",
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "lldp",
+    "term": "LLDP",
+    "full": "Link Layer Discovery Protocol",
+    "topic": "networking",
+    "match": [
+      "LLDP"
+    ],
+    "short": "Devices tell the other end of the cable who they are: name and port.",
+    "more": "On a Linux server with this service, `lldpctl` shows the switch and the port that it is plugged into. It works only if the switch announces itself.",
+    "ex": "`lldpctl` shows the name of the switch and \"Ethernet1/14\", so you know where the cable ends without pulling it.",
+    "vs": "CDP does the same on Cisco devices.",
+    "test": "It shows where a cable really ends. The record shows where it should end.",
+    "see": [
+      "mac-address",
+      "vlan"
+    ],
+    "topics": [
+      "networking",
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "console-port",
+    "term": "Console port",
+    "full": "",
+    "topic": "networking",
+    "match": [
+      "console port",
+      "console ports",
+      "console server",
+      "console cable"
+    ],
+    "short": "A port to log in to a switch or router directly, without a network.",
+    "more": "You need a console cable, a terminal program and the right settings, at many Cisco devices 9600 bits per second, 8 data bits, no parity, 1 stop bit. A console server connects many console ports, so that you reach them from far away.",
+    "ex": "A new switch has no address yet. You plug your laptop into its console port and give it one.",
+    "vs": "A management port is a network port: it needs an address.",
+    "test": "Strange characters on the screen: the speed doesn't match.",
+    "see": [
+      "bmc",
+      "ssh"
+    ],
+    "topics": [
+      "networking",
+      "linuxnet",
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "spine-leaf",
+    "term": "Spine and leaf",
+    "full": "",
+    "topic": "networking",
+    "match": [
+      "spine-leaf",
+      "spine and leaf",
+      "leaf-spine",
+      "leaf switch",
+      "leaf switches",
+      "spine switch",
+      "spine switches"
+    ],
+    "short": "A network with two layers: servers plug into leaf switches, and every leaf is connected to every spine switch.",
+    "more": "So the way between two racks is always leaf, spine, leaf, and there is one such way through each spine.",
+    "ex": "Four spines and 40 racks with one leaf each: every leaf has four cables upward, one to each spine.",
+    "vs": "In the older tree with three layers, some racks are closer to each other than others.",
+    "test": "The leaf is the switch that the servers are plugged into, often at the top of the rack.",
+    "see": [
+      "vlan",
+      "optic"
+    ],
+    "topics": [
+      "networking",
+      "linuxnet",
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "dark-fiber",
+    "term": "Dark fiber",
+    "full": "",
+    "topic": "networking",
+    "match": [
+      "dark fiber"
+    ],
+    "short": "Fiber that is in the ground, but without the equipment that sends light through it.",
+    "more": "The customer rents the strands, puts its own optics at both ends and decides on the speed.",
+    "ex": "A company rents two strands between its two data centers and runs 100 gigabit over them with its own optics.",
+    "vs": "With lit service, the carrier supplies the equipment and sells a speed. DS1 (T1, 1.5 megabits per second) and DS3 (45) are older lines of this kind.",
+    "test": "Dark means \"not in use yet\", not \"broken\".",
+    "see": [
+      "fiber",
+      "optic",
+      "cross-connect"
+    ],
+    "topics": [
+      "networking",
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
   }
 ]);

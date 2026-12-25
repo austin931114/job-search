@@ -22,6 +22,8 @@ const SEARCHES = [
   ['disconnected during the test', 'oa#station'], ['which submission counts', 'oa#pace'], ['hidden text', 'oa#airules'], ['project presentation', 'se#present'], ['data center tour', 'dct-hire'],
   ['breaker settings', 'dco-breaker'], ['gfci', 'dco-breaker'], ['selective coordination', 'dco-breaker'], ['alarm flood', 'dco-alarm'], ['an alarm comes in', 'dco-alarm'],
   ['category strategy', 'dcc-category'], ['kraljic', 'dcc-category'], ['cost avoidance', 'dcc-savings'], ['how do you measure savings', 'dcc-savings'], ['cross connect', 'dct-request'], ['remote hands', 'dct-request'], ['rma', 'dct-request'],
+  ['vlan', 'dct-vlan'], ['trunk port', 'dct-vlan'], ['console port', 'dct-switch'], ['spine leaf', 'dct-switch'], ['pxe', 'dct-pxe'], ['kickstart', 'dct-pxe'], ['spare parts', 'dct-parts'], ['shipping and receiving', 'dct-parts'],
+  ['decommission', 'dct-decom'], ['scream test', 'dct-decom'], ['night shift', 'dct-shift'], ['on call', 'dct-shift'], ['dark fiber', 'dct-fiber'],
   ['onsite interview', 'hire#inperson'], ['what to wear', 'hire#inperson'], ['id check', 'hire#idcheck'], ['session log', 'coding#aisession'],
   ['recommender', 'aieng#d-recsys'], ['two tower', 'aieng#d-towers'], ['distributed training', 'aieng#b-gpus'], ['nan loss', 'aieng#b-debug'], ['ml system design', 'design#mlsystem'], ['offline online', 'aieng#e-nolift'], ['machine learning engineer', 'job:ml-eng'],
   ['dns', 'dns'], ['what happens when you type a url', 'open'], ['kuberntes', 'k8s'], ['slow query', 'db-slow'], ['angry customer', 'angry'],

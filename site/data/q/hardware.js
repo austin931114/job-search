@@ -477,5 +477,39 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "dc-it-2026-12-23:hw-14"
     ]
+  },
+  {
+    "id": "hw-15",
+    "t": "hardware",
+    "topics": [
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "The power of a server fails without a warning. Which of these still has its content afterwards?",
+    "o": [
+      "The memory modules (DIMMs)",
+      "An SSD",
+      "The cache inside the processor",
+      "None of them"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Memory that loses its content without power is called volatile. Drives, SSDs and other flash memory are non-volatile, so they keep it.",
+    "w": [
+      "Working memory is volatile: without power, its content is gone.",
+      "",
+      "It is volatile too, like the working memory.",
+      "Drives keep their content without power. That is what they are for."
+    ],
+    "s": "https://csrc.nist.gov/glossary/term/volatile_memory",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
   }
 ]);

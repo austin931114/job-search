@@ -101,7 +101,7 @@ function findCase(W, ref) {
 
 // A subject with `all` takes every item of a quiz topic. These questions were written for a subject of their own, so the
 // larger subject leaves them out, and nobody meets the same question twice in one plan.
-const LEAVE_OUT = { 'rounds-solutions': /^talk-/, onboarding: /^talk-/, pipes: /^tool-/, warehouse: /^tool-/, vendors: /^(pr-2[5-9]|category-strategy|cost-avoidance)$/, 'hw-safety': /^rk-(1[89]|20)$/, 'dc-power': /^(pw-(1[7-9]|2[0-2])|cl-1[6-8]|rectifier|inverter|static-bypass|wet-stacking|load-bank|refrigeration-cycle|wet-bulb|blowdown)$/ };
+const LEAVE_OUT = { 'rounds-solutions': /^talk-/, onboarding: /^talk-/, pipes: /^tool-/, warehouse: /^tool-/, vendors: /^(pr-2[5-9]|category-strategy|cost-avoidance)$/, hw: /^(dct-cl-(1[89]|20)|pxe|answer-file)$/, 'hw-safety': /^(rk-(1[89]|2[0-6])|dct-cl-15|console-port|spine-leaf|scream-test)$/, 'dc-power': /^(pw-(1[7-9]|2[0-2])|cl-1[6-8]|rectifier|inverter|static-bypass|wet-stacking|load-bank|refrigeration-cycle|wet-bulb|blowdown)$/ };
 
 function compute(data) {
   const { W, from, parts, keys, base, needs } = data, list = [].concat(...W.SUBJECTS.map((g) => g.list)), out = {};

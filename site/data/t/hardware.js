@@ -443,5 +443,68 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "dc-it-2026-12-23:redfish"
     ]
+  },
+  {
+    "id": "volatile-memory",
+    "term": "Volatile memory",
+    "full": "",
+    "topic": "hardware",
+    "match": [
+      "volatile memory",
+      "non-volatile memory"
+    ],
+    "short": "Memory that loses its content when the power goes off, such as the DIMMs of a server.",
+    "more": "Drives, SSDs and other flash memory are non-volatile: they keep their content without power.",
+    "ex": "After a power failure, the files on the SSD are still there. What was only in memory is gone.",
+    "vs": "Memory (volatile) is fast and holds what the server works on. Storage (non-volatile) keeps it.",
+    "test": "A RAID controller protects its write cache with a battery or with flash memory, because the cache is volatile.",
+    "see": [
+      "dimm",
+      "drive",
+      "nvme"
+    ],
+    "topics": [
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "fpga",
+    "term": "FPGA",
+    "full": "Field-programmable gate array",
+    "topic": "hardware",
+    "match": [
+      "FPGA",
+      "FPGAs"
+    ],
+    "short": "A chip whose circuits are set by a program after it was made, and can be changed again.",
+    "more": "A company can build a function of its own into it, for example for network traffic. In a server it usually sits on a card.",
+    "ex": "A network card with an FPGA filters traffic before it gets to the processor.",
+    "vs": "A processor runs one instruction after the other. In an FPGA, the function is the circuit itself.",
+    "test": "For a technician it is a card like others: slot, power, airflow, firmware.",
+    "see": [
+      "cpu",
+      "nic"
+    ],
+    "topics": [
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
   }
 ]);

@@ -152,7 +152,7 @@ window.CONCEPTS.add('talk', {
   },
   titles: { 'bi#p-people': 'Four steps with a stakeholder' },
   short: 'tcp dns raid dhcp',
-  drop: 'bi#live.deep:9/2 dct-hire.next:3',
+  drop: 'bi#live.deep:9/2 dct-hire.next:4',
   forms: { LRU: ['least recently used', 'lru-cache.short:1'], STAR: ['Situation, Task, Action, Result', 'star-method.short:1'] },
   rows: {
     facts: {
@@ -179,7 +179,7 @@ window.CONCEPTS.add('talk', {
         ['60', 'rd-rev-walk', 'Live change in a 30-minute walkthrough', '10 minutes', 'revops#walkthrough.table:3 revops#loop.more:1/5']
       ],
       datacenter: [
-        ['60', 'rd-dc-tech', 'Technician: troubleshooting, then', 'Behavioral questions, Linux basics and server parts, then RAID, DNS and DHCP, fiber, and power and cooling', 'dct-hire.next:3 dct-hire.trap:1/2']
+        ['60', 'rd-dc-tech', 'Technician: troubleshooting, then', 'Behavioral questions, Linux basics and server parts, then RAID, DNS and DHCP, fiber, and power and cooling', 'dct-hire.next:4 dct-hire.trap:1/2']
       ],
       lengths: [
         ['15', 'rd-sol-order', 'Solutions demo round', '60 to 90 minutes at GitLab', 'sol-loop.deep:9'],

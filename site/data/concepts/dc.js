@@ -10,7 +10,8 @@ window.CONCEPTS.add('dc', {
     hw: 'server hot-swap psu dimm ecc drive raid smart nic bmc post dh-diag',
     gpu: 'dh-gpu dh-links infiniband roce xid-error dh-xidsteps dcgm row-remapping gpu-device-plugin mig gpu-time-slicing dh-cluster',
     'hw-safety': 'dh-stop loto esd fiber optic mop dh-fire ab-feed iec-c13-c19 sanitize structured-cabling cat6a',
-    'dc-work': 'cross-connect remote-hands rma'
+    'dc-net': 'vlan trunk-port console-port spine-leaf lldp pxe answer-file',
+    'dc-work': 'cross-connect remote-hands rma dh-receiving dh-spares dh-decom handover'
   },
   lines: {
     'dh-commissioning': 'Tests what was built against the owner\'s requirements',
@@ -112,7 +113,18 @@ window.CONCEPTS.add('dc', {
     'structured-cabling': 'Fixed cables between patch panels; changes happen in the short patch cords',
     fiber: 'Single-mode for long reach, multimode for short reach',
     optic: 'Plug-in module that turns electrical signals into light for fiber',
-    'dh-fire': 'Smoke detectors, pre-action sprinklers, gas in some rooms; signals: alarm, supervisory, trouble'
+    'dh-fire': 'Smoke detectors, pre-action sprinklers, gas in some rooms; signals: alarm, supervisory, trouble',
+    vlan: 'Separate network inside a switch; another VLAN only through a router',
+    'trunk-port': 'Access port: one VLAN; trunk port: several over one cable',
+    'console-port': 'Log in without a network: console cable, many devices at 9600',
+    'spine-leaf': 'Servers plug into leaf switches; every leaf connects to every spine',
+    lldp: 'Shows the switch and the port that a server is plugged into',
+    pxe: 'Start from the network: DHCP gives address and file name, TFTP delivers',
+    'answer-file': 'Answers everything that an installer asks: Kickstart, autoinstall',
+    'dh-receiving': 'Look, count and write on the delivery paper, before you sign',
+    'dh-spares': 'Every part taken is booked at once, with the ticket number',
+    'dh-decom': 'List and owners first, off before out, drives with a record',
+    handover: 'Passing open work and risks on, face to face and in writing'
   },
   cards: {
     'dh-commissioning': { name: 'Commissioning', what: 'design-phases.vs:1', how: 'pm-commissioning.points:3', ex: 'pm-commissioning.deep:58', vs: '-', texts: 'pm-dcbuild' },
@@ -185,10 +197,10 @@ window.CONCEPTS.add('dc', {
     incoterms: { how: '2-3', ex: '1', vs: '1-2', not: 'payment terms', also: 'fob ltl freight-class demurrage hts bill-of-lading' },
     'inventory-turns': { how: '1-2', ex: '1', vs: '1', not: 'days of supply' },
 
-    server: { how: '1-2', ex: '1', vs: '1', not: 'a blade server', also: 'cpu heatsink backplane riser cmos fru' },
+    server: { how: '1-2', ex: '1', vs: '1', not: 'a blade server', also: 'cpu fpga heatsink backplane riser cmos fru' },
     'hot-swap': { how: '1-2', ex: '1', vs: '1', not: 'cold swap', texts: 'dct-hw' },
     psu: { name: 'PSU', full: 'power supply unit', what: 'psu.short:1', how: 'psu.short:2 1', ex: '1-2', vs: '1', not: 'a PDU' },
-    dimm: { what: 'dimm.short', how: '1-2', ex: '2', vs: '1', not: 'a slot fault' },
+    dimm: { what: 'dimm.short', how: '1-2', ex: '2', vs: '1', not: 'a slot fault', also: 'volatile-memory' },
     ecc: { how: '1-3', ex: '1', vs: '-' },
     drive: { how: '1', ex: '1', vs: '1', not: 'the carrier', also: 'nvme sas-sata' },
     raid: { how: 'dct-stor.points:1', ex: '1', vs: '1', not: 'a backup', texts: 'dct-stor', also: 'degraded rebuild hot-spare raid-controller' },
@@ -220,12 +232,24 @@ window.CONCEPTS.add('dc', {
     'iec-c13-c19': { how: '1', ex: '1', vs: '1', not: 'C19 and C20' },
     cat6a: { how: '1 3', ex: '1', vs: '1', not: 'fiber', texts: 'network#cable' },
     'structured-cabling': { how: '2', ex: '1', vs: '1', not: 'point-to-point cabling' },
-    fiber: { how: 'dct-fiber.trap:2/2-3', ex: 'fiber.more:1-2', vs: '1', not: 'copper cable', texts: 'dct-fiber', also: 'patch-cord mpo bend-radius' },
+    fiber: { how: 'dct-fiber.trap:2/2-3', ex: 'fiber.more:1-2', vs: '1', not: 'copper cable', texts: 'dct-fiber', also: 'patch-cord mpo bend-radius dark-fiber' },
     optic: { how: 'dct-fiber.trap:1/2-3', ex: '1', vs: '1', not: 'a DAC cable' },
-    'dh-fire': { name: 'Fire systems in a data hall', what: 'dco-fire.short:1-3', how: 'dco-fire.short:4-7', ex: 'supervisory-signal.ex:1-2', vs: 'pre-action.vs:1', not: 'a wet pipe sprinkler', texts: 'dco-fire', also: 'pre-action clean-agent supervisory-signal thermal-runaway' }
+    'dh-fire': { name: 'Fire systems in a data hall', what: 'dco-fire.short:1-3', how: 'dco-fire.short:4-7', ex: 'supervisory-signal.ex:1-2', vs: 'pre-action.vs:1', not: 'a wet pipe sprinkler', texts: 'dco-fire', also: 'pre-action clean-agent supervisory-signal thermal-runaway' },
+
+    vlan: { how: '1-2', ex: '1-2', vs: '1-3', not: 'a subnet', texts: 'dct-vlan' },
+    'trunk-port': { how: '1-2', ex: '1', vs: '1-2', not: 'link aggregation' },
+    'console-port': { how: '1-2', ex: '1-2', vs: '1', not: 'the management port', texts: 'dct-switch' },
+    'spine-leaf': { how: '1', ex: '1', vs: '1', not: 'the older tree with three layers' },
+    lldp: { how: '1-2', ex: '1', vs: '-' },
+    pxe: { how: '1', ex: '1', vs: '1-2', not: 'virtual media', texts: 'dct-pxe' },
+    'answer-file': { how: '1-2', ex: '1', vs: '1-2', not: 'an image' },
+    'dh-receiving': { name: 'Receiving a shipment', what: 'dct-parts.points:1', how: 'dct-parts.points:3 dct-parts.points:5', ex: 'dct-parts.points:2', vs: '-', texts: 'dct-parts' },
+    'dh-spares': { name: 'Spare parts in stock', what: 'dct-parts.points:4', how: 'dct-parts.next:2/2 cycle-count.short', ex: 'dct-parts.next:4/2-4', vs: '-' },
+    'dh-decom': { name: 'Taking equipment out of service', what: 'dct-decom.points:1', how: 'dct-decom.points:2/1 dct-decom.points:3 dct-decom.points:5 +dct-decom.points:4', ex: 'scream-test.ex:1-3', vs: '-', texts: 'dct-decom', also: 'scream-test' },
+    handover: { how: '1', ex: '1', vs: '1', not: 'a ticket update', texts: 'dct-shift' }
   },
   titles: {},
-  short: 'rpp dx sas-sata bios-uefi udp rest-api erp reorder-point purchase-order service-level-agreement',
+  short: 'rpp dx sas-sata bios-uefi udp dhcp rest-api erp reorder-point purchase-order service-level-agreement',
   forms: {
     GFCI: ['ground-fault circuit interrupter', 'ground-fault.more:2'],
     CMMS: ['computerized maintenance management system', 'https://www.ibm.com/think/topics/what-is-a-cmms'],
@@ -236,6 +260,7 @@ window.CONCEPTS.add('dc', {
     MW: ['megawatt', 'industry#con-new.deep:1'],
     GSA: ['General Services Administration', 'gi-cap-workplace.deep:1'],
     UCC: ['Uniform Commercial Code', 'dcc-supply.trap:3'],
+    HSE: ['Health and Safety Executive', 'https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm'],
     ESDA: ['ESD Association', 'https://www.esda.org/'],
     NFPA: ['National Fire Protection Association', 'https://www.nfpa.org/'],
     SATA: ['Serial ATA', 'sas-sata.short:1'],
@@ -244,6 +269,8 @@ window.CONCEPTS.add('dc', {
     AC: ['alternating current', 'https://www.energy.gov/articles/war-currents-ac-vs-dc-power'],
     DC: ['direct current', 'https://www.energy.gov/articles/war-currents-ac-vs-dc-power'],
     PCI: ['Peripheral Component Interconnect', 'https://csrc.nist.gov/glossary/term/pci'],
+    TFTP: ['Trivial File Transfer Protocol', 'https://www.rfc-editor.org/rfc/rfc1350'],
+    CDP: ['Cisco Discovery Protocol', 'https://www.cisco.com/c/en/us/support/docs/network-management/discovery-protocol-cdp/43485-cdponios43485.html'],
     DAC: ['direct attach copper', 'https://www.nvidia.com/en-in/networking/ethernet/direct-attach-copper-cables/'],
     ASHRAE: ['American Society of Heating, Refrigerating and Air-Conditioning Engineers', 'https://www.law.cornell.edu/cfr/text/10/433.3']
   },
@@ -286,6 +313,7 @@ window.CONCEPTS.add('dc', {
         ['60', 'pue', 'Industry average PUE', 'pue.more:3'],
         ['full', 'interval-data', 'Fifteen-minute intervals in a day', '96, except on daylight saving days', 'ginf-dcdata.points:3/1'],
         ['60', 'iec-c13-c19', 'C13 and C19 ratings', 'iec-c13-c19.more:2-3'],
+        ['60', 'console-port', 'Console port, usual settings at Cisco', '9600, 8 data bits, no parity, 1 stop bit, no flow control', 'dct-switch.points:3/2 console-port.more:1'],
         ['full', 'dh-links', 'ginf-gpu.table:13'],
         ['60', 'structured-cabling', 'Fixed part of a Cat6A channel', 'At most 90 m, and 100 m with its cords', 'structured-cabling.more:2']
       ],
@@ -316,6 +344,10 @@ window.CONCEPTS.add('dc', {
       ['60', 'raid', '`storcli /c0/e252/s3 start locate`', 'Blinks a bay (Broadcom StorCLI)', 'raid-controller.ex:1 raid-controller.more:1'],
       ['60', 'raid', '`mdadm --detail --test`', 'Exits 1 for a degraded array', 'degraded.more:2 degraded.short'],
       ['60', 'nic', '`ethtool -p eth3`', 'Blinks the port LED to find it', 'nic.ex:1'],
+      ['60', 'lldp', '`lldpctl`', 'The switch and the port that a server is plugged into', 'lldp.more:1'],
+      ['60', 'pxe', '`ipmitool chassis bootdev pxe`', 'Start from the network once, at the next start', 'dct-pxe.trap:2/3'],
+      ['full', 'vlan', '`show vlan brief`', 'Each VLAN and the ports that belong to it, on a Cisco switch', 'dct-switch.table:5 dct-switch.next:5/1'],
+      ['full', 'vlan', '`show interfaces status`', 'Each port with its state, its VLAN and its speed, on a Cisco switch', 'dct-switch.next:5/1'],
       ['15', 'xid-error', '`sudo dmesg | grep -i xid`', 'Read the kernel log for Xid errors', 'ginf-gpu.deep:3/1 xid-error.short'],
       ['15', 'row-remapping', '`nvidia-smi -q -d ECC,ROW_REMAPPER`', 'ECC counts, and whether a row remap is pending or has failed', 'ginf-gpu.deep:4'],
       ['60', 'dh-xidsteps', '`nvidia-smi -r`', 'Reset the GPU, as root, with no processes on the GPU', 'ginf-gpu.deep:7/1'],
@@ -344,7 +376,9 @@ window.CONCEPTS.add('dc', {
       ['60', 'fob', 'FOB shipping point and destination', 'dcc-supply.next:3/1-3'],
       ['full', 'drive', 'SAS and SATA', 'sas-sata.more:1'],
       ['full', 'fiber', 'Single-mode and multimode', 'fiber.short'],
-      ['60', 'structured-cabling', 'Permanent link and channel', 'structured-cabling.more:2']
+      ['60', 'structured-cabling', 'Permanent link and channel', 'structured-cabling.more:2'],
+      ['60', 'trunk-port', 'Access port and trunk port', 'trunk-port.short:1-2'],
+      ['full', 'fiber', 'Dark fiber and lit service', 'dark-fiber.short dark-fiber.vs:1']
     ]
   }
 });

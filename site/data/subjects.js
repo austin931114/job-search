@@ -540,8 +540,10 @@ window.SUBJECTS = [
     { id: 'hw-safety', name: 'Safety, racks and cabling', can: 'Say when to stop work, find out why a fiber link is down, cable and label a rack, and know the fire systems and what their alarms mean.',
       read: 'dct-safe dct-rack dct-fiber dco-fire network#cable',
       q: 'cl-12', all: 'safety rack', ex: 'pm-j08 dct-j02 dct-j03 dct-j04 dct-j05 dct-r04' },
-    { id: 'dc-work', name: 'Daily work: requests, spare parts and shifts', can: 'Check a customer\'s request before you start, run and test a cross-connect, work on a customer\'s equipment as remote hands, and send a failed part back.',
-      read: 'dct-request', q: 'rk-18 rk-19 rk-20 gi-sh-04 cp-07 dc-13', term: 'cross-connect letter-of-authorization remote-hands rma advance-replacement', links: [['Safety, racks and cabling (labels, fiber and when to stop)', 'subject.html?id=hw-safety'], ['Server hardware: parts, drives, RAID and faults', 'subject.html?id=hw']] }
+    { id: 'dc-net', name: 'Switches, VLANs and network boot', can: 'Say why two servers in different VLANs can\'t talk, log in to a new switch through its console port, say what a leaf is, and install an operating system over the network.',
+      read: 'dct-vlan dct-switch dct-pxe', q: 'dct-cl-12 dct-cl-13 dct-cl-14 dct-cl-15 dct-cl-16 dct-cl-17 dct-cl-18 dct-cl-19 dct-cl-20', term: 'vlan trunk-port lldp console-port spine-leaf pxe answer-file', links: [['Server hardware: parts, drives, RAID and faults (commands for a server without a network)', 'subject.html?id=hw'], ['Layers, IP addresses and subnet math (switch, router and MAC address)', 'subject.html?id=ip']] },
+    { id: 'dc-work', name: 'Daily work: requests, spare parts and shifts', can: 'Check a customer\'s request before you start, run and test a cross-connect, work on a customer\'s equipment as remote hands, send a failed part back, check a shipment, take racks out of service, and hand over a shift.',
+      read: 'dct-request dct-parts dct-decom dct-shift', q: 'rk-18 rk-19 rk-20 rk-21 rk-22 rk-23 rk-24 rk-25 rk-26 gi-sh-04 cp-07 dc-13', term: 'cross-connect letter-of-authorization remote-hands rma advance-replacement scream-test handover', links: [['Safety, racks and cabling (labels, fiber and when to stop)', 'subject.html?id=hw-safety'], ['Server hardware: parts, drives, RAID and faults', 'subject.html?id=hw']] }
   ] },
 
   { id: 'buying', name: 'Buying, logistics and industrial engineering', list: [

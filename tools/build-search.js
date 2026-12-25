@@ -231,6 +231,13 @@ category strategy, category strategies, category management, sourcing strategy, 
 cost savings, cost saving, cost avoidance, hard savings, soft savings, cost reduction, measure savings, save money = dcc-savings
 cross connect, cross connects, cross-connect, remote hands, smart hands, letter of authorization, loa = dct-request dc-capacity
 rma, return a part, return merchandise authorization, failed part = dct-request gi-sh-track
+vlan, vlans, virtual lan, trunk port, access port = dct-vlan network#switch
+console port, console cable, console server, connect to a switch, spine leaf, spine and leaf, leaf spine, err disabled = dct-switch
+pxe, pxe boot, network boot, kickstart, autoinstall, install an operating system, os install, os installation, install linux = dct-pxe
+spare part, spare parts, shipping and receiving, receiving, shock label, pallet = dct-parts dcc-supply
+decommission, decommissioning, decom, out of service, scream test = dct-decom
+shift, shifts, shift work, night shift, nights, weekends, on call, handover, shift handover = dct-shift
+dark fiber, lit service, lit fiber, ds1, ds3, t1 line = dct-fiber
 alarm flood, alarm handling, alarm management, alarm response, nuisance alarm, nuisance alarms = dco-alarm
 group by, having, group by having = coding#having bi#sql
 two sum = coding#hashmap

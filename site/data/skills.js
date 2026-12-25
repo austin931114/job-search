@@ -75,6 +75,9 @@ window.SKILLS = {
     ['Laptops and printers', /\blaptops?\b|\bprinters?\b|peripherals/i, 'it-desk'],
     ['Server hardware', /server hardware|\bRAID\b|\bIPMI\b|\bBMC\b|bare[- ]metal|break[- ]?fix/i, 'hw'],
     ['Racks and cables', /\bracks?\b|\bcabling\b/i, 'hw-safety'],
+    ['VLANs', /\bVLANs?\b|\bspine[- ](?:and[- ])?leaf\b|\bleaf[- ](?:and[- ])?spine\b/i, 'dc-net'],
+    ['Installing operating systems', /\b(?:install\w*|load\w*|imag\w+|provision\w*) (?:of )?(?:the |an |new )?(?:server )?(?:operating systems?|OS(?:es)?)\b|\b(?:OS|operating system) (?:install\w*|imag\w+|provision\w*)\b|\bPXE\b|\bkickstart\b/i, 'dc-net'],
+    ['Shipments and spare parts', /\bspare parts\b|\bshipping(?: and|,| &) receiving\b|\breceiving(?: and|,| &) shipping\b|\breceiv\w+ (?:shipments|hardware|equipment)\b/i, 'dc-work'],
     ['Cross-connects and remote hands', /\bcross[- ]?connects?\b|\b(?:remote|smart) hands\b/i, 'dc-work'],
     ['Power and cooling', /\bUPS systems?\b|backup generators?|switchgear|\bcooling\b|\bHVAC\b|chillers?/i, 'dc-power dc-plant'],
     // ------------------------------------------------ web and connected systems

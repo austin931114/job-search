@@ -375,5 +375,315 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "technician-prep:cl-11"
     ]
+  },
+  {
+    "id": "dct-cl-12",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "Server A (10.0.5.10/24) and server B (10.0.5.20/24) are plugged into the same switch. The port of A is in VLAN 10, the port of B in VLAN 20. A pings B. What happens?",
+    "o": [
+      "It works, because both are on the same switch",
+      "It works, because both addresses are in the same range",
+      "Nothing comes back, because the question for B's address stays inside VLAN 10",
+      "It works, because the router passes the ping on"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Both addresses are in the same range, so A looks for B in its own network. This question, ARP, goes to every machine in the VLAN, and B is not in it. Put both ports into one VLAN, or give each VLAN its own range and a router.",
+    "w": [
+      "The switch keeps its VLANs apart, as if they were two switches.",
+      "The range alone is not enough. The question for the address of B has to reach B.",
+      "",
+      "A sends only the traffic for other ranges to its router."
+    ],
+    "s": "https://networkingdocs.hpe.com/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "dct-cl-13",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A trunk joins two switches. Traffic of VLAN 10 gets through, traffic of VLAN 30 does not. What is the most likely cause?",
+    "o": [
+      "VLAN 30 is missing on the trunk",
+      "The cable of the trunk is damaged",
+      "The trunk runs at the wrong speed",
+      "The servers in VLAN 30 use fiber, and the trunk is copper"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A trunk carries several VLANs over one cable, and a tag in each frame says which one it belongs to. VLAN 10 shows that the cable works. So look at the list of VLANs on both ends of the trunk.",
+    "w": [
+      "",
+      "Damage doesn't choose a VLAN. VLAN 10 would have trouble too.",
+      "The speed is the same for all VLANs on this cable.",
+      "The cable of a server ends at its own port. It doesn't matter to the trunk."
+    ],
+    "s": "https://networkingdocs.hpe.com/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "dct-cl-14",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "You plugged in a new server. The link light is on at both ends, and its address is right, but it can't reach its router. The server next to it, in the same network, can. What do you check first?",
+    "o": [
+      "If the router is switched on",
+      "If the connectors of the cable are clean",
+      "If both power supplies have power",
+      "In which VLAN the switch port of the new server is"
+    ],
+    "a": [
+      3
+    ],
+    "e": "The link light shows that the cable and both ports work. The other server shows that the router works. What is left is the setting of this one switch port, above all its VLAN.",
+    "w": [
+      "The other server reaches it, so it works.",
+      "The link is up at both ends. Dirt is possible, but it is not the first guess.",
+      "The server runs, and its power has nothing to do with the network.",
+      ""
+    ],
+    "s": "https://networkingdocs.hpe.com/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "dct-cl-15",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet",
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "Your laptop is connected to the console port of a switch. Strange characters appear on the screen. What is the most likely cause?",
+    "o": [
+      "The switch has no IP address yet",
+      "The speed in the terminal program doesn't match the switch",
+      "You typed the wrong password",
+      "The console port is in the wrong VLAN"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Both sides have to use the same settings, above all the same speed. Many Cisco devices use 9600 bits per second, others 115200. Try the other speeds.",
+    "w": [
+      "The console port works without an address.",
+      "",
+      "Then you could read the text, and it would say that the login failed.",
+      "The console port is not part of the network, so it has no VLAN."
+    ],
+    "s": "https://www.cisco.com/c/en/us/support/docs/dial-access/asynchronous-connections/9321-terminal-settings.html",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "dct-cl-16",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "On a Cisco switch, `show interfaces status` shows a port as err-disabled. What do you do?",
+    "o": [
+      "Turn the port on again, and see if it stays up",
+      "Replace the cable, because this state means \"no link\"",
+      "Move the cable to the next free port",
+      "Find out why the switch turned it off, fix that, and then turn it on again"
+    ],
+    "a": [
+      3
+    ],
+    "e": "The switch turns a port off by itself when something is wrong, such as a loop or a link that goes up and down all the time. Cisco says: first find and correct the cause, then turn the port on again.",
+    "w": [
+      "As long as the cause is there, the switch turns it off again.",
+      "No link is shown as notconnect. Here, the switch turned the port off by itself.",
+      "That port can be in another VLAN or belong to another customer, and a loop moves with the cable.",
+      ""
+    ],
+    "s": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/69980-errdisable-recovery.html",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "dct-cl-17",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "In a spine-leaf network, a server in rack 1 sends data to a server in rack 9. Which way does the data take?",
+    "o": [
+      "From the leaf of rack 1 over one spine to the leaf of rack 9",
+      "Straight from the leaf of rack 1 to the leaf of rack 9",
+      "Over all the spines, one after the other",
+      "Over the leaves of racks 2 to 8"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The servers are plugged into the leaves, and every leaf has a cable to every spine. So the way between two racks is always leaf, spine, leaf. With several spines, there are several such ways.",
+    "w": [
+      "",
+      "Each leaf has its cables to the spines, and reaches the other leaves through them.",
+      "One spine is enough, because each spine is connected to every leaf.",
+      "Racks next to each other don't form a chain. Every leaf goes to the spines."
+    ],
+    "s": "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/white-paper-c11-743245.html",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "dct-cl-18",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet",
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A new server tries to start from the network. The screen says \"Media test failure, check cable\". What does it mean?",
+    "o": [
+      "The DHCP server doesn't answer",
+      "The network card sees no link",
+      "The boot file doesn't exist",
+      "The disk is broken"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The card sees no link. Check the cable, the optic and the switch port. The questions about the address and the boot file come later.",
+    "w": [
+      "The server hasn't asked it yet. Without a link, nothing leaves the card.",
+      "",
+      "Then the server would have an address already, and the message would name the file.",
+      "\"Media\" means the network cable here, and not the disk."
+    ],
+    "s": "https://cs.uwaterloo.ca/~brecht/servers/docs/PowerEdge-2600/en/IntelNIC/bootagnt/ba_msgs.htm",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "dct-cl-19",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet",
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "Network boot: the server gets an IP address, but then it stops, because no boot file arrives. Where do you look?",
+    "o": [
+      "At the cable between the server and the switch",
+      "At the RAID level of the disks",
+      "At the name of the boot file, and at the TFTP server that delivers it",
+      "At the DHCP server, because it is switched off"
+    ],
+    "a": [
+      2
+    ],
+    "e": "The order is: address, name of the boot file, file. The address is there. So check whether DHCP names the right file, whether the TFTP server has it, and whether a firewall blocks TFTP.",
+    "w": [
+      "The address came over this cable, so it works.",
+      "The disks are not used at this point.",
+      "",
+      "It gave out the address, so it is on."
+    ],
+    "s": "https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/os-deployment/understand-pxe-boot",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
+  },
+  {
+    "id": "dct-cl-20",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet",
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "You are about to start an installation on a server, over its management port. What do you do right before that?",
+    "o": [
+      "Compare the serial number on the screen with the ticket",
+      "Put the network first in the boot order for good",
+      "Take the drives out, so that nothing gets lost",
+      "Restart the server a few times, to see if it is stable"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The installer erases the disks. Over the management port you don't see the server, so the serial number is the only proof that it is the right one.",
+    "w": [
+      "",
+      "After a later restart, the installer could start again and erase the server.",
+      "Without drives, there is nothing to install on.",
+      "This doesn't tell you if it is the right server."
+    ],
+    "s": "https://www.dell.com/support/kbdoc/en-us/000124001/using-the-virtual-media-function-on-idrac-6-7-8-and-9",
+    "from": [
+      "research/72-plan-review-datacenter-program.md"
+    ]
   }
 ]);

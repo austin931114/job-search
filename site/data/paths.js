@@ -271,7 +271,7 @@ window.PATHS = {
             ['hw-safety', '11 of 37 reports ask about fiber: a link that is down, the types, and cleaning.'],
             ['stories', 'Have one about safety, and one about following a procedure.'],
             'people-lead'
-          ], less: ['dc-power', ['dc-work', 'No report names it, but postings do: cross-connects at 4 of 8 employers, and inventory, shipping and receiving at 6 of 8.'], 'ip', 'tcp', 'dns', 'disk', 'dc-plant', ['boot', 'Reports ask more about the Linux commands that show a fault. They are under Server hardware.'], 'os', 'net-tools', 'reply', 'ind-dc', ['gpu', 'Vultr FDE\'s card sends its prep to this sheet, and its posting names GPU faults: Xids, ECC errors and link flaps.']] },
+          ], less: ['dc-power', ['dc-net', 'One report from Google asks for most of it: VLANs, the console port of a switch, and what a leaf is. 5 of 22 postings name the installation of an operating system.'], ['dc-work', 'Three reports name a part of it: racks that go out of service, shifts, and work alone or in a team. Of 22 postings, 19 name shifts or being on call, 8 stock and shipping, and 4 cross-connects.'], 'ip', 'tcp', 'dns', 'disk', 'dc-plant', ['boot', 'Reports ask more about the Linux commands that show a fault. They are under Server hardware.'], 'os', 'net-tools', 'reply', 'ind-dc', ['gpu', 'Vultr FDE\'s card sends its prep to this sheet, and its posting names GPU faults: Xids, ECC errors and link flaps.']] },
         { id: 'final', kind: 'final', less: ['hw-safety'] }
       ] },
 

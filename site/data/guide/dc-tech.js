@@ -15,7 +15,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "What is inside a rack server, and which parts you may swap while it runs.",
     "when": "About 45 minutes with the quiz",
     "tag": "<span class=\"tag src-amazon\">Verified</span>",
-    "sources": 9,
+    "sources": 11,
     "check": [
       {
         "q": "Name three hot-swap parts and three cold-swap parts.",
@@ -55,9 +55,10 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**How do you replace a processor or the system board?** Only when I am trained for that model. I write down the serial number, the addresses and the settings, save the event log, and note where each cable goes. Then power off, every cord out, wrist strap on. I never touch the pins of the socket or the contacts of the processor. On a new board, each part goes back into the same slot. At the end I enter the server's serial number and check the firmware.",
           "**How do you replace a DIMM, and which slot does it go in?** I power off, unplug, wait about 20 seconds and wear an ESD strap against static. Then I press both ends until both clips lock. The guide for the exact board names the slot: the order balances the memory channels, and it differs by vendor.",
-          "**Which kinds of drive and memory do you know?** Hard disks spin, and SSDs have no moving parts and are faster. They connect by SATA, SAS or NVMe. NVMe is the fastest, because the drive talks to the processor directly. Server memory is ECC memory: it finds errors and fixes single-bit ones.",
+          "**Which kinds of drive and memory do you know?** Hard disks spin, and SSDs have no moving parts and are faster. They connect by SATA, SAS or NVMe. NVMe is the fastest, because the drive talks to the processor directly. Server memory is ECC memory: it finds errors and fixes single-bit ones. Memory is volatile: without power, its content is gone. Drives are non-volatile, so they keep it.",
           "**How long can you take on a live swap?** It depends on the vendor. On a Lenovo SR650 V3, a drive bay stays empty for at most two minutes, and a fan takes at most 30 seconds.",
-          "**What can you do through the BMC?** The BMC is a small management computer on the board. I can power the server on or off, read sensors and the event log, and open a remote console."
+          "**What can you do through the BMC?** The BMC is a small management computer on the board. I can power the server on or off, read sensors and the event log, and open a remote console.",
+          "**What is an FPGA, and what is a GPU?** Both are chips that help the processor, usually on a card. A GPU does very many simple calculations at once, for example for AI. An FPGA is a chip whose circuits are set by a program after it was made, so a company can build a function of its own into it, for example for network traffic. For my work, both are cards: the right slot, enough power, free airflow, and the firmware that the site uses."
         ],
         "tier": "more",
         "part": "followups"
@@ -75,7 +76,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap"
       }
     ],
-    "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Parts and airflow:</b> a 2U server has drives at the front, a fan wall in the middle, two processors with their DIMMs, and risers, power supplies and ports at the rear. Air flows front to back, so every empty bay and slot gets a filler.</li>\n            <li><b>Hot-swap</b> parts (drives, redundant power supplies, most fans) can change while the server runs. <b>Cold-swap</b> parts (DIMMs, processors, system board) need power off and every cord out. A single power supply is never hot-swap.</li>\n            <li><b>Before any swap:</b> confirm the server and the part (locate LED and serial number), save the logs, and follow the vendor's steps and time limits.</li>\n          </ul>\n        </div>\n        <h3>What is inside a rack server <span class=\"tier tier-more\">More important</span></h3>\n        <div data-diagram=\"hw-inside\"></div>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>Walk me through the main parts of a server.</b></p>\n          <p>From the front: the drive bays, with each drive in a carrier that plugs into a backplane. Behind them a row of fans pulls cool air in from the front. In the middle sit, usually, two processors under heat sinks, each with its own DIMM slots. At the rear are the riser cards that hold PCIe cards such as network cards and the RAID controller, two power supplies, and the ports, including the BMC's own management port. The BMC is a small computer on the board that keeps working when the operating system is down. Air goes front to back, so a missing filler or blanking panel lets hot air go where it should not. Before I replace anything, I check whether that part is hot-swap or needs the server shut down.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Backplane</b>: the board the drives plug into, which links them to the RAID controller. <b>DIMM</b>: a memory module; servers use ECC registered DIMMs. <b>Riser</b>: a card that turns a slot sideways so PCIe cards fit in a low server. <b>PSU</b>: the power supply unit; servers usually have two, one on each power feed. <b>BMC</b>: the management controller that works when the operating system is down (iDRAC at Dell, iLO at HPE, XCC at Lenovo).</p>\n        <h3>Hot-swap and cold-swap: the Lenovo SR650 V3 rules <span class=\"tier tier-more\">More important</span></h3>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Part</th><th>Rule</th></tr>\n          <tr><td>Drive</td><td>Hot-swap. Back up data and the RAID configuration first. Do not run more than two minutes with a bay empty.</td></tr>\n          <tr><td>Power supply</td><td>Hot-swap only if another supply carries the load. Replace one at a time; wait for the new unit's output LED before touching the other.</td></tr>\n          <tr><td>Fan</td><td>Hot-swap. Finish within 30 seconds with power on.</td></tr>\n          <tr><td>DIMM</td><td>Cold. Power off, unplug, wait about 20 seconds, ESD strap. Press both ends until both clips lock.</td></tr>\n          <tr><td>Processor</td><td>FRU, trained technicians only. Never touch the socket or contacts.</td></tr>\n          <tr><td>System board</td><td>Trained technicians only. Record the serial number, the management address and the settings, save the event log, and label the memory modules and the cables. Afterwards enter the serial number and the model again, and check the firmware.</td></tr>\n          <tr><td>CMOS battery</td><td>CR2032, a consumable. Set the date and time again afterward.</td></tr>\n        </table></div>\n        <div class=\"callout trap\">\n          <span class=\"label\">Common trap</span>\n          <p>\"Power supplies are hot-swap\" is only true when there are two. A single supply is a scheduled shutdown.</p>\n        </div>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>Which parts can you replace while the server runs?</b></p>\n          <p>Hot-swap parts can change with the server running: drives, a power supply when a second one carries the load, and on most servers the fans. Cold-swap parts need the server shut down and every power cord out: memory, processors and the system board. Hot-swap still has rules. For a drive I check that the data and the RAID configuration are backed up and that I have the right bay, and on a Lenovo SR650 V3 I don't leave the bay empty for more than two minutes. For a power supply I check that the other one is healthy and carries the load, and I replace one at a time. A fan has to be done within 30 seconds. For a DIMM I shut down, unplug, wait about 20 seconds, wear an ESD strap, and press both ends until both clips lock.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Hot-swap</b>: replacing a part while the server runs, only where the server supports it. <b>Cold-swap</b>: replacing a part with the server off and unplugged. <b>Filler</b>: a blank that closes an empty bay so the air keeps its path. <b>FRU</b>: field replaceable unit, a part a technician replaces as a whole on site. <b>Redundant</b>: having a second part that carries the load when one fails.</p>\n        <h3>The BMC: iDRAC, iLO, XCC, IPMI and Redfish <span class=\"tier tier-less\">Less important</span></h3>\n        <p>The <b>BMC</b> (baseboard management controller) is a small computer on the system board with its own network port. It runs whenever the server has power, even when the server is off or the operating system has crashed. Through it you power the server on or off, read the sensors and the event log (SEL), and open a remote console. CompTIA Server+ calls this out-of-band management. Dell calls its BMC iDRAC, HPE iLO, and Lenovo XCC. Tools reach it in two ways. <b>IPMI</b> is the older standard, used with <code>ipmitool</code>. <b>Redfish</b> is the newer standard from the DMTF: a REST interface over HTTPS that returns JSON, which the DMTF describes as a secure replacement for IPMI over the network.</p>\n        <h3>Memory slot order <span class=\"tier tier-less\">Less important</span></h3>\n        <p>Install DIMMs in the order the board's guide gives. The order balances the memory channels, and it differs by vendor. Supermicro X13 boards fill blue slots first. HPE ProLiant Gen11 servers fill the white slot of each channel first. Dell PowerEdge servers fill the sockets with white release tabs first, then black. Read the guide for the exact board before you add or move memory.</p>\n        <h3>Lenovo part tiers and orange marks <span class=\"tier tier-skip\">Can skip</span></h3>\n        <p>Lenovo marks hot-swap parts in orange. Its parts lists use four tiers: Tier 1 CRU (the customer replaces it), Tier 2 CRU (the customer may choose to), F (FRU: trained technicians only) and C (consumable, such as the CMOS battery).</p>\n        <p class=\"small muted\">Sources: <a href=\"https://pubs.lenovo.com/sr650-v3/installation_guidelines\" target=\"_blank\" rel=\"noopener\">Lenovo installation guidelines</a>, <a href=\"https://pubs.lenovo.com/sr665/parts_list\" target=\"_blank\" rel=\"noopener\">Lenovo parts list tiers</a>, <a href=\"https://pubs.lenovo.com/sr650-v3/remove_a_memory_module\" target=\"_blank\" rel=\"noopener\">DIMM removal</a>, <a href=\"https://pubs.lenovo.com/sr650-v3/remove_the_processor_board\" target=\"_blank\" rel=\"noopener\">Remove the processor board</a>, <a href=\"https://pubs.lenovo.com/sr650-v3/install_the_processor_board\" target=\"_blank\" rel=\"noopener\">Install the processor board</a>, <a href=\"https://www.supermicro.com/support/resources/memory/X13_B13_memory_config_guide.pdf\" target=\"_blank\" rel=\"noopener\">Supermicro X13 memory guide</a>, <a href=\"https://www.hpe.com/psnow/downloadDoc/Server%20memory%20population%20rules%20for%20HPE%20ProLiant%20Gen11%20Servers%20with%20Intel%20Xeon%20E-2400%20processors-a50010188enw.pdf?id=a50010188enw\" target=\"_blank\" rel=\"noopener\">HPE Gen11 memory rules</a>, <a href=\"https://www.dmtf.org/sites/default/files/standards/documents/DSP2044_1.0.4.pdf\" target=\"_blank\" rel=\"noopener\">DMTF Redfish white paper</a>, <a href=\"https://lecbyo.files.cmp.optimizely.com/download/1eba6d54bef111ef9480da43816a42bf\" target=\"_blank\" rel=\"noopener\">CompTIA Server+ SK0-005 objectives</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <p class=\"muted small\">Answer out loud first, then open the answer.</p>\n        <details><summary>Name three hot-swap parts and three cold-swap parts.</summary><p class=\"ans\">Hot: drives, redundant power supplies, fans. Cold: DIMMs, processors, system board.</p></details>\n        <details><summary>Why must an empty drive bay get a filler?</summary><p class=\"ans\">An open bay lets air bypass the parts it should cool. Lenovo limits an empty bay to two minutes.</p></details>\n        <details><summary>What is the BMC called at Dell, HPE and Lenovo?</summary><p class=\"ans\">iDRAC, iLO and XCC.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"quiz.html?topics=hardware&amp;count=all&amp;start=1\">Quiz me on hardware (14 questions) <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
+    "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Parts and airflow:</b> a 2U server has drives at the front, a fan wall in the middle, two processors with their DIMMs, and risers, power supplies and ports at the rear. Air flows front to back, so every empty bay and slot gets a filler.</li>\n            <li><b>Hot-swap</b> parts (drives, redundant power supplies, most fans) can change while the server runs. <b>Cold-swap</b> parts (DIMMs, processors, system board) need power off and every cord out. A single power supply is never hot-swap.</li>\n            <li><b>Before any swap:</b> confirm the server and the part (locate LED and serial number), save the logs, and follow the vendor's steps and time limits.</li>\n          </ul>\n        </div>\n        <h3>What is inside a rack server <span class=\"tier tier-more\">More important</span></h3>\n        <div data-diagram=\"hw-inside\"></div>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>Walk me through the main parts of a server.</b></p>\n          <p>From the front: the drive bays, with each drive in a carrier that plugs into a backplane. Behind them a row of fans pulls cool air in from the front. In the middle sit, usually, two processors under heat sinks, each with its own DIMM slots. At the rear are the riser cards that hold PCIe cards such as network cards and the RAID controller, two power supplies, and the ports, including the BMC's own management port. The BMC is a small computer on the board that keeps working when the operating system is down. Air goes front to back, so a missing filler or blanking panel lets hot air go where it should not. Before I replace anything, I check whether that part is hot-swap or needs the server shut down.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Backplane</b>: the board the drives plug into, which links them to the RAID controller. <b>DIMM</b>: a memory module; servers use ECC registered DIMMs. <b>Riser</b>: a card that turns a slot sideways so PCIe cards fit in a low server. <b>PSU</b>: the power supply unit; servers usually have two, one on each power feed. <b>BMC</b>: the management controller that works when the operating system is down (iDRAC at Dell, iLO at HPE, XCC at Lenovo).</p>\n        <h3>Hot-swap and cold-swap: the Lenovo SR650 V3 rules <span class=\"tier tier-more\">More important</span></h3>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Part</th><th>Rule</th></tr>\n          <tr><td>Drive</td><td>Hot-swap. Back up data and the RAID configuration first. Do not run more than two minutes with a bay empty.</td></tr>\n          <tr><td>Power supply</td><td>Hot-swap only if another supply carries the load. Replace one at a time; wait for the new unit's output LED before touching the other.</td></tr>\n          <tr><td>Fan</td><td>Hot-swap. Finish within 30 seconds with power on.</td></tr>\n          <tr><td>DIMM</td><td>Cold. Power off, unplug, wait about 20 seconds, ESD strap. Press both ends until both clips lock.</td></tr>\n          <tr><td>Processor</td><td>FRU, trained technicians only. Never touch the socket or contacts.</td></tr>\n          <tr><td>System board</td><td>Trained technicians only. Record the serial number, the management address and the settings, save the event log, and label the memory modules and the cables. Afterwards enter the serial number and the model again, and check the firmware.</td></tr>\n          <tr><td>CMOS battery</td><td>CR2032, a consumable. Set the date and time again afterward.</td></tr>\n        </table></div>\n        <div class=\"callout trap\">\n          <span class=\"label\">Common trap</span>\n          <p>\"Power supplies are hot-swap\" is only true when there are two. A single supply is a scheduled shutdown.</p>\n        </div>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>Which parts can you replace while the server runs?</b></p>\n          <p>Hot-swap parts can change with the server running: drives, a power supply when a second one carries the load, and on most servers the fans. Cold-swap parts need the server shut down and every power cord out: memory, processors and the system board. Hot-swap still has rules. For a drive I check that the data and the RAID configuration are backed up and that I have the right bay, and on a Lenovo SR650 V3 I don't leave the bay empty for more than two minutes. For a power supply I check that the other one is healthy and carries the load, and I replace one at a time. A fan has to be done within 30 seconds. For a DIMM I shut down, unplug, wait about 20 seconds, wear an ESD strap, and press both ends until both clips lock.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Hot-swap</b>: replacing a part while the server runs, only where the server supports it. <b>Cold-swap</b>: replacing a part with the server off and unplugged. <b>Filler</b>: a blank that closes an empty bay so the air keeps its path. <b>FRU</b>: field replaceable unit, a part a technician replaces as a whole on site. <b>Redundant</b>: having a second part that carries the load when one fails.</p>\n        <h3>The BMC: iDRAC, iLO, XCC, IPMI and Redfish <span class=\"tier tier-less\">Less important</span></h3>\n        <p>The <b>BMC</b> (baseboard management controller) is a small computer on the system board with its own network port. It runs whenever the server has power, even when the server is off or the operating system has crashed. Through it you power the server on or off, read the sensors and the event log (SEL), and open a remote console. CompTIA Server+ calls this out-of-band management. Dell calls its BMC iDRAC, HPE iLO, and Lenovo XCC. Tools reach it in two ways. <b>IPMI</b> is the older standard, used with <code>ipmitool</code>. <b>Redfish</b> is the newer standard from the DMTF: a REST interface over HTTPS that returns JSON, which the DMTF describes as a secure replacement for IPMI over the network.</p>\n        <h3>Memory slot order <span class=\"tier tier-less\">Less important</span></h3>\n        <p>Install DIMMs in the order the board's guide gives. The order balances the memory channels, and it differs by vendor. Supermicro X13 boards fill blue slots first. HPE ProLiant Gen11 servers fill the white slot of each channel first. Dell PowerEdge servers fill the sockets with white release tabs first, then black. Read the guide for the exact board before you add or move memory.</p>\n        <h3>Lenovo part tiers and orange marks <span class=\"tier tier-skip\">Can skip</span></h3>\n        <p>Lenovo marks hot-swap parts in orange. Its parts lists use four tiers: Tier 1 CRU (the customer replaces it), Tier 2 CRU (the customer may choose to), F (FRU: trained technicians only) and C (consumable, such as the CMOS battery).</p>\n        <p class=\"small muted\">Sources: <a href=\"https://pubs.lenovo.com/sr650-v3/installation_guidelines\" target=\"_blank\" rel=\"noopener\">Lenovo installation guidelines</a>, <a href=\"https://pubs.lenovo.com/sr665/parts_list\" target=\"_blank\" rel=\"noopener\">Lenovo parts list tiers</a>, <a href=\"https://pubs.lenovo.com/sr650-v3/remove_a_memory_module\" target=\"_blank\" rel=\"noopener\">DIMM removal</a>, <a href=\"https://pubs.lenovo.com/sr650-v3/remove_the_processor_board\" target=\"_blank\" rel=\"noopener\">Remove the processor board</a>, <a href=\"https://pubs.lenovo.com/sr650-v3/install_the_processor_board\" target=\"_blank\" rel=\"noopener\">Install the processor board</a>, <a href=\"https://www.supermicro.com/support/resources/memory/X13_B13_memory_config_guide.pdf\" target=\"_blank\" rel=\"noopener\">Supermicro X13 memory guide</a>, <a href=\"https://www.hpe.com/psnow/downloadDoc/Server%20memory%20population%20rules%20for%20HPE%20ProLiant%20Gen11%20Servers%20with%20Intel%20Xeon%20E-2400%20processors-a50010188enw.pdf?id=a50010188enw\" target=\"_blank\" rel=\"noopener\">HPE Gen11 memory rules</a>, <a href=\"https://www.dmtf.org/sites/default/files/standards/documents/DSP2044_1.0.4.pdf\" target=\"_blank\" rel=\"noopener\">DMTF Redfish white paper</a>, <a href=\"https://csrc.nist.gov/glossary/term/volatile_memory\" target=\"_blank\" rel=\"noopener\">NIST: volatile memory</a>, <a href=\"https://www.intel.com/content/www/us/en/docs/oneapi-fpga-add-on/optimization-guide/2023-2/fpga-architecture-overview.html\" target=\"_blank\" rel=\"noopener\">Intel: what an FPGA is</a>, <a href=\"https://lecbyo.files.cmp.optimizely.com/download/1eba6d54bef111ef9480da43816a42bf\" target=\"_blank\" rel=\"noopener\">CompTIA Server+ SK0-005 objectives</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <p class=\"muted small\">Answer out loud first, then open the answer.</p>\n        <details><summary>Name three hot-swap parts and three cold-swap parts.</summary><p class=\"ans\">Hot: drives, redundant power supplies, fans. Cold: DIMMs, processors, system board.</p></details>\n        <details><summary>Why must an empty drive bay get a filler?</summary><p class=\"ans\">An open bay lets air bypass the parts it should cool. Lenovo limits an empty bay to two minutes.</p></details>\n        <details><summary>What is the BMC called at Dell, HPE and Lenovo?</summary><p class=\"ans\">iDRAC, iLO and XCC.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"quiz.html?topics=hardware&amp;count=all&amp;start=1\">Quiz me on hardware (14 questions) <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
   },
   {
     "id": "dct-diag",
@@ -403,7 +404,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Does light arrive, does the fiber fit the optic, and is the connector clean.",
     "when": "About 15 minutes",
     "tag": "<span class=\"tag src-amazon\">Verified</span>",
-    "sources": 8,
+    "sources": 10,
     "check": [
       {
         "q": "A link is down after recabling and switch Rx is -40 dBm. Where do you look?",
@@ -444,7 +445,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Which types of fiber are there?** Multimode for short runs inside a building: aqua for OM3 and OM4, lime green for OM5, orange for older types. Single-mode for long runs: yellow. The optics at both ends have to fit the type.",
           "**When do you use fiber, and when copper?** Copper for short links, often inside the rack: it costs less. Cat6A carries 10 gigabit over at most 100 meters. Fiber for longer or faster links between racks and halls: short-reach optics carry 10 gigabit over 300 to 400 meters, LR optics over 10 kilometers. Fiber also needs less power than Cat6A.",
           "**How do you clean a fiber connector?** First I check with a power meter that no light comes out. Then I look at the end with a scope, best one with a screen, because any other one would send the light into my eye. I clean it with a cleaner made for fiber, or with a lint-free pad and pure alcohol, and dry it. Then I look again, and connect it only when it is clean. Never cotton swabs or cloth, because they leave threads. A dust cap stays on every open end.",
-          "**A link goes up and down all the time. What do you do?** I look in the log since when, and what changed. Then the light level: a weak signal can hold for a while and drop again. I clean and reseat both ends, then swap the patch cord, then the optic, one at a time. If the fault moves with a part, that part is bad. If it stays with the port, I hand it to the network team."
+          "**A link goes up and down all the time. What do you do?** I look in the log since when, and what changed. Then the light level: a weak signal can hold for a while and drop again. I clean and reseat both ends, then swap the patch cord, then the optic, one at a time. If the fault moves with a part, that part is bad. If it stays with the port, I hand it to the network team.",
+          "**Do you know dark fiber, and DS1 and DS3 lines?** Dark fiber is fiber that is in the ground, but without the equipment that sends light. The customer rents the strands, puts its own optics at both ends and decides on the speed. With lit service, the carrier supplies the equipment and sells a speed. DS1 and DS3 are older lines of this second kind: a DS1, also called T1, carries about 1.5 megabits per second, and a DS3 about 45, as much as 28 DS1."
         ],
         "tier": "more",
         "part": "followups"
@@ -462,7 +464,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap"
       }
     ],
-    "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Light first:</b> read the receive power of the optic. Near -40 dBm means that no light arrives. Never look into a fiber.</li>\n            <li><b>Type:</b> multimode (aqua) for short runs, single-mode (yellow) for long ones. Keep transmit to receive.</li>\n            <li><b>Clean:</b> inspect, clean and inspect again before every connection.</li>\n          </ul>\n        </div>\n        <h3>Types, colors, connectors and light levels <span class=\"tier tier-more\">More important</span></h3>\n        <div data-diagram=\"diag-link\"></div>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Topic</th><th>Fact</th></tr>\n          <tr><td>Types and colors</td><td>Multimode for short runs: OM3 and OM4 aqua, OM5 lime green, the older OM1 and OM2 orange. Single-mode (OS2) for long runs: yellow. Connector bodies on single-mode: UPC blue, APC green. Never mate APC with UPC.</td></tr>\n          <tr><td>Reach</td><td>10GBASE-SR 300 m on OM3, 400 m on OM4. 10GBASE-LR 10 km on single-mode.</td></tr>\n          <tr><td>Connectors</td><td>LC duplex (two fibers, one transmit and one receive) on most optics. MPO, also sold as MTP, holds 12, 16 or 24 fibers in one connector, for parallel optics from 40G to 400G and for trunk cables. Polarity has to line up so that each transmit reaches a receive.</td></tr>\n          <tr><td>Cleaning</td><td>Inspect, clean, re-inspect, then connect. Never cotton swabs or cloth. Dust caps stay on unused ends.</td></tr>\n          <tr><td>Light levels</td><td>DOM shows transmit and receive power in dBm. Receive near -40 dBm means no light arrives. Compare readings with the range on the optic's data sheet.</td></tr>\n          <tr><td>Eye safety</td><td>Never look into a fiber end or an optic port. Check with a power meter that the fiber is dark before you use a scope. A video scope is safer, because it shows the end on a screen.</td></tr>\n        </table></div>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>A fiber link is down. What do you check?</b></p>\n          <p>First: is light arriving? I read the optic's light levels on the switch or the server, the DOM readings. A receive power near minus 40 dBm means no light gets there at all, while a weak but present reading points at dirt or a bad patch cord. I never look into the fiber to check. Then I check the physical path, one change at a time: both ends seated, the fiber type matching the optics, multimode aqua for short-reach SR optics and single-mode yellow for LR, and transmit going to receive, because swapped strands are a common cause after recabling. I inspect the connector ends with a video scope, or make sure first that the fiber is dark. I clean them, and inspect again before I reconnect. If it is still down, I swap the patch cord, then the optic, and I record each step and reading in the ticket.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Multimode</b>: fiber for short runs inside a building; aqua for OM3 and OM4. <b>Single-mode</b>: fiber for long runs; yellow, OS2. <b>LC</b>: the small two-fiber connector on most optics. <b>MPO</b>: a connector that holds 12, 16 or 24 fibers, for parallel optics from 40G to 400G and for trunk cables. <b>DOM</b>: digital optical monitoring, the optic's own readings of light power and temperature.</p>\n        <h3>Fiber or copper <span class=\"tier tier-more\">More important</span></h3>\n        <p>Inside one rack the links are short, so copper is common there: it costs less. Links to other racks are often fiber, because they are longer. Cat6A carries 10 gigabit over 100 m, but it needs more power than fiber and thicker cables. The lines that come in from outside are single-mode fiber.</p>\n        <h3>A link that goes up and down <span class=\"tier tier-more\">More important</span></h3>\n        <p>A signal that is just strong enough can hold for a while and then drop. So the light level comes first, then cleaning and reseating. To find the bad part, swap one thing at a time with a good one: the patch cord, then the optic. Does the fault move with the part, or does it stay with the port? A different speed or error correction (FEC) setting at the two ends can also stop a link from staying up, and that is a case for the network team.</p>\n        <p class=\"small muted\">Sources: <a href=\"https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html\" target=\"_blank\" rel=\"noopener\">Cisco fiber cleaning</a>, <a href=\"https://thefoa.org/tech/ref/termination/cleaning.html\" target=\"_blank\" rel=\"noopener\">FOA cleaning</a>, <a href=\"https://www.thefoa.org/tech/ColCodes.htm\" target=\"_blank\" rel=\"noopener\">FOA color codes</a>, <a href=\"https://www.thefoa.org/tech/ref/testing/test/scope.html\" target=\"_blank\" rel=\"noopener\">FOA on scopes and eye safety</a>, <a href=\"https://www.thefoa.org/tech/ref/testing/test/test-MPO.html\" target=\"_blank\" rel=\"noopener\">FOA MPO</a>, <a href=\"https://networkingdocs.hpe.com/documentation/us/en/hardware/400g-optics-cables-guide/optics/topics/concept/400g-connector-types.html\" target=\"_blank\" rel=\"noopener\">HPE: connectors for 400G</a>, <a href=\"https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-516/Monitoring-and-Troubleshooting/Troubleshooting-Network-Interfaces/Troubleshoot-Layer-1/\" target=\"_blank\" rel=\"noopener\">NVIDIA: troubleshoot layer 1</a>, <a href=\"https://www.thefoa.org/tech/ref/appln/datacenters.html\" target=\"_blank\" rel=\"noopener\">FOA on data centers</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <p class=\"muted small\">Answer out loud first, then open the answer.</p>\n        <details><summary>A link is down after recabling and switch Rx is -40 dBm. Where do you look?</summary><p class=\"ans\">The path into the switch: the patch at the server end, Tx and Rx swapped, dirt. One change at a time.</p></details>\n      </div>"
+    "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Light first:</b> read the receive power of the optic. Near -40 dBm means that no light arrives. Never look into a fiber.</li>\n            <li><b>Type:</b> multimode (aqua) for short runs, single-mode (yellow) for long ones. Keep transmit to receive.</li>\n            <li><b>Clean:</b> inspect, clean and inspect again before every connection.</li>\n          </ul>\n        </div>\n        <h3>Types, colors, connectors and light levels <span class=\"tier tier-more\">More important</span></h3>\n        <div data-diagram=\"diag-link\"></div>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Topic</th><th>Fact</th></tr>\n          <tr><td>Types and colors</td><td>Multimode for short runs: OM3 and OM4 aqua, OM5 lime green, the older OM1 and OM2 orange. Single-mode (OS2) for long runs: yellow. Connector bodies on single-mode: UPC blue, APC green. Never mate APC with UPC.</td></tr>\n          <tr><td>Reach</td><td>10GBASE-SR 300 m on OM3, 400 m on OM4. 10GBASE-LR 10 km on single-mode.</td></tr>\n          <tr><td>Connectors</td><td>LC duplex (two fibers, one transmit and one receive) on most optics. MPO, also sold as MTP, holds 12, 16 or 24 fibers in one connector, for parallel optics from 40G to 400G and for trunk cables. Polarity has to line up so that each transmit reaches a receive.</td></tr>\n          <tr><td>Cleaning</td><td>Inspect, clean, re-inspect, then connect. Never cotton swabs or cloth. Dust caps stay on unused ends.</td></tr>\n          <tr><td>Light levels</td><td>DOM shows transmit and receive power in dBm. Receive near -40 dBm means no light arrives. Compare readings with the range on the optic's data sheet.</td></tr>\n          <tr><td>Eye safety</td><td>Never look into a fiber end or an optic port. Check with a power meter that the fiber is dark before you use a scope. A video scope is safer, because it shows the end on a screen.</td></tr>\n        </table></div>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>A fiber link is down. What do you check?</b></p>\n          <p>First: is light arriving? I read the optic's light levels on the switch or the server, the DOM readings. A receive power near minus 40 dBm means no light gets there at all, while a weak but present reading points at dirt or a bad patch cord. I never look into the fiber to check. Then I check the physical path, one change at a time: both ends seated, the fiber type matching the optics, multimode aqua for short-reach SR optics and single-mode yellow for LR, and transmit going to receive, because swapped strands are a common cause after recabling. I inspect the connector ends with a video scope, or make sure first that the fiber is dark. I clean them, and inspect again before I reconnect. If it is still down, I swap the patch cord, then the optic, and I record each step and reading in the ticket.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Multimode</b>: fiber for short runs inside a building; aqua for OM3 and OM4. <b>Single-mode</b>: fiber for long runs; yellow, OS2. <b>LC</b>: the small two-fiber connector on most optics. <b>MPO</b>: a connector that holds 12, 16 or 24 fibers, for parallel optics from 40G to 400G and for trunk cables. <b>DOM</b>: digital optical monitoring, the optic's own readings of light power and temperature.</p>\n        <h3>Fiber or copper <span class=\"tier tier-more\">More important</span></h3>\n        <p>Inside one rack the links are short, so copper is common there: it costs less. Links to other racks are often fiber, because they are longer. Cat6A carries 10 gigabit over 100 m, but it needs more power than fiber and thicker cables. The lines that come in from outside are single-mode fiber.</p>\n        <h3>A link that goes up and down <span class=\"tier tier-more\">More important</span></h3>\n        <p>A signal that is just strong enough can hold for a while and then drop. So the light level comes first, then cleaning and reseating. To find the bad part, swap one thing at a time with a good one: the patch cord, then the optic. Does the fault move with the part, or does it stay with the port? A different speed or error correction (FEC) setting at the two ends can also stop a link from staying up, and that is a case for the network team.</p>\n        <p class=\"small muted\">Sources: <a href=\"https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html\" target=\"_blank\" rel=\"noopener\">Cisco fiber cleaning</a>, <a href=\"https://thefoa.org/tech/ref/termination/cleaning.html\" target=\"_blank\" rel=\"noopener\">FOA cleaning</a>, <a href=\"https://www.thefoa.org/tech/ColCodes.htm\" target=\"_blank\" rel=\"noopener\">FOA color codes</a>, <a href=\"https://www.thefoa.org/tech/ref/testing/test/scope.html\" target=\"_blank\" rel=\"noopener\">FOA on scopes and eye safety</a>, <a href=\"https://www.thefoa.org/tech/ref/testing/test/test-MPO.html\" target=\"_blank\" rel=\"noopener\">FOA MPO</a>, <a href=\"https://networkingdocs.hpe.com/documentation/us/en/hardware/400g-optics-cables-guide/optics/topics/concept/400g-connector-types.html\" target=\"_blank\" rel=\"noopener\">HPE: connectors for 400G</a>, <a href=\"https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-516/Monitoring-and-Troubleshooting/Troubleshooting-Network-Interfaces/Troubleshoot-Layer-1/\" target=\"_blank\" rel=\"noopener\">NVIDIA: troubleshoot layer 1</a>, <a href=\"https://www.thefoa.org/tech/ref/appln/datacenters.html\" target=\"_blank\" rel=\"noopener\">FOA on data centers</a>, <a href=\"https://www.law.cornell.edu/cfr/text/47/51.319\" target=\"_blank\" rel=\"noopener\">47 CFR 51.319: dark fiber, DS1 and DS3</a>, <a href=\"https://www.usac.org/wp-content/uploads/e-rate/documents/ESL-Glossary.pdf\" target=\"_blank\" rel=\"noopener\">USAC: lit and dark fiber (PDF)</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <p class=\"muted small\">Answer out loud first, then open the answer.</p>\n        <details><summary>A link is down after recabling and switch Rx is -40 dBm. Where do you look?</summary><p class=\"ans\">The path into the switch: the patch at the server end, Tx and Rx swapped, dirt. One change at a time.</p></details>\n      </div>"
   },
   {
     "id": "dct-request",
@@ -649,6 +651,866 @@ window.GUIDE = (window.GUIDE || []).concat([
     ]
   },
   {
+    "id": "dct-vlan",
+    "title": "VLANs: separate networks on one switch",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "linuxnet"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 6,
+    "from": "research/72-plan-review-datacenter-program.md",
+    "sub": "What a VLAN is, access and trunk ports, and why a server with a link light can still reach nothing.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "Two servers are on one switch and in the same range, but in different VLANs. Can they talk?",
+        "a": "No. Each one looks for the other only in its own VLAN, so nobody answers."
+      },
+      {
+        "q": "What does a trunk port do that an access port doesn't?",
+        "a": "It carries several VLANs over one cable. A tag in each frame says which VLAN it belongs to."
+      },
+      {
+        "q": "Does a link light show that the server is in the right VLAN?",
+        "a": "No. It shows only that the cable and both ports work."
+      }
+    ],
+    "sources": [
+      {
+        "title": "HPE Juniper: Bridging and VLANs",
+        "url": "https://networkingdocs.hpe.com/documentation/us/en/software/junos/multicast-l2/topics/topic-map/bridging-and-vlans.html",
+        "why": "What a VLAN is, its number, access and trunk ports, tags, and routing between VLANs."
+      },
+      {
+        "title": "RFC 826: Address Resolution Protocol",
+        "url": "https://www.rfc-editor.org/rfc/rfc826",
+        "why": "The question \"who has this address?\" goes to every machine in the network, and the owner answers."
+      },
+      {
+        "title": "lldpd: usage",
+        "url": "https://lldpd.github.io/usage.html",
+        "why": "`lldpctl` shows what the neighbors on the cable say about themselves."
+      },
+      {
+        "title": "CISA and NSA: Hardening the BMC (2023)",
+        "url": "https://www.cisa.gov/news-events/alerts/2023/06/14/cisa-and-nsa-release-joint-guidance-hardening-baseboard-management-controllers-bmcs",
+        "why": "The management ports of servers belong in a network segment of their own, which is often forgotten."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "What is a VLAN, and can two servers in different VLANs reach each other?",
+        "p": "A VLAN, a virtual LAN, is a separate network inside a switch. One switch can hold many of them, each with its own number, and a machine in one VLAN doesn't hear the machines in another. That keeps customers apart without a switch for each. So two servers in different VLANs can't reach each other directly, even on the same switch. Between them there has to be a router, or a switch that can route, and each VLAN needs its own range of addresses. So I also think of the VLAN when a new server has a link light but reaches nothing.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "A VLAN is a network of its own inside a switch, with a number, the VLAN ID. A message to everyone (a broadcast) stays inside it.",
+          "An access port belongs to one VLAN. It is the usual port for a server, and the server doesn't notice the VLAN.",
+          "A trunk port carries several VLANs over one cable, for example between two switches. A tag in each frame, the packet on the cable, says which VLAN it belongs to.",
+          "From one VLAN to another, traffic goes through a router, or through a switch that can route. Each VLAN has its own range of addresses.",
+          "A link light says nothing about the VLAN. Compare the switch and the port with the ticket, and with a server next to it that works."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Two servers are on the same switch and have addresses from the same range, but they are in different VLANs. Can they talk?** No. Because the range is the same, each server thinks that the other is in its own network. So it asks there: who has this address? This question, called ARP, stays inside its VLAN. The other server never hears it, and nobody answers. A router doesn't help, because a server sends it only the traffic for other ranges. Either both ports go into the same VLAN, or each VLAN gets its own range, with a router in between.",
+          "**What is the difference between an access port and a trunk port?** An access port belongs to one VLAN, and the server behind it doesn't notice. A trunk port carries several: from switch to switch, or to a server whose virtual machines are in different networks. A tag in each frame says which VLAN it belongs to. If one VLAN was forgotten on a trunk, only that one is cut off, and the others work.",
+          "**A new server has a link light, but it reaches nothing. What do you check?** On the server: is the address right, and is the cable in the network port that was set up? At the switch: is it the port from the ticket, and is that port in the right VLAN? Then I test whether the server reaches its router, and whether the server next to it does. If only mine doesn't, the VLAN is a good guess. If I am not allowed to change the port, I give the network team the switch, the port and what I tested.",
+          "**How do you find out which switch port a server is plugged into?** First I read the labels at both ends, and the record. On the server, `lldpctl` shows the switch and the port, if the service for it (LLDP) runs there and the switch announces itself. On the switch, the table of MAC addresses, the hardware addresses of the network cards, shows behind which port the server is. If none of that helps, I follow the cable by hand, without pulling it.",
+          "**Why do data centers use VLANs?** To keep networks apart without a separate switch for each. Each customer can have one. The management ports of the servers belong in a network of their own too, so that no customer gets there. And a broadcast reaches only the machines of its VLAN, so a large network stays quiet."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**\"The link light is on, so the network is fine.\"** The light shows only that the cable and both ports work. The VLAN, the address or the router can still be wrong.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Moving the cable to a free port to see if it works there.** That port can belong to the VLAN of another customer. Then the server stands in a network where it must not be. Ask which port is right, and write down the change.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "Can these two servers talk?",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Where they are",
+            "Can they talk?",
+            "Why"
+          ],
+          "rows": [
+            [
+              "Same switch, same VLAN, same range",
+              "Yes",
+              "The switch passes the frames on"
+            ],
+            [
+              "Same switch, different VLANs, same range",
+              "No",
+              "Each one asks for the other only in its own VLAN"
+            ],
+            [
+              "Different VLANs, each with its own range",
+              "Only through a router",
+              "Each server sends the traffic to its router, and the router passes it on"
+            ],
+            [
+              "Two switches, same VLAN, same range",
+              "Yes, if the trunk between the switches carries this VLAN",
+              "The tag says which VLAN a frame belongs to"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dct-switch",
+    "title": "Connecting to a switch: console port, SSH, and what a leaf is",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "linuxnet",
+      "rack"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 6,
+    "from": "research/72-plan-review-datacenter-program.md",
+    "sub": "The cable and the settings for a switch without an address, the way in over the network, and commands that only read.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "Why do you use the console port for a new switch?",
+        "a": "It works without a network. The new switch has no address yet that you could log in to."
+      },
+      {
+        "q": "Strange characters appear in the terminal program. What is the usual cause?",
+        "a": "The speed doesn't match. Many Cisco devices use 9600, others 115200."
+      },
+      {
+        "q": "What does err-disabled mean?",
+        "a": "The switch turned the port off by itself, because something was wrong. Find the cause before you turn it on again."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cisco: Terminal settings for console connections",
+        "url": "https://www.cisco.com/c/en/us/support/docs/dial-access/asynchronous-connections/9321-terminal-settings.html",
+        "why": "The settings, other speeds, and what you see when they are wrong."
+      },
+      {
+        "title": "Cisco: Catalyst 9300 installation guide, console port",
+        "url": "https://www.manualslib.com/manual/1774408/Cisco-Catalyst-9300-Series.html?page=36",
+        "why": "The console port has the shape of a network port, and the cable goes to a serial port."
+      },
+      {
+        "title": "PuTTY manual: serial lines",
+        "url": "https://the.earth.li/~sgtatham/putty/latest/htmldoc/Chapter3.html",
+        "why": "How a terminal program uses a serial line, and why to press Enter first."
+      },
+      {
+        "title": "Cisco: Guide to harden IOS devices",
+        "url": "https://www.cisco.com/c/en/us/support/docs/ip/access-lists/13608-21.html",
+        "why": "SSH in the place of Telnet, and a second way in for the case that the network is down."
+      },
+      {
+        "title": "Cisco: Ports in the state err-disabled",
+        "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/69980-errdisable-recovery.html",
+        "why": "What it means, the causes, and why to find the cause before the port goes on again."
+      },
+      {
+        "title": "Cisco: Spine and leaf with Nexus 9000",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/white-paper-c11-743245.html",
+        "why": "Every leaf is connected to every spine, and the servers to the leaves."
+      },
+      {
+        "title": "TechTarget: Spine-leaf architecture",
+        "url": "https://www.techtarget.com/news/Spine-leaf-spine-leaf-architecture/860945/",
+        "why": "The same number of devices on every way, and more than one way."
+      },
+      {
+        "title": "Digi: Console servers",
+        "url": "https://www.digi.com/products/networking/console-servers",
+        "why": "A way to the console ports that doesn't depend on the network."
+      },
+      {
+        "title": "Wikipedia: KVM switch",
+        "url": "https://en.wikipedia.org/wiki/KVM_switch",
+        "why": "One keyboard, screen and mouse for many computers, also over the network."
+      },
+      {
+        "title": "Linux kernel documentation: KVM",
+        "url": "https://docs.kernel.org/virt/index.html",
+        "why": "The other meaning: Kernel-based Virtual Machine."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "How do you connect to a new switch in a rack?",
+        "p": "A new switch has no address that I know, so I can't log in over the network yet. I use its console port. I connect it to my laptop with a console cable and open a terminal program, such as PuTTY. The settings have to match. On many Cisco switches they are 9600 bits per second, 8 data bits, no parity, 1 stop bit and no flow control. I press Enter, and the login appears. Once the switch has an address, I log in over the network with SSH. First I only read, and I change only what the plan for this switch says.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "The console port works without a network. So it is the way into a new switch, and into one that nobody can reach any more.",
+          "What you need: a console cable that fits, which is a USB cable for some switches, an adapter from USB to serial if your laptop has no serial port, and a terminal program.",
+          "The settings have to match, above all the speed. The usual ones at Cisco are 9600, 8 data bits, no parity, 1 stop bit and no flow control.",
+          "Over the network, log in with SSH, which is encrypted. Telnet sends the password as readable text.",
+          "Start with commands that only read. One wrong line can cut off every server that hangs on this switch."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**You see strange characters, or nothing at all. What do you check?** Strange characters usually mean a wrong speed, so I try the others, such as 115200. If nothing comes, I press Enter a few times. Then I check that the cable is in the console port, and not in a network port of the same shape, and that the program uses the right port of my laptop. If text comes but my keys do nothing, I compare all settings again, try another cable, and make sure that Scroll Lock is off.",
+          "**What is a leaf in a spine-leaf network?** A leaf is a switch that the servers are plugged into, often at the top of the rack. Above the leaves are a few large switches, the spines, and every leaf has a cable to every spine. So the way between two racks is always the same: leaf, spine, leaf. There are several such ways, one through each spine, so the traffic can be shared out, and one spine can fail.",
+          "**What are a GUI, a CLI and a KVM?** A GUI is a graphical interface, with windows and buttons. A CLI is a command line: I type commands, and I can save and repeat them. A KVM switch connects one keyboard, one screen and one mouse to many computers, and some work over the network too. In Linux, the same three letters stand for Kernel-based Virtual Machine, the part that runs virtual machines. If it isn't clear which one is meant, I ask.",
+          "**The network is down, and the switch is in another building. How do you get in?** I need a second way that doesn't use this network. It is called out-of-band. Many sites have a console server: a box that is connected to the console ports of many devices, and that I reach over a line of its own, for example over the mobile network. If there is none, somebody on site has to plug in a laptop.",
+          "**A port doesn't work. What do you look at on the switch?** On a Cisco switch, `show interfaces status` lists each port with its state, its VLAN and its speed. \"notconnect\" means no link: look at the cable, the optic and the other end. \"disabled\" means that somebody switched the port off. \"err-disabled\" means that the switch did it by itself, because something was wrong, such as a loop. Then the cause comes first. If I only switch the port on again, it goes off again."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Plugging the console cable into the wrong port.** The console port, the management port and a normal network port often have the same shape. Read the label on the switch.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Changing something because you are in anyway.** Many servers hang on one switch. A change needs a plan that was approved, a time that was agreed, and a way back.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "Three ways into a switch",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Way",
+            "When",
+            "What you need"
+          ],
+          "rows": [
+            [
+              "Console port",
+              "The switch is new, or nobody can reach it any more",
+              "A console cable, a laptop and the right settings"
+            ],
+            [
+              "Over the network, with SSH",
+              "The switch has an address",
+              "The address and an account. Many switches have a management port for this"
+            ],
+            [
+              "Console server",
+              "You are not on site, or the network is down",
+              "Access to the console server, and the list that says which line leads to which switch"
+            ]
+          ]
+        }
+      },
+      {
+        "part": "deep",
+        "h": "Commands on a Cisco switch that only read",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Command",
+            "What it shows"
+          ],
+          "rows": [
+            [
+              "`show interfaces status`",
+              "Each port with its state, its VLAN and its speed"
+            ],
+            [
+              "`show vlan brief`",
+              "Each VLAN and the ports that belong to it"
+            ],
+            [
+              "`show mac address-table`",
+              "Behind which port each hardware address (MAC address) is"
+            ],
+            [
+              "`show cdp neighbors`",
+              "Which Cisco devices are at the other end of the cables"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dct-pxe",
+    "title": "Installing an operating system on a new server",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "linuxnet",
+      "hardware"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 6,
+    "from": "research/72-plan-review-datacenter-program.md",
+    "sub": "A USB stick, a disc image over the management port, or the network, and what to check before and after.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What does DHCP give a server that starts from the network?",
+        "a": "An IP address, and the name of the boot file. TFTP then delivers the file."
+      },
+      {
+        "q": "What is an answer file?",
+        "a": "A file with the answers to everything that the installer would ask, so nobody has to type. Kickstart and autoinstall are two kinds."
+      },
+      {
+        "q": "What do you check right before you start the installer?",
+        "a": "The serial number against the ticket. The installer erases the disks."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Microsoft: Understand PXE boot",
+        "url": "https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/os-deployment/understand-pxe-boot",
+        "why": "The steps of a network boot, and boot programs that differ for BIOS and UEFI."
+      },
+      {
+        "title": "Intel Boot Agent: messages",
+        "url": "https://cs.uwaterloo.ca/~brecht/servers/docs/PowerEdge-2600/en/IntelNIC/bootagnt/ba_msgs.htm",
+        "why": "What the messages mean: no link, no answer from DHCP, no name of a boot file."
+      },
+      {
+        "title": "Broadcom: List of PXE error codes",
+        "url": "https://knowledge.broadcom.com/external/article/152549/complete-list-of-pxe-error-codes-and-the.html",
+        "why": "More messages, also for a file that doesn't arrive."
+      },
+      {
+        "title": "Pykickstart: Kickstart documentation",
+        "url": "https://pykickstart.readthedocs.io/en/latest/kickstart-docs.html",
+        "why": "One file with the answers to all questions of the installer."
+      },
+      {
+        "title": "Ubuntu: Introduction to autoinstall",
+        "url": "https://canonical-subiquity.readthedocs-hosted.com/en/latest/intro-to-autoinstall.html",
+        "why": "The same idea in Ubuntu."
+      },
+      {
+        "title": "Dell: Virtual media with iDRAC",
+        "url": "https://www.dell.com/support/kbdoc/en-us/000124001/using-the-virtual-media-function-on-idrac-6-7-8-and-9",
+        "why": "How the BMC shows a disc image to the server."
+      },
+      {
+        "title": "ipmitool manual",
+        "url": "https://manpages.debian.org/bookworm/ipmitool/ipmitool.1.en.html",
+        "why": "`chassis bootdev pxe` asks for the next start from the network."
+      },
+      {
+        "title": "Microsoft: Boot to UEFI or legacy BIOS mode",
+        "url": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/boot-to-uefi-mode-or-legacy-bios-mode",
+        "why": "A system starts in the mode in which it was installed."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "How do you install an operating system on a new server?",
+        "p": "For one server, I use a USB stick, or I do it from my desk: the BMC, the small management computer in the server, can show it a disc image. For many servers, I use the network. The server starts from its network card, which is called PXE boot. It gets an address and the name of a boot file, downloads the file and starts the installer. An answer file fills in everything that the installer would ask. Before I start, I compare the serial number with the ticket, because the installer erases the disks. At the end I check the address, the disks and the updates.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Three ways: a USB stick at the server, a disc image through the BMC (virtual media), or the network (PXE) for many servers.",
+          "Network boot, in order: DHCP gives the address and the name of the boot file, TFTP delivers the file, and the file starts the installer.",
+          "An answer file answers what the installer would ask: disks, network, users, packages. Red Hat calls it Kickstart, Ubuntu calls it autoinstall.",
+          "The installer erases the disks. So compare the serial number with the ticket before you start it.",
+          "The server is ready when it starts from its own disk, has the right name and address, and shows all disks and all memory."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**The server doesn't start from the network. What do you check?** The message on the screen says where it stops. \"Media test failure\" means no link: look at the cable, the optic and the switch port. No answer from DHCP: the port may be in the wrong VLAN, or the DHCP server has no address left. An address, but no file: the name of the file is wrong, or a firewall blocks TFTP. I also check the settings of the server: is network boot switched on, and does the boot file fit its firmware, BIOS or UEFI?",
+          "**How do you install a hundred servers?** The same way for all of them. A list has the serial number, the hardware address of the network card (MAC address), the name and the IP address of each server. All of them start from the network and use the same answer file. I install one first and check it, then a small group, then the rest, so that a mistake hits one server and not a hundred. At the end, a script compares each server with the list.",
+          "**What do you set before the installation?** The things that the installer needs: the RAID level, so that it finds the disks as planned, the boot order, and the address of the BMC. I also bring the firmware to the version that the site uses, because that is easier before anybody works on the server.",
+          "**Why does it matter if a server uses BIOS or UEFI?** Both are the firmware that starts the server, and UEFI is the newer one. The boot file from the network has to be made for the one that the server uses. And a system starts in the mode in which it was installed, so I don't change the mode afterwards.",
+          "**The installation is done. When do you hand the server over?** When it has started once from its own disk, and I have compared it with the ticket: version, name, address, all disks, all memory, both network links. The updates are in, the clock is right, monitoring sees the server, and no password from the installation is left. Then the record gets the serial number, the rack position and the date."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Starting the installer on the wrong server.** It erases the disks. Compare the serial number with the ticket, also when you work through the BMC, and switch on the locate light if somebody stands at the rack.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Leaving the network first in the boot order.** After the next restart, the installer can start again and erase the server. Start from the network once: `ipmitool chassis bootdev pxe` counts for the next start.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "Three ways to install a server",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Way",
+            "Good for",
+            "What you need"
+          ],
+          "rows": [
+            [
+              "USB stick",
+              "One server, and you stand in front of it",
+              "The stick with the right version, a screen and a keyboard"
+            ],
+            [
+              "Disc image through the BMC (virtual media)",
+              "One server that is far away",
+              "The address and login of the BMC, and the image as an ISO file"
+            ],
+            [
+              "Network (PXE)",
+              "Many servers",
+              "DHCP, a server with the boot files, an answer file, and a port in the right VLAN"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dct-parts",
+    "title": "Shipments, stock and spare parts",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "rack",
+      "safety"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/72-plan-review-datacenter-program.md",
+    "sub": "What to check before you sign, where a new part goes, and why every part that is taken gets booked.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "A shock label is red. Do you send the delivery back?",
+        "a": "No. You note it on the delivery paper and check what is inside."
+      },
+      {
+        "q": "What do you do before you sign for a delivery?",
+        "a": "Count the boxes, look for damage, write it on the delivery paper, and take photos."
+      },
+      {
+        "q": "The count and the record differ. What comes first?",
+        "a": "The reason. If you only change the number, the same mistake happens again."
+      }
+    ],
+    "sources": [
+      {
+        "title": "HP: Installation guide with the inspection of a delivery",
+        "url": "https://www.manualslib.com/manual/457142/Hp-Rp7420.html?page=31",
+        "why": "Look at each carton, take photos of damage, and call the carrier at once."
+      },
+      {
+        "title": "AWS Outposts: Inspect the server",
+        "url": "https://docs.aws.amazon.com/outposts/latest/install-server/install-inspect.html",
+        "why": "Dents, holes, moisture, shock sensors, and what has to be in the box."
+      },
+      {
+        "title": "ShockWatch: What to do with a red label (PDF)",
+        "url": "https://spotsee.io/wp-content/uploads/2018/08/shockwatch-label-mounting-instructions-1.pdf",
+        "why": "Do not refuse the shipment. Note it on the delivery receipt, and look for damage."
+      },
+      {
+        "title": "Old Dominion: Claims for freight",
+        "url": "https://www.odfl.com/us/en/resources/freight-knowledge/claims-faq.html",
+        "why": "Hidden damage within five working days, and keep the packaging."
+      },
+      {
+        "title": "Oracle: Receiving and unpacking a server",
+        "url": "https://docs.oracle.com/en/servers/x86/x8-8/install-guide/receiving-and-unpacking-requirements.html",
+        "why": "A separate place for unpacking, so that no particles get into the data center."
+      },
+      {
+        "title": "Shopify: Cycle counts",
+        "url": "https://www.shopify.com/blog/cycle-count",
+        "why": "Counting a few items at a time, and looking for the cause before the record is changed."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "A pallet of servers arrives. What do you do?",
+        "p": "Before I sign, I look at the outside: are boxes crushed, wet or open, and has a shock label turned red? I count the boxes, write any damage on the delivery paper, and take photos. Then I unpack outside the data hall, because packaging brings dust. I compare what is in the boxes with the order: model, number of pieces and serial numbers. Everything goes into the stock record, with its place on the shelf. If something is missing or broken, I report it the same day and keep the packaging, because the time to report hidden damage is short, often five working days.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Look, count and write before you sign. \"One box crushed\" on the delivery paper is your proof later.",
+          "A red shock label is no reason to send the delivery back. Note it on the paper, and check what is inside.",
+          "Compare three things: the order, the delivery paper and what is in the box, down to the serial numbers.",
+          "Each part has one place and one state in the record: new, in use, failed, or on its way back.",
+          "Unpack outside the data hall, and keep the packaging until everything is checked."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**One box is damaged on the outside. Do you accept the delivery?** Usually yes, with a note on the delivery paper that says which box it is and what is wrong with it. I take photos before anybody opens it. If the whole pallet has fallen over or is wet, I call my lead before I sign. What I never do is sign without a note, because then it looks as if everything arrived in good condition.",
+          "**How do you know what is in stock?** Each part has a number, a shelf and a count in the system. Whoever takes one books it at once, with the number of the ticket. And we count: a few shelves every week in the place of everything once a year, which is called cycle counting. If the count and the record differ, I look for the reason before I change the number. Often a part went into a repair and nobody booked it.",
+          "**A server has failed, and the spare part isn't in stock. What do you do?** I tell the owner of the ticket at once what is missing, and when it can be here. Then I look for a way to bridge the time: another site, the service contract with the maker, or moving the work to another server. I don't take the part out of a server that works, unless the owner agrees. Afterwards I ask whether we should keep more of this part.",
+          "**How many spare parts should a site keep?** Three numbers decide it: how many are in use, how many fail, and how long a new one takes. An example: with 1,000 drives, of which 1 in 100 fails in a year, about 10 fail each year, so one every five weeks. If a new one takes four weeks, one on the shelf is just enough, and two or three are safe.",
+          "**Why do you write down serial numbers?** The model says which kind of part it is. The serial number says which one. The maker asks for it before a repair under warranty or a return. For a drive, it also tells me whose data was on it. So I note the old and the new number at every swap, with the rack and the position."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Signing first and looking later.** A signature without a note says that everything arrived complete and in good condition. After that, you have to prove that it didn't.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Taking a part without booking it, because it is urgent.** The next person trusts the record, finds an empty shelf, and a server stays down longer than it has to.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "What to check, and what to write down",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Moment",
+            "Check",
+            "Write down"
+          ],
+          "rows": [
+            [
+              "At the loading dock",
+              "Number of boxes, damage, shock labels",
+              "Damage on the delivery paper, photos, date"
+            ],
+            [
+              "Unpacked",
+              "Model, number of pieces, serial numbers, broken parts",
+              "Serial numbers and the shelf in the stock record"
+            ],
+            [
+              "Taken for a repair",
+              "The right part for this model",
+              "Ticket, old and new serial number"
+            ],
+            [
+              "Sent back",
+              "Return number (RMA), and whether a drive may leave",
+              "Tracking number and date"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dct-decom",
+    "title": "Taking racks and servers out of service",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "safety",
+      "rack"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/72-plan-review-datacenter-program.md",
+    "sub": "A list with owners first, then off, then the drives, then the hardware, and at the end everything is given back.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What is a scream test?",
+        "a": "You switch a server off, but leave it in the rack. If somebody complains, it is still in use, and it can go on again."
+      },
+      {
+        "q": "Why does a rack get emptied from the top down?",
+        "a": "So that the weight stays low. A rack that is heavy at the top can tip over."
+      },
+      {
+        "q": "What do you write down for each drive?",
+        "a": "The serial number, how it was erased or destroyed, by whom and when."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Microsoft: A scream test for unused servers",
+        "url": "https://www.microsoft.com/insidetrack/blog/microsoft-uses-a-scream-test-to-silence-its-unused-servers/",
+        "why": "Servers that looked unused were turned off, to see if anybody complains."
+      },
+      {
+        "title": "TechTarget: How to decommission a data center",
+        "url": "https://www.techtarget.com/it-infrastructure/feature/How-to-decommission-a-data-center-A-step-by-step-guide",
+        "why": "The inventory first, the owners and what depends on what, and the certificate for destroyed drives."
+      },
+      {
+        "title": "NIST SP 800-88 Rev. 2: Media sanitization (2025)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+        "why": "What it means to erase a drive, and the levels clear, purge and destroy."
+      },
+      {
+        "title": "IBM: Rack safety",
+        "url": "https://www.ibm.com/docs/en/STAKKZ/safety_rack.html",
+        "why": "Devices come out from the top, only one drawer at a time, and all power cords are off."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "You have to take five racks out of service. How do you do it?",
+        "p": "I start with a list, not with the cables: every device in the five racks, its serial number, its owner, and what depends on it. Each owner confirms in writing that it may go. A server that nobody claims is switched off first, and stays in the rack for a while. If somebody misses it, it can go on again. On the agreed day, I compare each serial number with the list, switch off, and take out the drives, which go into a locked bin. The hardware comes out from the top down. At the end I give back ports, addresses and power, and update the records.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "The list comes first: device, serial number, owner, and what depends on it. Each owner confirms in writing.",
+          "Off before out: what nobody claims is switched off and stays in the rack for an agreed time. This is called a scream test.",
+          "Drives never leave without a record: serial number, how they were erased or destroyed, by whom and when.",
+          "Empty a rack from the top down, one device at a time, so that it can't tip over.",
+          "At the end, everything is given back: switch ports, addresses, power, monitoring, contracts and the entry in the inventory."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**How do you find out if somebody still uses a server?** I ask the owner, and I look: logins, network traffic and jobs of the last weeks. Something that runs once a month or once a year won't show there, so I ask about that too. Then the server is switched off, but it stays in the rack. Microsoft did this with its unused servers: they turned them off, and if somebody complained, the server was still in use.",
+          "**What happens to the drives?** Deleting files is not enough. The guide of NIST, the US institute for standards, has three levels: clear, which means to overwrite, purge, after which a laboratory can't get the data back either, and destroy. The site says which level counts for which data. I note the serial number of each drive, and keep the record of what was done with it.",
+          "**In which order do you empty a rack?** First the power is off, and then every power cord comes out. I take the network cables out next, after I have followed each one to its other end. Then the devices, from the top down and only one at a time, because a rack that is heavy at the top can tip over. Heavy devices take two people or a lift.",
+          "**Who has to know, and what else is switched off?** Monitoring first, or it sends alarms all night. Then the backups, the names and addresses in the network, the switch ports, lines to a carrier, service contracts that still cost money, and the power that was reserved for the racks. Each of these has an owner, so I put them on the list from the start.",
+          "**One server on the list still has traffic. What do you do?** It stays on. I compare the serial number with the list, write down what I see, and ask the owner. Until there is an answer, I go on with the others."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Trusting the list.** Lists are old, and devices move. If a serial number doesn't match, stop and ask. A server that was switched off by mistake is an outage that you caused.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Cutting old cables to be faster.** A cable from an old rack can end somewhere else than you think. Follow it to both ends first.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "Five steps, and when you may go on",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Step",
+            "Go on when"
+          ],
+          "rows": [
+            [
+              "List of devices and owners",
+              "Each device has an owner who agreed in writing"
+            ],
+            [
+              "Switched off, still in the rack",
+              "The agreed time is over, and nobody missed it"
+            ],
+            [
+              "Drives out",
+              "Each serial number is on the list, and the bin is locked"
+            ],
+            [
+              "Hardware out",
+              "The rack is empty, and nothing else lost power or its link"
+            ],
+            [
+              "Given back",
+              "Ports, addresses, power and contracts are free, and the records are right"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dct-shift",
+    "title": "Shifts, nights and being on call",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "hiring",
+      "safety"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 7,
+    "from": "research/72-plan-review-datacenter-program.md",
+    "sub": "What to say about nights and weekends, and how to show that you know what the work asks of you.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What do you do if you can't work one of the shifts?",
+        "a": "Say it in the interview, and say which shifts you can work."
+      },
+      {
+        "q": "What makes a good handover?",
+        "a": "Face to face and in writing: what is open, what is half done, and what nobody may touch. The other person says it back."
+      },
+      {
+        "q": "What does being on call mean?",
+        "a": "You can be reached, you answer within the agreed time, and you know whom to call next."
+      }
+    ],
+    "sources": [
+      {
+        "title": "HSE: Shift handover",
+        "url": "https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm",
+        "why": "Face to face, spoken and written, both sides responsible, and repairs that end within one shift if possible."
+      },
+      {
+        "title": "OSHA: Preventing fatigue at work",
+        "url": "https://www.osha.gov/worker-fatigue/prevention",
+        "why": "Seven to nine hours of sleep, at the same time every day, and breaks."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "Are you willing to work shifts, nights and weekends?",
+        "p": "Yes. I have read the posting, and I know that a data center runs day and night. [Say which shifts you can work, and one true reason why that works for you.] I also know what it takes: a fixed time for sleep, coming to a night shift rested, and a handover that is so clear that nobody has to call me at home. When I am on call, I answer within the agreed time, and I know whom to call next. How do the shifts change here, and how often is one person on call?",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Read the posting first. Of 22 postings for technicians that we read in December 2026, 19 name shifts or being on call.",
+          "Say yes only to what you can really do. If one shift doesn't work for you, say so now, and say which ones do.",
+          "Show that you know what it takes: planned sleep, a safe way to work at night, and a good handover.",
+          "Being on call means: the phone is on, you answer within the agreed time, and you know whom to call next.",
+          "Ask how it works there: how long a shift is, how it changes, and how many people are there at night."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**How do you hand over to the next shift?** Face to face and in writing. I say what is open, what is half done, what nobody may touch, and what I expect to happen next. The other person asks, and says the important points back to me, so we both know that they arrived. I plan my work so that a repair ends before my shift does, if that is possible.",
+          "**Do you prefer to work alone or in a team?** I can do both, and I can say when. Work with clear steps I do alone, and I finish it. For heavy equipment, for work with a risk, and for a fault that I still don't understand after a while, I want a second person. At night there are often only a few people, so I need to know when to call somebody. [One true example of each.]",
+          "**How do you stay awake and safe at night?** I sleep seven to nine hours, at the same time every day, in a dark and quiet room, and I come to work rested. At work, I take my breaks, and I do the difficult work when I am most awake. If I notice that I start to make mistakes, I stop, and ask a second person to check.",
+          "**Your phone rings at three in the morning: a rack is down. What do you do?** I write down who calls, what is down and since when. I look at the monitoring: one rack, or more? Then I follow the procedure for this case, and go there if it needs hands. The people who have to know hear from me within the agreed time. If I can't solve it in that time, I call the next person on the list. In the morning, the day shift gets a full handover.",
+          "**How do you deal with the same check every night?** I do it as if it were the first time, with the list in my hand, because the one night when something is different is the reason for the check. I write down the value, and not only \"OK\". Then the next person can see if it slowly changes."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Saying yes to everything, and asking for other shifts in the second week.** The team plans with you. Say the truth in the interview, also when it is less than they hoped for.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**\"Nothing special\" as a handover.** Then the next shift doesn't know if nothing happened, or if nobody looked. Say what you checked.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "What to ask about shifts",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Question",
+            "Why it helps you"
+          ],
+          "rows": [
+            [
+              "How long is a shift, and how does it change between day and night?",
+              "You can say honestly whether it works for you"
+            ],
+            [
+              "How many people are on site at night?",
+              "You know when you work alone, and who helps"
+            ],
+            [
+              "How often is one person on call, and how fast do they have to be there?",
+              "It decides how far away you can live"
+            ],
+            [
+              "How are nights, weekends and calls paid?",
+              "This is a question for the recruiter"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
     "id": "dct-cli",
     "title": "Linux and network commands",
     "roles": [
@@ -663,7 +1525,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "The crash cart commands. Read-only first.",
     "when": "About 30 minutes with the quiz",
     "tag": "<span class=\"tag src-amazon\">Verified</span>",
-    "sources": 11,
+    "sources": 12,
     "check": [
       {
         "q": "How do you find which physical port is eth3?",
@@ -705,7 +1567,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Which command shows the health of a drive, and which ones list the hardware?** `smartctl -H /dev/sda` gives the verdict on the drive, and `smartctl -a` all of its values. For the hardware: `lscpu` for the processor, `lsblk` for the drives, `lspci` for the cards, and `dmidecode -t memory` for the memory modules. `lshw -short` lists all of it.",
           "**Which card is in which PCI slot?** `dmidecode -t slot` lists the slots of the board, and what is in use. `lspci -vmm` names the physical slot of each card, when the system knows it.",
           "**You stand at the rack. Which port is eth3, and which drive is sdb?** `ethtool -p eth3` blinks the light of that port. For the drive, I compare the serial number from `lsblk` with the label, and switch on its locate LED.",
-          "**What is TTL, and what does spanning tree do?** TTL is a number in each packet. Each router lowers it by one, and at zero the packet is dropped, so that it can't travel in circles for ever. Between switches, spanning tree prevents loops: it blocks extra links until they are needed."
+          "**What is TTL, and what does spanning tree do?** TTL is a number in each packet. Each router lowers it by one, and at zero the packet is dropped, so that it can't travel in circles for ever. Between switches, spanning tree prevents loops: it blocks extra links until they are needed.",
+          "**A file has the name `-f`. How do you delete it?** `rm -f` does nothing, because `rm` reads `-f` as an option. I put the folder in front: `rm ./-f`. Or I write `rm -- -f`: after the two dashes, everything is a name. `find . -maxdepth 1 -name '-f' -delete` works too, and so does a file manager. Before that, `ls -l ./-f` shows that it is the right file."
         ],
         "tier": "more",
         "part": "followups"
@@ -723,7 +1586,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap"
       }
     ],
-    "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Read before you change:</b> on a crash cart, start with commands that only read: link state, drives with their serials, cards on the bus, kernel messages, the BMC event log.</li>\n            <li><b>No link:</b> <code>ip link</code> shows NO-CARRIER and <code>ethtool</code> shows no link detected. That points at the cable, the optic or the switch port, not the software.</li>\n            <li><b>Find the right part:</b> <code>ethtool -p</code> blinks a port's LED, and <code>lsblk -o NAME,SIZE,SERIAL</code> matches drives to their labels.</li>\n          </ul>\n        </div>\n        <h3>Crash cart commands: read first <span class=\"tier tier-more\">More important</span></h3>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Command</th><th>Use</th></tr>\n          <tr><td><code>ip link show eth0</code></td><td>NO-CARRIER and state DOWN: no physical link.</td></tr>\n          <tr><td><code>ethtool eth0</code></td><td>Speed, duplex, link detected. <code>-S</code> counters, <code>-m</code> optic data, <code>-p</code> blink the port LED.</td></tr>\n          <tr><td><code>lsblk -o NAME,SIZE,SERIAL</code></td><td>Drives with serials, to match labels.</td></tr>\n          <tr><td><code>smartctl -H /dev/sda</code></td><td>The health verdict of a drive. Failing means that it has failed, or may fail within 24 hours: save the data first.</td></tr>\n          <tr><td><code>lspci</code></td><td>Is the card on the PCI bus?</td></tr>\n          <tr><td><code>dmidecode -t memory</code>, <code>-t slot</code></td><td>The memory modules and the slots of the board, as the firmware reports them.</td></tr>\n          <tr><td><code>dmesg</code>, <code>journalctl -k</code></td><td>Kernel messages: link changes, I/O errors.</td></tr>\n          <tr><td><code>ipmitool -I lanplus -H &lt;bmc&gt; -U &lt;user&gt; sel elist</code></td><td>The BMC event log. Avoid <code>-P</code> on the command line.</td></tr>\n          <tr><td><code>ipmitool fru print</code></td><td>Serial and part numbers.</td></tr>\n        </table></div>\n        <div class=\"callout trap\">\n          <span class=\"label\">Common trap</span>\n          <p><code>ipmitool sel clear</code>, <code>ethtool -r</code> and <code>ip link set down</code> change state. Use read-only commands unless the ticket says otherwise.</p>\n        </div>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>A server has no network. Which commands do you run, and what do they tell you?</b></p>\n          <p>I start with commands that only read. <code>ip link show</code> tells me whether the interface sees a carrier: NO-CARRIER and state DOWN mean no physical link, so I look at the cable, the optic and the switch port. <code>ethtool</code> on the interface shows the speed, the duplex and whether a link is detected, and <code>ethtool -m</code> shows the optic's light levels. If the card does not appear at all, <code>lspci</code> tells me whether the system sees it on the PCI bus, and <code>dmesg</code> or <code>journalctl -k</code> shows link changes and driver errors. To find the physical port, <code>ethtool -p</code> blinks its LED. I don't run commands that change state, such as setting a link down or clearing the BMC log, unless the ticket says so.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Crash cart</b>: a cart with a monitor and keyboard that you plug into a server's console. <b>NO-CARRIER</b>: the interface sees no signal from the other end. <b>Kernel log</b>: the messages the Linux kernel writes about hardware and drivers, read with <code>dmesg</code>. <b>Read-only command</b>: a command that reports state without changing it.</p>\n        <h3>Linux beyond the crash cart <span class=\"tier tier-less\">Less important</span></h3>\n        <p>Technician interviews also ask basic Linux: where the logs are, how full the disks are, which services run. The <a href=\"interview.html?guide=linux\">topics on Linux</a> explain these; start with \"Logs: journalctl, /var/log and app logs\", \"File system layout: what is where\" and \"Disk full and inodes full\".</p>\n        <h3>Spanning tree and TTL <span class=\"tier tier-less\">Less important</span></h3>\n        <p>One report from an interview for a data center technician at Amazon names both words. It was read only as a search summary.</p>\n        <ul>\n          <li><b>Spanning tree</b> (STP) cuts the loops that redundant links between switches create. With the classic timers, a port spends 15 seconds listening and 15 seconds learning before it forwards traffic, and a port that STP blocked can take about 50 seconds (<a href=\"https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10556-16.html\" target=\"_blank\" rel=\"noopener\">Cisco</a>). So a computer on a new link may fail to get a DHCP address or to sign in to the domain. The fix is PortFast, which sends a port straight to forwarding, on ports to a single host only: on a port to another switch, hub or router it can create a loop (<a href=\"https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10553-12.html\" target=\"_blank\" rel=\"noopener\">Cisco</a>). The switch belongs to the network team, so you report what you saw.</li>\n          <li><b>TTL</b> (time to live) is a number in every IP packet. Each router on the path lowers it by one, and the router that brings it to zero drops the packet and sends back an ICMP time exceeded message. <code>traceroute</code> sends probes with a TTL of 1, then 2, then 3, so that each router answers in turn; a <code>*</code> means no reply within the timeout (<a href=\"https://man7.org/linux/man-pages/man8/traceroute.8.html\" target=\"_blank\" rel=\"noopener\">traceroute</a>). A DNS record has a TTL too: how long a resolver may keep the answer.</li>\n        </ul>\n        <p>What a switch does, and how it differs from a router, is in the topic <a href=\"interview.html?guide=network#t-switch\">Switch, router and MAC address</a>.</p>\n        <p class=\"small muted\">Sources: <a href=\"https://man.archlinux.org/man/ethtool.8.en\" target=\"_blank\" rel=\"noopener\">ethtool</a>, <a href=\"https://man7.org/linux/man-pages/man8/lsblk.8.html\" target=\"_blank\" rel=\"noopener\">lsblk</a>, <a href=\"https://man7.org/linux/man-pages/man8/lspci.8.html\" target=\"_blank\" rel=\"noopener\">lspci</a>, <a href=\"https://linux.die.net/man/1/ipmitool\" target=\"_blank\" rel=\"noopener\">ipmitool</a>, <a href=\"https://man.archlinux.org/man/smartctl.8.en\" target=\"_blank\" rel=\"noopener\">smartctl</a>, <a href=\"https://man.archlinux.org/man/dmidecode.8.en\" target=\"_blank\" rel=\"noopener\">dmidecode</a>, <a href=\"https://man.archlinux.org/man/lshw.1.en\" target=\"_blank\" rel=\"noopener\">lshw</a>, <a href=\"https://man7.org/linux/man-pages/man1/lscpu.1.html\" target=\"_blank\" rel=\"noopener\">lscpu</a>, <a href=\"https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10556-16.html\" target=\"_blank\" rel=\"noopener\">Cisco on spanning tree</a>, <a href=\"https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10553-12.html\" target=\"_blank\" rel=\"noopener\">Cisco on PortFast and startup delays</a>, <a href=\"https://man7.org/linux/man-pages/man8/traceroute.8.html\" target=\"_blank\" rel=\"noopener\">traceroute</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <details><summary>How do you find which physical port is eth3?</summary><p class=\"ans\"><code>ethtool -p eth3</code> blinks its LED.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"quiz.html?topics=linuxnet&amp;count=all&amp;start=1\">Quiz me on Linux and network (11 questions) <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
+    "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Read before you change:</b> on a crash cart, start with commands that only read: link state, drives with their serials, cards on the bus, kernel messages, the BMC event log.</li>\n            <li><b>No link:</b> <code>ip link</code> shows NO-CARRIER and <code>ethtool</code> shows no link detected. That points at the cable, the optic or the switch port, not the software.</li>\n            <li><b>Find the right part:</b> <code>ethtool -p</code> blinks a port's LED, and <code>lsblk -o NAME,SIZE,SERIAL</code> matches drives to their labels.</li>\n          </ul>\n        </div>\n        <h3>Crash cart commands: read first <span class=\"tier tier-more\">More important</span></h3>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Command</th><th>Use</th></tr>\n          <tr><td><code>ip link show eth0</code></td><td>NO-CARRIER and state DOWN: no physical link.</td></tr>\n          <tr><td><code>ethtool eth0</code></td><td>Speed, duplex, link detected. <code>-S</code> counters, <code>-m</code> optic data, <code>-p</code> blink the port LED.</td></tr>\n          <tr><td><code>lsblk -o NAME,SIZE,SERIAL</code></td><td>Drives with serials, to match labels.</td></tr>\n          <tr><td><code>smartctl -H /dev/sda</code></td><td>The health verdict of a drive. Failing means that it has failed, or may fail within 24 hours: save the data first.</td></tr>\n          <tr><td><code>lspci</code></td><td>Is the card on the PCI bus?</td></tr>\n          <tr><td><code>dmidecode -t memory</code>, <code>-t slot</code></td><td>The memory modules and the slots of the board, as the firmware reports them.</td></tr>\n          <tr><td><code>dmesg</code>, <code>journalctl -k</code></td><td>Kernel messages: link changes, I/O errors.</td></tr>\n          <tr><td><code>ipmitool -I lanplus -H &lt;bmc&gt; -U &lt;user&gt; sel elist</code></td><td>The BMC event log. Avoid <code>-P</code> on the command line.</td></tr>\n          <tr><td><code>ipmitool fru print</code></td><td>Serial and part numbers.</td></tr>\n        </table></div>\n        <div class=\"callout trap\">\n          <span class=\"label\">Common trap</span>\n          <p><code>ipmitool sel clear</code>, <code>ethtool -r</code> and <code>ip link set down</code> change state. Use read-only commands unless the ticket says otherwise.</p>\n        </div>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>A server has no network. Which commands do you run, and what do they tell you?</b></p>\n          <p>I start with commands that only read. <code>ip link show</code> tells me whether the interface sees a carrier: NO-CARRIER and state DOWN mean no physical link, so I look at the cable, the optic and the switch port. <code>ethtool</code> on the interface shows the speed, the duplex and whether a link is detected, and <code>ethtool -m</code> shows the optic's light levels. If the card does not appear at all, <code>lspci</code> tells me whether the system sees it on the PCI bus, and <code>dmesg</code> or <code>journalctl -k</code> shows link changes and driver errors. To find the physical port, <code>ethtool -p</code> blinks its LED. I don't run commands that change state, such as setting a link down or clearing the BMC log, unless the ticket says so.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Crash cart</b>: a cart with a monitor and keyboard that you plug into a server's console. <b>NO-CARRIER</b>: the interface sees no signal from the other end. <b>Kernel log</b>: the messages the Linux kernel writes about hardware and drivers, read with <code>dmesg</code>. <b>Read-only command</b>: a command that reports state without changing it.</p>\n        <h3>Linux beyond the crash cart <span class=\"tier tier-less\">Less important</span></h3>\n        <p>Technician interviews also ask basic Linux: where the logs are, how full the disks are, which services run. The <a href=\"interview.html?guide=linux\">topics on Linux</a> explain these; start with \"Logs: journalctl, /var/log and app logs\", \"File system layout: what is where\" and \"Disk full and inodes full\".</p>\n        <h3>Spanning tree and TTL <span class=\"tier tier-less\">Less important</span></h3>\n        <p>One report from an interview for a data center technician at Amazon names both words. It was read only as a search summary.</p>\n        <ul>\n          <li><b>Spanning tree</b> (STP) cuts the loops that redundant links between switches create. With the classic timers, a port spends 15 seconds listening and 15 seconds learning before it forwards traffic, and a port that STP blocked can take about 50 seconds (<a href=\"https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10556-16.html\" target=\"_blank\" rel=\"noopener\">Cisco</a>). So a computer on a new link may fail to get a DHCP address or to sign in to the domain. The fix is PortFast, which sends a port straight to forwarding, on ports to a single host only: on a port to another switch, hub or router it can create a loop (<a href=\"https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10553-12.html\" target=\"_blank\" rel=\"noopener\">Cisco</a>). The switch belongs to the network team, so you report what you saw.</li>\n          <li><b>TTL</b> (time to live) is a number in every IP packet. Each router on the path lowers it by one, and the router that brings it to zero drops the packet and sends back an ICMP time exceeded message. <code>traceroute</code> sends probes with a TTL of 1, then 2, then 3, so that each router answers in turn; a <code>*</code> means no reply within the timeout (<a href=\"https://man7.org/linux/man-pages/man8/traceroute.8.html\" target=\"_blank\" rel=\"noopener\">traceroute</a>). A DNS record has a TTL too: how long a resolver may keep the answer.</li>\n        </ul>\n        <p>What a switch does, and how it differs from a router, is in the topic <a href=\"interview.html?guide=network#t-switch\">Switch, router and MAC address</a>.</p>\n        <p class=\"small muted\">Sources: <a href=\"https://man.archlinux.org/man/ethtool.8.en\" target=\"_blank\" rel=\"noopener\">ethtool</a>, <a href=\"https://man7.org/linux/man-pages/man8/lsblk.8.html\" target=\"_blank\" rel=\"noopener\">lsblk</a>, <a href=\"https://man7.org/linux/man-pages/man8/lspci.8.html\" target=\"_blank\" rel=\"noopener\">lspci</a>, <a href=\"https://linux.die.net/man/1/ipmitool\" target=\"_blank\" rel=\"noopener\">ipmitool</a>, <a href=\"https://man.archlinux.org/man/smartctl.8.en\" target=\"_blank\" rel=\"noopener\">smartctl</a>, <a href=\"https://man.archlinux.org/man/dmidecode.8.en\" target=\"_blank\" rel=\"noopener\">dmidecode</a>, <a href=\"https://man.archlinux.org/man/lshw.1.en\" target=\"_blank\" rel=\"noopener\">lshw</a>, <a href=\"https://man7.org/linux/man-pages/man1/lscpu.1.html\" target=\"_blank\" rel=\"noopener\">lscpu</a>, <a href=\"https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10556-16.html\" target=\"_blank\" rel=\"noopener\">Cisco on spanning tree</a>, <a href=\"https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10553-12.html\" target=\"_blank\" rel=\"noopener\">Cisco on PortFast and startup delays</a>, <a href=\"https://man7.org/linux/man-pages/man8/traceroute.8.html\" target=\"_blank\" rel=\"noopener\">traceroute</a>, <a href=\"https://man7.org/linux/man-pages/man1/rm.1.html\" target=\"_blank\" rel=\"noopener\">rm</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <details><summary>How do you find which physical port is eth3?</summary><p class=\"ans\"><code>ethtool -p eth3</code> blinks its LED.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"quiz.html?topics=linuxnet&amp;count=all&amp;start=1\">Quiz me on Linux and network (11 questions) <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
   },
   {
     "id": "dct-hire",
@@ -739,7 +1602,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "What employers publish, and what only candidates report.",
     "when": "About 20 minutes",
     "tag": "<span class=\"tag src-advice\">Documented</span>",
-    "sources": 12,
+    "sources": 13,
     "check": [
       {
         "q": "Which question do candidate reports name most often?",
@@ -777,6 +1640,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
+          "**What does a data center do?** It is a building for computers that have to run day and night. It gives them space, power with a second source, cooling, a network, and protection against fire and strangers. A company can own one, rent space in one for its own servers, which is called colocation, or rent the servers too, as a cloud service.",
           "**What do Amazon's interviews look like?** Candidates at Amazon report a first round of about an hour, then 3 to 4 interviews of 45 to 60 minutes, each on one area. Prepare the Leadership Principles and STAR answers.",
           "**What is a STAR answer?** It is the order for a behavioral answer: the situation, the task, what you did, and the result.",
           "**Which topics come up most after troubleshooting?** Behavioral questions, then Linux basics and server parts. RAID, DNS and DHCP, fiber, and power and cooling follow.",
@@ -799,7 +1663,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap"
       }
     ],
-    "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Rounds:</b> an online application and assessments, a phone screen, then a loop of interviews. Candidates describe 3 to 4 interviews of 45 to 60 minutes at Amazon, each on one area, and about 3 of 45 minutes at Google. Amazon asks you to prepare its Leadership Principles and STAR answers.</li>\n            <li><b>What they ask most:</b> a troubleshooting scenario (a server that will not power on, POST or connect), behavioral questions, Linux basics, server parts, then RAID, DNS and DHCP, fiber and cabling, and power and cooling.</li>\n            <li><b>Postings:</b> lifting 25 lb to 50 lb, 12-hour or night shifts, A+, Network+ or Server+ preferred. Some Amazon data center postings in Virginia require a security clearance, so read each posting.</li>\n          </ul>\n        </div>\n        <h3>The rounds, and what they ask <span class=\"tier tier-more\">More important</span></h3>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Employer</th><th>What is published or reported</th></tr>\n          <tr><td>Amazon (data center technician and operations roles)</td><td>Amazon's hiring page lists an online application, assessments, a phone screen and an interview loop. Its loop page says each interviewer assesses different parts of your skills and experience, and tells you to prepare the Leadership Principles, behavioral questions and the STAR method. Candidates report a first round of about an hour that mixes behavioral, technical and Leadership Principle questions, then 3 to 4 interviews of 45 to 60 minutes, each on one area, over 2 to 5 weeks in all.</td></tr>\n          <tr><td>Google</td><td>Candidates report a phone screen on hardware, networking and Linux, then about 3 interviews of 45 minutes on behavior, networking and hardware, and in some cases an online multiple-choice test on Linux and troubleshooting.</td></tr>\n          <tr><td>Microsoft</td><td>Candidates report questions on networking and cabling, and an interview that is mostly behavioral.</td></tr>\n          <tr><td>Equinix</td><td>Candidates report a recorded video interview, then a panel of about 30 minutes.</td></tr>\n          <tr><td>DataBank</td><td>One candidate (January 2026) reports about 1.5 hours at the data center with the site manager and a lead technician: first the resume, then technical questions, then a short tour.</td></tr>\n        </table></div>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>What they ask</th><th>Reports</th><th>Where to study</th></tr>\n          <tr><td>A troubleshooting scenario: no power, no POST, a server offline</td><td>8 to 10</td><td><a href=\"guide.html?role=dc-tech#dct-diag\">Fault diagnosis</a></td></tr>\n          <tr><td>Behavioral questions, answered in STAR form</td><td>8 or more</td><td><a href=\"behavioral.html\">Behavioral drill</a></td></tr>\n          <tr><td>Linux: commands, file systems, where the logs are</td><td>5 to 8</td><td><a href=\"guide.html?role=dc-tech#dct-cli\">Linux and network commands</a></td></tr>\n          <tr><td>Server parts</td><td>4 to 5</td><td><a href=\"guide.html?role=dc-tech#dct-hw\">Server hardware and parts</a></td></tr>\n          <tr><td>Amazon Leadership Principles</td><td>3 to 4, and Amazon's own pages</td><td><a href=\"guide.html?role=support#sup-lp\">Leadership Principles</a></td></tr>\n          <tr><td>RAID</td><td>3</td><td><a href=\"guide.html?role=dc-tech#dct-stor\">Drives and RAID</a></td></tr>\n          <tr><td>DNS and DHCP</td><td>3</td><td><a href=\"subject.html?id=dns\">DNS</a></td></tr>\n          <tr><td>Fiber and cabling</td><td>3, and 2 more on cabling in general</td><td><a href=\"guide.html?role=dc-tech#dct-rack\">Rack, power, and cabling</a></td></tr>\n          <tr><td>Networking past the OSI model: switch or router, TCP/IP, TTL, spanning tree</td><td>3</td><td><a href=\"subject.html?id=ip\">Layers, IP addresses and subnet math</a></td></tr>\n          <tr><td>Power and cooling: a UPS outage, N+1 and 2N, PUE, hot and cold aisles, a tripped PDU breaker</td><td>3</td><td><a href=\"subject.html?id=dc-power\">Data center power and cooling</a></td></tr>\n          <tr><td>The OSI model itself</td><td>1 to 2, and named in an Amazon posting</td><td><a href=\"subject.html?id=ip\">Layers, IP addresses and subnet math</a></td></tr>\n          <tr><td>Safety</td><td>1</td><td><a href=\"guide.html?role=dc-tech#dct-safe\">Safety and procedure</a></td></tr>\n          <tr><td>A hands-on hardware test</td><td>none found</td><td></td></tr>\n        </table></div>\n        <p class=\"small muted\">The counts are of candidate reports on Glassdoor and similar sites, read as search summaries in December 2026, so treat them as rough. No report gave real test questions, and none are used here.</p>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>Why do you want to work in a data center?</b></p>\n          <p>I like work where the result is clear: a server that was down is back up, and the ticket shows why. Data centers run on careful, repeatable work: following the procedure, confirming the target, writing down what was done. That is how I like to work. In my past jobs I [one example where you found a fault step by step and documented it]. I also want to keep learning, and a data center teaches hardware, networking and Linux at a scale I can't get anywhere else. I've read the posting: I'm fine with the shifts, the lifting and the time on my feet, and I'd like to grow toward [the next role, such as a network or operations engineer].</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Phone screen</b>: the first call, with a recruiter or a technician, on basics and logistics. <b>Loop</b>: the set of interviews after the screen, each on one area. <b>STAR</b>: situation, task, action, result: the order for a behavioral answer. <b>Leadership Principles</b>: Amazon's 16 written values; each interviewer checks some of them.</p>\n        <h3>Postings: what they require <span class=\"tier tier-less\">Less important</span></h3>\n        <ul>\n          <li><b>Amazon</b>, read in December 2026: a technician posting in Louisa lists hardware repair, networking and cabling, A+, CND, Network+ or Security+, lifting 40 lb, $30.91 to $54.18 an hour, and a TS/SCI clearance. A Stevensburg posting asks for knowledge of the OSI model, lifting 49 lb, and a clearance. A Herndon operations technician posting lists Linux, networking, hardware, racking, copper and fiber, and ticketing. A data center engineering operations posting in Chantilly is facilities work (UPS, generators, switchgear, cooling units, building management systems), $37.64 to $65.91 an hour. None of these postings names RAID, BMC tools, ESD, lockout/tagout or arc flash.</li>\n          <li><b>Microsoft</b>: a high school diploma and basic hardware knowledge; A+, Server+, Network+ or Basic Structured Cabling preferred; lifting 25 lb to 50 lb; 12-hour and night shifts. Microsoft also runs a Datacenter Academy program.</li>\n          <li><b>Google</b> (Reston and Leesburg): 2 years of diagnosing operating system, hardware or network faults; lifting 50 lb. A server operations posting in Reston pays $78,500 to $110,000 a year.</li>\n          <li><b>Equinix</b> (Ashburn): cross-connects, racking and stacking, structured cabling and fiber testing.</li>\n          <li><b>EZSVS USA</b> publishes no hiring steps. Its careers page values learning agility, communication and customer focus. An expired 2024 Sterling posting asked for server and component installation, troubleshooting, networking basics, power and airflow knowledge as an asset, A+ and CCNA as an asset, fluent English and preferred Mandarin. The two current postings were not found.</li>\n          <li><b>Across employers</b>, postings also ask for following written instructions, a safety culture, documentation and escalation, and 12-hour or 24/7 shifts.</li>\n        </ul>\n        <h3>Certifications: A+, Network+ and Server+ <span class=\"tier tier-less\">Less important</span></h3>\n        <p>Postings name these as preferred, not required, and their objectives are the public topic maps closest to this work.</p>\n        <ul>\n          <li><b>A+</b> (version V15, launched March 25, 2025): two exams, 220-1201 (Core 1: mobile devices, networking, hardware, virtualization and cloud, hardware and network troubleshooting) and 220-1202 (Core 2: operating systems, security, software troubleshooting, operational procedures). Each has up to 90 questions in 90 minutes; the pass marks are 675 and 700 on a scale of 100 to 900.</li>\n          <li><b>Network+ N10-009</b> (launched June 20, 2024): up to 90 questions in 90 minutes, pass mark 720.</li>\n          <li><b>Server+ SK0-005</b> (launched May 18, 2021): up to 90 questions in 90 minutes, pass mark 750. CompTIA runs a beta of the next version from November 12, 2026 to February 4, 2027 and plans the launch for summer 2027; its announcement gives the new exam code both as SK0-006 and as SK1-006.</li>\n        </ul>\n        <p class=\"small muted\">Sources: <a href=\"https://www.ezsvs.com/careers/\" target=\"_blank\" rel=\"noopener\">EZSVS careers</a>, <a href=\"https://www.career.com/job/ezsvs-usa-inc/data-center-technician/j202409080203322593649\" target=\"_blank\" rel=\"noopener\">expired EZSVS posting (mirror)</a>, <a href=\"https://atoz.amazon/en-us/jobs/hiring-process\" target=\"_blank\" rel=\"noopener\">Amazon hiring process</a>, <a href=\"https://atoz.amazon/en-us/jobs/hiring-process/interview-loop\" target=\"_blank\" rel=\"noopener\">Amazon interview loop</a>, <a href=\"https://www.comptia.org/en-us/certifications/a/core-1-v15/\" target=\"_blank\" rel=\"noopener\">CompTIA A+ Core 1</a>, <a href=\"https://lecbyo.files.cmp.optimizely.com/download/cefedfb2b8a511ef809306d06d323538\" target=\"_blank\" rel=\"noopener\">CompTIA A+ 220-1202 objectives</a>, <a href=\"https://www.comptia.org/en-us/certifications/network/\" target=\"_blank\" rel=\"noopener\">CompTIA Network+</a>, <a href=\"https://www.comptia.org/en-us/certifications/server/\" target=\"_blank\" rel=\"noopener\">CompTIA Server+</a>, <a href=\"https://www.comptia.org/en/blog/help-shape-the-next-comptia-server-certification/\" target=\"_blank\" rel=\"noopener\">CompTIA Server+ beta</a>, <a href=\"https://www.glassdoor.com/Interview/DataBank-Holdings-Interview-Questions-E863987.htm\" target=\"_blank\" rel=\"noopener\">DataBank interviews on Glassdoor</a>, <a href=\"https://docs.equinix.com/visiting-an-ibx/ecp-data-center-tours\" target=\"_blank\" rel=\"noopener\">Equinix: data center tours</a>, <a href=\"https://www.cspire.com/content/dam/final/documents/terms-and-conditions/CSB_DataCenterRulesandRegulationsDocumentation_202510.pdf\" target=\"_blank\" rel=\"noopener\">C Spire: rules for visitors (PDF, October 2025)</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <details><summary>Which question do candidate reports name most often?</summary><p class=\"ans\">A troubleshooting scenario: a server that will not power on, will not POST, or is offline. Practice the outside-in order out loud.</p></details>\n        <details><summary>What did the expired 2024 EZSVS posting list as an asset, not a requirement?</summary><p class=\"ans\">A+ and CCNA certifications, and power and airflow knowledge.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"behavioral.html\">Practice the behavioral drill <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
+    "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Rounds:</b> an online application and assessments, a phone screen, then a loop of interviews. Candidates describe 3 to 4 interviews of 45 to 60 minutes at Amazon, each on one area, and about 3 of 45 minutes at Google. Amazon asks you to prepare its Leadership Principles and STAR answers.</li>\n            <li><b>What they ask most:</b> a troubleshooting scenario (a server that will not power on, POST or connect), behavioral questions, Linux basics, server parts, then RAID, DNS and DHCP, fiber and cabling, and power and cooling.</li>\n            <li><b>Postings:</b> lifting 25 lb to 50 lb, 12-hour or night shifts, A+, Network+ or Server+ preferred. Some Amazon data center postings in Virginia require a security clearance, so read each posting.</li>\n          </ul>\n        </div>\n        <h3>The rounds, and what they ask <span class=\"tier tier-more\">More important</span></h3>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Employer</th><th>What is published or reported</th></tr>\n          <tr><td>Amazon (data center technician and operations roles)</td><td>Amazon's hiring page lists an online application, assessments, a phone screen and an interview loop. Its loop page says each interviewer assesses different parts of your skills and experience, and tells you to prepare the Leadership Principles, behavioral questions and the STAR method. Candidates report a first round of about an hour that mixes behavioral, technical and Leadership Principle questions, then 3 to 4 interviews of 45 to 60 minutes, each on one area, over 2 to 5 weeks in all.</td></tr>\n          <tr><td>Google</td><td>Candidates report a phone screen on hardware, networking and Linux, then about 3 interviews of 45 minutes on behavior, networking and hardware, and in some cases an online multiple-choice test on Linux and troubleshooting.</td></tr>\n          <tr><td>Microsoft</td><td>Candidates report questions on networking and cabling, and an interview that is mostly behavioral.</td></tr>\n          <tr><td>Equinix</td><td>Candidates report a recorded video interview, then a panel of about 30 minutes.</td></tr>\n          <tr><td>DataBank</td><td>One candidate (January 2026) reports about 1.5 hours at the data center with the site manager and a lead technician: first the resume, then technical questions, then a short tour.</td></tr>\n        </table></div>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>What they ask</th><th>Reports</th><th>Where to study</th></tr>\n          <tr><td>A troubleshooting scenario: no power, no POST, a server offline</td><td>8 to 10</td><td><a href=\"guide.html?role=dc-tech#dct-diag\">Fault diagnosis</a></td></tr>\n          <tr><td>Behavioral questions, answered in STAR form</td><td>8 or more</td><td><a href=\"behavioral.html\">Behavioral drill</a></td></tr>\n          <tr><td>Linux: commands, file systems, where the logs are</td><td>5 to 8</td><td><a href=\"guide.html?role=dc-tech#dct-cli\">Linux and network commands</a></td></tr>\n          <tr><td>Server parts</td><td>4 to 5</td><td><a href=\"guide.html?role=dc-tech#dct-hw\">Server hardware and parts</a></td></tr>\n          <tr><td>Amazon Leadership Principles</td><td>3 to 4, and Amazon's own pages</td><td><a href=\"guide.html?role=support#sup-lp\">Leadership Principles</a></td></tr>\n          <tr><td>RAID</td><td>3</td><td><a href=\"guide.html?role=dc-tech#dct-stor\">Drives and RAID</a></td></tr>\n          <tr><td>DNS and DHCP</td><td>3</td><td><a href=\"subject.html?id=dns\">DNS</a></td></tr>\n          <tr><td>Fiber and cabling</td><td>3, and 2 more on cabling in general</td><td><a href=\"guide.html?role=dc-tech#dct-rack\">Rack, power, and cabling</a></td></tr>\n          <tr><td>Networking past the OSI model: switch or router, TCP/IP, TTL, spanning tree</td><td>3</td><td><a href=\"subject.html?id=ip\">Layers, IP addresses and subnet math</a></td></tr>\n          <tr><td>Power and cooling: a UPS outage, N+1 and 2N, PUE, hot and cold aisles, a tripped PDU breaker</td><td>3</td><td><a href=\"subject.html?id=dc-power\">Data center power and cooling</a></td></tr>\n          <tr><td>The OSI model itself</td><td>1 to 2, and named in an Amazon posting</td><td><a href=\"subject.html?id=ip\">Layers, IP addresses and subnet math</a></td></tr>\n          <tr><td>Safety</td><td>1</td><td><a href=\"guide.html?role=dc-tech#dct-safe\">Safety and procedure</a></td></tr>\n          <tr><td>A hands-on hardware test</td><td>none found</td><td></td></tr>\n        </table></div>\n        <p class=\"small muted\">The counts are of candidate reports on Glassdoor and similar sites, read as search summaries in December 2026, so treat them as rough. No report gave real test questions, and none are used here.</p>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>Why do you want to work in a data center?</b></p>\n          <p>I like work where the result is clear: a server that was down is back up, and the ticket shows why. Data centers run on careful, repeatable work: following the procedure, confirming the target, writing down what was done. That is how I like to work. In my past jobs I [one example where you found a fault step by step and documented it]. I also want to keep learning, and a data center teaches hardware, networking and Linux at a scale I can't get anywhere else. I've read the posting: I'm fine with the shifts, the lifting and the time on my feet, and I'd like to grow toward [the next role, such as a network or operations engineer].</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Phone screen</b>: the first call, with a recruiter or a technician, on basics and logistics. <b>Loop</b>: the set of interviews after the screen, each on one area. <b>STAR</b>: situation, task, action, result: the order for a behavioral answer. <b>Leadership Principles</b>: Amazon's 16 written values; each interviewer checks some of them.</p>\n        <h3>Postings: what they require <span class=\"tier tier-less\">Less important</span></h3>\n        <ul>\n          <li><b>Amazon</b>, read in December 2026: a technician posting in Louisa lists hardware repair, networking and cabling, A+, CND, Network+ or Security+, lifting 40 lb, $30.91 to $54.18 an hour, and a TS/SCI clearance. A Stevensburg posting asks for knowledge of the OSI model, lifting 49 lb, and a clearance. A Herndon operations technician posting lists Linux, networking, hardware, racking, copper and fiber, and ticketing. A data center engineering operations posting in Chantilly is facilities work (UPS, generators, switchgear, cooling units, building management systems), $37.64 to $65.91 an hour. None of these postings names RAID, BMC tools, ESD, lockout/tagout or arc flash.</li>\n          <li><b>Microsoft</b>: a high school diploma and basic hardware knowledge; A+, Server+, Network+ or Basic Structured Cabling preferred; lifting 25 lb to 50 lb; 12-hour and night shifts. Microsoft also runs a Datacenter Academy program.</li>\n          <li><b>Google</b> (Reston and Leesburg): 2 years of diagnosing operating system, hardware or network faults; lifting 50 lb. A server operations posting in Reston pays $78,500 to $110,000 a year.</li>\n          <li><b>Equinix</b> (Ashburn): cross-connects, racking and stacking, structured cabling and fiber testing.</li>\n          <li><b>EZSVS USA</b> publishes no hiring steps. Its careers page values learning agility, communication and customer focus. An expired 2024 Sterling posting asked for server and component installation, troubleshooting, networking basics, power and airflow knowledge as an asset, A+ and CCNA as an asset, fluent English and preferred Mandarin. The two current postings were not found.</li>\n          <li><b>Across employers</b>, postings also ask for following written instructions, a safety culture, documentation and escalation, and 12-hour or 24/7 shifts.</li>\n        </ul>\n        <h3>Certifications: A+, Network+ and Server+ <span class=\"tier tier-less\">Less important</span></h3>\n        <p>Postings name these as preferred, not required, and their objectives are the public topic maps closest to this work.</p>\n        <ul>\n          <li><b>A+</b> (version V15, launched March 25, 2025): two exams, 220-1201 (Core 1: mobile devices, networking, hardware, virtualization and cloud, hardware and network troubleshooting) and 220-1202 (Core 2: operating systems, security, software troubleshooting, operational procedures). Each has up to 90 questions in 90 minutes; the pass marks are 675 and 700 on a scale of 100 to 900.</li>\n          <li><b>Network+ N10-009</b> (launched June 20, 2024): up to 90 questions in 90 minutes, pass mark 720.</li>\n          <li><b>Server+ SK0-005</b> (launched May 18, 2021): up to 90 questions in 90 minutes, pass mark 750. CompTIA runs a beta of the next version from November 12, 2026 to February 4, 2027 and plans the launch for summer 2027; its announcement gives the new exam code both as SK0-006 and as SK1-006.</li>\n        </ul>\n        <p class=\"small muted\">Sources: <a href=\"https://www.ezsvs.com/careers/\" target=\"_blank\" rel=\"noopener\">EZSVS careers</a>, <a href=\"https://www.career.com/job/ezsvs-usa-inc/data-center-technician/j202409080203322593649\" target=\"_blank\" rel=\"noopener\">expired EZSVS posting (mirror)</a>, <a href=\"https://atoz.amazon/en-us/jobs/hiring-process\" target=\"_blank\" rel=\"noopener\">Amazon hiring process</a>, <a href=\"https://atoz.amazon/en-us/jobs/hiring-process/interview-loop\" target=\"_blank\" rel=\"noopener\">Amazon interview loop</a>, <a href=\"https://www.comptia.org/en-us/certifications/a/core-1-v15/\" target=\"_blank\" rel=\"noopener\">CompTIA A+ Core 1</a>, <a href=\"https://lecbyo.files.cmp.optimizely.com/download/cefedfb2b8a511ef809306d06d323538\" target=\"_blank\" rel=\"noopener\">CompTIA A+ 220-1202 objectives</a>, <a href=\"https://www.comptia.org/en-us/certifications/network/\" target=\"_blank\" rel=\"noopener\">CompTIA Network+</a>, <a href=\"https://www.comptia.org/en-us/certifications/server/\" target=\"_blank\" rel=\"noopener\">CompTIA Server+</a>, <a href=\"https://www.comptia.org/en/blog/help-shape-the-next-comptia-server-certification/\" target=\"_blank\" rel=\"noopener\">CompTIA Server+ beta</a>, <a href=\"https://www.glassdoor.com/Interview/DataBank-Holdings-Interview-Questions-E863987.htm\" target=\"_blank\" rel=\"noopener\">DataBank interviews on Glassdoor</a>, <a href=\"https://docs.equinix.com/visiting-an-ibx/ecp-data-center-tours\" target=\"_blank\" rel=\"noopener\">Equinix: data center tours</a>, <a href=\"https://www.cspire.com/content/dam/final/documents/terms-and-conditions/CSB_DataCenterRulesandRegulationsDocumentation_202510.pdf\" target=\"_blank\" rel=\"noopener\">C Spire: rules for visitors (PDF, October 2025)</a>, <a href=\"https://aws.amazon.com/what-is/data-center/\" target=\"_blank\" rel=\"noopener\">AWS: what a data center is</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <details><summary>Which question do candidate reports name most often?</summary><p class=\"ans\">A troubleshooting scenario: a server that will not power on, will not POST, or is offline. Practice the outside-in order out loud.</p></details>\n        <details><summary>What did the expired 2024 EZSVS posting list as an asset, not a requirement?</summary><p class=\"ans\">A+ and CCNA certifications, and power and airflow knowledge.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"behavioral.html\">Practice the behavioral drill <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
   },
   {
     "id": "it-hire",
