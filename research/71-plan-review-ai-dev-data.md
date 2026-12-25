@@ -121,6 +121,8 @@ They are sorted by how much I think they help you pass. That order is my opinion
 
 ### 8. Repair the final loop and the online test
 
+**Partly built on 2026-12-24, after the owner said yes.** The final loop of 12 jobs now has sets from the technical round of the same job (`research/81-technical-sets-final-loop-2026-12-24.md`), but still no tasks. In the online tests for data engineers, data analysts, analytics engineers and data scientists, SQL comes first since change 1. What follows is the state before that.
+
 - **Final loop:** it never has a task (`site/ask.js:843`). But 15 new software reports describe an on-site or final part, and 7 of them had live coding there. For AI engineers it was 3 of 6. The 1-day plan for the final loop fully answers 48% (software), 36% (AI), 36% (analyst) and 25% (data engineer) of all technical and final questions.
 - **Online test:** SQL should come first, but the rule for that in `site/practice.html:108` isn't reached in a plan, because line 107 returns before it. The data engineer's test plan has SQL on offer in 3 sets and opens none.
 - **Until then, for a final loop:** join both rounds in one plan. Open the plan for the technical round, tap Change and "Pick the interview", choose the same job and "Final loop", and tap "Add it to my plan". With 1 day, the share of fully answered technical and final questions rises from 36 to 49% (AI), from 25 to 57% (data engineer), from 36 to 56% (analyst) and from 48 to 52% (software). The plan then has 6 tasks instead of none.
