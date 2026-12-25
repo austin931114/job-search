@@ -830,6 +830,10 @@ function work(t, how) {
   mock(m2, 'g', 0); l = list(); same('what is finished leaves the list', l.body.querySelectorAll('.going li').length, 1);
   const offList = (t) => { fire('click', t.body.querySelector('.going .face')); fire('click', t.w.document.body.querySelector('.sheet [data-off]')); }; offList(l); l.click('.gone button'); same('a tap takes one off, with a way back', list().body.querySelectorAll('.going li').length, 1);
   offList(list()); same('and off it stays', list().body.querySelectorAll('.going li').length, 0);
+  // A repeat goes on with the main button of its plan. So it stands in the list once, for 12 hours, and not on the start page, which shows the plan.
+  const again = (hours) => ({ t: Date.now() - hours * 3600000, u: Date.now() - hours * 3600000, done: {}, got: { 0: [1, 10, 'g---------'] }, of: { job: 'aws-support', kind: 'tech', time: '1d', role: 'support' }, name: 'Repeat', steps: [{ name: 'Mock interview', line: '10 questions.', label: 'Start', href: 'mock.html?list=x&role=support&flow=r' + hours + '-0' }] });
+  const with2 = (l2) => { const b = { local: {}, session: {} }, w = open('practice.html?role=support', b).w; w.Prep.update((s) => { s.flows = {}; l2.forEach((h) => { s.flows['r' + h] = again(h); }); }); return b; }, open2 = (b) => open('practice.html?role=support', b).w.Practice.goingOnNow().length;
+  same('of the repeats of a plan only the last one is listed, and an old one not at all', [open2(with2([1, 3])), open2(with2([13, 40])), open2(with2([1, 13]))], [1, 0, 1]);
   // Two plans: plan.html keeps them in planRecent.
   l.w.Prep.update((x) => { x.planPick = { job: 'aws-support', card: '', kind: 'tech', time: '1d' }; x.planRecent = [x.planPick, { job: 'data-analyst', kind: 'tech', time: '1d' }]; });
   const s = open('index.html?role=support', box); check('the start page has the other plan with its progress', /^My other plans ?Plan ?Data analyst, technical round ?0 of \d+ sets done\. Next: .+\. Details/.test(s.at('#going')), s.at('#going'));

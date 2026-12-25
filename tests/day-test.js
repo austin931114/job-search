@@ -256,7 +256,11 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
 {
   const r = reader({ time: 'all' }), l = r.list(), nums = only(l, 'set').map((s) => s.set);
   check('without an interview time every set has its day, and there is no end', nums.length === r.p.enough && !l.late.length && !l.some((s) => /^(last|ready|sheet)$/.test(s.id)) && l[l.length - 1].day > 3, nums.length + ' of ' + r.p.enough + ', ' + (l[l.length - 1].day + 1) + ' days');
-  check('... with at most 25 new questions in a day', [...new Set(l.map((s) => s.day))].every((d) => sum(l.filter((s) => s.day === d && s.kind === 'set'), (s) => r.p.sets[s.set - 1].refs.length) <= CLOCK.fresh));
+  const most = (l1, p) => Math.max(...[...new Set(l1.map((s) => s.day))].map((d) => sum(l1.filter((s) => s.day === d && s.kind === 'set'), (s) => p.sets[s.set - 1].refs.length)));
+  check('... with at most 25 new questions in a day', most(l, r.p) <= CLOCK.fresh, most(l, r.p));
+  const week = reader({ time: 'all', hours: 7 * 24 }), wl = week.list(), tales = only(wl, 'story'), tenth = wl.filter((s) => s.kind === 'set')[9];
+  check('also with an interview in a week, when not every set fits', wl.late.length > 0 && most(wl, week.p) <= CLOCK.fresh && wl[wl.length - 1].id === 'last', most(wl, week.p) + ' ' + wl.late.length);
+  check('... and your stories are told within the first 10 sets, not in the last days', tales.filter((s) => s.id !== 'story:last').every((s) => s.at < tenth.at + 2 * HOUR) && tales.length > 2, tales.map(say).join(' | '));
   const X = page(), o = { job: 'aws-support', kind: 'recruiter', time: '1d', role: 'support' };
   X.clock(MORNING); X.StudyPlan.saveMix({ name: 'Two', job: 'aws-support', kind: 'recruiter', also: [{ job: 'support', kind: 'final' }], add: [], drop: [] });
   const both = { mix: 'Two', time: '1d', role: 'support' };
@@ -286,7 +290,7 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   check('the line at the top counts all of it, without the breaks', plain(h.top).includes('About ' + r.w.Prep.mins(l.work) + ' with repeats and your stories.'), plain(h.top));
   check('a repeat is a link when it is its turn, and not before', !/mock\.html/.test(h.list));
   const guess = reader({}); guess.w.StudyPlan.setInterview(guess.o, 0); guess.w.StudyPlan.startClock(guess.o, MORNING);
-  check('a time that is only a guess can be set, and the list says that it is one', /in about 24 hours\. Set the exact time/.test(plain(draw(guess).top)) && !/exact/.test(plain(h.top)) && /Interview about 9:00 AM/.test(plain(draw(guess).list)) && !/about/.test(text), plain(draw(guess).top));
+  check('a time that is only a guess can be set, and the list says that it is one', /Interview: tomorrow, about 10:00 AM\. Set the exact time/.test(plain(draw(guess).top)) && !/exact/.test(plain(h.top)) && /Interview about 10:00 AM/.test(plain(draw(guess).list)) && !/about/.test(text), plain(draw(guess).top));
   const some2 = reader({}), third = some2.plan().sets[2];
   third.refs.forEach((ref) => some2.rate(ref, true, MORNING)); some2.wait(MORNING);
   check('a set that was learned before its turn has its time, and says so', new RegExp('3 Set 3: ' + third.title + ' Learned 1?\\d:\\d\\d [AP]M').test(plain(draw(some2).list)), plain(draw(some2).list).slice(0, 400));
@@ -308,7 +312,7 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   const both = plain(draw(reader({ time: '2d' })).list);
   check('... and when tomorrow is too long as well, only the times of its sets', / 8:00 PM Tomorrow \d Set \d: /.test(both) && rows(draw(reader({ time: '2d' })).list) <= 29 && rows(h.list) <= 29 && /Last 10 minutes/.test(text), both);
   r.wait(r.end + HOUR);
-  check('after the interview there are no times', !/class="gap|class="m at/.test(draw(r).list) && /has passed/.test(plain(draw(r).top)), plain(draw(r).list).slice(0, 200));
+  check('after the interview the list goes on as without a limit: times for today, and no interview at its end', / Now .* [AP]M /.test(plain(draw(r).list)) && !/Interview|Last 10 minutes|No time left/.test(plain(draw(r).list)) && /has passed/.test(plain(draw(r).top)), plain(draw(r).list).slice(0, 300));
 }
 
 Object.keys(RULES).forEach((k) => check(RULES[k], !(broken[k] || []).length, (broken[k] || []).length + ', such as ' + (broken[k] || []).slice(0, 3).join(' | ')));

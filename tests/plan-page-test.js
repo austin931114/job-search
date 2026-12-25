@@ -158,9 +158,12 @@ check('then the next set', p.next.set === 2 && /^practice\.html\?set=2&go=1&/.te
   r.forEach((x) => A.rate(x, 'got'));
 }
 {
-  // The interview time has passed: the page says so and asks for a new one.
+  // The interview time has passed: the page says so and asks for a new one. A time that was only guessed is a question.
   const o = job('fde', 'tech', '1d'); P.update((s) => { s.planAt = s.planAt || {}; s.planAt[SP.key(o)] = { t: NOW - 3 * HOUR, time: '1d' }; });
-  check('after the interview time, the page says that it has passed', /Your interview time has passed\. Set a new time/.test(plain(X.top(plan(o), NOW))), plain(X.top(plan(o), NOW)));
+  check('after a time that was guessed, the page asks for the right one', /Is your interview still to come\? Set a new time/.test(plain(X.top(plan(o), NOW))) && /Is your interview still to come\? Set a new time/.test(plain(H.next(plan(o), 0))), plain(X.top(plan(o), NOW)));
+  P.update((s) => { s.planAt[SP.key(o)].set = true; });
+  check('after a time that was typed, both pages say that it has passed', /Your interview time has passed\. Set a new time/.test(plain(X.top(plan(o), NOW))) && /Your interview time has passed\. Set a new time/.test(plain(H.next(plan(o), 0))), plain(H.next(plan(o), 0)));
+  P.update((s) => { delete s.planAt[SP.key(o)].set; });
   check('a tap on the time left starts a new clock', /data-clock="1d"/.test(X.change(plan(o), NOW)) && /data-clock="4h"/.test(X.change(plan(o), NOW)));
 }
 A.mark(test, 1, 'learned'); p = plan(test);
@@ -344,8 +347,8 @@ SP.dropMix(o.mix);
 check('a deleted plan does not come back', H.lastPlan() === null);
 
 // ---------------------------------------------------------------- the time of the interview in words
-const say = (hours, exact) => X.whenText(NOW + hours * HOUR, exact, NOW);
-same('about when, from the time left', [say(0.5), say(1), say(4), say(24), say(48)], ['in about 30 minutes', 'in about 1 hour', 'in about 4 hours', 'in about 24 hours', 'in about 2 days']);
+const say = (hours, exact) => W.Practice.whenText(NOW + hours * HOUR, exact, NOW);
+same('about when: the time left, and from the next day on the day with the hour that was guessed', [say(0.5), say(1), say(4), say(19), say(43)], ['in about 30 minutes', 'in about 1 hour', 'in about 4 hours', 'tomorrow, about 10:00 AM', 'Friday, December 25, about 10:00 AM']);
 same('the exact time', [say(3, true), say(19, true), say(96, true)], ['today, 6:00 PM', 'tomorrow, 10:00 AM', 'Sunday, December 27, 3:00 PM']);
 
 // ---------------------------------------------------------------- about this round

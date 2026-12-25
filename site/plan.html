@@ -109,8 +109,8 @@ main.one > .segs { margin: 0 0 1.1rem; }
 .line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 1.1rem; }
 .line input { min-height: 46px; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .line input[type="text"] { flex: 1 1 14rem; min-width: 0; }
-.line input[type="datetime-local"] { flex: 0 1 15.5rem; min-width: 0; }
-.line:has([type="datetime-local"]) { flex-wrap: nowrap; }
+/* The hour is at the end of this field, so it never gets too narrow for it. A button that has no place beside it goes below. */
+.line input[type="datetime-local"] { flex: 0 1 15.5rem; min-width: min(14.5rem, 100%); }
 .line .btn { min-height: 46px; }
 #linked input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--muted); background: var(--card); border: 1px solid var(--field); border-radius: var(--radius-sm); }
 .pick .x { margin-left: 0.25rem; color: var(--muted); font-weight: 400; }
@@ -210,14 +210,6 @@ main.one > .segs { margin: 0 0 1.1rem; }
   function notYet(p) { return refsOf(p).filter(function (r) { return A.state(r) === 'again'; }); }
 
   // ------------------------------------------------------------ the top: what, how much, when
-  // How many nights lie between now and that time: 0 is today, 1 tomorrow.
-  function nights(t, now) { return Math.round((new Date(t).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86400000); }
-  // exact: the owner typed the time. Else it is the time left, counted from the day the plan was made.
-  function whenText(t, exact, now) {
-    var d = new Date(t), h = (t - now) / 3600000, days = nights(t, now);
-    if (!exact) return 'in about ' + (h < 0.9 ? Math.max(5, Math.round(h * 12) * 5) + ' minutes' : h < 36 ? plural(Math.round(h), 'hour') : plural(Math.round(h / 24), 'day'));
-    return (days === 0 ? 'today' : days === 1 ? 'tomorrow' : d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + ', ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  }
   // The interviews of a plan, for one that does not have them in its name: "Cloud support engineer: technical round. "
   function who(m, xs) {
     var x = xs[0], round = x && x.kind.name.toLowerCase();
@@ -236,7 +228,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
         (y.more.length ? ' That\'s enough. ' + (y.more.length > 1 ? 'The other ' + y.more.length + ' sets are extra.' : 'One more set is extra.') : ''));
     var over = SP.over(p.o, now), exact = (SP.clockOf(p.o, now) || {}).set;
     return '<div class="phead"><div><h1>' + esc(m ? m.name : nameOf(x)) + '</h1><p class="lead">' + esc(who(m, xs) + line) + '</p></div>' +
-      '<p class="when"><span>' + (p.at ? 'Interview: ' + esc(whenText(p.at, exact, now)) + '.' : over ? 'Your interview time has passed.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (exact ? 'Change' : p.at ? 'Set the exact time' : over ? 'Set a new time' : 'Set it') + '</a></span><a class="btn" href="' + esc(A.href.edit(p.o)) + '">Edit topics</a></p></div>' +
+      '<p class="when"><span>' + (p.at ? 'Interview: ' + esc(window.Practice.whenText(p.at, exact, now)) + '.' : over ? (SP.typed(p.o) ? 'Your interview time has passed.' : 'Is your interview still to come?') : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (exact ? 'Change' : p.at ? 'Set the exact time' : over ? 'Set a new time' : 'Set it') + '</a></span><a class="btn" href="' + esc(A.href.edit(p.o)) + '">Edit topics</a></p></div>' +
       (p.setsDone && on.length <= 24 ? '<div class="segs" aria-hidden="true">' + on.map(function (s) { return '<i' + (s.done ? ' class="' + (missed(s) ? 'again' : 'on') + '"' : p.next && s.num === p.next.set ? ' class="now"' : '') + '></i>'; }).join('') + '</div>' : '');
   }
 
@@ -294,9 +286,9 @@ main.one > .segs { margin: 0 0 1.1rem; }
     return '<li id="set-' + s.num + '" class="' + (n ? 'again' : s.done ? 'done' : p.next && !p.roundDone && p.next.set === s.num ? 'now' : '') + '"' + (off ? ' hidden' : '') + '><a href="#set-' + s.num + '"' + data('show', s.num) + (sel === s.num ? ' aria-current="true"' : '') + '><span class="tick" aria-hidden="true">' + s.num + '</span>' +
       '<span class="t"><span class="sr-only">Set ' + s.num + ': </span>' + esc(s.title) + (far ? '<small>' + far + '</small>' : '') + '</span>' + (s.done ? '<span class="sr-only">, done' + (n ? ', ' : '') + '</span>' + (n ? '<span class="m ny">' + n + ' Not yet</span>' : '') : at ? '<span class="m at' + (at === 'Now' ? ' act' : '') + '">' + at + '</span>' : '') + '</a></li>';
   }
-  // The steps that are left, with their times (day.js). None when the interview is over.
+  // The steps that are left, with their times (day.js).
   function steps(p, now) {
-    if (!p.day || p.day.now !== now) p.day = { now: now, list: SP.over(p.o, now) ? Object.assign([], { late: [], work: 0 }) : window.Day.list(p, now) };
+    if (!p.day || p.day.now !== now) p.day = { now: now, list: window.Day.list(p, now) };
     return p.day.list;
   }
   function clock(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
@@ -307,7 +299,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
   // The name of a day of the list, by the date of its first step: after midnight, the morning that comes is today.
   function dayName(p, at, now) {
-    var k = nights(at, now);
+    var k = window.Practice.nights(at, now);
     return k < 1 ? 'Today' : k === 1 ? 'Tomorrow' : !p.at ? 'Day ' + (k + 1) : new Date(at).toLocaleDateString('en-US', k < 7 ? { weekday: 'long' } : { weekday: 'long', month: 'long', day: 'numeric' });
   }
   // One flat list: what is done, then the day from now on, with the times of the sets and of what comes between them, the sets that have no time
@@ -536,7 +528,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
   window.PlanPage = {
     address: address, linked: linked,
     body: body, top: top, next: next, list: list, steps: steps, inside: inside, detail: detail, foot: foot, pane: pane, change: change, left: left, about: about, aboutOne: aboutOne, stepsOf: stepsOf, morning: morning,
-    whenText: whenText, tidy: tidy, clip: clip, fact: fact, own: own, notYet: notYet, interviews: interviews, nameOf: nameOf,
+    tidy: tidy, clip: clip, fact: fact, own: own, notYet: notYet, interviews: interviews, nameOf: nameOf,
     withInterview: withInterview, withRound: withRound, moved: moved, mark: mark, carry: carry
   };
 })();
@@ -686,7 +678,13 @@ Ask.ready(function () {
     else if (is('more')) { st.more = Number(v); select('left'); }
     else if (is('round')) go(X.withRound(o, v), '[data-round="' + v + '"]');
     else if (is('drop-also')) { m = SP.mixOf(o.mix); m.also.splice(Number(v), 1); go(Focus.save(o, m), '#second button'); }
-    else if (is('at-save')) { m = new Date(document.getElementById('at').value).getTime(); if (m > Date.now()) { SP.setInterview(o, m); redraw('#at'); } else alert('Pick a time that is still to come.'); }
+    else if (is('at-save')) {
+      m = new Date(document.getElementById('at').value).getTime();
+      if (!(m > Date.now())) { alert('Pick a time that is still to come.'); return; }
+      // The plan gets the time left that fits. Its answers, its ticks and your own changes stay.
+      SP.setInterview(o, m); v = SP.fits(m - Date.now());
+      if (v === o.time) redraw('#at'); else location.replace(Ask.href.plan(Object.assign({}, o, { time: v })) + '#at');
+    }
     else if (is('at-clear')) { SP.setInterview(o, 0); redraw('#at'); }
     else if (is('link')) link();
     else if (is('copy')) location.href = Ask.href.plan(Focus.copy(o)) + '#copied';

@@ -33,7 +33,7 @@ function reader(o, left, t, mix) {
 
 // ---------------------------------------------------------------- every seventh plan, at some hours of its day
 {
-  const jobs = page().StudyMap.jobs(), bad = {}, seen = {}, files = {}, there = (f) => (f in files ? files[f] : (files[f] = fs.existsSync(path.join(SITE, f)))), FORBID = /undefined|NaN|\[object|[\u2013\u2014\u2190-\u21ff\u2705]/, KIND = ['set', 'repeat', 'story', 'employer', 'sheet', 'last', 'break', 'free', 'night', 'done'];
+  const jobs = page().StudyMap.jobs(), bad = {}, seen = {}, files = {}, there = (f) => (f in files ? files[f] : (files[f] = fs.existsSync(path.join(SITE, f)))), FORBID = /undefined|NaN|\[object|[\u2013\u2014\u2190-\u21ff\u2705]/, KIND = ['set', 'repeat', 'story', 'employer', 'sheet', 'last', 'break', 'free', 'night', 'done', 'more'];
   const no = (rule, r, x) => { (bad[rule] = bad[rule] || []).push([r.o.job, r.o.kind, r.o.time, new Date(r.now).toTimeString().slice(0, 5), x].join(' ')); };
   let n = 0, all = 0;
   jobs.forEach((j) => KINDS.forEach((kind) => TIMES.forEach((time) => {
@@ -104,8 +104,20 @@ function reader(o, left, t, mix) {
   same('ten minutes before the interview', [n.kind, n.title, /^brief\.html/.test(n.href), n.id], ['last', 'Last 10 minutes', true, '']);
   check('... with nothing to tick', !/Mark as done|Later/.test(plain(r.cards().join(' '))), plain(r.cards()[0]));
   r.to(at(1, 16)); n = r.next();
-  same('after the interview the clock is over: the next set', [n.kind, n.set], ['set', 4]);
+  same('after the interview it goes on as without a limit: first what waits', [n.kind, n.label], ['repeat', 'Start']);
+  r.over(); while (/story|break|employer/.test(r.next().kind)) r.over(); n = r.next(); same('... and then your stories and the next set', [n.kind, n.set], ['set', 4]);
   check('a set that is done stays done', one.length > 4 && P.next(null) === null);
+}
+{
+  // The interview time has passed, and the reader goes on: the extra sets come by themselves, and then there are more questions.
+  const r = reader({ job: 'aws-support', kind: 'tech', time: '1d' }, 20, at(0, 14)), p = r.plan(), go = () => { while (/repeat|story|break|employer|free/.test(r.next().kind) && r.next().id) r.over(); return r.next(); };
+  for (let i = 1; i <= p.enough; i++) r.set(i, 10);
+  r.to(at(2, 11)); let n = go(); same('after the interview the extra sets go on by themselves', [n.kind, n.set], ['set', p.enough + 1]);
+  check('... on both cards', r.cards().every((c) => plain(c).includes('Set ' + (p.enough + 1) + ':')), plain(r.cards()[1]));
+  for (let i = p.enough + 1; i <= p.sets.length; i++) r.set(i, 5);
+  r.to(at(3, 11)); n = go();
+  same('... and with all sets done it offers more questions, not the same ones again', [n.kind, n.label, /^\d+ more questions for this job, the most asked first\.$/.test(n.line), /[?&]time=all/.test(n.href)], ['more', 'Add more sets', true, true]);
+  check('... on both cards too', r.cards().every((c) => /All sets of this plan are done \d+ more questions .* Add more sets/.test(plain(c))), plain(r.cards()[0]));
 }
 {
   // Eleven at night, and nothing was done yet.

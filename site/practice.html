@@ -253,7 +253,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       $('there').textContent = empty ? 'Choose one topic or more.' : loading ? 'Loading.' : none ? (st.from === 'missed' ? 'Nothing missed here. Well done.' : 'There is nothing of this kind on these topics. Choose another way, or more topics.')
         : !several && whole(w.how) ? 'The whole set. You can change the size of a set in your plan.'
         : several ? 'One after another, new ones first.' + (st.hows.indexOf('read') >= 0 && st.hows.indexOf('mock') >= 0 ? ' The mock interview asks what you read.' : '')
-        : (w.n ? X.many(total(w), w.o.one) + ' to choose from' + (st.from === 'topics' ? ', on ' + X.many(st.topics.length, 'topic') : '') + '. ' + (each(w) ? 'The number is for each kind.' : 'New ones come first.') : '');
+        : (w.n ? X.many(total(w), w.o.one) + ' to choose from' + (st.from === 'topics' ? ', on ' + X.many(st.topics.length, 'topic') : '') + '. ' + (each(w) ? 'The number is for each kind.' : 'What waits for a repeat comes first, then new ones.') : '');
       $('start').disabled = none;
       $('start').innerHTML = none ? 'Start' : many > 1 ? 'Start the ' + many + ' parts' : whole(w.how) ? 'Start ' + words(w.how, w.n) : P.manyMark('Start ' + P.manyWords(key(w.how), first(w.how), w.o), key(w.how), first(w.how), w.o);
       $('listen').hidden = none || several || w.how !== 'mock';

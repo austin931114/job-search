@@ -1028,7 +1028,8 @@
   }
   // plan(o): o is what StudyPlan.here() gives, or the same made by hand: { job, card or mix, kind, time }.
   // enough: how many of the sets are enough for the time left. The others are extra: later is true on these. roundDone: the sets that are
-  // enough are done and none of the extra ones is begun, or every set is done. doneName: what a screen says then.
+  // enough are done and none of the extra ones is begun, or every set is done. Once the interview time has passed, the extra ones just go on.
+  // doneName: what a screen says then.
   // The time left gives the minutes for the sets: all the work, less what else it needs (day in data/plans.js). A set takes its own minutes
   // and later those of its repeats, and as many sets as fit are enough. The extra ones are for a reader who knows a part already: MORE times
   // as many questions fit then.
@@ -1217,7 +1218,7 @@
     var refs = flat(sets.map(function (s) { return s.refs; })), now = sets.filter(function (s) { return !s.done; })[0];
     return { o: o, name: mix ? mix.name : c ? c.employer + ': ' + c.title : J.name, kind: K.id, kindName: K.name, when: T.name, at: SP().interviewAt(o), depth: deep, test: K.id === 'test',
       count: refs.length, enough: enough, doneName: 'Your ' + (enough > 1 ? enough + ' sets are' : 'set is') + ' done', doneCount: refs.filter(function (r) { return state(r) === 'got'; }).length, minutes: used, sets: sets, setsDone: sets.filter(function (s) { return s.done; }).length,
-      next: now ? { set: now.num, what: now.learned ? 'mock' : 'learn' } : null, roundDone: !!sets.length && (!now || (now.later && !now.learned && !sets[now.num - 2].later)), of: l.length, left: flat(all).filter(function (r) { return refs.indexOf(r) < 0; }) };
+      next: now ? { set: now.num, what: now.learned ? 'mock' : 'learn' } : null, roundDone: !!sets.length && (!now || (!SP().over(o) && now.later && !now.learned && !sets[now.num - 2].later)), of: l.length, left: flat(all).filter(function (r) { return refs.indexOf(r) < 0; }) };
   }
   // The two steps of a set are ticked question by question, in the storage of plan.js (state.planDone), so a tick stays with its
   // question when a later version of the data cuts the sets in another way. l: learned, m: said in a mock interview.

@@ -38,7 +38,9 @@
   function ms(at) { return typeof at === 'number' ? at : at ? new Date(String(at).replace(' ', 'T')).getTime() : 0; }
 
   // ------------------------------------------------------------ what a plan gives to the parts that are no set
-  function timeOf(p) { return TIMES.indexOf(p.o.time) < 0 ? '2d' : p.o.time; }
+  // The interview time has passed, and nobody typed the next one: the list goes on as in a plan without a limit.
+  function past(p) { return !p.at && SP().over(p.o) > 0; }
+  function timeOf(p) { return past(p) || TIMES.indexOf(p.o.time) < 0 ? '2d' : p.o.time; }
   // The minutes for something in a plan of this time (day in data/plans.js): of two rounds, the larger number.
   function share(p, time, what) {
     var m = p.o.mix ? SP().mixOf(p.o.mix) : null;
@@ -69,7 +71,8 @@
   //   run     when the work since the last break began, in ms, or 0. A break: clock.pause minutes without an answer, or one that was ticked
   //   work    the same since the last long break. first: when the work on this plan began today
   //   known   how many questions of the sets were answered so far, and today: the ones that were new today. ends: [the last answer, 1] for
-  //           each of these. fresh: how many questions the sets have that were finished today. left: { number of an open set: the minutes that it still takes }
+  //           each of these. fresh: how many questions the sets have that were finished today. left: { number of an open set: the minutes that
+  //           it still takes }
   //   last    { question: its last answer }. before: { question: its last answer before today }. back: how many of these came again today
   //   eve     how many questions came again this evening, and again: { n, at } in the last hour, with the last time. An answer is a repeat
   //           when it comes after the set was done, or an hour after the first one. For an online test these are the answers of quick quizzes
@@ -77,7 +80,7 @@
   //   write   what to write first (Stories.missing), or nothing once the step for it is over
   //   due     the questions that wait for a repeat at that time. mark: when a step was ticked, or 0. An old tick was for an old interview
   function here(p, now) {
-    var c = window.PLANS.clock, from = dayOf(now), eve = hour(from, 0, c.evening - 1), start = now - (c.keep[p.o.time] || c.keep.all) * HOUR, mine = A().answers(p.o), x = { run: 0, work: 0, first: 0, known: 0, today: 0, fresh: 0, left: {}, last: {}, before: {}, back: 0, eve: 0, again: { n: 0, at: 0 }, told: { min: 0, at: 0 }, ends: [], write: p.test ? [] : window.Stories.missing(p.kind, p.o.role || P().role) };
+    var c = window.PLANS.clock, from = dayOf(now), eve = hour(from, 0, c.evening - 1), start = now - ((!past(p) && c.keep[p.o.time]) || c.keep.all) * HOUR, mine = A().answers(p.o), x = { run: 0, work: 0, first: 0, known: 0, today: 0, fresh: 0, left: {}, last: {}, before: {}, back: 0, eve: 0, again: { n: 0, at: 0 }, told: { min: 0, at: 0 }, ends: [], write: p.test ? [] : window.Stories.missing(p.kind, p.o.role || P().role) };
     var by = {}, inSet = {}, done = 0, asked = {}, log, t = now, on = true, off = false, i;
     // Two steps of the last morning can also be ticked on the tab Interview of My plan.
     x.mark = function (id) { var also = { sheet: 'am:sheet', 'story:last': 'am:stories' }[id], at = Math.max(ms(SP().done(p.o, 'day:' + id)), also ? ms(SP().done(p.o, also)) : 0); return at > start ? at : 0; };
@@ -153,15 +156,16 @@
   function minutes(d) { return Math.max(0, d.to - d.from) / MIN; }
 
   // ------------------------------------------------------------ the list
-  // A day of new questions has a limit (clock.fresh), so that they come back the day after. When sets are left over, it has none. When some are
-  // left over still, your stories and the employer get a part of their minutes. When not even one set fits, and none is done, the first one comes alone, before the last page.
+  // A day of new questions has a limit (clock.fresh), so that they come back the day after. When sets are left over, it has none, except in a
+  // plan without a limit, where some always are. When some are left over still, your stories and the employer get a part of their minutes. When
+  // not even one set fits, and none is done, the first one comes alone, before the last page.
   function list(p, now) {
     var best = [], x;
     now = now || Date.now(); best.late = []; best.work = 0;
     if (!p || !p.sets.length) return best;
     x = here(p, now); best = null;
     [1, 1, 0.7, 0.4, 0].some(function (part, i) {
-      var l = part || !p.sets.concat(best).some(function (s) { return s.done || s.kind === 'set'; }) ? make(p, now, x, i ? Infinity : window.PLANS.clock.fresh, part) : best;
+      var l = part || !p.sets.concat(best).some(function (s) { return s.done || s.kind === 'set'; }) ? make(p, now, x, i && p.o.time !== 'all' ? Infinity : window.PLANS.clock.fresh, part) : best;
       if (!best || l.late.length < best.late.length) best = l;
       return !best.late.length;
     });
@@ -206,6 +210,8 @@
     function again(n) { return five(A().minutes(p.test ? 'quiz' : 'say', n)); }
     function repeat(what, n, waits) {
       n = Math.max(1, Math.round(n));
+      // It has the name of the missed ones only when at least half of it was missed.
+      if (what === 'missed' && 2 * (x.due(t).filter(function (r) { return A().state(r) === 'again'; }).length + S.miss.filter(function (y) { return y <= t; }).length) < n) what = 'earlier';
       x.due(t).forEach(function (r) { S.over[r] = true; });
       S.miss = S.miss.filter(function (y) { return y > t; });
       put({ id: 'repeat', kind: 'repeat', min: again(n), name: (p.test ? QUIZ : REPEAT)[what], n: n, line: p.test ? 'New questions first, then the ones you missed.' : 'Out loud, the missed ones first.', label: 'Start', href: A().href.repeat(p.o, n, !waits) });
@@ -285,10 +291,10 @@
         }
         // Your stories go as far as the sets: as large a share of them is told. But a set that was begun comes first. Writing comes after the first
         // set, so that every later mock interview has a story to tell.
-        var each = parts[0] || 0, untold = total(parts), behind = each > 0 && !on && (write ? gone > 0 : told + each * 0.45 <= (told + untold) * gone / Math.max(1, all.length));
+        var each = parts[0] || 0, untold = total(parts), behind = each > 0 && !on && (write ? gone > 0 : told + each * 0.45 <= (told + untold) * gone / Math.max(1, Math.min(all.length, c.tales)));
         // What the last day of study keeps free behind a new set.
         var talking = sum(talks, function (y) { return y.min; }), keep = more ? 0 : untold + talking;
-        var fits = s && cost(min, on) <= Math.min(left, open) && cost(min, on) + keep <= left && !(more && S.fresh > 0 && S.fresh + s.refs.length > fresh);
+        var fits = s && cost(min, on) <= Math.min(left, open) && cost(min, on) + keep <= left && !((more || p.o.time === 'all') && S.fresh > 0 && S.fresh + s.refs.length > fresh);
         // The minutes for a part of the stories (a) and for the employer (b). When the time gets short, both get shorter by the same share.
         var a = short(each, left - cost(each) + each, untold + talking, 10), y = talks.length ? talks[0].min : 0, b = short(y, left - cost(y, 1.5) + y, talking, 5);
         if (behind && (more ? cost(each) <= left : a)) stories(more ? each : a);

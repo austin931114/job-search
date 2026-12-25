@@ -98,10 +98,12 @@
   // state.planAt[key] = { t: ms, time: '1d' }: the interview is the time left after the plan was first opened with that
   // time left. Another time left starts the clock again. A time that has passed stays (over), and the page asks for a new
   // one: it does not start again by itself, because the reader would see a wrong time. set: true marks a time the owner
-  // typed, which counts for every time left. No limit has no interview time.
+  // typed, which counts for every time left. No limit has no interview time. The hour of a day that lies ahead is a guess (clock.guess).
   function timeLeft(t) { var T = time(t); return !T || T.all ? 0 : (T.study || (T.days || 1) * 24 * 60) * 60000; }
   function savedClock(o) { var a = (stored().planAt || {})[key(o)]; return a && (a.set || a.time === o.time) ? a : null; }
   function clockOf(o, now) { var a = savedClock(o); return a && a.t > (now || Date.now()) ? a : null; }
+  // Whether the owner typed the time, also one that has passed.
+  function typed(o) { return !!(savedClock(o) || {}).set; }
   // The interview time when it has passed, else 0.
   function over(o, now) { var a = savedClock(o); return a && a.t <= (now || Date.now()) ? a.t : 0; }
   function interviewAt(o, now) {
@@ -110,8 +112,12 @@
   }
   function startClock(o, now) {
     if (!timeLeft(o.time) || !P() || !P().update || savedClock(o)) return;
-    P().update(function (s) { s.planAt = s.planAt || {}; s.planAt[key(o)] = { t: (now || Date.now()) + timeLeft(o.time), time: o.time }; });
+    var d = new Date((now || Date.now()) + timeLeft(o.time));
+    if (time(o.time).days) d.setHours(PL().clock.guess, 0, 0, 0);
+    P().update(function (s) { s.planAt = s.planAt || {}; s.planAt[key(o)] = { t: d.getTime(), time: o.time }; });
   }
+  // The time left that fits so many ms before an exact time. From three days on a plan has every topic, and My plan says how many sets fit.
+  function fits(ms) { var h = ms / 3600000; return h <= 2 ? '1h' : h <= 8 ? '4h' : h <= 36 ? '1d' : h <= 72 ? '2d' : 'all'; }
   // t: ms of the interview, or 0 to go back to the time left, counted from now.
   function setInterview(o, t, now) {
     P().update(function (s) { s.planAt = s.planAt || {}; if (t) s.planAt[key(o)] = { t: t, time: o.time, set: true }; else delete s.planAt[key(o)]; });
@@ -495,7 +501,7 @@
     kind: kind, time: time, card: card, cardText: cardText, cardFiles: cardFiles, jobOptions: jobOptions, sheets: sheets, ranked: ranked,
     ctx: ctx, here: here, key: key, ofKey: ofKey, done: done, tick: tick,
     kindOf: kindOf, last: last, recent: recent, remember: remember, name: name, split: split,
-    clockOf: clockOf, over: over, interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, takeAlong: takeAlong,
+    clockOf: clockOf, typed: typed, over: over, fits: fits, interviewAt: interviewAt, startClock: startClock, setInterview: setInterview, takeAlong: takeAlong,
     mixes: mixes, choices: choices, noteOf: noteOf, standard: standard, linkOf: linkOf, ofLink: ofLink, owns: owns, owned: owned, saveOwn: saveOwn, nameOwn: nameOwn, dropOwn: dropOwn, uses: uses, whole: whole, roundsOf: function (m) { return roundsOf(choices(m)); }, postingOf: postingOf, levels: levels, levelOf: levelOf, named: named, MINE: MINE, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, mixRoles: mixRoles, homeJob: homeJob, alsoOf: alsoOf, turns: turns
   };
 })();

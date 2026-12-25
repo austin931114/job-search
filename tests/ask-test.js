@@ -351,7 +351,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   const w2 = open('?job=aws-support&kind=tech&time=1d', box), p2 = w2.Ask.plan(w2.StudyPlan.here());
   check('and on the next visit', sets(p2) === sets(first) && p2.setsDone === 1 && p2.doneCount === p.doneCount && w2.Ask.state(part) === 'got');
   check('the other times left keep the ticks', w2.Ask.plan({ job: 'aws-support', kind: 'tech', time: '1h' }).sets[0].done);
-  check('Ask.ready starts the clock of the plan', p2.at > Date.now() + 20 * 60 * MIN);
+  check('Ask.ready starts the clock of the plan', p2.at > Date.now() + 10 * 60 * MIN && new Date(p2.at).getHours() === 10);
   const task = w2.Ask.cases({ kind: 'fault' })[0];
   w2.Ask.rate(task, 'got', { secs: 60 });
   const e = w2.Prep.load().log.slice(-1)[0], w3 = open('', box);

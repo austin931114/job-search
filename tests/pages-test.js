@@ -176,9 +176,17 @@ const at = (t) => new Date(t).toISOString();
   {
     const o = { job: 'aws-support', kind: 'tech', time: '1d' };
     SP.startClock(o, NOW);
-    check('a plan starts its clock when it is first opened: 1 day left', SP.interviewAt(o, NOW) === NOW + DAY);
+    const TEN = (days) => new Date(NOW + days * DAY).setHours(10, 0, 0, 0);
+    check('a plan starts its clock when it is first opened: 1 day left is 10 in the morning of the next day', SP.interviewAt(o, NOW) === TEN(1), new Date(SP.interviewAt(o, NOW)).toString());
+    {
+      const x = (time) => ({ job: 'devops', kind: 'test', time }), late = new Date(NOW).setHours(22, 30, 0, 0), two = x('2d'), four = x('4h');
+      SP.startClock(two, late); check('... also when it is opened late in the evening, and with 2 days left', SP.interviewAt(two, late) === new Date(new Date(late).setDate(new Date(late).getDate() + 2)).setHours(10, 0, 0, 0), new Date(SP.interviewAt(two, late)).toString());
+      SP.startClock(four, late); check('the time left in hours counts from the tap', SP.interviewAt(four, late) === late + 4 * HOUR);
+      check('a typed time picks the time left that fits', [1, 2, 5, 20, 36, 60, 80, 400].map((h) => SP.fits(h * HOUR)).join() === '1h,1h,4h,1d,1d,2d,all,all');
+      check('whether the time was typed is known, also when it has passed', !SP.typed(four) && (SP.setInterview(four, late - HOUR), SP.typed(four)));
+    }
     SP.startClock(o, NOW + 5 * HOUR);
-    check('opening it again does not move the interview', SP.interviewAt(o, NOW + 5 * HOUR) === NOW + DAY);
+    check('opening it again does not move the interview', SP.interviewAt(o, NOW + 5 * HOUR) === TEN(1));
     check('4 hours left is another clock', SP.interviewAt(Object.assign({}, o, { time: '4h' }), NOW) === 0);
     SP.setInterview(o, NOW + 30 * HOUR);
     check('a typed time wins, for every time left', SP.interviewAt(o, NOW) === NOW + 30 * HOUR && SP.interviewAt(Object.assign({}, o, { time: '4h' }), NOW) === NOW + 30 * HOUR);
