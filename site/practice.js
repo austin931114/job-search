@@ -79,7 +79,8 @@
   }
   function daytime(t) { var h = new Date(t).getHours(); return h >= 4 && h < window.PLANS.clock.to; }
   function clock(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
-  function low(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  // A name inside a sentence. SQL keeps its capitals.
+  function low(s) { return /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
   // The name of a step inside a sentence: "set 4, Linux and logs", "a repeat of today's questions", "my stories".
   function called(d) { return d.kind === 'set' ? 'set ' + d.set + ', ' + d.name : low(d.name).replace(/^repeat /, 'a repeat of ').replace(/^quick quiz/, 'a quick quiz'); }
   function anyway(o, s) { return s ? [[(goingOn(o, s) ? 'Go on with set ' : 'Start set ') + s.num + ' now', setHref(o, s.num, true)]] : []; }
@@ -259,7 +260,7 @@
       return { done: done, states: states, n: states.filter(Boolean).length };
     }), i = partNow(f), step = f.steps[i], n = all.filter(Boolean).length;
     return { parts: parts, n: n, of: all.length, count: n + ' of ' + all.length + ' answered',
-      line: (parts.length > 1 && step ? 'Part ' + (i + 1) + ' of ' + parts.length + ': ' + step.name.charAt(0).toLowerCase() + step.name.slice(1) + '. ' : '') + n + ' of ' + all.length + ' answered.',
+      line: (parts.length > 1 && step ? 'Part ' + (i + 1) + ' of ' + parts.length + ': ' + low(step.name) + '. ' : '') + n + ' of ' + all.length + ' answered.',
       segs: parts.length < 2 || all.length > 40 ? lineOf(all) : '<span class="bars" aria-hidden="true">' + parts.filter(function (p) { return p.states.length; }).map(function (p) { return lineOf(p.states).replace('class="segs"', 'class="segs" style="flex-grow:' + p.states.length + '"'); }).join('') + '</span>' };
   }
   function flowRow(x) {

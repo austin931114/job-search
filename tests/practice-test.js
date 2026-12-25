@@ -734,6 +734,8 @@ function work(t, how) {
   same('it opens first, in the short version', [t.went || t.w.location.href, steps().map((s) => s.name)].map(String).map((x) => /^read\.html\?.*&v=15&flow=\w+-0$/.test(x) || x), [true, 'Cheat sheet,Read the answers,Mock interview']);
   const id = Object.keys(t.state.flows)[0], part = (i) => page('&flow=' + id + '-' + i).w, f = () => page().w.Prep.load().flows[id];
   same('it has no questions, so it does not count as answered', (({ of, n, line }) => [of, n, line])(t.w.Practice.progress(f())), [10, 0, 'Part 1 of 3: cheat sheet. 0 of 10 answered.']);
+  const parts = (...l) => t.w.Practice.progress({ done: {}, steps: l.map((name) => ({ name, line: '2 tasks.', href: 'scenarios.html' })) }).line;
+  same('a name inside a sentence begins small, but SQL keeps its capitals', [parts('SQL queries', 'Mock interview'), parts('Scripts and commands', 'SQL queries')], ['Part 1 of 2: SQL queries. 0 of 4 answered.', 'Part 1 of 2: scripts and commands. 0 of 4 answered.']);
   check('nothing is begun yet', page().w.Practice.next(o).label === 'Start');
   part(0).Practice.hold({ at: 'net' }); check('a later area is a place to go on from', page().w.Practice.next(o).label === 'Continue' && part(0).Practice.held().at === 'net');
   same('its button leads to the next part', part(0).Practice.ahead(), { href: steps()[1].href, label: 'Next: Read the answers' });
