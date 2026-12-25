@@ -313,6 +313,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/83-missing-concepts-2026-12-24.md` | The 26 basic concepts that no word explained, from JSON, HTML and Git branch to should-cost, HEDIS and FERPA: each fact with its official source and a quote, what ran on a computer, what the second readers corrected, and what is open |
 | `research/84-practice-without-typing-2026-12-24.md` | Practice with taps only: every kind of practice that had a field to type in, which commit added it, when the plans began to lead to it, and what stands in its place |
 | `research/86-interview-gaps-2026-12-24.md` | What interviews ask and the site does not answer yet, for every job: 1,009 gaps by how often they are asked, answers that a plan shows too late, how it was checked, and its limits. The list with questions, short answers and sources is `research_notes/Interview gaps/gaps.json` |
+| `research/87-study-site-review-2026-12-25.md` | Review of the whole study site by sixteen agents: what is better now, with the numbers before and after, what waits for the owner, what research says about learning fast, and how sure all of this is |
 
 ## How reliable the content is
 
