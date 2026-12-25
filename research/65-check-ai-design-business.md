@@ -12,6 +12,16 @@ This report covers four areas of the study site: `ai`, `design`, `pm` and `biz`.
   - Point 11: a trap in `guide/analyst.js:158` and three sentences in the words `interchange` and `reg-ii`.
   - Point 15: four sentences that rested on the wording of the list of 2025 (`interview/aieng-topics-2.js:99` and `:143`, `interview/aieng-topics-4.js:248`, `interview/aieng-review.js:19`).
 - **Status of Part 2, the same day:** the machine learning engineer is a job of its own, with a plan and an answer for gaps 1, 2, 3, 5, 6, 7 and 8. `research/78-machine-learning-engineer-2026-12-24.md` says what was done. From the list "Useful", numbers 12, 13, 14 and 15 are done, and 11 in short.
+- **The rest of Part 2, later that day:**
+  - Gap 4 is the new question `analytics#ba-reqs`, "Functional and non-functional requirements", in the topic Agile. The word has the analyst role too.
+  - Useful, as follow-up questions: 9 in `analytics#ba-process`; 10 in `pm-delivery`, with the ART Sync, and one line in `analytics#ba-scrum`; 16 in `se#partner` (kinds of partners, selling together); 17 in `se#value`; 18 in `design#cache`; 20 in `aieng#a-graph`; 21 in `aieng#a-frame`. Number 19 is the new word `reference-architecture`.
+  - One sentence each: mixture of experts and reward hacking in `aieng#b-lab`, pre-LN in `aieng#b-transformer`, ONNX in `aieng#d-serve`, trajectory in `aieng#e-agent`, OKR in the word KPI, the report for a steering group in `pm-stakeholders`, and the registration with an MCP server in `chg-agents`.
+  - From "Optional": quiz `cr-02` has its numbers, `aieng#d-store` says that both kinds of compaction can keep the last turns, and three old counts say "in our first count".
+  - Two gaps that the reports named and this list did not: a sprint that starts to slip, with velocity and the burndown chart (`pm-delivery`), and a customer who needs SaaS while you sell IaaS (`se#sales`).
+  - The question bank has eight of the reports that are linked below: Coforge, Epsilon, Booz Allen Hamilton and Morgan Stanley (BI-161 to BI-176), Palo Alto Networks and Fortinet (SE-70 to SE-77), Deloitte and Macquarie (PM79 and PM80 in `dc-buying-program.json`).
+  - Left out, because a plan without a date would get one set longer, and the owner doesn't want that: the link of row TAM-44 (support), and one question of the Epsilon report, what the candidate knew about the company (business operations).
+  - The new texts were compared with their sources a second time on the same day, and what that found is corrected.
+  - Still open: the points under "Not confirmed".
 - **Still open:** the three points under Optional, gap 4 for business analysts, and the rest of the list "Useful".
 - **The facts hold up well.** 1,385 checks were made, against official pages, papers, laws or by calculation. 24 points need a change: 9 medium, 15 low, none high. Ten of them were right once and are outdated now.
 - **No quiz question has a wrong answer key.** All 589 were read. One can't be answered on its own.
@@ -379,7 +389,7 @@ Class imbalance, k-means, boosted trees, dropout, batch and layer normalization,
 
 ### Links in the question bank to repair
 
-These rows led to an answer that doesn't treat their topic. The first four lines of the table are repaired:
+These rows led to an answer that doesn't treat their topic. The first four lines of the table are repaired, and so is rq-ai-engineer-2084: it leads to `aieng#e-halluc`, which has a follow-up on how sure a model is. Rows 1357 and 1446 stay. TAM-44 has an answer in `se#partner`, but no link, see Result:
 
 | Rows | Topic | Leads to | Better |
 |---|---|---|---|

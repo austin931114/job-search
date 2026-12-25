@@ -95,7 +95,7 @@ These could come up in an interview. The complete list has the old and the new w
 |---|---|---|
 | [AWS Ops Agent][opsagent] | AWS DevOps Agent | December 2026 |
 | [Route 53 VPC Resolver][r53] | Route 53 Resolver | |
-| [Foundry IQ][foundry] | Azure AI Search | No official date. Corrected 2026-12-23: no official rename date was found, and Microsoft's docs now print both names together, "Foundry IQ (Azure AI Search)", so expect either name ([Microsoft](https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search)) |
+| [Foundry IQ][foundry] | Azure AI Search | November 2026. Corrected 2026-12-24: Microsoft's list of news names the rename under this month ([Microsoft](https://learn.microsoft.com/en-us/azure/search/whats-new)). An earlier version of this line said that no date was found. The docs print both names together, "Foundry IQ (Azure AI Search)" |
 | [OpenTelemetry][xray] for new work | X-Ray SDKs, which get only security fixes now | February 2026 |
 | [A trail for data events][lake] | CloudTrail Lake, closed to new customers | May 31, 2026 |
 

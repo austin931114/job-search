@@ -142,6 +142,14 @@ No leaked questions were looked for or used. The site's questions and tasks are 
 - **The counts above stand.** 12 accounts from people with experience, 7 from people early in their careers. All 12 had coding, 11 a round about behavior, 8 Linux, 7 design, 7 troubleshooting.
 - **"A second cloud isn't covered" no longer holds.** Since 2026-12-23 the guide has a topic on Azure (More important, because 31% of DevOps postings and 39% in Northern Virginia name it) and one on Windows Server and PowerShell (Less important). The accounts here don't ask about either, so the tags come from postings, not from interviews.
 
+## Added 2026-12-24
+
+After `64-check-developer-data.md`:
+
+- `devops#pipe` has a follow-up on branches: trunk-based against long branches (number 6, [DORA](https://dora.dev/capabilities/trunk-based-development/), and on feature flags [martinfowler.com](https://martinfowler.com/articles/feature-toggles.html)).
+- `devops#mlt` has a follow-up on PromQL and a first Grafana dashboard (number 9).
+- One more report is in the question bank, a DevOps interview at Meesho from 2026 ([PracHub](https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189)), with 14 of its questions. It asked mostly about monitoring, networks and Kubernetes. Three questions are not in the bank, because the DevOps plan would get longer: two puzzles (the second and third largest element, duplicate characters), and moving from AWS to Google Cloud.
+
 [te]: https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production
 [etsy]: https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience
 [bb]: https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview

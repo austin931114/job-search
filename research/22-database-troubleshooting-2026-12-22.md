@@ -2654,3 +2654,11 @@ Ranked by how often job postings and candidate reports name the skill, and by ho
 | 18 | Say which timer fired, and why an app stays down after a failover | Less | Every slow system ends in a timeout. Failover belongs to the 9 replication roles | Topics 11 and 13 |
 | 19 | Free a full disk without deleting the change log (WAL), and explain how one open transaction causes bloat | Less | The outage is total, and the wrong move is permanent | Topics 15 and 8 |
 | 20 | Explain a deadlock and its retry, and fix a lost update with one `UPDATE` | Less | First topic on GitLab Support's PostgreSQL page. 2 reports name isolation levels | Topics 7 and 9 |
+
+## Added 2026-12-24: a view, a trigger, and the copy of a table
+
+After `64-check-developer-data.md` (number 7) three answers got one follow-up question each. The commands were run on PostgreSQL 16.
+
+- `db#indexes`: a view stores no rows and makes nothing faster. A materialized view stores the result, and is as old as its last refresh ([PostgreSQL](https://www.postgresql.org/docs/current/rules-materializedviews.html)).
+- `db#acid`: a procedure starts with `CALL`, a trigger runs by itself when rows change ([procedures](https://www.postgresql.org/docs/current/xproc.html), [triggers](https://www.postgresql.org/docs/current/trigger-definition.html)).
+- `db#ddl`: how to copy a table before a change. A candidate at Epsilon was asked for it in 2026. `create table ... as select` copies the rows, but not the keys, indexes and checks. `like orders including all` copies those three, but no foreign keys and no triggers ([PostgreSQL](https://www.postgresql.org/docs/current/sql-createtableas.html), [SQL Server](https://learn.microsoft.com/en-us/sql/t-sql/queries/select-into-clause-transact-sql)).

@@ -245,6 +245,15 @@ The Bureau of Labor Statistics counts all sales engineers in the United States. 
 - **Many practice items needed a repair.** In the first check, 12 of 89 were wrong or did not add up. In the later ones, 19 of 36 cases and study guide sections and 11 of 12 new questions, topics and role-plays needed at least a small change. For example, a rule that stopped none of the wasted trips it was made for, a case that hid half of the monthly cost, a promise that a colleague who was ill would call, and a loop that waited once more after its last try. They are corrected, and the code was run again.
 - **In the quizzes, the length of an option gave the right answer away.** In the four new quizzes the options are balanced now. In the older ones of this role, the right option is still the longest in two of three questions. So decide first, and don't compare the lengths.
 
+## Added 2026-12-24: partners, two chiefs, SaaS or IaaS
+
+After `65-check-ai-design-business.md` (numbers 16 and 17), and from two reports of 2026 that are now in the question bank.
+
+- `se#partner`: the kinds of partners (sell, install, build, host), and selling together. Sources: AWS on [offers by a channel partner](https://docs.aws.amazon.com/marketplace/latest/userguide/channel-partner-offers.html), Microsoft on [co-selling](https://learn.microsoft.com/en-us/partner-center/referrals/co-sell-overview).
+- `se#value`: the same value for a security chief and for a finance chief. It rests on the advice of one candidate at [Fortinet](https://prachub.com/interview-experiences/fortinet-solutions-engineer-interview-with-ciso-and-cfo-pitches-and-a-second-loop-38530), and no official page says it.
+- `se#sales`: the customer needs SaaS, and you sell IaaS. The same report asks for it. The meaning of the words is from [NIST SP 800-145](https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-145.pdf).
+- [Palo Alto Networks](https://prachub.com/interview-experiences/palo-alto-networks-solutions-engineer-interview-with-a-partner-go-to-market-case-and-a-ciso-panel-38067) (May 2026) asked for a plan to sell a new product through partners, and a panel asked about a security chief who fears lock-in.
+
 [survey]: https://www.brightdynamics.co.uk/wp-content/uploads/2023/05/Bright-Dynamics-global-PreSales-hiring-survey.pdf
 [scorecard]: https://leadingpresales.com/blog/presales-hiring-scorecard
 [ramp]: https://builders.ramp.com/post/forward-deployed-engineering

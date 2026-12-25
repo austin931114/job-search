@@ -195,6 +195,14 @@ Rate limits, caches, batch or streaming, sign-in, recovery, moving off an old sy
 - **How much each point counts.** No employer that we found says so.
 - **Years.** Blind doesn't always show the year. Where I inferred it, the table says so.
 
+## Added 2026-12-24
+
+After `65-check-ai-design-business.md`:
+
+- `design#cache` names cache penetration, breakdown and avalanche (number 18). Three software engineers were asked.
+- `design#mlsystem` says how to find unusual values without labels, because two reported questions lead there ([scikit-learn](https://scikit-learn.org/stable/modules/outlier_detection.html)).
+- The word Reference architecture is new (number 19).
+
 [a00]: https://www.aced.io/experiences/amazon-senior-forward-deployed-engineer-interview-ed3136
 [a02]: https://www.aced.io/experiences/amazon-senior-solutions-architect-interview-1f4116
 [a07]: https://www.aced.io/experiences/amazon-staff-solutions-architect-interview-dde222

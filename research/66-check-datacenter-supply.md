@@ -16,7 +16,14 @@ This report covers four areas of the study site: `dc`, `buying`, `industry` and 
 - **Nine points of Part 2 are done:** the plan for data center operations (G1), the questions on the UPS (G2), the generator (G3), the chilled water plant (G4), alarms (G5), fire systems (G6) and breakers (G7), the order of the technician plan (R1), and the job titles (R2). `research/74-data-center-operations-plan.md` says how, with the counts and the sources.
 - **The answers on alarms and breakers say more than G5 and G7 below,** because a second reader corrected them. Only large breakers have the four settings. After an unknown cause a qualified person tests too. And the first alarm points to the cause only when the clocks of the systems agree.
 - **Category strategy (G8), how savings are measured (G9) and the technician half of R3** (cross-connects, remote hands, returned parts) are on the site too. `research/82-buyer-and-technician-questions-2026-12-24.md` says how, and where the answers differ from the drafts below.
-- **Still open:** the other half of R3 (risk from the suppliers of your suppliers, for supply chain) and the list "Useful" in Part 2, the four additions under "Safety statements", and the points under "Optional" and "Not confirmed".
+- **The list "Useful" of Part 2 is done.**
+  - Two other passes added the questions on VLANs, a new switch, starting a server over the network, spare parts, taking racks out of service and shifts (technicians), and on spend analysis, should-cost and old stock (buyers).
+  - As follow-up questions of answers that exist: SOP, MOP and EOP in `dct-safe`; the single-line diagram, and delta and wye, in `dcc-power`; the cooling that fails in `dco-chill`; a government contract in `dcc-proc`; the exchange rate in `dcc-negotiate`; the master schedule, and a delivery that fails the check, in `dcc-mrp`; late bills for demurrage in `dcc-supply`; Virginia's rules on water and noise in `industry#dc-rules`.
+- **The four additions under "Safety statements"** are in `dct-safe` and in the task `dct-r04`.
+- **"Optional":** the lead times of August 2026 stand beside the older ones (`dcc-supply`, the word Long-lead equipment, `industry#con-new`), and quiz `su-01` no longer asks for their order. The drawing, the year with 366 days and the word Webhook are corrected.
+- **The other half of R3:** the topic on supplier risk stands in the plans of buyers and of logistics. Its note for buyers named only export rules. Now it also names the suppliers of your suppliers.
+- **Second reading:** the new texts were compared with their sources once more on the same day. That corrected the safety texts of this report too: who is told about a lockout, when the meter is checked, and that a MOP is not a rule for work on live parts. The lead time of 68 to 113 weeks is for pad-mounted transformers only.
+- **Still open:** the points under "Not confirmed".
 
 ## Result
 
@@ -166,7 +173,7 @@ How serious an error is in an interview:
 **17. Static electricity** (`t/safety.js:16`)
 
 - **Now:** "ESDA: many parts are damaged below 100 V; people feel a discharge only at a few thousand volts."
-- **Correct:** "ESDA: many parts are damaged below 100 V. People feel a discharge only from about 2,000 V." Only the first half stands in the ESDA text. The second comes from a small study with 11 people. Many guides say 3,000 V or more, and the study calls such numbers often overstated.
+- **Correct:** "ESDA: many parts are damaged below 100 V. In a study with 11 people, most felt a discharge at 2,000 V." Only the first half stands in the ESDA text. The second comes from a small study with 11 people. Many guides say 3,000 V or more, and the study calls such numbers often overstated.
 - **Source:** [ESD Association, Fundamentals, part 1, 2013](https://www.esda.org/assets/Documents/FundamentalsPart1.pdf); [study at the Electrostatics conference, November 2025](https://aidic.it/electrostatics2025/programma/Viheriaekoski%201st.pdf). **Serious:** low.
 
 **18. Executive Order 14402** (`interview/industry-gov.js:214`)
@@ -238,14 +245,14 @@ How serious an error is in an interview:
 
 46 statements on safety and hardware were compared with OSHA's rules, NIST, NFPA and the makers. None of them tells the reader to do something dangerous. Numbers 3, 4, 11 and 12 above are the ones to correct. Four additions are worth one sentence each in `dct-safe` or `dct-rack`:
 
-- **Tell people.** Those who work with the equipment are told before the locks go on and after they come off ([29 CFR 1910.147(c)(9)](https://www.ecfr.gov/current/title-29/section-1910.147)).
-- **Test before you touch.** A qualified person tests the parts with a meter. Above 600 volts, the meter is checked right before and right after the test ([29 CFR 1910.333(b)(2)(iv)(B)](https://www.ecfr.gov/current/title-29/section-1910.333)).
+- **Tell people.** Those who use the equipment or work in that area are told before the locks go on, and again after they come off, before the power is back ([29 CFR 1910.147(b), (c)(9) and (e)(2)(ii)](https://www.ecfr.gov/current/title-29/section-1910.147)).
+- **Test before you touch.** A qualified person tests the parts with a meter. The meter is checked on a known live source right before and right after the test. NFPA 70E, section 120.6(7), asks for it at every voltage ([Panduit, February 4, 2026](https://www.panduit.com/en/about/blog/nfpa-70e-technical-committee.html), [Fluke](https://www.fluke.com/en-us/learn/blog/electrical/part-1-electrical-testing-safety-preparing-for-absence-of-voltage-testing)), OSHA only above 600 volts ([29 CFR 1910.333(b)(2)(iv)(B)](https://www.ecfr.gov/current/title-29/section-1910.333)).
 - **Make sure that no light is in the fiber** before you look at its end with a handheld scope, because the scope focuses the light into your eye. Turn the source off or unplug the far end, and check with a power meter (task `dct-r04`, question `dct-rack`). Source: [Fiber Optic Association](https://www.thefoa.org/tech/ref/safety/safe.html), opened December 24, 2026.
 - **A degausser must be strong enough for the drive** ([NIST's questions and answers, July 16, 2026](https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf), Q8).
 
 ### Optional
 
-- **Lead times** (quiz `su-01`, `q/supply.js:19`; also `guide/dc-capacity.js:478`, `t/supply.js:15`, `interview/industry-build.js:231`): the quiz asks for the order of one primer that names no source. A newer guide has another order: transformers 68 to 113 weeks, generators 60 to 100, switchgear 38 to 63 ([trade press on Cushman & Wakefield, August 27, 2026](https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/)). A better question: "What do you do when the transformer takes 100 weeks?"
+- **Lead times** (quiz `su-01`, `q/supply.js:19`; also `guide/dc-capacity.js:478`, `t/supply.js:15`, `interview/industry-build.js:231`): the quiz asks for the order of one primer that gives no source for these numbers. A newer guide has another order: pad-mounted transformers 68 to 113 weeks, generators 60 to 100, switchgear 38 to 63 ([trade press on Cushman & Wakefield, August 27, 2026](https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/)). A better question: "What do you do when the transformer takes 100 weeks?"
 - **Drawing "Four numbers that are all called capacity"** (`diagrams.js:701`): write "usable minus contracted, before any safety margin".
 - **$333.44 x 365** (`t/industry-dc.js:40`, `interview/industry-dc.js:268`): that delivery year has 366 days, so about $122,000.
 - **Shortfall of the 2027/2028 auction** (`interview/industry-dc.js:189`): the site's 6,623 MW is right. It stands in [PJM's press release of December 17, 2025](https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2025-releases/20251217-pjm-auction-procures-134479-mw-of-generation-resources.pdf). PJM's [report of the same day](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf) takes off 106.5 MW of customers who cut their use when prices rise, and gives 6,516.6 MW. So you may also hear "about 6,500".
@@ -357,7 +364,7 @@ None of these is known to be wrong. The page refused scripts, asked for a browse
 
 | Gap | Area | Evidence | Short, checked explanation |
 |---|---|---|---|
-| **SOP, MOP, EOP side by side** | `dc`, Safety and procedure | 60 of 77 postings name procedures | SOP: a normal task, always the same way. MOP: one planned job on live equipment, with a check after each step and a way back. EOP: one kind of emergency. A site keeps a list of its 10 to 20 most important ones and practices them ([Facilitiesnet, August 13, 2014](https://facilitiesnet.com/datacenters/article.aspx?id=15190)) |
+| **SOP, MOP, EOP side by side** | `dc`, Safety and procedure | 60 of 77 postings name procedures | SOP: a normal task, always the same way. MOP: one planned job on critical equipment, with a check after each step and a way back. EOP: one kind of emergency. A site should have at least its 10 to 20 most important ones, and practice them ([Facilitiesnet, August 13, 2014](https://facilitiesnet.com/datacenters/article.aspx?id=15190)) |
 | **Reading a single-line diagram** | `dc`, Power and cooling | 35 of 77 postings; module 4 of the course | One line stands for all three phases. Read from the utility down to the rack. What feeds this device, what does this breaker feed, and what goes dark if I open it? ([Energy Department handbook 1011, June 1992, volume 4](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf)) |
 | **The cooling is lost** | `dc`, as a task | Trade guides only; today only a wrong answer in quiz `cl-05` | The servers keep making heat, because they run on the UPS. See how far it goes: one unit, one loop or the plant. Tell the lead, follow the EOP, watch the inlet temperatures. Common practice, no source |
 | **Delta and wye** | `dc`, Power and cooling | Two undated lists of questions | In a wye the line voltage is 1.73 times the phase voltage (480 and 277, 208 and 120). In a delta they are the same ([Energy Department handbook 1011, June 1992, volume 3](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL3.pdf)) |

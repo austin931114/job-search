@@ -154,6 +154,10 @@ Glassdoor, Medium, Indeed, Quora, LeetCode, Reddit, Naukri and some smaller site
 
 *The addresses of four pages in this note were removed on 2026-12-23: the AWS interviewer's advice of 2020, two posts of an AWS support engineer in Chinese (2023), and the blog of a former AWS support engineer outside the US (2024). Each address holds a person's name or handle, and this public repository names no staff below the CEO and the founders.*
 
+## Added 2026-12-24
+
+`network#ike` names the policy-based VPN: the customer's device makes a pair of address ranges for each of its rules, and AWS allows one pair for each tunnel ([AWS, requirements for the customer's device](https://docs.aws.amazon.com/vpn/latest/s2svpn/CGRequirements.html)). The point comes from the list of thin topics in `63-check-support-cloud.md`.
+
 [c24]: https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac
 [c25]: https://interview.tw/c/QOLX
 [tam1]: https://newsletter.bigtechcareers.com/p/the-aws-technical-phone-interview-tam-role

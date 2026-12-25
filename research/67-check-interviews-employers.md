@@ -2,7 +2,7 @@
 
 This report covers the areas talk, hire and screens, the interview rounds of all 22 jobs, and the 125 employer cards. Part 1 lists what is wrong. Part 2 lists what is missing. The texts were read at commit `1059107c`, and the line numbers were checked again at `3e676efe`. Paths start at `site/data/` unless they name another folder.
 
-**Status, December 24, 2026:** the 33 errors of Part 1 are corrected (commit `6c58e64a`), and all 13 topics and the five small additions of Part 2 are on the site. "Done" at each gap says where. "Now", "On the site now" and "missing" show the state from before.
+**Status, December 24, 2026:** the 33 errors of Part 1 are corrected (commit `6c58e64a`), and all 13 topics and the five small additions of Part 2 are on the site. "Done" at each gap says where. The two sentences without a source at the end of "Not confirmed" were corrected later that day. Everything else there stays open, because the pages refuse scripts. "Now", "On the site now" and "missing" show the state from before.
 
 ## Result
 

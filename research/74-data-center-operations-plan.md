@@ -146,6 +146,5 @@ A second reader compared the new answers with their sources on December 24, 2026
 
 ## Still open
 
-- **One question that candidates report has no answer on the site:** delta and wye (one list without a date; it stands in `research/66` under "Useful").
 - **Supplier quality:** the 8D method, PPAP and APQP, as said above.
-- **Cross-connects, remote hands and returns in the technician plan** (R3), **savings and category strategy** (G8, G9), and the list "Useful".
+- Everything else that stood here is done since the same day: delta and wye, the single-line diagram, SOP, MOP and EOP, and the cooling that fails are follow-up questions (`dcc-power`, `dct-safe`, `dco-chill`). `research/82-buyer-and-technician-questions-2026-12-24.md` and report 66 have the rest.

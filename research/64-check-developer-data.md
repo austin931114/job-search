@@ -8,7 +8,12 @@ This report covers four areas of the study site: code, ship, db and data. Part 1
 - **The four must-have topics are added:** a new question `web#web-authz` (authentication against authorization), a new question `devops#conflict` (solving a merge conflict), three follow-ups and one table row in `db#isolation`, and two follow-ups and a better answer in `web#web-jwt`.
 - **Links:** the six rows of gap 1 and row IM-10 lead to `web#web-authz`, and rows 1126 and 1513 lead to `devops#conflict`.
 - **Places in the developer plan for 2 days:** `web#web-authz` is 81 and `devops#conflict` is 131. The first 110 are "enough", so the second one is extra. Only 2 reports name it.
-- **Still open:** the topics under "Useful" and the points under "Not confirmed".
+- **From the list "Useful", as follow-up questions of answers that exist:** 6 in `devops#pipe`; 7 in `db#indexes` (view, materialized view) and `db#acid` (procedure, trigger); 8 in `web#web-styles`; 9 in `devops#mlt`; 10 in `dataeng#sfchange`; 11 in `dataeng#lakehouse`; 13 in `web#code-python`; 14 in `coding#pandas`. A line in `bi#quality` names the topic on data contracts (15). `db#ddl` also got a follow-up on the copy of a table, because a candidate at Epsilon was asked for it.
+- **Links, 12 and 16:** row 1008 has a second row that leads to `sup-ch-db`. Row 1311 leads to `pm-delivery`, row 1724 to `devops#mlt`, row 0630 to `web#code-python` and row 1901 to `db#indexes`.
+- **New reports in the question bank:** 14 questions of the DevOps interview at Meesho (DEV-94 to DEV-107).
+- **Left out, because a plan without a date would get longer, and the owner doesn't want that:** the new links of rows 2074, 0756 and SQL-071 (one or two sets more for software engineers or data engineers), and three questions of the Meesho report (two puzzles, and moving from AWS to Google Cloud). Row 1487 (SQL triggers) has no link either: with it, a question with fewer reports would come before one with more in the final loop of software engineers. And number 5: isolation levels and Git would add two sets to the list of data engineers, and no report of a data engineer names them.
+- **Second reading:** the new texts were compared with their sources once more on the same day, and the commands on copying a table and on `commit` were run on PostgreSQL 16 again. What that found is corrected.
+- **Still open:** the points under "Not confirmed".
 
 ## Result
 

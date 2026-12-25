@@ -803,3 +803,11 @@ A fact check of the data center, buying, industry and market topics (`research/6
 - **Import duties:** the chip duty spares US data centers only with more than 100 MW of new load for AI, and other listed uses (10). The 10% metal duty is for copper goods and goods made of steel or aluminum with at least 85% US metal (8).
 - **Federal work:** the earned value limits at the Defense Department are $50 million and $100 million since February 1, 2026 (6). The longest shutdown on record is the one at Homeland Security in 2026, 76 days (7). Executive Order 14402 has its own limits for NASA and Homeland Security (18).
 - **Smaller points:** AACE's estimate classes (25) and CoreWeave's backlog (27).
+
+## Added 2026-12-24, later that day
+
+From the lists "Useful" and "Optional" of report 66:
+
+- **Virginia's rules on water and noise** for data centers, from the 2026 budget ([Senate slides, August 19, 2026, page 3](https://sfac.virginia.gov/pdf/Tax%20Policy/2026/08192026_No2_Overview%20Jt.%20Tax%20Sub%20Data%20Center.pdf)): `industry#dc-rules`.
+- **Newer lead times,** beside the older ones: pad-mounted transformers 68 to 113 weeks, generators 60 to 100, medium-voltage switchgear 38 to 63 ([CRE Daily on Cushman & Wakefield, August 27, 2026](https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/)): `industry#con-new`.
+- **$333.44 a day** makes about $122,000 for a megawatt in the delivery year 2027/2028, because it has 366 days: [June 1, 2027 to May 31, 2028](https://www.enelnorthamerica.com/insights/blogs/pjm-2027-2028-capacity-auction-results).

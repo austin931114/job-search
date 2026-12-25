@@ -530,6 +530,21 @@ The question `coding#aisession` came in after report 67 (`67-check-interviews-em
 [r32]: 32-bi-analytics-engineer-interviews-2026-12-22.md
 [r34]: 34-study-map-and-knowledge-check-2026-12-22.md
 [r37]: 37-data-ai-verification-2026-12-23.md
+
+## 13. Added 2026-12-24: functional and non-functional requirements, and smaller follow-ups
+
+The question `analytics#ba-reqs` came in after report 65 (`65-check-ai-design-business.md`, gap 4). Three business analysts were asked about it in 2026: at [Coforge](https://prachub.com/interview-experiences/business-analyst-rounds-on-sql-apis-and-stakeholder-management-36503), [Epsilon](https://prachub.com/interview-experiences/epsilon-business-systems-analyst-interview-with-functional-and-business-rounds-2631) and [Booz Allen Hamilton](https://prachub.com/interview-experiences/booz-allen-hamilton-business-analyst-panel-on-conflict-and-requirements-14957). A fourth report, [Morgan Stanley](https://prachub.com/interview-experiences/morgan-stanley-business-analyst-three-round-interview-and-gap-analysis-9016) (December 2025), asked for a gap analysis. All four are in the question bank.
+
+| What the site says | Source |
+|---|---|
+| A sales manager can approve a discount: a functional requirement | [Microsoft Learn](https://learn.microsoft.com/en-us/training/modules/work-with-requirements/3-functional-requirements) |
+| The kinds of non-functional requirements, "under 3 seconds on average", "100 people at the same time", and no more uptime than the system below | [Microsoft Learn](https://learn.microsoft.com/en-us/training/modules/work-with-requirements/4-non-functional-requirements) |
+| Business, stakeholder, solution and transition requirements | [IIBA](https://www.iiba.org/contentassets/38e412c7b77d456297d953de5bf5ca61/requirement-types-infograph.pdf) |
+| Words to avoid, such as fast, easy, flexible and user-friendly | [NASA](https://www.nasa.gov/reference/appendix-c-how-to-write-a-good-requirement/) |
+| What a BRD and a functional specification hold | No source. The names differ from company to company, and the text says so |
+
+The follow-up questions from reports 64 and 65 have their sources in those reports: `analytics#ba-process` (gap analysis), `coding#pandas` (R), `dataeng#sfchange` (masking and row rules), `dataeng#lakehouse` (ETL or ELT), and in the AI answers mixture of experts, reward hacking, pre-LN, ONNX, trajectory, pausing a LangGraph run, agents that the provider hosts, and how sure a model is of its answer.
+
 [c1-swe]: https://prachub.com/interview-experiences/capital-one-software-engineer-interview-experience-level-4-full-stack-power-day-with-ai-coding
 [coinbase]: https://prachub.com/interview-experiences/coinbase-software-engineer-interview-with-codesignal-and-an-ai-coding-round-30211
 [meta-ai]: https://prachub.com/interview-experiences/meta-ai-engineer-codesignal-and-ai-assisted-coding-loop-10638

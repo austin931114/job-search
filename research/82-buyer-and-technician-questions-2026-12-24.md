@@ -85,5 +85,5 @@ A second reader compared about 285 statements and quiz options with the sources,
 
 ## Still open
 
-- From report 66: the other half of R3 (risk from the suppliers of your suppliers, for supply chain), the list "Useful", the four additions under "Safety statements", and the points under "Optional" and "Not confirmed".
-- "How much spend did you manage?" was asked at Honeywell. The answer is a number of the reader's own, so the site has none.
+- From report 66: the points under "Not confirmed". The rest that stood here is done since the same day: a government contract, the exchange rate, the master schedule, a delivery that fails the check, and late bills for demurrage are follow-up questions (`dcc-proc`, `dcc-negotiate`, `dcc-mrp`, `dcc-supply`).
+- "How much spend did you manage?" was asked at Honeywell. The answer is a number of the reader's own. `dcc-spend` says how to give it.

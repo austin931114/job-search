@@ -103,3 +103,10 @@ Five agents, each with its own part, compared the texts with the pages they cite
 - If anyone asks about the AI requirement, and what they accept as an answer.
 
 The recruiter can answer the first two.
+
+## Added 2026-12-24
+
+After `64-check-developer-data.md`, two answers say more. The sources are in that report and on the site.
+
+- `web#web-styles`: gRPC next to REST and GraphQL, in the table and as a follow-up question (number 8).
+- `web#code-python`: how Python frees memory, and when a leak can happen (number 13).

@@ -144,7 +144,7 @@ Must not: a server technician does not do this test; only a qualified person doe
 Question: "How do you make sure that equipment is really off before you work on it?"
 
 **9. MOP, SOP and EOP side by side.** 22 of 59, 10 of 13; VA 77, procedures of any kind: 60. No report. The word mop explains the MOP; SOP and EOP get one line. Place: dc, hw-safety.
-Say: "An SOP says how we do a normal task every time. A MOP is written for one planned job on live equipment: steps in order, a check after each step, who approves, and how to go back. An EOP says what to do in one kind of emergency, so nobody has to think it up at 3 a.m. If a step does not match what I see, I stop and call."
+Say: "An SOP says how we do a normal task every time. A MOP is written for one planned job on critical equipment: steps in order, a check after each step, who approves, and how to go back. An EOP says what to do in one kind of emergency, so nobody has to think it up at 3 a.m. If a step does not match what I see, I stop and call."
 Sources: Schneider Electric's blog (SOP, MOP, EOP), page gone, summary only; Facilitiesnet on emergency procedures (opened, trade press): each site keeps a list of its top 10 to 20, tested in the field, with every operator walked through each step: https://facilitiesnet.com/datacenters/article.aspx?id=15190 ; Digital Realty asks for the "Facility top 20 EOP's" (posting 9259).
 Question: "What is the difference between an SOP, a MOP and an EOP?"
 

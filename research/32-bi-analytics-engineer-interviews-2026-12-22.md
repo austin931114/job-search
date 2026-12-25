@@ -135,6 +135,10 @@ Five wrote about it themselves, and one left a candidate report. Five of the six
 - What government contractors ask people with these titles. Four employers publish their steps. Of the eleven short reports, two are for a data analyst and none is for a BI title, and nobody describes the SQL or BI questions.
 - Whether published take-homes match what those employers send today. Nine of the 17 are from before 2026.
 
+## Added 2026-12-24
+
+One line in `bi#quality` names the topic on data contracts, as `64-check-developer-data.md` asks (number 15).
+
 [skill-ae]: https://skillenai.com/data/role/analytics-engineer
 [istack]: https://interviewstack.io/blog/business-intelligence-analyst-skills-companies-want-2026
 [raj]: https://realanalystjobs.com/research/power-bi-vs-tableau-job-postings-2026
