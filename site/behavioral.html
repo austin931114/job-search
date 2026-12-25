@@ -15,13 +15,16 @@ main h1:focus, main h2:focus { outline: none; }
 h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .count { margin: 0 0 1.1rem; }
+.stepline + h1, .stepline + .bhead h1 { margin-top: 0; }
+.bhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; margin: 0 0 1rem; }
+.bhead h1 { margin: 0; letter-spacing: -0.021em; }
+.bhead .field { flex: 1 1 16rem; max-width: 26rem; margin: 0; }
 .count b { color: var(--text); }
 .go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1.5rem; }
 .rows2 li { margin: 0; max-width: none; }
 .sub:has(.muted) { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .sub .muted { font-size: 0.88rem; font-weight: 400; letter-spacing: 0; }
 .rows2 .t small.my { color: var(--good); }
-h1 + .field { margin: 1rem 0 1.5rem; }
 .q h1 + .field { margin: 0 0 0.8rem; }
 .rows2 .t small.res { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .nextup .quiet { display: inline-flex; align-items: center; min-height: 52px; }
@@ -39,11 +42,36 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   .hub > .ways { grid-area: 2 / 2; }
   .hub > .most { grid-area: 3 / 1; }
   .hub > .short { grid-area: 3 / 2; }
-  .shelves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2.5rem; align-items: start; }
+  .shelves { gap: 0 2.5rem; }
+}
+/* The story bank: two columns from an iPad on, and what to do with all stories beside the title, where it is not far below them. */
+@media (min-width: 46rem) {
+  .shelves { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
+  .bank { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 2rem; align-items: center; }
+  .bank > * { grid-column: 1 / -1; }
+  .bank > .lead { grid-area: 1 / 1; margin: 0 0 1rem; color: var(--muted); }
+  .bank > .go { grid-area: 1 / 2; margin: 0 0 1rem; }
+  .bank > .go .btn { min-height: 44px; padding: 0 1.1rem; font-size: 0.95rem; }
+}
+/* For one employer: its values, the answers and the interviews are three tabs. On a computer the values stay open on the left. */
+.emp .extra { margin: 0; padding: 0; border: 0; }
+.emp .extra > .pick { position: sticky; top: 4.25rem; z-index: 2; background: linear-gradient(var(--hover), var(--hover)), var(--bg); }
+.emp .would { max-width: 37rem; }
+@media (max-width: 45.99rem) {
+  html { scroll-padding-top: 0.5rem; }
+  body:has(.emp) > header { position: static; }
+  .bhead .field { max-width: none; }
+  .emp .extra > .pick { top: 0.4rem; }
+}
+@media (min-width: 66rem) {
+  .emp .extra:has(> [data-of="vals"]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 2.5rem; align-items: start; }
+  .emp .extra > * { grid-column: 2; }
+  .emp .extra > [data-of="vals"], .emp .extra > [data-of="vals"][hidden] { display: block; grid-column: 1; grid-row: 1 / span 2; }
+  .emp .extra > .pick [data-pane="vals"] { display: none; }
 }
 
 /* A story as text. The names of its parts stand beside it where there is room, so that the text is one calm column. */
-.mine { margin: 1.25rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid var(--hair); scroll-margin-top: 5rem; }
+.mine { font-weight: 400; margin: 1.25rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid var(--hair); scroll-margin-top: 5rem; }
 .mine:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .mine .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin: 0 0 1.15rem; }
 .mine .head h1, .mine .head h2 { margin: 0; text-wrap: balance; }
@@ -57,6 +85,16 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 .tale dd:last-child { margin-bottom: 0; }
 .tale dd p { margin: 0 0 0.7rem; }
 .tale dd p:last-child { margin-bottom: 0; }
+@media (max-width: 40rem) {
+  .stepline { margin-bottom: 0.5rem; }
+  .q .freq { display: none; }
+  .mine { margin-top: 0.9rem; padding-top: 0.9rem; }
+  .mine .head { margin-bottom: 0.8rem; }
+  .hub .nextup { margin-bottom: 1rem; }
+  .hub .count { margin-bottom: 0.75rem; }
+  .ways { gap: 0.5rem; margin-bottom: 1.25rem; }
+  .ways b { font-size: 0.97rem; line-height: 1.25; }
+}
 @media (min-width: 40.01rem) {
   .mine .tale:not(.talk), .stuck .tale:not(.talk) { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.1rem 1.25rem; align-items: baseline; }
   .mine .tale:not(.talk) > *, .stuck .tale:not(.talk) > * { margin: 0; }
@@ -84,7 +122,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
 .field > b { display: block; margin: 0 0 0.25rem; font-weight: 600; line-height: 1.35; }
 .field textarea, .field input, .field select { display: block; width: 100%; min-height: 44px; padding: 0.55rem 0.8rem; font-size: 1rem; line-height: 1.45; }
 .field textarea { overflow: hidden; resize: none; }
-.field select { min-height: 48px; padding-right: 2.4rem; }
+.field select { min-height: 48px; padding-right: 2.4rem; border: 1px solid var(--hair-strong); border-radius: 12px; -webkit-appearance: none; appearance: none; font-weight: 600; color: var(--text); background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }
 .field ::placeholder { color: var(--muted); opacity: 1; }
 .field :focus { outline: 2px solid var(--accent); outline-offset: 0; }
 .q .hint b, .saveline b { color: var(--text); }
@@ -832,7 +870,7 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     }).join('') + '</ul>';
     var lists = '<section class="most"><h2 class="sub">' + (all ? 'Asked most' : 'Write these first') + '</h2><ol class="rows2">' + five.map(function (k, i) { return row(most[i], all ? { plain: true } : { also: names(S.also(k).slice(0, 3)) }); }).join('') + '</ol></section>' +
       '<section class="short"><h2 class="sub">' + (all ? 'Two short answers' : 'And two short answers') + '</h2>' + rows(short, { plain: short.every(function (p) { return !!S.forQ(b, p); }) }) + '</section>';
-    put('<h1>My stories</h1><p class="lead">' + (all ? 'Your stories are written. Now tell them out loud, in about 2 minutes each.' : 'Five true stories answer about 8 in 10 questions about your past work. Little time? Write the first 3.') + '</p>' +
+    put('<h1>My stories</h1><p class="lead">' + (all ? 'Tell each one out loud, in about 2 minutes.' : 'Five true stories answer about 8 in 10 questions about your past work. Little time? Write the first 3.') + '</p>' +
       '<div class="hub"><div class="stepline count"><b>' + (all ? told + ' of ' + seven.length + ' told out loud' : ready + ' of ' + five.length + ' stories written') + '</b><span class="segs" aria-hidden="true">' + bar.map(function (c) { return '<i class="' + c + '"></i>'; }).join('') + '</span></div><div class="act">' + act + '</div>' + (all ? ways + lists : lists + ways) + '</div>');
   }
   function allView() {
@@ -1128,10 +1166,10 @@ h1 + .field { margin: 1rem 0 1.5rem; }
     function sum(m) { return m.reduce(function (n, y) { return n + y.n + 1; }, 0); }
     var cut = all.map(function (y, i) { return [Math.abs(sum(all.slice(0, i + 1)) - sum(all.slice(i + 1))), i + 1]; }).sort(function (m, n) { return m[0] - n[0]; })[0];
     function column(m) { return '<div>' + m.map(function (y) { return y.html; }).join('') + '</div>'; }
-    put(top('', 'My stories') + '<h1>My story bank</h1><p class="lead">' + (l.length ? 'Each story, and the questions that it answers. Tap one to read it.' : 'No stories yet. Your first one can answer two or three questions.') + '</p>' +
+    put(top('', 'My stories') + '<h1>My story bank</h1><div class="bank"><p class="lead">' + (l.length ? 'Each story, and the questions that it answers. Tap one to read it.' : 'No stories yet. Your first one can answer two or three questions.') + '</p>' +
       (cut ? '<div class="shelves">' + column(all.slice(0, cut[1])) + column(all.slice(cut[1])) + '</div>' : '') +
       '<div class="go">' + (w ? '<a class="btn' + (l.length ? '' : ' primary') + ' big" ' + to('q=' + w) + '>' + (l.length ? 'Write the next story' : 'Write my first story') + '</a>' : '') + (l.length || about.length ? '<button type="button" class="btn big" id="all">Copy all my stories</button>' : '') + '</div>' +
-      ((l.length || about.length) && !window.Sync ? '<p class="muted small">They are only in this browser. Copy them now and then, and keep the copy.</p>' : ''));
+      ((l.length || about.length) && !window.Sync ? '<p class="muted small">They are only in this browser. Copy them now and then, and keep the copy.</p>' : '') + '</div>');
     if ($('all')) $('all').onclick = function () {
       P.copyText('My interview stories, ' + P.today() + '\n\n' + l.concat(about).map(function (x) {
         var q = x.pid && S.kindOf(x.pid) ? S.question(x.pid, ROLE) : S.question(S.lead('proudest', ROLE), ROLE);
@@ -1163,21 +1201,33 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   }
 
   // ------------------------------------------------------------ one employer: its values, each with a question and a story
+  // On a computer the values of an employer are always open on the left, so another tab is the chosen one.
+  var WIDE = window.matchMedia && window.matchMedia('(min-width: 66rem)');
+  function beside() {
+    var x = main.querySelector('.emp .extra'), t = x && x.querySelector('[data-pane="vals"]');
+    if (t && WIDE && WIDE.matches && t.getAttribute('aria-pressed') === 'true') P.pane(x, x.querySelectorAll('[data-pane]')[1].getAttribute('data-pane'));
+  }
+  if (WIDE && WIDE.addEventListener) WIDE.addEventListener('change', beside);
+  // On a phone another tab begins at its top.
+  main.addEventListener('click', function (e) {
+    var x = e.target.closest && e.target.closest('.emp [data-pane]') && main.querySelector('.emp');
+    if (x && x.getBoundingClientRect().top < 0) x.scrollIntoView({ block: 'start' });
+  });
   function employerView(e) {
     var b = beh(), a = new URLSearchParams(location.search), saved = (b.emp || {})[ROLE], first = (B.byRole[ROLE] || {}).defaultEmp;
     if (!e && !a.get('employer')) e = S.emp[saved != null ? saved : first] || null;
     if (e && e.id !== saved) P.update(function (s) { var y = s.beh = s.beh || {}; (y.emp = y.emp || {})[ROLE] = e.id; });
     var mine = B.employers.filter(function (x) { return ROLE !== 'all' && x.roles.indexOf(ROLE) >= 0; }), rest = B.employers.filter(function (x) { return mine.indexOf(x) < 0; });
     function opts(l) { return l.slice().sort(function (x, y) { return x.name.localeCompare(y.name); }).map(function (x) { return '<option value="' + x.id + '"' + (e === x ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join(''); }
-    var h = top('', 'My stories') + '<h1>For one employer</h1><label class="field"><span class="sr">Employer</span><select id="emp"><option value="">Choose the employer</option>' + (mine.length ? '<optgroup label="' + esc(P.roleName(ROLE)) + '">' + opts(mine) + '</optgroup><optgroup label="Others">' + opts(rest) + '</optgroup>' : opts(rest)) + '</select></label>';
+    var h = top('', 'My stories') + '<div class="bhead"><h1>For one employer</h1><label class="field"><span class="sr">Employer</span><select id="emp"><option value="">Choose the employer</option>' + (mine.length ? '<optgroup label="' + esc(P.roleName(ROLE)) + '">' + opts(mine) + '</optgroup><optgroup label="Others">' + opts(rest) + '</optgroup>' : opts(rest)) + '</select></label></div>';
     if (e) {
       var l = S.expect(e, ROLE), w = S.would[e.id], sure = l.every(function (x) { return x.sure; });
       var list = function (y) { return '<ol class="rows2">' + y.map(function (x) { return row(x.pid, { own: true, name: x.v.name, sub: S.brief(S.question(x.pid, ROLE, true).ask), more: '&employer=' + e.id + '&value=' + x.v.id }); }).join('') + '</ol>'; };
       var have = l.filter(function (x) { return S.forQ(b, x.pid); }).length;
-      h += '<div class="answer"><div>' + (l.length ? '<h2 class="sub">' + (l.length === 1 ? 'What they look for' : 'A story for each of its ' + l.length + ' values') + (have ? ' <span class="muted">' + have + ' of ' + l.length + '</span>' : '') + '</h2>' + list(l) : '<p>' + esc(e.name) + ' has no published list of values. Prepare the questions they ask most.</p>') + '</div>' +
-        P.panel([w && ['would', 'What would you do?', w.map(function (x) { return '<section class="would"><h3>' + esc(x[1]) + '</h3><p>' + esc(x[2]) + '</p><p class="muted small">' + esc(x[0]) + '</p></section>'; }).join(''), w.length], ['more', 'About their interviews', details(e, l, sure)]], 'More about ' + e.name) + '</div>';
+      var vals = (l.length ? '<h2 class="sub">' + (l.length === 1 ? 'What they look for' : 'A story for each of its ' + l.length + ' values') + (have ? ' <span class="muted">' + have + ' of ' + l.length + '</span>' : '') + '</h2>' + list(l) : '<p>' + esc(e.name) + ' has no published list of values. Prepare the questions they ask most.</p>');
+      h += '<div class="emp">' + P.panel([['vals', 'Values', vals], w && ['would', 'What would you do?', w.map(function (x) { return '<section class="would"><h3>' + esc(x[1]) + '</h3><p>' + esc(x[2]) + '</p><p class="muted small">' + esc(x[0]) + '</p></section>'; }).join(''), w.length], ['more', 'About their interviews', details(e, l, sure)]], 'More about ' + e.name) + '</div>';
     }
-    put(h);
+    put(h); beside();
     $('emp').onchange = function () {
       var id = this.value;
       if (!id) P.update(function (s) { var y = s.beh = s.beh || {}; (y.emp = y.emp || {})[ROLE] = ''; });
@@ -1200,10 +1250,10 @@ h1 + .field { margin: 1rem 0 1.5rem; }
   var DRILL = { pick: ['Which answer is stronger?', 'Two answers to one question', 'Choose the stronger answer drill'], pair: ['Two ways to act', 'Which one fits the value of the employer?', 'Two ways to act drill'], match: ['Which value does it show?', 'You read what somebody did', 'Behavioral drill, which value does this show'] }, RUN = 10;
   function pickView() {
     var c = beh().choices || {};
-    put(top('', 'My stories') + '<h1>Pick the best answer</h1><p class="lead">Learn what a strong answer looks like. ' + P.manyMark(P.manyWords('drill', RUN), 'drill', RUN) + ' in one go, about half a minute for each.</p>' + P.manyField('drill', RUN) + '<ol class="rows2">' + ['pick', 'pair', 'match'].map(function (k) {
+    put(top('', 'My stories') + '<h1>Pick the best answer</h1><div class="cols"><div><p class="lead">Learn what a strong answer looks like. ' + P.manyMark(P.manyWords('drill', RUN), 'drill', RUN) + ' in one go, about half a minute for each.</p>' + P.manyField('drill', RUN) + '</div><ol class="rows2">' + ['pick', 'pair', 'match'].map(function (k) {
       var r = c[k];
       return '<li' + (r ? ' class="done"' : '') + '><a ' + to('drill=' + k) + '><span class="tick"></span><span class="t"><b>' + DRILL[k][0] + '</b><small>' + DRILL[k][1] + '</small></span><span class="m">' + (r && r.n ? r.right + ' of ' + r.n : '') + '</span></a></li>';
-    }).join('') + '<li><a href="' + esc(P.href('workstyles.html')) + '"><span class="tick"></span><span class="t"><b>Work Styles practice</b><small>Only for people who take Amazon\'s online assessment</small></span></a></li></ol>');
+    }).join('') + '<li><a href="' + esc(P.href('workstyles.html')) + '"><span class="tick"></span><span class="t"><b>Work Styles practice</b><small>Only for people who take Amazon\'s online assessment</small></span></a></li></ol></div>');
   }
   function valueName(id) { return S.value[id] ? S.value[id].name : id; }
   function drillView(kind) {

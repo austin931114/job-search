@@ -11,11 +11,42 @@
 /* This page only: a row with a button at its end, and the highlighted words under their question. */
 main.one { padding-bottom: 3rem; }
 main.one > h1 { margin-bottom: 1rem; }
-@media (max-width: 40rem) { .pick { gap: 0.4rem; } .pick button { padding: 0.5rem 0.7rem; font-size: 0.875rem; } }
+.rhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; margin: 0 0 1rem; }
+.rhead h1 { margin: 0.25rem 0; letter-spacing: -0.021em; }
+.rhead .which { margin: 0; }
+.nextup .many { margin: 0; }
+.nextup .go { justify-content: space-between; gap: 0.75rem 1.5rem; }
+/* The four lists stay in reach while a long one scrolls. Their names have the same form at every width: the number never breaks off alone. */
+.pick.four { position: sticky; top: 4.25rem; z-index: 2; background: linear-gradient(var(--hover), var(--hover)), var(--bg); }
+#list { scroll-margin-top: 8.25rem; }
+@media (max-width: 40rem) {
+  .pick { gap: 0.4rem; } .pick button { padding: 0.5rem 0.7rem; font-size: 0.875rem; }
+  .pick.four small { flex-basis: 100%; }
+  .pick.four { top: 0.4rem; margin-bottom: 0.75rem; }
+  #list { scroll-margin-top: 4.75rem; }
+  html { scroll-padding-top: 0.5rem; }
+  body:has(.pick.four) > header { position: static; }
+  .rhead { gap: 0.5rem; margin-bottom: 0.75rem; }
+  .rhead h1 { margin: 0; font-size: 1.6rem; }
+  .rhead .which, .rhead select { width: 100%; }
+  .rhead .which span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nextup { margin-bottom: 1rem; }
+  .nextup p { margin-bottom: 0.75rem; }
+  .nextup .go > .btn { width: 100%; justify-content: center; }
+}
+@media (min-width: 66rem) {
+  main.one:has(> .nextup):has(> .pick.four) > .rhead { grid-column: 1 / -1; }
+  main.one:has(> .pick.four) > .nextup { grid-row: 2 / span 3; align-self: start; position: sticky; top: 4.75rem; }
+}
+/* One session: what to do again stands beside the result. */
+@media (min-width: 46rem) { .result { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; } .result .tools { flex: none; } }
+.result h1 { margin: 0 0 0.25rem; }
+.result .lead { margin: 0 0 1rem; color: var(--muted); }
 .rows2 li { display: flex; align-items: center; }
 .rows2 li > a { flex: 1; min-width: 0; }
 .rows2 li > button.tool { flex: none; width: 44px; min-height: 44px; margin-right: 0.5rem; padding: 0; justify-content: center; }
 .rows2 li > button.tool[aria-pressed="true"] { color: var(--warn); }
+.rows2 .m.start { color: var(--accent); font-weight: 600; }
 .empty { padding: 1.5rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); color: var(--muted); }
 .empty p { margin: 0 0 1rem; }
 .empty .btn { min-height: 44px; }
@@ -100,7 +131,8 @@ h1:focus { outline: none; }
         H.rows(l.slice(0, shownN)) + (l.length > shownN ? '<p><button type="button" class="btn" data-older>Show ' + Math.min(30, l.length - shownN) + ' older ones</button></p>' : '');
     },
     missed: function (l) {
-      return rows(l.missed.map(function (r) { return row(r, ', missed ' + when(A.last(r).at)); })) + (quiz && !K.mine(OF).length ? '<p><a class="quiet" href="' + esc(quizHref()) + '"' + P.manyLink('quiz') + '>Quick quiz: ' + X.many(quiz, 'question') + ' that you missed</a></p>' : '');
+      // The missed quiz questions are one row, because their words are in another file. So the list has as many as its tab says.
+      return rows((quiz ? ['<li class="quizzed"><a href="' + esc(quizHref()) + '"' + P.manyLink('quiz') + '><span class="t"><b>' + X.many(quiz, 'question') + ' from the quick quiz</b><small>Answer ' + (quiz === 1 ? 'it' : 'them') + ' again</small></span><span class="m start">Quick quiz</span></a></li>'] : []).concat(l.missed.map(function (r) { return row(r, ', missed ' + when(A.last(r).at)); })));
     },
     important: function (l) {
       return rows(l.topics.map(function (id) { var t = A.topic(id); return '<li><a href="' + esc(A.href.learn({ topic: id })) + '"><span class="t"><b>' + esc(t.name) + '</b><small>Topic, ' + X.many(t.core.length, 'question') + '</small></span></a>' + K.starButton('topic', id, true) + '</li>'; })
@@ -118,11 +150,13 @@ h1:focus { outline: none; }
     // What the other plans have on this list, so that nothing seems lost.
     var at = OF, w = W, more = 0;
     if (at) { more = -count(l, tab); OF = W = null; quizNow(); more += count(lists(), tab); OF = at; W = w; quizNow(); }
-    main.innerHTML = '<h1>Review</h1>' + (PLANS.length ? '<label class="which"><span>What to review</span><select id="of">' + PLANS.map(function (p) { return '<option value="' + esc(SP.key(p)) + '"' + (p === OF ? ' selected' : '') + '>' + esc(X.planName(p)) + '</option>'; }).join('') + '<option value="all"' + (OF ? '' : ' selected') + '>Everything</option></select></label>' : '') + (n ? '<section class="nextup"><h2>' + X.many(n, 'question') + ' to say out loud' + (quiz ? ', ' + quiz + ' for a quick quiz' : '') + '</h2><p>What you missed comes first. About ' + X.many(A.minutes('say', 1), 'minute') + ' for each.</p>' + P.manyField('mock', 10, o) + '<a class="btn primary big"' + P.manyLink('mock') + ' href="' + esc(A.href.mock({ mine: true, plan: OF, n: P.many('mock', 10) })) + '">' + P.manyMark('Start with ' + P.manyWords('mock', 10, o), 'mock', 10, o) + '</a>' + (quiz ? '<a class="quiet" href="' + esc(quizHref()) + '"' + P.manyLink('quiz') + '>Quick quiz</a>' : '') + '</section>' : '') +
+    main.innerHTML = '<div class="rhead"><h1>Review</h1>' + (PLANS.length ? '<label class="which"><span>What to review</span><select id="of">' + PLANS.map(function (p) { return '<option value="' + esc(SP.key(p)) + '"' + (p === OF ? ' selected' : '') + '>' + esc(X.planName(p)) + '</option>'; }).join('') + '<option value="all"' + (OF ? '' : ' selected') + '>Everything</option></select></label>' : '') + '</div>' + (n ? '<section class="nextup"><h2>' + X.many(n, 'question') + ' to say out loud</h2><p>What you missed comes first. About ' + X.many(A.minutes('say', 1), 'minute') + ' for each.</p><div class="go">' + P.manyField('mock', 10, o) + '<a class="btn primary big"' + P.manyLink('mock') + ' href="' + esc(A.href.mock({ mine: true, plan: OF, n: P.many('mock', 10) })) + '">' + P.manyMark('Start with ' + P.manyWords('mock', 10, o), 'mock', 10, o) + '</a>' + '</div></section>' : '') +
       '<div class="pick four" role="group" aria-label="What to show">' + TABS.map(function (t) { var c = count(l, t[0]); return '<button type="button" data-tab="' + t[0] + '" aria-pressed="' + (t[0] === tab) + '">' + t[1] + (c ? ' <small>(' + c + ')</small>' : '') + '</button>'; }).join('') + '</div>' +
       '<div id="list">' + (DRAW[tab](l) || '<div class="empty"><p>' + EMPTY[tab] + '</p><a class="btn" href="' + P.href('practice.html') + '">Practice</a></div>') + '</div>' + (more ? '<p class="none">' + (tab === 'history' ? X.many(more, 'session') : more) + ' more outside this plan. <button type="button" class="linkish" id="all">Show everything</button></p>' : '');
   }
   main.addEventListener('change', function (e) { if (e.target.id === 'of') { choose(e.target.value, true); again(); document.getElementById('of').focus({ preventScroll: true }); } });
+  // Another list begins at its top, also when the one before it was scrolled.
+  function toTop() { var x = document.getElementById('list'), b = main.querySelector('.pick.four'); if (x.getBoundingClientRect && x.getBoundingClientRect().top < b.getBoundingClientRect().bottom) x.scrollIntoView({ block: 'start' }); }
   function again() { shownN = 30; kind = ''; quizNow(); draw(); }
   // The missed quiz questions, of the plan or of all.
   var MISSED = {};
@@ -134,7 +168,7 @@ h1:focus { outline: none; }
     if (k) { kind = k.getAttribute('data-kind'); shownN = 30; draw(); main.querySelector('[data-kind="' + kind + '"]').focus({ preventScroll: true }); return; }
     if (e.target.closest('[data-older]')) { shownN += 30; draw(); return; }
     var t = e.target.closest('[data-tab]'), o = e.target.closest('[data-off]'), s = e.target.closest('[data-star]'), ref, x, i;
-    if (t) { tab = t.getAttribute('data-tab'); history.replaceState(null, '', '#' + tab); draw(); main.querySelector('[data-tab="' + tab + '"]').focus({ preventScroll: true }); }
+    if (t) { tab = t.getAttribute('data-tab'); history.replaceState(null, '', '#' + tab); draw(); main.querySelector('[data-tab="' + tab + '"]').focus({ preventScroll: true }); toTop(); }
     if (o) {
       ref = o.getAttribute('data-ref'); x = K.texts(ref)[Number(o.getAttribute('data-off'))];
       K.write(ref, x, false); draw();

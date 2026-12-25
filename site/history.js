@@ -95,16 +95,17 @@
   function firsts(x) { var had = {}; return x.items.filter(function (e) { if (had[e.id] || (e.repeat && x.name.indexOf(',') < 0)) return false; had[e.id] = true; return true; }); }
   function page(x) {
     var esc = P().esc, l = askable(x), not = l.filter(function (e) { return !right(e) || e.guess; }), what = x.mode === 'tasks' ? 'task' : 'question', many = window.Practice.many;
-    return '<div class="stepline"><a class="back" href="' + esc(P().href('review.html', 'tab=history')) + '">History</a></div><h1 tabindex="-1">' + x.right + ' of ' + x.total + '</h1><p class="lead">' + esc([x.name, when(x.at), topicText(x)].filter(Boolean).join(' · ') + (x.done ? '' : ' · Not finished')) + '</p>' +
-      (!x.items.length ? '<p class="none">Only the result of this session was saved. Newer sessions keep every answer.</p>' :
+    return '<div class="stepline"><a class="back" href="' + esc(P().href('review.html', 'tab=history')) + '">History</a></div><div class="result"><div><h1 tabindex="-1">' + x.right + ' of ' + x.total + '</h1><p class="lead">' + esc([x.name, when(x.at), topicText(x)].filter(Boolean).join(' · ') + (x.done ? '' : ' · Not finished')) + '</p></div>' +
+      (!x.items.length ? '</div><p class="none">Only the result of this session was saved. Newer sessions keep every answer.</p>' :
         (!l.length ? '' : '<p class="tools">' + (not.length ? '<button type="button" class="btn primary" data-again="not">Again: the ' + (not.length === 1 ? 'one' : not.length) + ' I missed</button>' : '') + '<button type="button" class="btn' + (not.length ? '' : ' primary') + '" data-again="all">Again: ' + (l.length === 1 ? 'the same ' + what : 'all ' + many(l.length, what)) + '</button></p>') +
-        '<div class="past"></div>');
+        '</div><div class="past"></div>');
   }
   // The questions of a session as one list. The answer of the chosen one stands beside it, or comes in a sheet on a phone.
   function list(box, x) {
     var esc = P().esc, l = firsts(x);
     if (!box || !l.length) return;
-    P().areas(box, { one: true, ready: function (el) { A().fix(el); }, list: l.map(function (e, i) {
+    var bad = l.map(function (e) { return !right(e) || !!e.guess; }).indexOf(true);
+    P().areas(box, { one: true, first: String(Math.max(0, bad)), ready: function (el) { A().fix(el); }, list: l.map(function (e, i) {
       var o = read(e, x), ok = right(e), what = e.kind === 'scen' ? 'task' : 'question';
       return { id: String(i), label: o ? o.ask : 'This ' + what + ' is not on the site any more', name: o ? o.ask.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&') : 'Not on the site any more',
         side: !ok ? 'Missed' : e.guess ? 'A guess' : x.mode === 'quiz' ? 'Right' : 'Got it', cls: ok ? 'was-right' : 'was-missed', html: function () {
