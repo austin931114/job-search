@@ -588,6 +588,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   },
   {
     "id": "stdout-stderr",
+    "local": true,
     "term": "Standard output and standard error",
     "full": "stdout and stderr",
     "topic": "linux",
@@ -717,7 +718,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "linux",
     "match": [
       "BIOS",
-      "UEFI"
+      "UEFI",
+      "firmware"
     ],
     "short": "The firmware that runs first when a machine powers on: it checks the hardware, finds a boot disk and starts the bootloader. UEFI is the modern replacement for BIOS.",
     "more": "Legacy BIOS runs boot code from the first sector of the disk. UEFI loads a bootloader file from a small EFI system partition and can enforce Secure Boot.",
@@ -881,6 +883,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   },
   {
     "id": "uptime",
+    "code": true,
     "term": "uptime",
     "full": "Linux command",
     "topic": "linux",

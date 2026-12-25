@@ -320,6 +320,16 @@ const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'tr
   same('for an online test the quick quiz is chosen first', [e.one('[data-how="quiz"]').getAttribute('aria-pressed'), e.at('#start')], ['true', 'Start 10 questions']);
   how(e, 'tasks'); check('and its tasks start with SQL', /types=sql/.test(leads(e)), e.went);
 }
+// The line above the button says what is chosen first, and that is what the practice has.
+{
+  const late = A.plan(o).sets[2].refs.slice(0, 2), first = (t) => t.at('#there').replace(/^.*? to choose from\. /, ''), p = open('practice.html?' + PLAN + '&role=support', rated({ [late[0]]: 'missed', [late[1]]: 'missed' }));
+  how(p, 'read'); leads(p);
+  const read = p.w.Prep.getList(new URL(p.went, 'http://x/').searchParams.get('list')).slice(0, 2).sort(), says = [first(p)];
+  how(p, 'mock'); const mock = JSON.parse(Object.values(follow(p).box.session).find((v) => /"list":\[\{"ref"/.test(v))).list.map((y) => y.ref); says.push(first(p));
+  how(p, 'quiz'); says.push(first(p)); how(p, 'tasks'); says.push(first(p));
+  same('the line says what is chosen first', says, ['What waits for a repeat is chosen first, then new ones.', 'What waits for a repeat is chosen first, then what you have learned, then new ones.', 'New ones are chosen first.', 'New ones are chosen first.']);
+  check('and what waits for a repeat is chosen first', read.join() === late.slice().sort().join() && mock.length === 5 && late.every((r) => mock.includes(r)), read.join() + ' | ' + mock.join() + ' | ' + late.join());
+}
 {
   const seven = JSON.stringify({ many: { mock: 7, quiz: 12, task: 2 } }), y = (a) => open(a, { local: { 'prepSite.v1': seven } }), at = [y('mock.html?topic=dns,tls,http&role=support').at('.where'), y('quiz.html?topics=all&start=1&role=support').at('#qProgress'), y('scenarios.html?types=sql&start=1&role=support').at('#pos')];
   check('every start keeps the number', /of 7$/.test(at[0]) && /of 12\b/.test(at[1]) && /of 2$/.test(at[2]), at.join(' | '));

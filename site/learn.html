@@ -84,9 +84,6 @@ header.top { position: sticky; }
 .dock p { margin: 0.75rem 0; font-weight: 600; }
 .answer .links { margin: 0; padding: 0; list-style: none; }
 .answer .links a, a.quiet { display: inline-flex; align-items: center; min-height: 44px; }
-/* A word with an explanation: a quiet line, and 46 px of room for a finger, also in small letters. More would cover the middle of a
-   word in the line above, and a tap there would open the wrong card. */
-.answer button.term, .rest button.term, .method button.term { padding: calc(23px - 0.5lh) 0.05em; margin: calc(0.5lh - 23px) 0; background-clip: content-box; text-decoration-color: var(--line); text-decoration-thickness: 1px; }
 /* The answer opens under the mouse. Its words wait for the first move, or one of them would open at once. */
 @media (hover: hover) { #learn.still button.term { pointer-events: none; } }
 /* A picture of the idea: at most 60% of the screen's height, on a phone as wide as the card. A tap opens it larger. */
@@ -550,12 +547,6 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     return code.split(/(\s+)/).map(function (w) { return w.length > 1 && w.length <= most && /[^\w\s]/.test(w) ? '<span class="nowrap">' + esc(w) + '</span>' : esc(w); }).join('');
   }
 
-  // The letters right before and right after a word, such as a quote and a full stop. room: how long it may get together with them.
-  function along(before, word, after, room) {
-    var a = /\S*$/.exec(before)[0], b = /^\S*/.exec(after)[0];
-    return a.length + word.length + b.length > room ? ['', ''] : [a, b];
-  }
-
   // ------------------------------------------------------------ one question
   function trapHtml(name, list) { return list.length ? '<div class="trap"><b class="name">' + esc(name) + '</b>' + list.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>' : ''; }
   function asks(list) {
@@ -723,7 +714,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       link(set ? P.href(P.START) : P.href('topics.html'), set ? 'My plan' : 'All topics', set ? 'btn primary big' : 'quiet');
   }
 
-  window.LearnPage = { had: had, stateOf: stateOf, read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, along: along, look: look, exhibit: exhibit, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
+  window.LearnPage = { had: had, stateOf: stateOf, read: read, run: run, written: written, to: to, open: open, order: order, came: came, after: after, soon: soon, second: second, KIND: KIND, first: first, how: how, question: question, answer: answer, last: last, rest: rest, sayTitle: sayTitle, whole: whole, look: look, exhibit: exhibit, item: item, best: best, lost: lost, nodes: nodes, deepParts: deepParts, layout: layout, lines: lines, hang: hang, noted: noted, nextTopic: nextTopic };
 })();
 </script>
 <script>
@@ -1010,18 +1001,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   }
   function terms(root) {
     if (glossed !== 2 || !window.Gloss) return;
-    var ref = Q && Q.ref.split('#'), s = ref && !ref[1] ? (window.GUIDE || []).filter(function (g) { return g.id === ref[0]; })[0] : null;
-    window.Gloss.mark(root, { seen: seen, topic: !ref ? '' : ref[1] ? (window.INTERVIEW[ref[0]] || {}).topic : s && s.topics ? s.topics[0] : '' });
-    each(root.querySelectorAll('button.term'), hold);
-  }
-  // A word with an explanation is a button, and a line may end right before or after it. So it takes its punctuation along.
-  function hold(b) {
-    var x = b.nextSibling, y = b.previousSibling, more = L.along(y && y.nodeType === 3 ? y.nodeValue : '', b.textContent, x && x.nodeType === 3 ? x.nodeValue : '', b.closest('td') ? 12 : 30), span;
-    if (!more[0] && !more[1] || b.parentNode.className === 'nowrap') return;
-    span = document.createElement('span'); span.className = 'nowrap'; b.parentNode.insertBefore(span, b);
-    if (more[0]) { y.nodeValue = y.nodeValue.slice(0, -more[0].length); span.appendChild(document.createTextNode(more[0])); }
-    span.appendChild(b);
-    if (more[1]) { x.nodeValue = x.nodeValue.slice(more[1].length); span.appendChild(document.createTextNode(more[1])); }
+    window.Gloss.lean(R.depth !== 'deep');
+    window.Gloss.words(root, Q && Q.ref, seen);
   }
 
   // ------------------------------------------------------------ taps and keys

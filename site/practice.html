@@ -232,6 +232,16 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     function put(how, num, wide) { var li = main.querySelector('[data-how="' + how + '"]').parentNode; li.querySelector('.num').innerHTML = num; li.querySelector('.picks').innerHTML = wide || ''; }
     function words(how, n) { return whole(how) ? X.many(n, 'question') : P.manyWords(key(how), first(how), { max: n || undefined, one: oneOf(how) }); }
     function oneOf(how) { return how === 'tasks' ? 'task' : 'question'; }
+    // What is chosen first, as practice.js, quiz.html, case.html and scenarios.html do it. A mock interview and a quiz mix the order then. In a
+    // set the plan chose the tasks.
+    function order(how) {
+      var inSet = st.from === 'set', x;
+      if (st.from === 'missed') return how === 'quiz' ? 'What you were sure of is chosen first.' : how === 'tasks' ? '' : 'What waits longest is chosen first.';
+      if (how === 'tasks') return inSet ? '' : 'New ones are chosen first.';
+      if (how === 'quiz') return inSet && set.num > 1 ? 'What you missed in earlier sets is chosen first, then new ones.' : 'New ones are chosen first.';
+      x = how === 'mock' && st.from === 'plan' && X.pick({ n: P.many(key(how), first(how)) }, plan);
+      return x && x.set ? 'It asks set ' + x.set + ', because you have read it.' : 'What waits for a repeat is chosen first, then ' + (x ? 'what you have learned, then ' : '') + 'new ones.';
+    }
     // The kinds of tasks, the number of each way, and the button.
     function amount() {
       var tasks = st.hows.indexOf('tasks') >= 0, l = tasks ? kinds() : [], on = tasks ? kindsNow() : [], empty = st.from === 'topics' && !st.topics.length, loading = tasks && !items;
@@ -252,8 +262,8 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
       });
       $('there').textContent = empty ? 'Choose one topic or more.' : loading ? 'Loading.' : none ? (st.from === 'missed' ? (A.since(0).length ? 'Nothing missed here. Well done.' : 'Nothing here yet. What you rate Not yet comes here.') : 'There is nothing of this kind on these topics. Choose another way, or more topics.')
         : !several && whole(w.how) ? 'The whole set. You can change the size of a set in your plan.'
-        : several ? 'One after another, new ones first.' + (st.hows.indexOf('read') >= 0 && st.hows.indexOf('mock') >= 0 ? ' The mock interview asks what you read.' : '')
-        : (w.n ? X.many(total(w), w.o.one) + ' to choose from' + (st.from === 'topics' ? ', on ' + X.many(st.topics.length, 'topic') : '') + '. ' + (each(w) ? 'The number is for each kind.' : 'What waits for a repeat comes first, then new ones.') : '');
+        : several ? 'One after another.' + (st.hows.indexOf('read') >= 0 && st.hows.indexOf('mock') >= 0 ? ' The mock interview asks what you read.' : '')
+        : (w.n ? X.many(total(w), w.o.one) + ' to choose from' + (st.from === 'topics' ? ', on ' + X.many(st.topics.length, 'topic') : '') + '. ' + (each(w) ? 'The number is for each kind.' : order(w.how)) : '');
       $('start').disabled = none;
       $('start').innerHTML = none ? 'Start' : many > 1 ? 'Start the ' + many + ' parts' : whole(w.how) ? 'Start ' + words(w.how, w.n) : P.manyMark('Start ' + P.manyWords(key(w.how), first(w.how), w.o), key(w.how), first(w.how), w.o);
       $('listen').hidden = none || several || w.how !== 'mock';

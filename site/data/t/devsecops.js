@@ -627,8 +627,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "devsecops",
     "match": [
       "sbom",
-      "sboms",
-      "dependency list"
+      "sboms"
     ],
     "short": "A list of every component and version inside a piece of software.",
     "more": "In GitLab, the dependency list is the project's SBOM: component, packager, location, license, and risk. It is an Ultimate feature built from scans of the default branch and from CycloneDX reports. A project's list can be exported as JSON, CSV, or CycloneDX.",

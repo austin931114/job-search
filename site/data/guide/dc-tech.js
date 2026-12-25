@@ -1793,7 +1793,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
-          "**What are Active Directory, organizational units and Group Policy?** Active Directory is Microsoft's directory of a company's users, computers and groups, and its domain controllers check each sign-in. An organizational unit (OU) is a folder in it, so each department can have its own rules and admins. Group Policy is the set of settings, such as a screen lock or a mapped drive, that the domain or an OU sends to its users and computers. The OU closest to the user usually wins.",
+          "**What are Active Directory, organizational units and Group Policy?** Active Directory is Microsoft's directory of a company's users, computers and groups, and its domain controllers check each sign-in. An organizational unit (OU) is a folder in it, so each department can have its own rules and admins. Group Policy is a set of settings, such as a screen lock or a mapped drive. Each computer fetches them when it starts, when somebody signs in, and about every 90 minutes. The OU closest to the user or computer usually wins.",
           "**The account keeps locking again. Why?** A phone or a saved password probably still sends the old one. I find that device and update it.",
           "**The account is disabled. Do you turn it on?** Not yet. I find out who disabled it and why, because it may be on purpose, for example when someone left.",
           "**Security group or distribution group?** A security group gives permissions to folders, printers and applications. A distribution group only delivers email.",
@@ -2010,7 +2010,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Short answer",
         "ask": "You have several open tickets. How do you decide which one to work on first?",
-        "p": "By priority, which comes from impact and urgency. Impact is how many people, or how important a service, is affected, and urgency is how fast the harm grows. So a front desk that cannot take payments on a busy morning comes before one person's new monitor. I follow the team's priority matrix and target times, tell each user when to expect help, and escalate a ticket before it misses its target.",
+        "p": "The priority comes from impact and urgency. Impact is how many people, or how important a service, is affected, and urgency is how fast the harm grows. So a front desk that cannot take payments on a busy morning comes before one person's new monitor. I follow the team's priority matrix and target times, tell each user when to expect help, and escalate a ticket before it misses its target.",
         "tier": "more",
         "part": "short"
       },

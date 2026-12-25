@@ -331,7 +331,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
       "h": "Short answer",
       "ask": "A customer says the server is slow. How do you begin?",
-      "p": "First I ask what's slow, since when and for whom, because \"slow\" can mean one page or the whole machine. Then I look at CPU, memory, disk and network in turn. On Linux, `top` shows me a busy process, and a high wait value sends me to the disk with `iostat -x`. If nothing's busy, the server is probably waiting for something else, such as a lock or a slow database.",
+      "p": "First I ask what's slow, since when and for whom, because \"slow\" can mean one page or the whole machine. Then I look at CPU, memory, disk and network in turn. On Linux, the command `top` shows which program keeps the server busy. If it says that the CPU mostly waits for the disk, I look at the disk with `iostat -x`. If nothing's busy, the server is probably waiting for something else, such as a slow database.",
       "tier": "more",
       "part": "short"
     },

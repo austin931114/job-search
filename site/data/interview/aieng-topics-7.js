@@ -248,7 +248,7 @@
         "**Needs first.** Task, speed, price, and where the data may go.",
         "**Your own test.** 50 to 100 real cases tell more than any ranking.",
         "**Cost per solved task.** Count retries and long answers, not only the price per token.",
-        "**The cheapest that passes.** Or a router: easy requests to a small model, hard ones to a large one.",
+        "**The cheapest that passes.** Or let the app choose: easy requests go to a small model, hard ones to a large one.",
         "**Stay able to switch.** One place for all calls, and a test set that is always ready."
       ],
       basis: "know",

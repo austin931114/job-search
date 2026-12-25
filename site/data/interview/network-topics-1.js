@@ -22,7 +22,7 @@
       title: "What happens when you open a website",
       terms: ["dns", "default-gateway", "handshake", "tls", "http-request", "http-status-code"],
       diagram: "net-request",
-      what: "The browser needs an address, a connection, a secure channel and then the page, in this order. Interviewers like this question, because they can stop you at any step and ask for more.",
+      what: "The browser needs an address, a connection, a secure channel and then the page, in this order.",
       why: "Many cases start with \"the site does not load\", and the error points to one step on this path. In the interview research, 7 of 20 reports name this question, and interviewers often stop you at a step and go deeper.",
       table: {
         head: ["Step", "What happens", "You see it with"],
@@ -41,7 +41,7 @@
         code: "curl -s -o /dev/null -w \"name %{time_namelookup}  tcp %{time_connect}  tls %{time_appconnect}  first byte %{time_starttransfer}\\n\" https://www.example.com"
       },
       breaks: [
-        "Each step has its own error. \"Could not resolve host\" is step 1. A timeout is step 2 or 3. A certificate warning is step 4. A 403 or a 502 is step 6.",
+        "Each step has its own error. \"Could not resolve host\": the name, DNS. A timeout: a route or a firewall. A certificate warning: TLS. A 403 or a 502: something answered, so the way there works.",
         "The second try can skip steps, because the address is saved or the connection is still open. So \"now it works\" does not prove that the first steps are fine."
       ],
       checks: ["This command shows where the time goes. Every time counts from the start:"],
@@ -85,18 +85,19 @@
         ]
       },
       breaks: [
+        "**Looking in the wrong half.** A timeout comes from below, from a route or a firewall. With a 403 or a 502, a server has answered, so the way there works. Look at the app.",
         "Network layer: no route. You see a timeout.",
         "Transport layer: nothing listens on the port. You see \"connection refused\".",
         "Application layer: an answer arrives, but it is an error such as 403 or 502."
       ],
       checks: ["Start in the middle: `nc -vz host 443`. If it connects, the lower layers work and you look up. If not, you look down."],
       next: [
-        { q: "Name the seven layers.", a: "From the bottom: physical (the signal on the cable or radio), data link (frames between hardware addresses), network (IP and the path), transport (TCP and UDP), then session, presentation and application. The internet's own model, TCP/IP, folds them into four: link, internet, transport and application. [[man-osiwin rfc-1122]]" },
+        { q: "What does each of the seven layers do?", a: "From the bottom: physical is the signal on the cable or the radio. Data link carries frames between hardware addresses in one network. Network finds the path by IP address. Transport carries the data between two programs, with TCP or UDP. Session opens and closes the conversation, presentation takes care of format and encryption, and application is what the programs speak, such as HTTP. The internet's own model, TCP/IP, folds them into four: link, internet, transport and application. [[man-osiwin rfc-1122]]" },
         { q: "Where does TLS sit?", a: "Between TCP and HTTP. TLS needs a reliable stream below it, which TCP gives, and HTTP runs inside it. People place it at layer 5 or 6 of the OSI picture. Do not argue about the number. Say what sits below it and what sits above it. [[rfc-8446]]" },
         { q: "At which layer do a switch, a router and a load balancer work?", a: "A switch works at layer 2 with MAC addresses, and a router at layer 3 with IP addresses. A Network Load Balancer works at layer 4, and an Application Load Balancer at layer 7, because it reads the HTTP request. That tells you which errors each one can make: only a layer 7 device can answer with a 502. [[man-kbridge rfc-1812 nlb-introduction alb-introduction]]" }
       ],
       q: "Explain the OSI model, and how you use it to troubleshoot.",
-      a: "I do not recite it. I use it to cut the problem in half. I test the port first, because that is the middle. If the port connects, the addresses, the routes and the firewalls are fine. Then I look at the certificate, the web answer and the app. If the port does not connect, I look at the route and the firewalls. It also helps me to read errors. A timeout belongs to the lower layers. A 403 or a 502 belongs to the top. So I do not waste time on security groups when the server has already answered. I learned the website path in this order: DNS, load balancer, network ACL and security group, instance, web server, app, database. That is the same idea with AWS names.",
+      a: "The OSI model splits a connection into seven layers. From the bottom: physical, data link, network, transport, session, presentation and application. So the cable is at the bottom, and the web request is at the top. I use it to cut the problem in half. I test the port first, because that is the middle. If the port connects, the addresses, the routes and the firewalls are fine. Then I look at the certificate, the web answer and the app. If the port does not connect, I look at the route and the firewalls. It also helps me to read errors. A timeout belongs to the lower layers. A 403 or a 502 belongs to the top. So I do not waste time on security groups when the server has already answered. I learned the website path in this order: DNS, load balancer, network ACL and security group, instance, web server, app, database. That is the same idea with AWS names.",
       basis: "know",
       short: "Seven layers, from the bottom: physical, data link, network, transport, session, presentation and application. I use them to cut a problem in half. I test the port first, because that's the middle. If it connects, addresses, routes and firewalls are fine, so I look up: the certificate, the HTTP answer, the app. If it doesn't, I look down at routes and firewalls. A timeout is low, and a 403 or a 502 comes from the top.",
       points: [
@@ -133,7 +134,7 @@
         { q: "What is the difference between a static and a dynamic address?", a: "A dynamic address is lent by DHCP for a time and can change. A static one is set by hand, or the DHCP server is told to give the same device the same address every time. Servers and printers get fixed addresses, so that others can find them. In AWS, an Elastic IP is the fixed public address. [[rfc-2131 ec2-using-instance-addressing]]" }
       ],
       q: "What is an IP address, and what is the difference between a private and a public one?",
-      a: "An IP address is the number that packets are sent to, such as 10.0.1.20. A private address works only inside a private network, and a public one works on the whole internet. NAT connects the two: it swaps the private address for a public one on the way out, and back again for the answer. In AWS that explains why an instance with a public IP shows only a private one. No, this is normal. The instance only knows its private address. The public one lives at the internet gateway. When a packet leaves, the gateway puts the public address on it. When a packet comes in, it does the reverse. This matters in practice. An app cannot listen on the public address, because the machine does not have it. It should listen on all its own addresses, or on the private one. And inside the VPC, machines should talk to each other by private address or private name. Then the traffic stays inside, and security group rules that name another group work. I ran a web service in containers on an EC2 instance. There, too, the machine itself knows only its private address.",
+      a: "An IP address is the number that packets are sent to, such as 10.0.1.20. A private address works only inside a private network, and a public one works on the whole internet. NAT connects the two: it swaps the private address for a public one on the way out, and back again for the answer. In AWS that explains why an instance with a public IP shows only a private one. That is normal: the instance only knows its private address. The public one lives at the internet gateway. When a packet leaves, the gateway puts the public address on it. When a packet comes in, it does the reverse. This matters in practice. An app cannot listen on the public address, because the machine does not have it. It should listen on all its own addresses, or on the private one. And inside the VPC, machines should talk to each other by private address or private name. Then the traffic stays inside, and security group rules that name another group work. I ran a web service in containers on an EC2 instance. There, too, the machine itself knows only its private address.",
       basis: "work",
       short: "An IP address is the number that packets are sent to, such as 10.0.1.20. A private address, such as one that starts with 10 or 192.168, works only inside a private network, so many networks can use the same ones. A public address works on the whole internet. NAT connects the two: it swaps the private address for a public one on the way out, and back again for the answer.",
       points: [
@@ -670,7 +671,7 @@
         "Your device asks a **recursive** question: \"Give me the final answer.\" The resolver asks the others in an **iterative** way: each one only says whom to ask next."
       ],
       breaks: [
-        "**NXDOMAIN**: the name does not exist in the zone that was asked.",
+        "**NXDOMAIN**: the name does not exist, at least not in the zone that was asked. Look for a typing error or a missing record.",
         "**SERVFAIL**: the resolver could not get a good answer from the domain's name servers.",
         "**An empty answer**: the name exists, but not with this record type.",
         "**No answer**: the DNS server cannot be reached. Check port 53, UDP and TCP."
@@ -832,14 +833,14 @@
         "How each fault looks. Expired: curl says \"certificate has expired\", and Chrome shows CERT_DATE_INVALID. Wrong name: Chrome shows CERT_COMMON_NAME_INVALID. Self-signed or unknown root: Chrome shows CERT_AUTHORITY_INVALID. curl ends with exit code 60 in these three cases. Incomplete chain: Python says \"unable to get local issuer certificate\", while a desktop browser and curl on a Mac often work."
       ],
       q: "How do certificates and the TLS handshake work?",
-      a: "TLS encrypts a connection and proves who the server is. The client says which versions it knows, names the site, and sends its half of a key exchange. The server answers with its half and its certificate, signed by an authority that the client trusts. The client checks it, and then both sides have the same key. When users get a warning, it is the certificate. The site works after the click, so the network, the server and the app are fine. Only the proof of identity fails. There are three main causes: the date, the name and the chain. I look at the certificate that users really get. Has it expired? Is the exact name on it? A wildcard covers only one level. So star dot example.com does not cover example.com itself. Does the server send the full chain? If not, some devices accept it and others do not. Then I ask who shows the certificate. With a CDN or a load balancer in front, it is not the one on the web server. If ACM should have renewed it, I check if the CNAME record for the proof is still in DNS. Once it has expired, I need a new certificate. The site I work on at Proptimal is behind Cloudflare's CDN. So I would start with the certificate that the CDN shows.",
+      a: "TLS encrypts a connection and proves who the server is. The client says which versions it knows, names the site, and sends its half of a key exchange. The server answers with its half, its certificate, and a signature that proves it holds the private key. From the two halves, both sides work out the same key. The client checks the signature, the dates, the name, and the chain to an authority that it trusts. Then the HTTP request goes out encrypted. When users get a warning, the connection itself works, and only the proof of identity fails. There are three main causes: the date, the name and the chain. I look at the certificate that users really get. Has it expired? Is the exact name on it? A wildcard covers only one level, so star dot example.com does not cover example.com itself. Does the server send the full chain? If not, only some devices accept it. Then I ask who shows it. With a CDN or a load balancer in front, it's not the one on the web server. If ACM should have renewed it, I check if the CNAME record for the proof is still in DNS. Once it has expired, I need a new one. The site I work on at Proptimal is behind Cloudflare's CDN, so I'd start with that certificate.",
       basis: "work",
-      short: "TLS encrypts a connection and proves who the server is. The client says which versions and ciphers it knows, names the site, and sends its half of a key exchange. The server answers with its half and its certificate. The client checks the dates, the name, and the chain to an authority that it trusts. Then both sides have the same key, and the HTTP request goes out encrypted. That's the difference between HTTP and HTTPS.",
+      short: "TLS encrypts a connection and proves who the server is. The client says which versions and ciphers it knows, names the site, and sends its half of a key exchange. The server answers with its half, its certificate, and a signature that proves it holds the private key. From the two halves, both sides work out the same key. The client checks the signature, the dates, the name, and the chain to a trusted authority. Then the HTTP request goes out encrypted.",
       points: [
         "The client sends its TLS versions, the site's name and half of a key.",
-        "The server answers with its half and its certificate.",
-        "The client checks three things: the dates, the name and the chain.",
-        "Now both sides have the same key, and HTTP runs inside it.",
+        "The server answers with its half, its certificate and a signature made with its private key.",
+        "From the two halves, both sides work out the same key.",
+        "The client checks the signature, the dates, the name and the chain.",
         "So HTTPS proves who answers, and nobody on the way can read or change the data."
       ],
       s: "rfc-8446 kms-developerguide-kms-cryptography alb-https-listener-certificates acm-acm-concepts acm-troubleshooting-renewal alb-load-balancer-troubleshooting youtube-watch-4 cloudflare-what-happens-in-a-tls-handshake"
@@ -1113,7 +1114,7 @@
         "Every Region starts with a **default VPC** that has public subnets, so things work there at once. In a VPC that you build, you must make the way out yourself. Remember this when something works in one VPC and fails in a new one."
       ],
       breaks: [
-        "The range overlaps with another network. You cannot peer the two later.",
+        "The address range overlaps with another network of the company. Then the two can't be connected (peered) later.",
         "A VPC that you make yourself has no internet gateway at first. Nothing gets out.",
         "**VPC Block Public Access** is on for the account. It blocks internet traffic even when all routes and rules are right."
       ],
@@ -1126,7 +1127,7 @@
       q: "Describe a simple VPC for a web app.",
       a: "I take one VPC with a range that nobody else in the company uses. I use at least two Availability Zones, so that one can fail. In each zone I make a public and a private subnet. The public subnets have a route to the internet gateway. The load balancer lives there, and the NAT gateways too. The app servers live in the private subnets, and the database as well. Nobody on the internet can start a connection to them. If they need updates, they go out through the NAT gateway. The security groups build on each other. The load balancer accepts port 443 from everyone. The app accepts its port only from the load balancer's group. The database accepts its port only from the app's group. I have run a web service in containers on one EC2 instance. This design is the next step from there: no single machine that everything depends on.",
       basis: "work",
-      short: "One VPC, with a range nobody else in the company uses, over at least two Availability Zones. In each zone, a public and a private subnet. The public subnets route to the internet gateway and hold the load balancer and the NAT gateways. The private subnets hold the app servers and the database. The security groups chain: the load balancer takes 443 from everyone, the app only from it, the database only from the app.",
+      short: "A VPC is a private network in AWS. I spread it over two Availability Zones, which are separate data centers, so one can fail. Each has a public subnet with a way to the internet. The load balancer stands there, and the NAT gateway, the way out for the rest. The app and the database are in private subnets, so nobody reaches them directly from outside. Security groups, the firewall rules, form a chain: the app accepts only the load balancer, and the database only the app.",
       points: [
         "A range that overlaps no other network.",
         "At least two Availability Zones.",

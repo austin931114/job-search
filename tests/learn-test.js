@@ -34,7 +34,7 @@ function reference(q, answers, qstats, today) {
   st.status = !last.ok || last.guess ? 'missed' : k >= RULES.masteryDays ? 'mastered' : 'learning';
   const counts = st.status !== 'missed' && k >= 1 && k <= RULES.schedule.length, wait = counts ? RULES.schedule[k - 1] * D : 0;
   st.due = counts && today - lastRightDay >= wait;
-  if (counts && !st.due) st.nextDue = lastRightDay + wait;
+  if (counts && !st.due) st.nextDue = lastRightDay + wait + 4 * H;
   return st;
 }
 

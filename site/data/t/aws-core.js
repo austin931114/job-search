@@ -1328,6 +1328,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   },
   {
     "id": "region",
+    "cased": true,
     "term": "Region",
     "full": "AWS Region",
     "topic": "aws-core",

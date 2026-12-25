@@ -667,7 +667,7 @@
         ]
       },
       breaks: [
-        "A zone is not turned on for the load balancer. Targets in it get no traffic.",
+        "A zone is not turned on for the load balancer. The servers in that zone then get no traffic.",
         "The ALB's subnet has fewer than 8 free addresses, so it cannot grow.",
         "An NLB was made without a security group. You cannot add one later.",
         "Layer 7 makes its own errors: 502, 503 and 504. Layer 4 cannot, so you see a reset or a timeout. A 502 behind a Network Load Balancer comes from the app or from another proxy.",
@@ -693,7 +693,7 @@
       q: "ALB or NLB: how do you choose?",
       a: "I ask two questions. Is it web traffic? And does anyone need a fixed address? For a website or an API, I take the ALB. It reads the request, so it can send different paths to different services. It handles the certificate, and its errors and logs tell me a lot. For other protocols, I take the NLB. It just forwards connections. It also has one fixed address in each zone, which helps when a partner must allow our address in a firewall. AWS PrivateLink also uses it to offer a service to other VPCs. The Gateway Load Balancer is a special case. It sends traffic through firewall machines from another vendor. One trap: with an NLB, traffic stays in its own zone by default. If one zone has two targets and the other has eight, the two are much busier. On my EC2 instance I served a web app, so the ALB is the type that I would have put in front.",
       basis: "know",
-      short: "I ask two questions: is it web traffic, and does anyone need a fixed address? For a website or an API I take the ALB. It reads the request, routes by host or path, handles the certificate, and its errors and logs say a lot. For other protocols, or a fixed address a partner can allow, I take the NLB. The Gateway Load Balancer sends traffic through firewall machines.",
+      short: "A load balancer spreads the requests over several servers. I ask two questions: is it web traffic, and does anyone need a fixed address? For a website or an API I take the ALB. It reads the request, so it can send `/shop` to one group of servers and `/api` to another. It also handles the certificate, and its errors and logs say a lot. For other protocols, or a fixed address that a partner can allow, I take the NLB.",
       points: [
         "ALB: HTTP and HTTPS, routes by host, path or header.",
         "NLB: TCP, UDP and TLS, one fixed address per zone.",

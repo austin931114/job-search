@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: The seven layers: test the port first
+  accDescr: From the top: application, presentation and session, transport, network, data link, physical. The port belongs to layer 4. If it answers, look at the layers above it. If it doesn't, look at the layers below it.
+  a[7 Application: HTTP] --- s[6 Presentation<br/>5 Session]
+  s ---|port answers: look up| t[4 Transport: TCP port]:::key
+  t ---|no answer: look down| n[3 Network: IP, routes]
+  n --- d[2 Data link: switch]
+  d --- p[1 Physical: cable]

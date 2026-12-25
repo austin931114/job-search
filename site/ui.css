@@ -70,6 +70,9 @@ main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 .penhint { margin: 0.85rem 0 -0.35rem; color: var(--muted); font-size: 0.94rem; }
 mark.hl { background: var(--hl); color: inherit; border-radius: 3px; padding: 0.1em 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .penned .answer :is(p, li, td, dd, .ln) { cursor: pointer; }
+/* A word with an explanation: a quiet line, and 46 px of room for a finger, also in small letters. More would cover the middle of a
+   word in the line above, and a tap there would open the wrong card. */
+.answer button.term, .rest button.term, .method button.term { padding: calc(23px - 0.5lh) 0.05em; margin: calc(0.5lh - 23px) 0; background-clip: content-box; text-decoration-color: var(--line); text-decoration-thickness: 1px; }
 .penned .answer button.term, .penned .answer a { pointer-events: none; }
 .answer .lead .first { font-weight: 600; }
 .rows2 .imp { color: var(--warn); font-weight: 600; }

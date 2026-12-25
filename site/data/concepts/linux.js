@@ -134,7 +134,7 @@ window.CONCEPTS.add('linux', {
     'account-lockout': 'Blocked after too many wrong passwords',
     sspr: 'Users reset forgotten passwords with methods they registered beforehand',
     mfa: 'Second proof besides the password, such as a code',
-    'group-policy': 'Settings an Active Directory domain pushes to computers and users',
+    'group-policy': 'Settings an Active Directory domain has for computers and users',
     'ln-no-internet': 'From the device outward: link, address, router, then names',
     'clean-boot': 'Windows without other companies\' services and startup apps, to find conflicts',
     'stop-code': 'Names the kind of failure on a Windows blue screen',

@@ -134,6 +134,11 @@
     }, 500);
     document.getElementById('done').onclick = function () { clearInterval(timer); y.secs = Math.round((P.awake() - t0) / 1000); answer(y, a); };
   }
+  // The words of the answer open their explanation, as on the reading page.
+  function words(box, ref) {
+    if (!window.GLOSSARY) return;
+    P.fetchFiles(['gloss.js'], function () { if (open !== ref || !window.Gloss) return; window.Gloss.lean(true); window.Gloss.words(box, ref, {}); });
+  }
   // The reader's own story for a question about them, or a link to write one (stories.js). '' for any other question.
   function myStory(ref) { return window.Stories.card(ref) || window.Stories.start(ref); }
   function answer(y, a) {
@@ -152,7 +157,7 @@
     document.getElementById('q').insertAdjacentHTML('beforeend', K.tools(a.ref));
     document.getElementById('q').appendChild(box);
     open = a.ref;
-    A.fix(box); K.paint(box, a.ref);
+    A.fix(box); words(box, a.ref); K.paint(box, a.ref);
     box.querySelector('h2').focus({ preventScroll: true });
     window.Steps.open(box);
     // Think of the answer to the next question first: it comes with a tap, in the place of the button.

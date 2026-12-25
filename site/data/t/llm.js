@@ -1071,7 +1071,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "full": "Tokens per minute",
     "topic": "llm",
     "match": [
-      "TPM",
       "tokens per minute",
       "RPM",
       "requests per minute"

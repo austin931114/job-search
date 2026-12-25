@@ -8,6 +8,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const CLOCK = require('./lib/clock.js'); // it is ten in the morning
 const { into, WRITTEN } = require('./lib/written.js');
+const { along } = require('../site/gloss.js');
 const SITE = path.join(__dirname, '..', 'site'), PAGE = fs.readFileSync(path.join(SITE, 'learn.html'), 'utf8');
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
@@ -35,7 +36,7 @@ class El {
   constructor(tag, attrs, up) { this.tag = tag; this.attrs = attrs || {}; this.parentNode = up || null; this.kids = []; this.on = {}; this.style = {}; }
   get className() { return this.attrs['class'] || ''; }
   set className(v) { this.attrs['class'] = v; }
-  get classList() { const e = this, all = () => e.className.split(/\s+/).filter(Boolean); return { add: (c) => { if (!all().includes(c)) e.className = all().concat(c).join(' '); }, remove: (c) => { e.className = all().filter((x) => x !== c).join(' '); }, contains: (c) => all().includes(c) }; }
+  get classList() { const e = this, all = () => e.className.split(/\s+/).filter(Boolean); return { add: (c) => { if (!all().includes(c)) e.className = all().concat(c).join(' '); }, remove: (c) => { e.className = all().filter((x) => x !== c).join(' '); }, toggle(c, on) { if (on) this.add(c); else this.remove(c); }, contains: (c) => all().includes(c) }; }
   get textContent() { return this.kids.map((k) => (typeof k === 'string' ? k : k.textContent)).join(''); }
   set textContent(v) { this.kids = [String(v)]; }
   get firstChild() { return this.kids[0] || null; }
@@ -262,7 +263,7 @@ const plain = (h) => letters(String(h).replace(/<[^>]+>/g, ' ')).replace(/\s+/g,
   same('open under the question, and on a tab of the answer', ['coding#review', 'db#plans', 'db#iostat', 'web#code-read'].map((ref) => [false, true].map((shown) => { if (!shown) return parse(L.exhibit(A.q(ref))).querySelector('pre') ? 'open' : 'nothing'; const x = L.answer(A.q(ref), 'quick'); return /<pre/.test(x.fill.look) && text(parse(x.html).querySelector('[data-tab="look"]')); }).join(', ')), ['open, The code', 'open, The query plan', 'open, The output', 'open, The error']);
   none('without a hint, and without a solution', about.filter((ref) => /\b(bug|broken|fixed|leak(s|ed)?|repair|cProfile)\b/i.test(L.look(A.q(ref))) || /\b(write|build|design|implement)\b/i.test(A.q(ref).ask)));
   same('a line does not end inside a short part of a command', L.whole('strace -f -p PID < in.txt', 26), 'strace <span class="nowrap">-f</span> <span class="nowrap">-p</span> PID &lt; <span class="nowrap">in.txt</span>');
-  same('and not between a word that opens and its quote, bracket or full stop', [L.along('You see (', 'NXDOMAIN', '), which', 30), L.along('The ', 'load balancer', ' passes', 30), L.along('in the /', 'x'.repeat(28), '/PID', 30)], [['(', '),'], ['', ''], ['', '']]);
+  same('and not between a word that opens and its quote, bracket or full stop', [along('You see (', 'NXDOMAIN', '), which', 30), along('The ', 'load balancer', ' passes', 30), along('in the /', 'x'.repeat(28), '/PID', 30)], [['(', '),'], ['', ''], ['', '']]);
   same('the note on how code was checked stands under the heading', [L.noted('The ring (tested with python3 -I)'), L.noted('The code, tested'), L.noted('What the size (n) means')], [{ name: 'The ring', html: '<p class="small muted ran">Tested with Python 3.</p>' }, { name: 'The code', html: '' }, { name: 'What the size (n) means', html: '' }]);
   none('no heading over code promises that it was tested: a small line under it says how it was checked', bad.code);
   none('a deep dive opens only about 60 lines of it', bad.deep);
@@ -621,13 +622,23 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('and Close leads back to the answer', [t.has('dialog'), t.has('.answer .lead'), El.active === svg], [false, true, true]);
 }
 
+// ---------------------------------------------------------------- the card of a word (gloss.js)
+{
+  const t = goto('learn.html?topic=' + four + '&role=support').click('.btn.primary').click('[data-act]'), w = t.w, word = new El('button', { 'data-g': 'queue' });
+  w.GLOSSARY = into([{ id: 'queue', term: 'Queue', match: ['queue'], short: 'A line of waiting work.', more: 'It holds e.g. orders. "First in, first out" is the rule.', ex: 'An order waits.', vs: 'A stack.', test: 'Say why.', see: ['stack'] }, { id: 'stack', term: 'Stack', match: ['stack'], short: 'A pile.' }]);
+  Object.assign(w, { matchMedia: () => ({ matches: true }), requestAnimationFrame: (fn) => fn() }); w.document.body.appendChild(word); w.run('gloss.js');
+  const card = (lean) => { w.Gloss.lean(lean); w.Gloss.open('queue', word, 'tap'); return text(w.document.body.kids.filter((k) => k.attrs && k.id === 'glossPop')[0]); };
+  same('in a quick review the card of a word is short, and the rest is one tap away', card(true), 'Queue A line of waiting work. It holds e.g. orders. Stack More about this word');
+  same('in a deep dive it has everything', card(false), 'Queue A line of waiting work. It holds e.g. orders. "First in, first out" is the rule. Example An order waits. Not the same as A stack. For the interview Say why. Related Stack All terms');
+}
+
 // ---------------------------------------------------------------- Back, with something open over the question
 {
   // word: a word that gloss.js has marked, and its explanation, as gloss.js leaves them in the page. bar: the search of a phone.
   const open = () => {
     const t = goto('learn.html?topic=' + four + '&role=support').click('.btn.primary').click('[data-act]'), word = new El('button', { 'data-g': 'cpu', 'aria-expanded': 'false' }), pop = new El('div', { id: 'glossPop', class: 'gloss-pop' });
     t.w.document.body.appendChild(pop); t.box.querySelector('.answer').appendChild(word); pop.hidden = true;
-    t.w.Gloss = { close() { pop.classList.remove('open'); pop.hidden = true; word.setAttribute('aria-expanded', 'false'); }, mark() {} };
+    t.w.Gloss = { close() { pop.classList.remove('open'); pop.hidden = true; word.setAttribute('aria-expanded', 'false'); }, mark() {}, words() {}, lean() {} };
     word.addEventListener('click', () => { word.setAttribute('aria-expanded', 'true'); pop.hidden = false; });
     const chart = new El('div', { class: 'chart' }); chart.innerHTML = '<svg viewBox="0 0 10 10"></svg>'; t.box.querySelector('.answer').appendChild(chart);
     const bar = new El('div', { class: 'site-search' }), shut = new El('button', { class: 'ss-close' }); bar.appendChild(shut); t.w.document.body.appendChild(bar);

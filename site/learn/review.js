@@ -125,7 +125,7 @@
       st.status = isMiss(st.last) ? 'missed' : k >= D.masteryDays ? 'mastered' : 'learning';
       if (st.status !== 'missed' && k >= 1 && k <= S.length) {
         if (today - st.lastRightDay >= S[k - 1] * DAY) st.due = true;
-        else st.nextDue = st.lastRightDay + S[k - 1] * DAY;
+        else st.nextDue = st.lastRightDay + S[k - 1] * DAY + DAY_STARTS * HOUR;
       }
       st.sureWrong = !st.last.ok && st.last.conf === 'sure';
     }

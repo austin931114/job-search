@@ -269,7 +269,7 @@
           ] }
       ],
       breaks: [
-        "**\"Facts are numbers and dimensions are text.\"** A port count is a number on a dimension. A factless fact has no numbers.",
+        "**\"Facts are numbers and dimensions are text.\"** The number of plugs at a station is a number, and it stands on a dimension. A factless fact has no numbers.",
         "**\"The grain is the primary key.\"** Say what a row means first.",
         "**\"Join the two fact tables on station.\"** Rows multiply.",
         "**\"Star schemas are out of date.\"** GitLab's analytics engineer page asks for Kimball experience today. [[gitlab]]"

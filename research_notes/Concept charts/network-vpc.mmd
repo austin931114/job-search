@@ -1,0 +1,8 @@
+flowchart TD
+  accTitle: A simple VPC: who may talk to whom
+  accDescr: Visitors reach only the load balancer in the public subnet. It passes requests to the app in the private subnet, and only the app reaches the database. For updates, the app goes out through the NAT gateway.
+  v[Visitor] -->|HTTPS| b[Load balancer<br/>public subnet]
+  b --> a[App servers<br/>private subnet]:::key
+  a --> d[Database<br/>private subnet]
+  a -->|updates| n[NAT gateway<br/>public subnet]
+  n --> w[Internet]

@@ -1,6 +1,23 @@
 // Term cards, primary topic Operating system basics. Same fields as in the other term files.
 window.GLOSSARY = (window.GLOSSARY || []).concat([
  {
+  "id": "cpu-basics", "term": "CPU", "full": "Central processing unit, the processor", "topic": "osbasics",
+  "match": ["CPU", "CPUs", "processor", "processors"],
+  "short": "The part of a computer that does the work of the programs. A server usually has several, so it can do several things at the same time.",
+  "more": "When all of them are busy, other work has to wait, and the server feels slow. `top` shows which program uses them.",
+  "ex": "`top` shows `95.0 id`: the CPU is idle 95% of the time, so the server is probably slow for another reason.",
+  "vs": "Memory holds what the programs are working on. The CPU does the work.",
+  "see": ["top", "process", "load-average"], "topics": ["osbasics"], "roles": ["support", "devops", "solutions", "data-ai", "analyst", "bi-ae", "pm", "dc-capacity"], "from": ["new"]
+ },
+ {
+  "id": "utilization-basics", "term": "Utilization", "topic": "osbasics",
+  "match": ["utilization", "utilisation"],
+  "short": "How busy something is, in percent. At 100% it has no time left, so new work has to wait.",
+  "more": "A CPU or a disk near 100% for minutes is a likely reason for a slow server.",
+  "vs": "Load counts the tasks that run or wait for their turn. Utilization is how much of the time a part is busy.",
+  "see": ["cpu-basics", "load-average"], "topics": ["osbasics"], "roles": ["support", "devops", "solutions", "data-ai", "analyst", "bi-ae"], "from": ["new"]
+ },
+ {
   "id": "race-condition",
   "term": "Race condition",
   "topic": "osbasics",
@@ -322,7 +339,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "gpresult",
    "gpupdate"
   ],
-  "short": "Settings that an Active Directory domain pushes to its computers and users, such as password rules, mapped drives or software.",
+  "short": "Settings that an Active Directory domain has for its computers and users, such as password rules, mapped drives or software.",
   "more": "A policy is linked to a site, a domain or an OU (a folder in the directory), and it reaches the computers and users inside it. Computers fetch it at start, users at sign-in, and both again about every 90 minutes.",
   "ex": "`gpupdate /force` fetches the policies again. `gpresult /r` shows which ones were applied to this computer and to the signed-in user.",
   "vs": "Microsoft Intune sets similar rules for computers that are managed from the cloud.",

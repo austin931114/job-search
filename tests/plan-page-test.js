@@ -4,7 +4,7 @@
 // It touches no file, starts no server and sends nothing.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
-require('./lib/clock.js'); // it is ten in the morning
+require('./lib/clock.js').on(2026, 12, 24, 10); // it is ten in the morning, on the day that the dates below belong to
 const { into } = require('./lib/written.js');
 const SITE = path.join(__dirname, '..', 'site');
 const same2 = (a, b) => JSON.stringify(a) === JSON.stringify(b);

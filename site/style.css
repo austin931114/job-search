@@ -614,6 +614,7 @@ button.gp-close { flex: none; width: 2rem; height: 2rem; padding: 0; justify-con
 .gp-see { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .gp-see .gp-k { width: 100%; margin: 0; }
 .gp-all { display: inline-block; margin-top: 0.75rem; font-size: 0.8125rem; font-weight: 600; }
+.gp-see .gp-all { margin: 0 0 0 0.4rem; }
 .gp-later { margin: 0.55rem 0 0; font-size: 0.8125rem; color: var(--muted); }
 button.gp-reveal { margin-top: 0.6rem; font-size: 0.875rem; }
 details.term-help .note { margin: 0.45rem 0 0; font-size: 0.8125rem; color: var(--muted); }

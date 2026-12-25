@@ -3,6 +3,7 @@
 // context of its own gets it with { Date }.
 //   at(hour, days)  this hour in ms, so many days from today. 9.5 is half past nine.
 //   to(hour, days)  the clock jumps there.
+//   on(y, m, d, hour)  the clock jumps to a date, for a test that names dates or weekdays.
 //   ahead(late)     a Date that is ahead of the clock by late() ms.
 //   browser(c)      the same clock for the pages of a browser context of Playwright: await it before the first page opens.
 'use strict';
@@ -14,6 +15,7 @@ class Clock extends Real {
 }
 function at(hour, days) { const d = new Real(); d.setDate(d.getDate() + (days || 0)); d.setHours(Math.floor(hour), Math.round((hour % 1) * 60), 0, 0); return d.getTime(); }
 function to(hour, days) { off = at(hour, days) - Real.now(); }
+function on(y, m, d, hour) { off = new Real(y, m - 1, d, hour).getTime() - Real.now(); }
 function ahead(late) {
   return class extends Clock {
     constructor(...a) { if (a.length) super(...a); else super(Clock.now() + late()); }
@@ -28,4 +30,4 @@ function browser(c) {
 }
 to(10);
 global.Date = Clock;
-module.exports = { at, to, ahead, browser };
+module.exports = { at, to, on, ahead, browser };

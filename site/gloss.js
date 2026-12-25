@@ -113,7 +113,12 @@
     each(pattern(spellings(g)), text, function () { hit = true; });
     return hit;
   }
-  if (typeof window !== 'object') { module.exports = { marks: marks }; return; }
+  // The letters right before and right after a word, such as a quote and a full stop. room: how long it may get together with them.
+  function along(before, word, after, room) {
+    var a = /\S*$/.exec(before)[0], b = /^\S*/.exec(after)[0];
+    return a.length + word.length + b.length > room ? ['', ''] : [a, b];
+  }
+  if (typeof window !== 'object') { module.exports = { marks: marks, along: along }; return; }
 
   function termButton(id, text) {
     var b = document.createElement('button');
@@ -185,6 +190,22 @@
     }
     nodes.forEach(function (t) { wrap(t, seen, opts.once !== false, topic); });
     return seen;
+  }
+
+  // The words in the answer to a question of ask.js. ref: the question, whose file or section names the topic. seen: as in mark.
+  function words(root, ref, seen) {
+    var x = String(ref || '').split('#'), s = x[1] ? (window.INTERVIEW || {})[x[0]] : (window.GUIDE || []).filter(function (g) { return g.id === x[0]; })[0];
+    mark(root, { seen: seen, topic: !s ? '' : x[1] ? s.topic : (s.topics || [''])[0] });
+    [].forEach.call(root.querySelectorAll('button.term'), keep);
+  }
+  // A word with an explanation is a button, and a line may end right before or after it. So it takes its punctuation along.
+  function keep(b) {
+    var x = b.nextSibling, y = b.previousSibling, more = along(y && y.nodeType === 3 ? y.nodeValue : '', b.textContent, x && x.nodeType === 3 ? x.nodeValue : '', b.closest('td') ? 12 : 30), span;
+    if (!more[0] && !more[1] || b.parentNode.className === 'nowrap') return;
+    span = document.createElement('span'); span.className = 'nowrap'; b.parentNode.insertBefore(span, b);
+    if (more[0]) { y.nodeValue = y.nodeValue.slice(0, -more[0].length); span.appendChild(document.createTextNode(more[0])); }
+    span.appendChild(b);
+    if (more[1]) { x.nodeValue = x.nodeValue.slice(more[1].length); span.appendChild(document.createTextNode(more[1])); }
   }
 
   // The terms used in a piece of text, in order, each once. Text between backticks counts as code.
@@ -263,7 +284,9 @@
   // Brief mode, for a quiz question not yet answered: only the name and the definition. The example, the
   // look-alike and the test tip could give the answer away, so they wait until after the answer. A term the
   // question itself asks about is held back whole, since its definition is the answer (see Gloss.hold).
-  var brief = false, newTab = false, held = {}, onReveal = null;
+  // Lean, for a quick review and a mock interview: what it means, one more sentence, and the words beside it. The rest is one tap away.
+  var brief = false, lean = false, newTab = false, held = {}, onReveal = null;
+  function sentence(s) { return (/^.+?[.!?](?=\s+["A-Z`]|$)/.exec(s) || [s])[0]; }
   // The link to the full list keeps the role; a card from another role opens the list with that card in view.
   function allHref(g) {
     var page = 'terms.html#g-' + g.id;
@@ -277,6 +300,8 @@
     cur.id = id;
     var hold = brief && held[id];
     var rel = (g.see || []).filter(function (r) { return get(r) && r !== id; });
+    var all = brief ? '' : '<a class="gp-all" href="' + esc(allHref(g)) + '"' +
+      (newTab ? ' target="_blank" rel="noopener">All terms (new tab)' : lean ? '>More about this word' : '>All terms') + '</a>';
     pop.innerHTML =
       '<div class="gp-head"><p class="gp-title" id="glossPopTitle"><b>' + esc(g.term) + '</b>' +
       (g.full && !hold ? '<span>' + esc(g.full) + '</span>' : '') +
@@ -288,16 +313,14 @@
         '<button type="button" class="gp-reveal">Show it anyway (counts as a guess)</button>' :
       '<p class="gp-short">' + fmt(g.short) + '</p>' +
       (brief ? '<p class="gp-later">The example and the interview tip show after you answer.</p>' :
-        (g.more ? '<p>' + fmt(g.more) + '</p>' : '') +
-        line('Example', g.ex) +
+        (g.more ? '<p>' + fmt(lean ? sentence(g.more) : g.more) + '</p>' : '') +
+        (lean ? '' : line('Example', g.ex) +
         line('Not the same as', g.vs) +
-        line('For the interview', g.test, 'gp-test') +
-        (rel.length ? '<p class="gp-see"><span class="gp-k">Related</span> ' + rel.map(function (r) {
+        line('For the interview', g.test, 'gp-test')) +
+        (rel.length ? '<p class="gp-see" role="group" aria-label="Related words">' + (lean ? '' : '<span class="gp-k">Related</span> ') + rel.map(function (r) {
           return '<button type="button" class="term-chip" data-g="' + esc(r) + '">' + esc(get(r).term) + '</button>';
-        }).join('') + '</p>' : ''))) +
-      '</div>' +
-      (brief ? '' : '<a class="gp-all" href="' + esc(allHref(g)) + '"' +
-        (newTab ? ' target="_blank" rel="noopener">All terms (new tab)' : '>All terms') + '</a>');
+        }).join('') + (lean ? all : '') + '</p>' : ''))) +
+      '</div>' + (lean && rel.length ? '' : all);
     place();
   }
 
@@ -308,7 +331,9 @@
     var sheet = window.matchMedia && matchMedia('(max-width: 37.5rem)').matches;
     pop.classList.toggle('sheet', sheet);
     if (sheet) { pop.style.left = ''; pop.style.top = ''; pop.style.transformOrigin = ''; pop.style.maxHeight = ''; return; }
-    var r = a.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    // The word itself, without the room around it for a finger.
+    var b = a.getBoundingClientRect(), pad = parseFloat(getComputedStyle(a).paddingTop) || 0, r = { top: b.top + pad, bottom: b.bottom - pad, left: b.left, width: b.width };
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var head = document.querySelector('header.top'), headBottom = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
     var gap = 8, edge = 12, roomBelow = vh - r.bottom - gap - edge, roomAbove = r.top - gap - edge - headBottom;
     pop.style.maxHeight = '';
@@ -396,6 +421,7 @@
   // would lose work in progress, such as a running quiz.
   function setBrief(on) { brief = !!on; if (cur) show(cur.id); }
   function setNewTab(on) { newTab = !!on; }
+  function setLean(on) { lean = !!on; if (cur) show(cur.id); }
   // Gloss.hold(ids, fn) while a quiz question waits: the question asks about these terms, so in brief mode they
   // show no definition until the learner asks for it, and fn(id) then records the lookup as a guess.
   function setHold(ids, fn) {
@@ -404,5 +430,5 @@
     onReveal = fn || null;
     if (cur) show(cur.id);
   }
-  window.Gloss = { mark: mark, found: found, chips: chips, open: open, close: close, brief: setBrief, newTab: setNewTab, hold: setHold, terms: BY, list: LIST };
+  window.Gloss = { mark: mark, words: words, found: found, chips: chips, open: open, close: close, brief: setBrief, lean: setLean, newTab: setNewTab, hold: setHold, terms: BY, list: LIST };
 })();
