@@ -15,7 +15,7 @@ const PLAN = 'job=aws-support&kind=tech&time=1d&role=support';
 const freePort = () => new Promise((ok) => { const s = net.createServer().listen(0, () => { const p = s.address().port; s.close(() => ok(p)); }); });
 async function serve() {
   const port = await freePort(), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'start-page-test-')), base = 'http://localhost:' + port;
-  const server = spawn(process.execPath, [path.join(ROOT, 'serve.js'), String(port)], { cwd: ROOT, env: Object.assign({}, process.env, { CLAUDE_BIN: '/usr/bin/false', ANSWERS_FILE: path.join(dir, 'answers.jsonl'), STATE_FILE: '' }), stdio: 'ignore' });
+  const server = spawn(process.execPath, [path.join(ROOT, 'serve.js'), String(port)], { cwd: ROOT, env: Object.assign({}, process.env, { ANSWERS_FILE: path.join(dir, 'answers.jsonl'), STATE_FILE: '' }), stdio: 'ignore' });
   for (let i = 0; i < 50; i++) { try { await fetch(base + '/site/plan.html'); break; } catch (e) { await new Promise((ok) => setTimeout(ok, 100)); } }
   return { url: base + '/site/', stop() { server.kill(); fs.rmSync(dir, { recursive: true, force: true }); } };
 }

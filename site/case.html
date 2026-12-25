@@ -47,7 +47,6 @@
 .cmd code { display: inline-block; max-width: 100%; box-sizing: border-box; padding: 0.3em 0.6em; }
 code.long { white-space: normal; }
 code.long span { white-space: nowrap; }
-.q textarea { margin: 1rem 0 0; min-height: 9rem; font-size: 1rem; }
 .answer p { margin: 0 0 1.1rem; line-height: 1.5; }
 .answer .old { color: var(--muted); font-size: 0.94rem; }
 .steps { margin: 0 0 1.1rem; padding-left: 1.5rem; }
@@ -101,7 +100,7 @@ code.long span { white-space: nowrap; }
 <script src="day.js"></script>
 <script src="steps.js"></script>
 <script>
-// Tasks to say out loud, as in a live round: find the cause of a fault, answer a customer, design a solution, write something.
+// Tasks to say out loud, as in a live round: find the cause of a fault, answer a customer, design a solution, plan a file or a script.
 // One task on a screen: the problem, then the answer, then "Not yet" or "Got it". A task of a live round opens step by step.
 // case.html?id=<ref> | ?topic=dns or dns,tls | ?set=3&<plan> | ?kind=fault (role, design, write) | ?again=1 (the ones rated Not
 // yet, with a plan only its own), with n= any number, or all | without all of these: the kinds and the topics that have tasks. Ask['case'] of ask.js draws the texts.
@@ -127,7 +126,7 @@ code.long span { white-space: nowrap; }
   function words(t) {
     var w = { ask: '', how: 'Say it out loud.', show: 'Show a good answer', more: 'Show the next step', head: t.stepsName };
     if (t.kind === 'design') { w.ask = 'What do you ask, and what do you build?'; w.how = 'Say it out loud, or draw it.'; w.head = 'What you explain'; }
-    else if (t.kind === 'write') { w.ask = 'Write it here or on paper.'; w.how = 'Say what you do while you write.'; w.show = 'Show the answer'; }
+    else if (t.kind === 'write') { w.ask = 'How do you do it?'; w.how = 'Say your plan, or think it through.'; w.show = 'Show the answer'; }
     else if (t.kind === 'role') { w.ask = t.sim ? 'What do you say first?' : 'What do you say and do?'; if (t.sim) w.show = 'Show the first step'; }
     else if (t.stepsName === 'The answer') { w.how = 'Say your answer out loud.'; w.show = w.more = 'Show the answer'; }
     else if (t.stepsName !== CHECKS) { w.ask = 'What do you do first?'; w.show = t.sim ? 'Show the first step' : 'Show the steps'; }
@@ -136,7 +135,7 @@ code.long span { white-space: nowrap; }
   }
   function prompt(ask, how) { return '<p class="prompt">' + (ask ? '<b>' + ask + '</b> ' : '') + (how || '') + '</p>'; }
 
-  // ------------------------------------------------------------ one task as HTML. y: { ref, open, from, r, secs, run, took, draft }
+  // ------------------------------------------------------------ one task as HTML. y: { ref, open, from, r, secs, run, took }
   // open: how many steps are shown. from: the first one of the last tap.
   // Each line of an output is an element of its own, so that it can wrap. The drawing of a design stays in one piece.
   function lines(html) {
@@ -154,8 +153,7 @@ code.long span { white-space: nowrap; }
   function problem(t, y, many) {
     var ex = early(t) ? example(t) : '';
     return '<p class="name">' + name(t, y, many) + '</p>' + (brief(t) ? ex : '') + (rule(t) ? '<p class="rule">' + t.first + '</p>' : '') +
-      '<p class="who">' + (/^[^.!?]*\?$/.test(plain(t.says)) ? 'They ask:' : 'They say:') + '</p><h1 tabindex="-1"' + (plain(t.says).length > 110 ? ' class="long"' : '') + '>' + t.says + '</h1>' + (brief(t) ? '' : ex) +
-      (t.kind === 'write' && (!y.open || y.draft) ? '<label class="mine" for="draft">Your answer</label><textarea class="code" id="draft" spellcheck="false" autocomplete="off" autocapitalize="off">' + esc(y.draft || '') + '</textarea>' : '');
+      '<p class="who">' + (/^[^.!?]*\?$/.test(plain(t.says)) ? 'They ask:' : 'They say:') + '</p><h1 tabindex="-1"' + (plain(t.says).length > 110 ? ' class="long"' : '') + '>' + t.says + '</h1>' + (brief(t) ? '' : ex);
   }
   // Short names of steps stand in front of their text. Commands and words to say get their own column on a wide screen.
   function flat(t) { return t.steps.every(function (s) { return !s.cmd && (!s.tells || t.kind === 'design' || plain(s['do']).length <= 60); }); }
@@ -192,12 +190,10 @@ code.long span { white-space: nowrap; }
     if (t.kind === 'design') h += example(t);
     h += '<h2>' + esc(w.head) + '</h2><ol class="steps">' + t.steps.slice(0, y.open).map(function (s, i) { return '<li' + (i === y.from ? ' id="new" tabindex="-1"' : i < y.from && !done ? ' class="old"' : '') + '>' + step(s, flat(t), t.kind === 'design') + '</li>'; }).join('') + '</ol>';
     if (!done) return '<div class="answer" tabindex="-1">' + h + '</div>' + prompt(ASKS[plain(t.steps[y.open]['do'])] || THEN) + tools;
-    // The end of the answer stands beside its steps on a computer, when the problem doesn't need that place (wide).
+    // The end of the answer stands beside its steps on a computer, when the problem doesn't need that place (early).
     return '<div class="answer" tabindex="-1"><div>' + h + '</div><aside class="extra" aria-label="The end of the answer">' + ending(t) + (said ? '' : tell) + '<div class="on">' +
       link(A.href.learn({ topic: t.topic }), 'Questions on this topic: ' + esc(t.topicName), 'to') + (t.kind !== 'design' && !early(t) ? example(t) : '') + (t.sources ? '<h3>Sources</h3>' + t.sources : '') + '</div></aside></div>';
   }
-  // An output or a field to write in stays in view beside the answer. A short problem stands over it.
-  function wide(t) { return early(t) || t.kind === 'write'; }
   function dock(t, y) {
     if (y.open < t.steps.length) return '<button class="btn primary" type="button" data-do="open">' + (y.open ? words(t).more : words(t).show) + '</button>';
     return '<button class="btn" type="button" data-do="again">Not yet</button><button class="btn primary" type="button" data-do="got">Got it</button>';
@@ -242,7 +238,7 @@ code.long span { white-space: nowrap; }
   // the history names its session, so the way back never mixes the two.
   var main = document.getElementById('main'), KEEP = 'case' + location.search, HOUR = 3600000, x, plan, S, T = null, Y = null, since = 0, timer = 0;
   // In a practice (Practice.startFlow) it is also kept with the practice, for any time and any device.
-  function save(typing) { if (!typing) X.hold(S.done ? null : S); try { sessionStorage.setItem(KEEP + '#' + S.at, JSON.stringify(S)); sessionStorage.setItem(KEEP, S.at); } catch (e) { /* no storage: only a reload starts again */ } }
+  function save() { X.hold(S.done ? null : S); try { sessionStorage.setItem(KEEP + '#' + S.at, JSON.stringify(S)); sessionStorage.setItem(KEEP, S.at); } catch (e) { /* no storage: only a reload starts again */ } }
   // An unfinished session goes on for an hour. A finished one comes back only on the way back or on a reload.
   function resume(st) {
     var s = null, nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
@@ -270,7 +266,7 @@ code.long span { white-space: nowrap; }
       if (!T.loaded) { T = null; lost(); return; }
       document.title = T.kindName;
       main.innerHTML = top(n > 1 ? 'Task ' + (i + 1) + ' of ' + n : esc(T.kindName), n > 1 || X.inParts() ? window.Steps.segs(S.list.map(function (z, k) { return k === i ? 'now' : z.r === 'got' ? 'on' : z.r ? 'again' : ''; })) : '') +
-        '<article class="q' + (Y.open ? ' open' : '') + '"><div' + (wide(T) ? ' class="beside"' : '') + '><div class="ask">' + problem(T, Y, n > 1) + '</div><div class="do"><div id="answer">' + answer(T, Y) + '</div></div></div></article><div class="dock" id="dock">' + dock(T, Y) + '</div>';
+        '<article class="q' + (Y.open ? ' open' : '') + '"><div' + (early(T) ? ' class="beside"' : '') + '><div class="ask">' + problem(T, Y, n > 1) + '</div><div class="do"><div id="answer">' + answer(T, Y) + '</div></div></div></article><div class="dock" id="dock">' + dock(T, Y) + '</div>';
       window.Steps.use({ at: i, one: 'task', go: go, items: S.list.map(function (z) { return { text: A['case'](z.ref).title, topic: A['case'](z.ref).topicName, state: z.r === 'got' ? 'on' : z.r ? 'again' : '' }; }) });
       since = Date.now();
       if (Y.run) run();
@@ -287,11 +283,10 @@ code.long span { white-space: nowrap; }
     if (h) h.focus({ preventScroll: true });
   }
   function open(all) {
-    var n = T.steps.length, box = document.getElementById('answer'), field = document.getElementById('draft'), card = main.querySelector('.q');
+    var n = T.steps.length, box = document.getElementById('answer'), card = main.querySelector('.q');
     if (Y.secs == null) Y.secs = Math.round((Date.now() - since) / 1000);
     Y.from = Y.open; Y.open = all || !T.sim ? n : Y.open + 1;
     if (Y.open === n && Y.run) stop();
-    if (field && !Y.draft) { if (field.previousElementSibling && field.previousElementSibling.className === 'mine') field.parentNode.removeChild(field.previousElementSibling); field.parentNode.removeChild(field); }
     if (card) card.className = 'q open';
     save();
     box.innerHTML = answer(T, Y);
@@ -315,7 +310,6 @@ code.long span { white-space: nowrap; }
     var had = Y.r;
     T = null; Y.r = r;
     // A task that the reader opened once more with the way back is saved again only when its rating changed.
-    if (Y.draft) P.wrote(Y.ref, Y.draft);
     if (had !== r) A.rate(Y.ref, r, { secs: Y.took || Y.secs || 0 });
     var k = window.Steps.nextOpen(S.list.length, S.i, function (j) { return !S.list[j].r; });
     go(k < 0 ? S.list.length : k);
@@ -329,7 +323,6 @@ code.long span { white-space: nowrap; }
     else if (what === 'clock') { if (Y.run) stop(); else { Y.run = Date.now(); run(); } b.textContent = clock(Y); save(); }
     else rate(what);
   });
-  main.addEventListener('input', function (e) { if (e.target.id === 'draft' && Y) { Y.draft = e.target.value; save(true); } });
   // Space or Enter opens the next step, 1 is Not yet, 2 is Got it. A key on a button, a link or a field keeps its own meaning.
   document.addEventListener('keydown', function (e) {
     if (!T || e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.target.closest && e.target.closest('a, button, input, textarea, select, summary'))) return;

@@ -833,6 +833,6 @@
     inRole: inRole, mine: mine, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, impOf: impOf, impRank: impRank, setAlsoRoles: setAlsoRoles,
     href: href, roleLinks: roleLinks, nav: nav, layer: layer, START: START, setHome: setHome, scopeBar: scopeBar,
     sourceLabel: sourceLabel, media: media, videoFor: videoFor, mount: mount,
-    ready: ready, fetchFiles: fetchFiles, kinds: kinds, record: record, answers: answers, served: served
+    ready: ready, fetchFiles: fetchFiles, kinds: kinds, record: record, answers: answers
   };
 })();

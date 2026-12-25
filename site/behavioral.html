@@ -864,7 +864,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
       act = '<section class="nextup"><p class="eyebrow">' + (!last ? 'Tell this one next' : last.rate === 'got' ? 'Tell it again, so that it stays easy' : 'Not yet, the last time') + '</p><h2>' + esc(S.question(pid, ROLE).ask) + '</h2><p>' + (S.question(pid, ROLE).talk ? 'A short answer' : esc(x.name)) + (S.secs(x) < 25 ? '' : ', about ' + P.fmtDur(Math.round(S.secs(x) / 10) * 10)) + '</p><a class="btn primary big" ' + to('q=' + pid + '&tell=1') + '>Tell it out loud</a><a class="quiet" ' + to('q=' + pid) + '>Read it first</a></section>';
     } else {
       // Three stories first, then telling them is worth more than writing the next one.
-      var write = w ? button(ready < 3, 'q=' + w, n ? 'Write the next story' : 'Write my first story') : '', tell = n ? button(ready > 2, 'practice=1', 'Practice: tell a story') : '';
+      var write = w ? button(ready < 3, 'q=' + w + '&edit=1', n ? 'Write the next story' : 'Write my first story') : '', tell = n ? button(ready > 2, 'practice=1', 'Practice: tell a story') : '';
       act = '<div class="go">' + (ready > 2 ? tell + write : write + tell) + '</div>';
     }
     var ways = '<ul class="four ways">' + [['view=bank', 'My story bank', n ? many(n, 'story', 'stories') : ''], ['view=all', 'More questions', S.kinds.length - five.length - S.talks.length], ['view=employer', 'For one employer', emp ? emp.name : ''], ['view=pick', 'Pick the best answer', '']].map(function (x) {
@@ -943,8 +943,8 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
       (x && pid ? field('notes', 'My notes', 'One line for each, such as "They will ask: Why? (My answer.)"', 2, notesOf(pid)) : '') +
       '</form><div class="saveline"><span id="tip"></span><span id="saved" role="status"></span></div><p class="end"><button type="button" class="linkish" id="drop"' + (x ? '' : ' hidden') + '>Delete this ' + (q.talk ? 'answer' : 'story') + '</button></p>';
   }
-  // desk(o): the story in its box #mine. A whole one opens as text, so that reading never changes it. "Edit" puts the form in its place,
-  // and "Done" the text again. With a part missing it opens as the form, because there is something left to write.
+  // desk(o): the story in its box #mine. It opens as text, so that reading never changes it. "Edit" puts the form in its place, and "Done"
+  // the text again. The form never opens by itself, also not when there is no story yet: the owner never types (2026-12-24).
   //   o: { q, sid, bind, pid, tag, find, back }   sid: the story that the form edits. bind: the question that gets this story once something
   //   is written in it. pid: the question that the notes belong to. tag: h1 when the name is the title of the screen. find(): the story as
   //   it is saved now. back: where to go after it is deleted.
@@ -956,9 +956,14 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
       var c = S.coach(x, o.q.talk), n = S.secs(x), say = (c && !/^Ready/.test(c) ? '<b>' + esc(c) + '</b> ' : '') + lasts(n);
       form = null;
       box.innerHTML = '<div class="head"><div><' + o.tag + '>' + esc(o.tag === 'h1' ? x.name : x.title.trim() || (o.q.talk ? 'My answer' : 'My story')) + '</' + o.tag + '>' + (say ? '<p>' + say + '</p>' : '') + '</div><button type="button" class="btn" id="edit">Edit</button></div>' + tale(x, o.q);
-      if ($('tell')) $('tell').classList.toggle('primary', S.ready(x, o.q.talk));
       bar(false);
       $('edit').onclick = function () { write(o.find() || x, true); };
+    }
+    function none() {
+      form = null;
+      box.innerHTML = '<div class="head"><div><h2>No ' + (o.q.talk ? 'answer' : 'story') + ' yet</h2><p>Tell it from memory, or ask Claude to write it with you.</p></div><button type="button" class="btn" id="edit">Write it</button></div>';
+      bar(false);
+      $('edit').onclick = function () { write(null, true); };
     }
     function write(x, tapped) {
       before = x && JSON.stringify([x, o.pid ? notesOf(o.pid) : '']);
@@ -998,7 +1003,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
     }
     if ($('done')) $('done').onclick = done;
     var x = o.find();
-    if (x && !writing && S.ready(x, o.q.talk)) read(x); else write(x);
+    if (writing) write(x); else if (x) read(x); else none();
     return { write: function (sid) { o.sid = sid; o.bind = o.pid; write(null, true); } };
   }
   function edit(sid, q, bind, pid) {
@@ -1085,7 +1090,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
         ['next', 'They ask next', '<dl class="ex">' + q.next.map(function (n) { return '<dt>' + fmt(n.q) + '</dt><dd>' + fmt(n.a) + '</dd>'; }).join('') + '</dl>'],
         (other.length || (x && !q.talk && (!x.pid || S.kindOf(x.pid).id !== q.kind))) && ['use', x ? 'Another story' : 'A story I have', (other.length ? '<p class="hint">Tap one to use it for this question.</p><ul class="rows2 have">' + other.map(have).join('') + '</ul>' : '') + '<p class="tools">' + (other.length > FEW ? '<button type="button" class="btn" id="allOther">Show all ' + other.length + '</button>' : '') + (x ? '<button type="button" class="btn" data-use="">Write a new one</button>' : '') + '</p>'],
         ['more', 'More detail', (x && sample ? '<h2>An example, invented</h2>' + sample : '') + more]], 'Help with this ' + (q.talk ? 'answer' : 'story')) + '</article>' +
-      '<div class="dock"><a class="btn" ' + to(at.next || '') + '>' + (at.next ? at.say : 'My stories') + '</a><a class="btn" id="tell" ' + to('q=' + pid + '&tell=1' + came(o)) + '>Tell it out loud</a><button type="button" class="btn primary" id="done" hidden>Done</button></div>', true);
+      '<div class="dock"><a class="btn" ' + to(at.next || '') + '>' + (at.next ? at.say : 'My stories') + '</a><a class="btn primary" id="tell" ' + to('q=' + pid + '&tell=1' + came(o)) + '>Tell it out loud</a><button type="button" class="btn primary" id="done" hidden>Done</button></div>', true);
     var d = desk({ q: q, sid: x ? x.id : 's:' + pid, bind: x ? '' : pid, pid: pid, tag: 'h2', find: function () { return S.forQ(beh(), pid); }, back: 'q=' + pid + came(o) }, writing);
     if ($('see')) $('see').onclick = function () { var z = main.querySelector('.extra'); P.pane(z, 'ex'); z.scrollIntoView({ block: 'start' }); };
     if ($('allOther')) $('allOther').onclick = function () { each('.have li', function (y) { y.hidden = false; }); this.remove(); };
@@ -1140,8 +1145,8 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
       });
       P.record({ kind: 'beh-story', id: pid, type: 'tell', rate: r === 'got' ? 'got' : 'missed', secs: secs, checks: pts.length || undefined, of: pts.length ? q.look.length : undefined, words: words || undefined });
       var y = beh(), n = S.nextTell(y, ROLE, Date.now(), pid), again = n === pid || !n, w = S.nextWrite(y, ROLE);
-      put(top(o.emp ? 'employer=' + o.emp.id : '', o.emp ? o.emp.name : 'My stories') + '<div class="score"><h1>' + (r === 'got' ? 'Got it' : 'Not yet') + '</h1><p>' + (r === 'got' ? 'You told it in ' + time(Math.round(secs)) + '.' : 'Change one thing in your ' + (q.talk ? 'answer' : 'story') + ', then tell it again.') + '</p></div>' +
-        (r !== 'got' ? next('Next', q.ask, 'q=' + pid + '&edit=1' + came(o), x ? 'Change it' : 'Write it') : !again ? next('Next', S.question(n, ROLE).ask, 'q=' + n + '&tell=1', 'Tell this one') : w ? next('Next', S.question(w, ROLE).ask, 'q=' + w, 'Write this story') : next('Next', q.ask, 'q=' + pid + '&tell=1', 'Tell it again')) +
+      put(top(o.emp ? 'employer=' + o.emp.id : '', o.emp ? o.emp.name : 'My stories') + '<div class="score"><h1>' + (r === 'got' ? 'Got it' : 'Not yet') + '</h1><p>' + (r === 'got' ? 'You told it in ' + time(Math.round(secs)) + '.' : (x ? 'Read your ' + (q.talk ? 'answer' : 'story') + ' once more' : 'Look at the example') + ', then tell it again.') + '</p></div>' +
+        (r !== 'got' ? next('Next', q.ask, 'q=' + pid + came(o), x ? 'Read it' : 'See the example') : !again ? next('Next', S.question(n, ROLE).ask, 'q=' + n + '&tell=1', 'Tell this one') : w ? next('Next', S.question(w, ROLE).ask, 'q=' + w + '&edit=1', 'Write this story') : next('Next', q.ask, 'q=' + pid + '&tell=1', 'Tell it again')) +
         '<p class="more"><a ' + to(r !== 'got' ? 'q=' + pid + '&tell=1' + came(o) : '') + '>' + (r !== 'got' ? 'Tell it again now' : 'My stories') + '</a></p>');
       window.scrollTo(0, 0);
       var h = main.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true });
@@ -1170,7 +1175,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
     function column(m) { return '<div>' + m.map(function (y) { return y.html; }).join('') + '</div>'; }
     put(top('', 'My stories') + '<h1>My story bank</h1><div class="bank"><p class="lead">' + (l.length ? 'Each story, and the questions that it answers. Tap one to read it.' : 'No stories yet. Your first one can answer two or three questions.') + '</p>' +
       (cut ? '<div class="shelves">' + column(all.slice(0, cut[1])) + column(all.slice(cut[1])) + '</div>' : '') +
-      '<div class="go">' + (w ? '<a class="btn' + (l.length ? '' : ' primary') + ' big" ' + to('q=' + w) + '>' + (l.length ? 'Write the next story' : 'Write my first story') + '</a>' : '') + (l.length || about.length ? '<button type="button" class="btn big" id="all">Copy all my stories</button>' : '') + '</div>' +
+      '<div class="go">' + (w ? '<a class="btn' + (l.length ? '' : ' primary') + ' big" ' + to('q=' + w + '&edit=1') + '>' + (l.length ? 'Write the next story' : 'Write my first story') + '</a>' : '') + (l.length || about.length ? '<button type="button" class="btn big" id="all">Copy all my stories</button>' : '') + '</div>' +
       ((l.length || about.length) && !window.Sync ? '<p class="muted small">They are only in this browser. Copy them now and then, and keep the copy.</p>' : '') + '</div>');
     if ($('all')) $('all').onclick = function () {
       P.copyText('My interview stories, ' + P.today() + '\n\n' + l.concat(about).map(function (x) {
@@ -1187,7 +1192,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
     var may = k ? S.also(k) : [], l = fit.concat(may, S.kinds.filter(function (y) { return y.n > 8 && S.ofRole(y.id, ROLE); })).filter(function (y, i, all) { return all.indexOf(y) === i && !S.question(y.ids[0], ROLE).talk; });
     put(top('view=bank', 'My story bank', i < 0 ? '' : 'Story ' + (i + 1) + ' of ' + line.length) + '<article class="q two"><div><div class="mine" id="mine"></div></div>' +
       P.panel([['notes', 'My notes', k ? notes(x.pid, x) : ''], ['fit', 'Questions it can answer', '<div class="pick" id="fit" role="group" aria-label="Questions">' + l.map(function (y) { return '<button type="button" data-k="' + y.id + '" aria-pressed="' + (fit.indexOf(y) >= 0) + '">' + esc(S.name(y)) + '</button>'; }).join('') + '</div><p class="muted small" id="fitNote" role="status"></p>', String(fit.length)], ['more', 'Get feedback', feedback('my story').replace(/^<h2>.*?<\/h2>/, '')]], 'What to do with this story') + '</article>' +
-      '<div class="dock"><a class="btn" ' + to(next ? 'story=' + encodeURIComponent(next) : 'view=bank') + '>' + (next ? 'Next story' : 'My story bank') + '</a>' + (p ? '<a class="btn" id="tell" ' + to('q=' + p + '&tell=1') + '>Tell it out loud</a>' : '') + '<button type="button" class="btn primary" id="done" hidden>Done</button></div>', true);
+      '<div class="dock"><a class="btn" ' + to(next ? 'story=' + encodeURIComponent(next) : 'view=bank') + '>' + (next ? 'Next story' : 'My story bank') + '</a>' + (p ? '<a class="btn primary" id="tell" ' + to('q=' + p + '&tell=1') + '>Tell it out loud</a>' : '') + '<button type="button" class="btn primary" id="done" hidden>Done</button></div>', true);
     desk({ q: q, sid: sid, bind: '', pid: k ? x.pid : '', tag: 'h1', find: function () { return S.read(beh(), sid); }, back: 'view=bank' });
     $('fit').onclick = function (e) {
       var z = e.target.closest('[data-k]'); if (!z) return;
@@ -1291,7 +1296,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
       var right = had.filter(function (y) { return y.ok; }).length, miss = had.filter(function (y) { return !y.ok; });
       P.update(function (s) { var y = s.beh = s.beh || {}; (y.choices = y.choices || {})[kind] = { at: P.today(), right: right, n: had.length }; });
       put(top('view=pick', 'Pick the best answer', DRILL[kind][0]) + '<div class="score"><h1 tabindex="-1">You had ' + right + ' of ' + had.length + '</h1><p>' + (miss.length ? 'The wrong ones come back first next time.' : 'All of them. Well done.') + '</p></div>' +
-        next('Next', kind === 'pick' ? 'Use it in a story of your own' : DRILL[kind][0], kind === 'pick' ? S.nextWrite(beh(), ROLE) ? 'q=' + S.nextWrite(beh(), ROLE) : 'practice=1' : 'drill=' + kind, kind === 'pick' ? S.nextWrite(beh(), ROLE) ? 'Write a story' : 'Tell a story' : 'Again with other questions') +
+        next('Next', kind === 'pick' ? 'Use it in a story of your own' : DRILL[kind][0], kind === 'pick' ? S.nextWrite(beh(), ROLE) ? 'q=' + S.nextWrite(beh(), ROLE) + '&edit=1' : 'practice=1' : 'drill=' + kind, kind === 'pick' ? S.nextWrite(beh(), ROLE) ? 'Write a story' : 'Tell a story' : 'Again with other questions') +
         (miss.length ? '<h2 class="sub">The wrong ones</h2><dl class="ex">' + miss.map(function (y) { return '<dt>' + fmt(y.c.situation || y.c.q || y.c.t) + '</dt><dd>' + (kind === 'match' ? '<b>' + esc(valueName(y.c.a)) + '.</b> ' : '') + fmt(y.c.why || y.c.note) + '</dd>'; }).join('') + '</dl>' +
           '<p class="tools"><button type="button" class="btn" id="copy">Copy my result</button></p>' : ''));
       window.scrollTo(0, 0);

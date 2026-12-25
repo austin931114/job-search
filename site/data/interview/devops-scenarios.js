@@ -156,7 +156,7 @@
 
     // ------------------------------------------------------------ write it from memory
     { id: "wr-docker", group: "write", imp: "more", title: "Write a Dockerfile for a Python API",
-      says: "Here's an empty file. Write a Dockerfile for a small Python API, and talk while you type.",
+      says: "Here's an empty file. Write a Dockerfile for a small Python API, and talk me through it.",
       steps: [
         { do: "Say the plan in one sentence", tells: "\"A small base image, the packages first, then the code, a normal user, and the app as the main process.\" Now they know where you're going." },
         { do: "Write it", code: "FROM python:3.13-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nRUN useradd --create-home app\nUSER app\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]", tells: "The package list comes before the code. So a small change in the code doesn't install everything again. [[d-opt uvicorn]]" },

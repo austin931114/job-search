@@ -569,7 +569,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   same('they are the same with questions rated Not yet, and none is inside another (owner, 2026-12-24)', [names(many), many.querySelectorAll('details').length], [['h2'].concat(all, 'a'), 0]);
   const cited = parse(L.rest(r, null, Object.assign({}, m, { ideas: [], sources: '<ol><li>S</li></ol>' })));
   same('the sources of the short items stand at the end of the last ones', [cited.querySelectorAll('h3').filter((s) => text(s) === 'Sources').length, cited.querySelectorAll('[data-of="say"] h3').slice(-1).map(text)], [1, ['Sources']]);
-  check('each task says what kind it is', tree.querySelectorAll('[data-of="cases"] small').every((s) => Object.keys(A.KINDS).map((k) => A.KINDS[k]).concat('Choose, calculate or write').indexOf(text(s)) >= 0));
+  check('each task says what kind it is', tree.querySelectorAll('[data-of="cases"] small').every((s) => Object.keys(A.KINDS).map((k) => A.KINDS[k]).concat('Choose, calculate or think it through').indexOf(text(s)) >= 0));
   // What the rows to say ask for, in the real topics: a command, a query, a sentence, or two of them.
   const titles = {}, false_ = [];
   topics.forEach((x) => A.loadMore(x));
@@ -580,7 +580,7 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
   });
   none('the title of the rows to say fits what they hold', false_);
   check('and there is more than one title', Object.keys(titles).length > 3, JSON.stringify(titles));
-  same('the title for queries with a definition among them', L.sayTitle([{ q: 'Q', c: '<code>select 1</code>' }, { q: 'Q', c: '' }]), 'Write the query, or answer in one sentence');
+  same('the title for queries with a definition among them', L.sayTitle([{ q: 'Q', c: '<code>select 1</code>' }, { q: 'Q', c: '' }]), 'Say the query, or answer in one sentence');
   same('an address finds an item by its first words, or by nearly all of its words', [L.item(m, 'short', 'two port'), L.item(m, 'see', 'three'), L.item(m, 'short', 'port 53')], [1, 2, 1]);
   same('and none when the words or a number do not fit, or the part is empty', [L.item(m, 'short', ''), L.item(m, 'short', 'port 54'), L.item(m, 'short', 'quite another text'), L.item({ short: [] }, 'short', 'two')], [-1, -1, -1, -1]);
 }

@@ -94,6 +94,8 @@ const bare = (html) => (html instanceof El ? html : parse(html)).textContent.rep
 // The row of numbers counts as one control: it is the same on every page.
 const controls = (e) => e.querySelectorAll('a, button, input, textarea, summary').filter((x) => { if (x.is('[data-q]')) return false; const d = x.parentNode.closest('details'); return !d || (x.tag === 'summary' && x.parentNode === d); });
 const primary = (e) => e.querySelectorAll('.primary');
+// Fields to type in. The reader never types an answer, and never uses a microphone (owner, 2026-12-24).
+const typing = (e) => (e.main || e).querySelectorAll('input, textarea, select').filter((x) => !(x.tag === 'input' && /^(checkbox|radio)$/.test(x.attrs.type)));
 
 // ---------------------------------------------------------------- a tab of a browser
 const SCRIPTS = {};
@@ -167,7 +169,7 @@ const stated = [].concat(...Object.keys(G).map((g) => (G[g].scenarios || []).map
 none('each task of the data belongs to a topic', stated.filter((r) => all.indexOf(r) < 0));
 check('and the page knows no other ones', all.length === stated.length && new Set(all).size === all.length, all.length + ' of ' + stated.length);
 {
-  const bad = { draw: [], problem: [], steps: [], topic: [], early: [], whole: [], one: [], heads: [], cut: [], parts: [] };
+  const bad = { draw: [], problem: [], steps: [], topic: [], early: [], whole: [], one: [], heads: [], cut: [], parts: [], typing: [] };
   all.forEach((ref) => {
     const t = A['case'](ref), n = t.steps.length, words = (h) => text(parse(h)), parts = [t.first, t.fix, t.tell, t.example, t.sources].concat(...t.steps.map((s) => [s['do'], s.cmd, s.code, s.tells])).filter(Boolean).map(bare);
     if (!A.topic(t.topic) || !KINDS.includes(t.kind) || !t.loaded) bad.topic.push(ref);
@@ -182,6 +184,7 @@ check('and the page knows no other ones', all.length === stated.length && new Se
       const said = e.textContent, inside = bare(e);
       if (/undefined|NaN|\[object|\[\[|\*\*|&(amp|lt|gt|quot|#39);/.test(said)) bad.draw.push(ref + ' ' + /.{0,20}(undefined|NaN|\[object|\[\[|\*\*|&\w+;)/.exec(said)[0]);
       if (primary(e).length !== 1) bad.one.push(ref + ' ' + open);
+      if (typing(e).length) bad.typing.push(ref);
       if (!open && controls(e).length > 9) bad.one.push(ref + ' ' + controls(e).length + ' links and buttons');
       if (!open && (e.querySelector('.steps') || t.steps.some((s) => s.tells && inside.includes(bare(s.tells))) || (t.fix && inside.includes(bare(t.fix))))) bad.early.push(ref);
       // The drawing of a design and the output that a Linux command showed are parts of the answer. All others are the problem.
@@ -201,6 +204,7 @@ check('and the page knows no other ones', all.length === stated.length && new Se
   none('the first screen shows no part of the answer', bad.early);
   none('the open answer holds every text of the task', bad.whole);
   none('one main button at a time, and few others before the answer', bad.one);
+  none('nowhere a field to type in', bad.typing);
   none('each part of an answer has its title', bad.heads);
   none('each line of an output can wrap, and a drawing keeps its shape', bad.cut);
   none('the answer of a design is one look: the names of its parts, and each text opens', bad.parts);
@@ -361,7 +365,7 @@ KINDS.forEach((k) => {
   same('and before that its last task', [t.at('.where'), t.segs], ['Task 3 of 3', 'on on now']);
 }
 
-// ---------------------------------------------------------------- a set of a plan, a task to write, links that lead nowhere
+// ---------------------------------------------------------------- a set of a plan, a task about a file, links that lead nowhere
 {
   const plan = 'job=aws-support&kind=tech&time=1d', t = goto('case.html?set=1&' + plan);
   check('a set opens its tasks', /^Task 1 of [23]$|^[A-Z]/.test(t.at('.where')) && !!t.dock, t.at('main'));
@@ -371,12 +375,9 @@ KINDS.forEach((k) => {
 }
 {
   const t = goto('case.html?id=devops%23wr-docker');
-  t.type('#draft', 'FROM python');
-  const field = t.main.querySelector('#draft');
-  t.key('1', field).key(' ', field);
-  same('keys in the field are text', [t.log.length, t.shown], [0, 0]);
-  t.click('[data-do=open]').reload();
-  same('what you wrote stays next to the answer', [t.at('#draft'), t.dock], ['FROM python', 'Not yet|Got it']);
+  same('a file is said or thought through, not typed (owner, 2026-12-24)', [typing(t).length, t.at('.prompt'), t.dock], [0, 'How do you do it? Say your plan, or think it through.', 'Show the answer']);
+  t.click('[data-do=open]');
+  same('and its answer has the same two buttons', [typing(t).length, t.dock], [0, 'Not yet|Got it']);
 }
 [['id=x%23y', 'This task is not here'], ['id=network', 'This task is not here'], ['id=%23', 'This task is not here'], ['id=__proto__%23constructor', 'This task is not here'], ['topic=nope', 'No tasks here'], ['topic=constructor', 'No tasks here'], ['set=1', 'No tasks here'], ['set=99&job=aws-support&kind=tech&time=1d', 'No tasks here'],
   ['again=1', 'Nothing to repeat'], ['kind=nope', 'Tasks'], ['', 'Tasks']].forEach(([q, h1]) => {
@@ -404,9 +405,9 @@ KINDS.forEach((k) => {
   check('empty again, it shows the areas', areas().length > 5);
 }
 
-// ---------------------------------------------------------------- the tasks with choices, numbers and writing: scenarios.html
+// ---------------------------------------------------------------- the tasks with choices, and those to think through: scenarios.html
 {
-  const start = goto('scenarios.html?role=all'), SCEN = start.w.SCEN, X = start.w.Practice, TEXT = /^(write|sql|script|design)$/;
+  const start = goto('scenarios.html?role=all'), SCEN = start.w.SCEN, X = start.w.Practice, TEXT = /^(write|sql|script|design)$/, NUMBERS = /^(calc|case)$/;
   const shows = (t) => ['wait', 'start', 'run', 'done'].filter((id) => !t.main.querySelector('#' + id).classList.contains('hidden')).join();
   const onScreen = (t) => t.main.querySelector('#run'), buttons = (t) => controls(onScreen(t)).filter((b) => { for (let x = b; x; x = x.parentNode) if (x.classList.contains('hidden')) return false; return true; }), main = (t) => buttons(t).filter((b) => b.is('.primary')).map(text);
   const links = start.main.querySelector('#kinds').querySelectorAll('a').map((a) => a.getAttribute('href')), kinds = links.filter((h) => /^scenarios\.html/.test(h));
@@ -417,59 +418,51 @@ KINDS.forEach((k) => {
   start.event('click', start.main.querySelector('[data-view=options]'));
   same('its options are a tab, not a part that opens', [start.main.querySelector('#choose').classList.contains('hidden'), start.main.querySelector('#options').classList.contains('hidden'), start.main.querySelectorAll('details').length], [true, false, 0]);
 
-  // All tasks in one go, twice: with an answer that is wrong or half right, and with nothing written.
-  const bad = { main: [], button: [], many: [], unit: [], after: [], order: [], copy: [], none: [], why: [], cut: [], table: [] }, last = {};
-  [true, false].forEach((own) => {
+  // All tasks in one go, twice: the ones that the reader rates are Got it the first time, and Not yet the second time.
+  const bad = { main: [], button: [], many: [], unit: [], after: [], order: [], typing: [], none: [], cut: [], table: [] }, last = {};
+  [true, false].forEach((had) => {
     const t = goto('scenarios.html?role=all&start=1&ids=' + SCEN.map((x) => x.id).join(',')), $ = (id) => t.main.querySelector('#' + id), all = (sel) => t.main.querySelectorAll(sel);
     SCEN.forEach((x) => {
-      const b = buttons(t), typed = TEXT.test(x.type) || x.type === 'calc' || x.type === 'case';
+      const b = buttons(t), rated = TEXT.test(x.type) || NUMBERS.test(x.type);
       if (main(t).length !== 1) bad.main.push(x.id + ' ' + main(t).join('|'));
       const shown = $('exhibit').textContent, rows = String(x.exhibit || '').split('\n').map((l) => l.trim().split(/ {2,}/).length);
       if (String(x.exhibit || '').split(/[\s|]+/).some((k) => /\w/.test(k) && !shown.includes(k)) || all('#exhibit pre').some((p) => p.is('.exhibit') && p.querySelectorAll('.ln').length !== p.textContent.split('\n').length)) bad.cut.push(x.id);
       if (rows.length > 2 && rows[0] > 2 && rows.every((k) => k === rows[0]) && !$('exhibit').querySelector('table') === (x.type !== 'script')) bad.table.push(x.id);
       if (b.length > (x.type === 'rank' ? 5 + 2 * x.items.length : x.type === 'judge' ? 5 + 2 * x.options.length : 15)) bad.many.push(x.id + ' ' + b.length);
-      if (typed && t.at('#submit') !== 'Show the answer') bad.button.push(x.id + ' ' + t.at('#submit'));
+      if (typing(t).length) bad.typing.push(x.id);
+      if (t.at('#submit') !== (rated ? 'Show the answer' : 'Check my answer')) bad.button.push(x.id + ' ' + t.at('#submit'));
       if (x.type === 'judge') { t.event('click', all('.jopt')[0].querySelector('[data-k=most]')); t.event('click', all('.jopt')[1].querySelector('[data-k=least]')); }
       else if (/^(mc|debug)$/.test(x.type)) t.event('click', all('button.opt')[0]);
-      else if (typed && own) {
-        if (TEXT.test(x.type)) t.type('#reply', 'Thanks for your message. I will check the log now, and I write to you again before noon.');
-        else all('#body input').filter((i) => i.attrs.type === 'text').slice(0, 1).forEach((i) => { i.value = '0.0071'; t.event('input', i); });
-        if (!/^Check my \w+$/.test(t.at('#submit'))) bad.button.push(x.id + ' ' + t.at('#submit'));
-      }
       t.click('#submit');
-      if (t.main.querySelector('#saveR')) { if (main(t).join() !== 'Save my score') bad.main.push(x.id + ' ' + main(t).join('|')); all('#rub input')[0].checked = own; t.click('#saveR'); }
-      if (!/^(Next|See results)$/.test(main(t).join())) bad.after.push(x.id + ' ' + main(t).join('|'));
+      if (typing(t).length) bad.typing.push(x.id + ', the answer');
+      if (!(rated ? /^Got it$/ : /^(Next|See results)$/).test(main(t).join())) bad.after.push(x.id + ' ' + main(t).join('|'));
       const says = bare(onScreen(t)), num = text($('body'));
-      if (/\d ?% ?(percent|%)|\$ ?\$|\d \$|\d %|\d (week|month)\b/.test(num.replace(/<[^>]*>/g, '')) && /^(calc|case)$/.test(x.type) && /The answer is [^.]*(% ?(percent|%)|\d \$|\d %|\d (week|month)\b)/.test(num)) bad.unit.push(x.id + ' ' + /The answer is [^.]*/.exec(num)[0]);
+      if (/\d ?% ?(percent|%)|\$ ?\$|\d \$|\d %|\d (week|month)\b/.test(num.replace(/<[^>]*>/g, '')) && NUMBERS.test(x.type) && /The answer is [^.]*(% ?(percent|%)|\d \$|\d %|\d (week|month)\b)/.test(num)) bad.unit.push(x.id + ' ' + /The answer is [^.]*/.exec(num)[0]);
       if (x.type === 'rank' && all('#body .rank-item').map((r) => bare(r.querySelector('.body'))).some((r, i) => !r.startsWith(bare(t.w.Prep.fmt(x.items[i].t))))) bad.order.push(x.id);
-      if (TEXT.test(x.type)) {
-        const copy = t.main.querySelector('#copyW');
-        if (own) { t.copied = ''; if (copy) t.event('click', copy); if (!copy || !/^Copy my (answer|query|reply|note|message)$/.test(text(copy)) || !/and paste it into a chat with Claude/.test($('more').textContent) || !['TASK', 'Thanks for your message', 'WHAT A GOOD ONE HAS'].every((s) => t.copied.includes(s))) bad.copy.push(x.id); }
-        else if (copy) bad.copy.push(x.id + ' without an answer');
-        if (!says.includes(bare(t.w.Prep.esc(x.model)))) bad.none.push(x.id);
-      }
+      if (TEXT.test(x.type) && !says.includes(bare(t.w.Prep.esc(x.model)))) bad.none.push(x.id);
+      if (rated && all('[data-tick]').length < 2) bad.none.push(x.id + ' has no points to tick');
+      t.click(!rated ? '#next' : had ? '#gotIt' : '#notYet');
       const r = JSON.parse(t.local['prepSite.v1']).scen.items[x.id];
-      if (!own && typed && r.got !== 0) bad.none.push(x.id + ' ' + r.got);
-      t.click('#next');
+      if (rated && (r.got !== (had ? 1 : 0) || r.max !== 1)) bad.none.push(x.id + ' ' + r.got + ' of ' + r.max);
     });
-    last[own] = t;
+    last[had] = t;
   });
   none('every task has one main button, before and after the answer', bad.main.concat(bad.after));
   none('and few others', bad.many);
   none('each output is complete, and each of its lines can wrap', bad.cut);
   check('the look of the page lets it wrap', /#run pre \{ white-space: pre-wrap;/.test(fs.readFileSync(path.join(SITE, 'scenarios.html'), 'utf8')));
   none('aligned columns are a table, but the file for a script stays a file', bad.table);
-  none('with nothing written the button shows the answer, then it checks yours', bad.button);
+  none('no task has a field to type in, before or after the answer', bad.typing);
+  none('the button shows the answer, or checks a choice', bad.button);
   none('no amount has its unit twice, and none reads like 16 % or 56 week', bad.unit);
   none('the steps come once, in the right order', bad.order);
-  none('the copy button says what it is for, and copies the task and your answer', bad.copy);
-  none('you see a good answer, and one that you only looked at has no points', bad.none);
+  none('you see a good answer with its points, and your rating is saved', bad.none);
   same('then the last screen', [shows(last[true]), shows(last[false])], ['done', 'done']);
-  none('each missed task there says why', last[true].main.querySelectorAll('#missed small').filter((s) => text(s).replace(/^[\d, ]+of [\d, ]+points\. /, '').length < 12).map((s) => text(s.parentNode)));
+  none('each missed task there says why', [true, false].flatMap((k) => last[k].main.querySelectorAll('#missed small')).filter((s) => text(s).replace(/^[\d, ]+of [\d, ]+points\. /, '').length < 12).map((s) => text(s.parentNode)));
   check('no page of tasks has a button that nobody understands', !['scenarios.html', 'workstyles.html', 'case.html'].some((f) => /for Claude|for feedback|criteria\./i.test(fs.readFileSync(path.join(SITE, f), 'utf8'))));
 }
 {
-  // Right answers: a choice, an order and a query. And the words of a job that isn't yours.
+  // The right order, and one task alone.
   const t = goto('scenarios.html?role=support&start=1&count=5&types=rank'), up = () => t.main.querySelectorAll('#body .rank-item').map((r) => bare(r.querySelector('.body')));
   same('five steps on the line', t.segs, 'now - - - -');
   const x = t.w.SCEN.find((s) => s.type === 'rank' && s.title === t.at('#title')), want = x.items.map((i) => bare(t.w.Prep.fmt(i.t)));
@@ -478,12 +471,8 @@ KINDS.forEach((k) => {
   check('the right order is right', /^All \d+ in the right place\.$/.test(t.at('#verdict')), t.at('#verdict'));
   t.click('#next');
   same('and green on the line', t.segs, 'on now - - -');
-  const sql = t.w.SCEN.find((s) => s.type === 'sql' && s.rubric), q = goto('scenarios.html?role=all&start=1&ids=' + sql.id);
+  const q = goto('scenarios.html?role=all&start=1&ids=' + x.id);
   same('one task alone has no count', [q.at('#pos'), q.segs], ['', '']);
-  q.type('#reply', sql.model).click('#submit');
-  check('a good query has all points', new RegExp('^(\\d+) of \\1 points found').test(q.at('#fb')), q.at('#fb').slice(0, 60));
-  q.click('#redo');
-  same('it can be changed, and is still there', [q.main.querySelector('#reply').value === sql.model, q.at('#submit')], [true, 'Check my query']);
 }
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

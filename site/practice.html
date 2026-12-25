@@ -128,8 +128,8 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
   'use strict';
   var P = window.Prep, A = window.Ask, SP = window.StudyPlan, X = window.Practice, M = window.StudyMap, esc = P.esc, main = document.getElementById('main');
   // The cheat sheet is a part of the first set of a plan only (set.sheet).
-  var HOW = [['sheet', 'Cheat sheet', 'One line for each topic of your plan. Read it once, so that you know the words.'], ['read', 'Read the answers', 'Questions with their answers. Start here with a new topic.'], ['mock', 'Mock interview', P.served() ? 'Speak or type, and the site checks your answer.' : 'Answer out loud, then rate yourself.'],
-    ['quiz', 'Quick quiz', 'Multiple choice, to check the facts.'], ['tasks', 'Tasks', 'Find a fault, write SQL or answer a customer.']];
+  var HOW = [['sheet', 'Cheat sheet', 'One line for each topic of your plan. Read it once, so that you know the words.'], ['read', 'Read the answers', 'Questions with their answers. Start here with a new topic.'], ['mock', 'Mock interview', 'Answer out loud or in your head, then rate yourself.'],
+    ['quiz', 'Quick quiz', 'Multiple choice, to check the facts.'], ['tasks', 'Tasks', 'Find a fault, plan a query or answer a customer.']];
   var FIRST = { read: 5, mock: 5, quiz: 10, tasks: 5 }, KEY = { read: 'read', mock: 'mock', quiz: 'quiz', tasks: 'task' };
   // The way back from a session can show the page as it was: load it again, with the new results.
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });

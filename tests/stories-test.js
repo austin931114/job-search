@@ -116,7 +116,7 @@ check('the first screen lists the questions, and marks the ones with a story', (
 // A reader without a story: five stories to write first, the most asked one first, and the button opens the first of them.
 {
   const html = open('behavioral.html', '', {}).html(), rows = [...html.matchAll(/<li[^>]*><a href="[^"]*[?&;]q=([\w-]+)[^"]*"/g)].map((m) => m[1]), start = (/class="btn primary big" href="[^"]*[?&;]q=([\w-]+)[^>]*>Write my first story/.exec(html) || [])[1];
-  const form = start ? open('behavioral.html', '?q=' + start, {}).html() : '';
+  const form = start ? open('behavioral.html', '?q=' + start + '&edit=1', {}).html() : '';
   check('a new reader gets one button to start, and it opens the first story of the list', start && start === rows[0] && (html.match(/class="btn[^"]*primary/g) || []).length === 1, [start, rows]);
   check('that one is Story 1 of 5', /Story 1 of 5/.test(plain(form)), plain(form).slice(0, 200));
   check('five stories, then two short answers', same(rows, S.first('all').concat(S.talks).map((k) => S.lead(k.id, 'all'))), rows);
@@ -140,10 +140,16 @@ check('the first screen lists the questions, and marks the ones with a story', (
   w.get('drop').onclick(); const kept = !!w.load().beh.stories['pm-s09']; w.get('drop').onclick();
   check('and it asks first', kept && asked.length === 2 && /^Delete this story\?/.test(asked[0]) && !w.load().beh.stories['pm-s09'], asked);
 });
-// The blue button waits until all four parts are there. A short answer without parts, and an old text in one piece, can be told at once.
-check('"Tell it out loud" is the main button of a whole story only', same([{}, { s: 'We were late.' }, { s: 'We were late.', t: 'I had to call.', a: 'I called.' }, { s: 'We were late.', t: 'I had to call.', a: 'I called.', r: 'They stayed.' }, { text: 'S: a label was wrong. A: I read each label.' }].map((v) => S.ready(v)).concat(S.ready({ s: 'I run a desk.' }, true)), [false, false, false, true, true, true]));
+check('a story is whole with its four parts, and an answer or an old text with one', same([{}, { s: 'We were late.' }, { s: 'We were late.', t: 'I had to call.', a: 'I called.' }, { s: 'We were late.', t: 'I had to call.', a: 'I called.', r: 'They stayed.' }, { text: 'S: a label was wrong. A: I read each label.' }].map((v) => S.ready(v)).concat(S.ready({ s: 'I run a desk.' }, true)), [false, false, false, true, true, true]));
 check('a copy for feedback says what to do with it', ['?q=pm-s09', '?story=s:pm-s09', '?q=all-b02'].every((q) => /Copy my (story|answer), and paste it into a chat with Claude\./.test(plain(seen(q).html())) && !/Copy for (Claude )?feedback/.test(seen(q).html())));
-check('a story with a missing part opens as the form, because there is something left to write', (open('behavioral.html', '?q=all-b06', box({ beh: { stories: { 'all-b06': { s: 'We moved 14 clinics.', r: 'It took 5 months.' } } } })).html().match(/<textarea/g) || []).length === 5);
+// The form never opens by itself (owner, 2026-12-24: "I will never type"). It waits behind a button, and telling needs no story.
+{
+  const part = open('behavioral.html', '?q=all-b06', box({ beh: { stories: { 'all-b06': { s: 'We moved 14 clinics.', r: 'It took 5 months.' } } } })), none = open('behavioral.html', '?q=all-b06', {}), say = (w) => plain(w.get('mine').innerHTML), main = (w) => [...w.html().matchAll(/<(?:a|button)[^>]*class="btn[^"]*primary[^>]*>/g)].map((m) => m[0]).filter((x) => !/ hidden/.test(x)).map((x) => /id="(\w+)"/.exec(x)[1]).join();
+  check('a story with a missing part opens as text, and says what is missing', !/<textarea/.test(part.html()) && /We moved 14 clinics\./.test(say(part)) && /Next: write "My task"/.test(say(part)), say(part));
+  check('a question without a story says so', !/<textarea/.test(none.html()) && /No story yet/.test(say(none)) && /Write it/.test(say(none)), say(none));
+  check('in both, telling it is the main button', same([part, none].map(main), ['tell', 'tell']), [part, none].map(main));
+  none.get('edit').onclick(); check('"Write it" opens the form', (none.html().match(/<textarea/g) || []).length === 4);
+}
 check('the notes of the old page are still there', plain(seen('?q=nf-01').html()).indexOf('Say the number 1 in 200 first.') >= 0);
 check('the story bank shows every story', S.list(now.beh).filter((x) => x.pid !== 'all-b02').every((x) => plain(bank).indexOf(x.name) >= 0) && /booking desk/.test(bank));
 check('an employer that was chosen before is open', /<option value="microsoft" selected/.test(seen('?role=dc-capacity&view=employer').html()));

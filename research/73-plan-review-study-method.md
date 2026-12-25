@@ -224,7 +224,7 @@ For a technical round. All steps work on today's site.
 4. A task comes from Practice: My plan, only "Tasks", 1.
 5. For a repeat round: Practice, My plan, only "Mock interview", and as many questions as you have learned so far. The site asks exactly these, the missed ones first. A larger number adds new questions.
 
-**How long things take:** a new set of 5 questions takes about 18 minutes (say it, look, say it again). The same set out loud takes about 8, a task about 12. A block is 45 minutes of work. If you know an area, go faster and take more sets. In the mock interview, speak into the box with the microphone of the keyboard. Typing takes longer.
+**How long things take:** a new set of 5 questions takes about 18 minutes (say it, look, say it again). The same set out loud takes about 8, a task about 12. A block is 45 minutes of work. If you know an area, go faster and take more sets. In the mock interview, answer out loud or in your head, then tick the points that you had.
 
 **The whole field is new to you, and you have 4 hours or more?** Then read the 15 min sheet first, in place of the start check and the new area.
 

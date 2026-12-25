@@ -8,26 +8,17 @@
 <link rel="stylesheet" href="ui.css">
 <link rel="icon" href="data:,">
 <style>
-/* Mock only: the clock, the box for the answer, the points with what was said, what they ask next, and the last screen. */
+/* Mock only: the clock, the points to tick, what they ask next, and the last screen. */
 .clock { min-width: 2.9em; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .clock.long { color: var(--warn); }
 .q h1:focus, .answer h2:focus, .score h1:focus { outline: none; }
 .q .hint:last-child { margin-bottom: 0; }
-.q label.hint { display: block; margin: 0 0 0.6rem; }
-#said { display: block; min-height: 8.5rem; }
 .answer .hint { margin: -0.3rem 0 0.4rem; }
 .answer ul.points { margin: 0 0 1rem; }
 .answer ul.points li { margin: 0; max-width: none; line-height: 1.45; }
 .answer ul.points label.check { padding: 0.45rem 0; align-items: flex-start; }
 .answer ul.points label.check input { margin-top: 0.05rem; }
 .answer ul.some li:not(.on) label.check span::after { content: " Add next time"; color: var(--warn); font-size: 0.8125rem; font-weight: 600; }
-.answer .quote { display: block; margin-top: 0.1rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
-.answer .quote b { color: var(--warn); }
-.answer .rule { margin: -0.3rem 0 0.4rem; line-height: 1.5; }
-.answer .wrong .linkish { display: block; margin-bottom: -0.5rem; }
-.answer .fix { margin: 0 0 1.25rem; line-height: 1.5; }
-.answer .fix b { margin-right: 0.1rem; color: var(--accent); }
-.answer .spoken { margin: 0; color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; }
 .answer .kind { margin: 0 0 0.35rem; font-size: 0.94rem; font-weight: 600; color: var(--warn); }
 .answer .trap { margin: 1.25rem 0; }
 .answer .trap b ~ b { margin: 0; color: inherit; }
@@ -63,11 +54,9 @@
 <script src="day.js"></script>
 <script src="steps.js"></script>
 <script>
-// A mock interview: one question on a screen, answered out loud, with a clock. The reader speaks into a box (with the microphone of the
-// keyboard) or types. Then come the points of a good answer, the common mistake and one question that they ask next. Claude on the
-// computer that runs the site reads the words (POST /api/check, check-answer.js) and ticks the points that were said, each with the words
-// that show it, names what was not right, and gives one sentence for the next time. The reader can change every tick, and has the last word:
-// "Not yet" or "Got it". With an empty box, or when the check doesn't work, the reader ticks the points.
+// A mock interview: one question on a screen, answered out loud or in the head, with a clock. After "I have answered" come the points of a
+// good answer to tick, the common mistake and one question that they ask next, then "Not yet" or "Got it". Nothing is typed, and no
+// microphone is used (owner, 2026-12-24).
 // mock.html?set=3&<plan> | ?<plan>&n=5 | ?topic=dns,tls | ?refs=<ref>,<ref> | ?again=1 (the ones rated Not yet) |
 // ?mine=1 (all of review.html), with n= any number, or all. Without n: what the reader chose last, 5 at first.
 // Without any of these: the plan opened last, else the most asked questions of the job.
@@ -80,12 +69,11 @@
   // Above a 30-second answer that is no fact to learn (Ask.q shortKind), in the words of learn.html.
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
   var AMBER = 120, HOUR = 3600000, KEEP = 'mock' + location.search;
-  // Nobody answers an interview question in less than this many seconds: without words in the box it can't be Got it.
+  // Nobody answers an interview question in less than this many seconds, so it can't be Got it.
   var SHORT = 5;
-  var WHY = { signin: 'Claude Code on your Mac needs a new sign-in.', limit: 'The limit of your Claude plan is reached.', slow: 'It took too long.', none: 'Claude Code is not on the computer that runs this site.' };
   function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
   var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: P.getList(q.get('list')) || list('refs'), again: q.get('again') === '1', mine: q.get('mine') === '1', n: P.manyRead(q.get('n')) || P.many('mock', 5) };
-  var plan = null, S = null, timer = 0, turn = 0, open = ''; // open: the question whose answer is shown. plan: the plan that these questions belong to. S: { at, set, i, done, list: [{ ref, r, secs, said, pts, of, by, fix, again }] }
+  var plan = null, S = null, timer = 0, open = ''; // open: the question whose answer is shown. plan: the plan that these questions belong to. S: { at, set, i, done, list: [{ ref, r, secs, pts, of, again }] }
 
   A.ready(function () {
     P.nav(x.mine ? 'review.html' : 'mock.html');
@@ -132,19 +120,9 @@
   // A part of the site whose own text is a title is asked the way a person says it.
   function spoken(t) { return /[?.!"']$/.test(t) ? t : 'Tell me about this: ' + t + '.'; }
   function show() {
-    // A question that the reader opened again with the menu starts with an empty box.
-    var y = S.list[S.i], a = A.q(y.ref), t0 = Date.now(), said = y.r ? '' : y.said || '', soon = 0, field, done;
-    save(); open = ''; turn++;
-    main.innerHTML = top(y) + '<article class="q" id="q"><h1 tabindex="-1">' + esc(spoken(a.ask)) + '</h1>' +
-      (P.served() ? '<label class="hint" for="said">Say your answer. Tap the box, then the microphone on the keyboard, or type.</label><textarea id="said"></textarea>' : '<p class="hint">Say your answer out loud.</p>') +
-      '</article><div class="dock" id="dock"><button class="btn primary" id="done"></button></div>';
-    field = document.getElementById('said'); done = document.getElementById('done');
-    function name() { done.textContent = said.trim() ? 'Check my answer' : 'I have answered'; }
-    name();
-    if (field) {
-      field.value = said;
-      field.oninput = function () { said = field.value; if (!y.r) y.said = said; name(); clearTimeout(soon); soon = setTimeout(save, 800); };
-    }
+    var y = S.list[S.i], a = A.q(y.ref), t0 = Date.now();
+    save(); open = '';
+    main.innerHTML = top(y) + '<article class="q" id="q"><h1 tabindex="-1">' + esc(spoken(a.ask)) + '</h1><p class="hint">Answer out loud or in your head.</p></article><div class="dock" id="dock"><button class="btn primary" id="done">I have answered</button></div>';
     window.Steps.use({ at: S.i, go: function (i) { clearInterval(timer); S.i = i; show(); }, items: S.list.map(function (z) { return { text: esc(spoken(A.q(z.ref).ask)), topic: A.q(z.ref).topicName, state: z.r === 'got' ? 'on' : z.r ? 'again' : '', note: z.again && !z.r ? 'Once more' : '', extra: z.again }; }) });
     window.scrollTo(0, 0);
     if (S.i) main.querySelector('h1').focus({ preventScroll: true });
@@ -153,103 +131,40 @@
       var s = Math.floor((Date.now() - t0) / 1000), c = document.getElementById('clock');
       c.textContent = clock(s); c.classList.toggle('long', s >= AMBER);
     }, 500);
-    done.onclick = function () { clearInterval(timer); clearTimeout(soon); y.secs = Math.round((Date.now() - t0) / 1000); answer(y, a, said.trim()); };
+    document.getElementById('done').onclick = function () { clearInterval(timer); y.secs = Math.round((Date.now() - t0) / 1000); answer(y, a); };
   }
-  // The keyboard of a tablet covers the bar at the bottom. While the reader is in the box, the bar stands on top of the keyboard. The page
-  // gets longer by as much, so that the whole box fits above the bar: it goes there when the keyboard comes, and then the reader scrolls.
-  function lift(e) {
-    var v = window.visualViewport, dock = document.getElementById('dock'), field = document.getElementById('said'), by, under;
-    if (!v || !dock) return;
-    dock.style.transform = '';
-    by = field && document.activeElement === field && !(v.scale > 1.01) ? Math.round(dock.getBoundingClientRect().bottom - v.offsetTop - v.height) : 0;
-    if (by < 20) { document.body.style.paddingBottom = ''; return; }
-    dock.style.transform = 'translateY(-' + by + 'px)'; document.body.style.paddingBottom = by + 'px';
-    under = field.getBoundingClientRect().bottom + 8 - dock.getBoundingClientRect().top;
-    if (under > 0 && e && e.type === 'resize') window.scrollBy(0, under);
-  }
-  if (window.visualViewport) ['resize', 'scroll'].forEach(function (k) { window.visualViewport.addEventListener(k, lift); });
-
-  // ------------------------------------------------------------ the check of what was said
-  // A text of the site without its marks and the numbers of its sources.
-  function plain(html) {
-    var d = document.createElement('div');
-    d.innerHTML = String(html || '').replace(/<sup class="cite">[\s\S]*?<\/sup>/g, '');
-    return d.textContent.replace(/\s+/g, ' ').trim();
-  }
-  // cb({ points: [{ is, quote }], wrong: [{ said, fact }], fix }), or cb(null, why) when nobody could check it.
-  function check(a, said, cb) {
-    fetch('/api/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'say', ref: a.ref, ask: a.ask, points: a.points.map(plain), short: plain(a.short), trap: plain(a.trap[0]), said: said.slice(0, 8000) }) })
-      .then(function (r) { return r.json().then(function (x) { return r.ok ? [x] : [null, x.error]; }); }).catch(function () { return [null, '']; }).then(function (l) { cb(l[0], l[1]); });
-  }
-  // said: the words in the box, '' without any.
-  function answer(y, a, said) {
+  function answer(y, a) {
     var log = A.saidNow(P.load().log || [])[A.keyOf(a.ref)] || [], last = log[log.length - 1], n = a.points.length;
     // One of the questions that they ask next, another one each time.
     var next = a.next.filter(function (z) { return z.a; }), then = next.length ? next[log.length % next.length] : a.next[0], box = document.createElement('div');
     box.className = 'answer';
-    // found: what the check found. quick: nobody can have said an answer in this time.
-    var found = null, quick = !said && y.secs < SHORT, mine = ++turn;
-    var short = (KIND[a.shortKind] ? '<p class="kind">' + KIND[a.shortKind] + '</p>' : '') + '<p class="lead">' + a.short + '</p>';
+    var quick = y.secs < SHORT, short = (KIND[a.shortKind] ? '<p class="kind">' + KIND[a.shortKind] + '</p>' : '') + '<p class="lead">' + a.short + '</p>';
     // The points to tick, and beside them (on a phone: under them) the answer in full and the question that comes next.
-    box.innerHTML = '<div><h2 tabindex="-1">What a good answer has</h2>' + (n ? '<p class="hint" id="how" role="status">' + (said ? 'Checking your answer.' : quick ? 'You took ' + X.many(y.secs, 'second') + ', so this one counts as Not yet.' : 'Tick what you said.') + '</p><ul class="points">' + a.points.map(function (h, i) {
+    box.innerHTML = '<div><h2 tabindex="-1">What a good answer has</h2>' + (n ? '<p class="hint">' + (quick ? 'You took ' + X.many(y.secs, 'second') + ', so this one counts as Not yet.' : 'Tick what was in your answer.') + '</p><ul class="points">' + a.points.map(function (h, i) {
       return '<li' + (last && last.pts && i < (last.of || 0) && last.pts.indexOf(i) < 0 ? ' class="missed-last"' : '') + '><label class="check"><input type="checkbox" data-i="' + i + '"><span>' + h + '</span></label></li>';
     }).join('') + '</ul>' : short) +
-      (a.trap.length ? '<div class="trap"><b>' + esc(a.trapName || 'Common mistake') + '</b> ' + a.trap[0] + '</div>' : '') + (said ? '<h2>What you said</h2><p class="spoken">' + esc(said) + '</p>' : '') + '</div>' +
+      (a.trap.length ? '<div class="trap"><b>' + esc(a.trapName || 'Common mistake') + '</b> ' + a.trap[0] + '</div>' : '') + '</div>' +
       (n || then ? '<aside class="extra" aria-label="More about this question">' + (n ? '<h2>The 30-second answer</h2>' + short : '') + (then ? '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + then.q + '</p>' + (then.a ? '<button type="button" class="btn" data-show>Show the answer</button><p tabindex="-1" hidden>' + then.a + '</p>' : '') + '</section>' : '') + '</aside>' : '');
-    [].forEach.call(document.querySelectorAll('#q .hint, #said'), function (el) { el.remove(); });
-    lift();
+    document.querySelector('#q .hint').remove();
     document.getElementById('q').insertAdjacentHTML('beforeend', K.tools(a.ref));
     document.getElementById('q').appendChild(box);
     open = a.ref;
     A.fix(box); K.paint(box, a.ref);
     box.querySelector('h2').focus({ preventScroll: true });
-    // Say the answer to the next question first: it comes with a tap, in the place of the button.
+    // Think of the answer to the next question first: it comes with a tap, in the place of the button.
     var tell = box.querySelector('[data-show]');
     if (tell) tell.onclick = function () { var p = tell.nextElementSibling; p.hidden = false; tell.remove(); p.focus({ preventScroll: true }); };
-    var ul = box.querySelector('ul.points'), dock = document.getElementById('dock'), how = box.querySelector('#how'), pts = [];
-    function ticked() { return [].filter.call(box.querySelectorAll('[data-i]'), function (c) { return c.checked; }).map(function (c) { return Number(c.getAttribute('data-i')); }); }
-    function wrong() { return found ? found.wrong.filter(function (w) { return !w.no; }) : []; }
-    function drawn() {
-      ul.classList.toggle('some', !!found || !!ul.querySelector('input:checked'));
+    var ul = box.querySelector('ul.points'), dock = document.getElementById('dock'), pts = [];
+    if (ul) ul.addEventListener('change', function () {
+      ul.classList.toggle('some', !!ul.querySelector('input:checked'));
       [].forEach.call(ul.querySelectorAll('input'), function (c) { c.closest('li').classList.toggle('on', c.checked); });
-      if (found) rule();
-    }
-    // At least half of the points and nothing wrong is Got it, as in the schedule (Ask.thin). It is what the main button says. The reader
-    // has the last word, until enough checks of real answers were compared with a stronger model (check-answer.js compare).
-    function rule() {
-      var on = ticked().length, bad = wrong().length, ok = on * 2 >= n && !bad;
-      how.className = 'rule';
-      how.innerHTML = '<b>' + (ok ? 'Got it' : 'Not yet') + ':</b> you said ' + on + ' of ' + n + ' points' + (bad ? (on * 2 >= n ? ', but ' : ', and ') + (bad === 1 ? 'one thing was' : bad + ' things were') + ' not right' : '') + '. Tap a point to change it.';
-      [].forEach.call(dock.querySelectorAll('[data-r]'), function (b) { b.classList.toggle('primary', (b.getAttribute('data-r') === 'got') === ok); });
-    }
-    if (ul) ul.addEventListener('change', drawn);
-    // While the answer is checked, neither button stands out: nobody knows yet which one it is.
-    var wait = !!(said && ul);
-    dock.innerHTML = '<button class="btn' + (quick ? ' primary' : '') + '" data-r="again">Not yet</button>' + (quick ? '' : '<button class="btn' + (wait ? '' : ' primary') + '" data-r="got">Got it</button>');
-    if (wait) check(a, said, function (x, why) {
-      if (mine !== turn) return; // the reader has gone on
-      if (!x) { how.textContent = 'No check this time. ' + (WHY[why] ? WHY[why] + ' ' : '') + 'Tick what you said.'; dock.querySelector('[data-r="got"]').classList.add('primary'); return; }
-      found = x;
-      [].forEach.call(ul.querySelectorAll('input'), function (c, i) {
-        var p = x.points[i];
-        if (p.is !== 'missing') c.checked = true; // a point that the reader ticked in the meantime stays
-        if (p.quote) c.nextElementSibling.insertAdjacentHTML('beforeend', '<small class="quote">' + (p.is === 'partly' ? '<b>Partly.</b> ' : '') + '\u201c' + esc(p.quote) + '\u201d</small>');
-      });
-      ul.insertAdjacentHTML('afterend', x.wrong.map(function (w, i) { return '<div class="trap wrong"><b>Not right</b> You said \u201c' + esc(w.said) + '\u201d. ' + esc(w.fact) + ' <button type="button" class="linkish" data-no="' + i + '">I didn\'t say that</button></div>'; }).join('') +
-        (x.fix ? '<p class="fix"><b>Say next time</b> ' + esc(x.fix) + '</p>' : ''));
-      drawn();
     });
-    // The keyboard can hear something else than what was said.
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-no]');
-      if (!b) return;
-      found.wrong[b.getAttribute('data-no')].no = true; b.closest('.wrong').remove(); rule();
-      box.querySelector('h2').focus({ preventScroll: true });
-    });
+    dock.innerHTML = '<button class="btn' + (quick ? ' primary' : '') + '" data-r="again">Not yet</button>' + (quick ? '' : '<button class="btn primary" data-r="got">Got it</button>');
     dock.onclick = function (e) {
       var b = e.target.closest('[data-r]'), next1;
       if (!b) return;
-      pts = ticked();
+      // The points count only when at least one is ticked: without a tick, nobody said which ones were left out.
+      pts = [].filter.call(box.querySelectorAll('[data-i]'), function (c) { return c.checked; }).map(function (c) { return Number(c.getAttribute('data-i')); });
       // A question that the reader opened again with the menu: practice, the first rating of this session stays.
       if (y.r) A.rate(y.ref, b.getAttribute('data-r'), { secs: y.secs, repeat: true });
       else rated(b.getAttribute('data-r'));
@@ -258,25 +173,17 @@
     };
     function rated(r) {
       y.r = r;
-      // The points count only when at least one is ticked, or when the check looked for them: else nobody said which ones were left out.
-      if (pts.length || found) { y.pts = pts; y.of = n; }
-      if (found) { y.by = 'check'; y.fix = found.fix; }
-      // The words of the first try are kept for Review, History.
-      if (said && !y.again) P.wrote(A.keyOf(y.ref), said);
-      A.rate(y.ref, y.r, { secs: y.secs, of: y.of, pts: y.pts, by: y.by, note: note(), repeat: y.again ? true : undefined });
+      if (pts.length) { y.pts = pts; y.of = n; }
+      A.rate(y.ref, y.r, { secs: y.secs, of: y.of, pts: y.pts, repeat: y.again ? true : undefined });
       // The last screen says itself how it went.
       if (S.list.some(function (z) { return !z.r; }) || (y.r === 'again' && !y.again)) K.toast(y.r === 'again' ? 'Saved in Review.' + (y.again ? '' : ' You get it once more at the end.') : A.state(y.ref) !== 'got' ? 'Better. It stays in Review for one more try.' : 'Got it.' + (A.comes(y.ref) ? ' It comes back ' + A.comes(y.ref) + '.' : ''));
       if (y.r === 'again' && !y.again) S.list.push({ ref: y.ref, again: true });
     }
-    // What to change next time, for the answer log: one line of at most 600 characters, as serve.js takes them.
-    function note() { return wrong().map(function (w) { return 'Not right: \u201c' + w.said + '\u201d. ' + w.fact; }).concat(found && found.fix || []).join(' ').replace(/[\u0000-\u001f\u007f]+/g, ' ').slice(0, 600); }
   }
 
   // ------------------------------------------------------------ the last screen
   // The points that were not ticked, in a few words: those that were left out most often come first, at most 3.
-  // After a check, the one sentence that it gave.
   function add(y) {
-    if (y.fix) return '<span class="add"><b>Say next time</b><span>' + esc(y.fix) + '</span></span>';
     var n = X.leftOut(y.ref), out = y.pts ? A.q(y.ref).points.map(function (h, i) { return { i: i, h: h, n: n[i] || 0 }; }).filter(function (p) { return p.i < y.of && y.pts.indexOf(p.i) < 0; }) : [];
     out.sort(function (a, b) { return b.n - a.n || a.i - b.i; });
     return out.length ? '<span class="add"><b>Add next time</b>' + out.slice(0, 3).map(function (p) { return '<span>' + X.brief(p.h) + (p.n > 1 ? ' <em>(left out ' + p.n + ' times)</em>' : '') + '</span>'; }).join('') + '</span>' : '';
@@ -304,8 +211,7 @@
     // Got it, but with less than half of the points ticked: the schedule brings it back like a Not yet (Ask.thin).
     var thin = had.filter(A.thin);
     had = had.filter(function (y) { return thin.indexOf(y) < 0; });
-    // Typing takes longer than speaking, so words in the box count as spoken, 2 in a second.
-    var slow = Math.round(all.reduce(function (s, y) { return s + Math.min(y.secs || 0, y.said ? y.said.trim().split(/\s+/).length / 2 : Infinity); }, 0) / all.length);
+    var slow = Math.round(all.reduce(function (s, y) { return s + (y.secs || 0); }, 0) / all.length);
     // A technical round often ends with a task: one of the same topics, when there is one.
     var t = S.set && plan ? { set: S.set, plan: plan } : { topic: topics.slice(0, 3) }, task = (!plan || A.plan(plan).kind === 'tech') && A['case'](A.cases(t)[0] || '');
     main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Mock interview</span></div>' +

@@ -672,7 +672,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (tasks.length + t.tasks) h.push(['cases', 'Tasks', tasks.length + t.tasks, '<ul class="rows2">' + tasks.map(function (ref) {
       var c = A['case'](ref), s = A.state(ref);
       return '<li class="' + (s === 'got' ? 'done' : s === 'again' ? 'again' : '') + '">' + link(A.href['case']({ id: ref }), '<span class="tick"></span><span class="t"><b>' + c.title + '</b><small>' + esc(c.kindName) + '</small></span>') + '</li>';
-    }).join('') + (t.tasks ? '<li>' + link(M.exHref([t.id]), '<span class="tick"></span><span class="t"><b>' + (tasks.length ? plural(t.tasks, 'more task') : plural(t.tasks, 'task')) + '</b><small>Choose, calculate or write</small></span>') + '</li>' : '') + '</ul>']);
+    }).join('') + (t.tasks ? '<li>' + link(M.exHref([t.id]), '<span class="tick"></span><span class="t"><b>' + (tasks.length ? plural(t.tasks, 'more task') : plural(t.tasks, 'task')) + '</b><small>Choose, calculate or think it through</small></span>') + '</li>' : '') + '</ul>']);
     add('see', 'If you see this', m.see, def(m.see, function (x) { return '<dt>' + x.see + '</dt><dd>' + x.check + '</dd>' + (x['do'] ? '<dd>' + x['do'] + '</dd>' : ''); }));
     add('cmds', 'Commands', m.cmds, def(m.cmds, function (x) { return '<dt>' + x.c + '</dt><dd>' + x.m + '</dd>'; }));
     add('say', sayTitle(m.say), m.say, closed(m.say, function (x) { return p(x.c) + p(x.m); }));
@@ -685,7 +685,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   // The title of the rows to say: it names what they ask for. A row without a command wants a sentence.
   function sayTitle(l) {
     var c = l.map(function (x) { return bare(x.c); }).filter(Boolean), sql = c.every(function (x) { return /^(select|with|insert|update|delete|create|alter|explain|show)\s/i.test(x); });
-    return !c.length ? 'Say it in one sentence' : (sql ? 'Write the query' : 'Say the command') + (c.length < l.length ? ', or answer in one sentence' : '');
+    return !c.length ? 'Say it in one sentence' : (sql ? 'Say the query' : 'Say the command') + (c.length < l.length ? ', or answer in one sentence' : '');
   }
   // The item of a closed part that starts with these words, or else the one that has nearly all of them, and every number. -1 for
   // none: an item that repeats a question is not on the page.

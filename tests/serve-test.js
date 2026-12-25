@@ -1,7 +1,6 @@
-// Tests serve.js: which files it serves, the answer log endpoints (POST and GET /api/answers), and the check of one answer (POST /api/check).
+// Tests serve.js: which files it serves, and the answer log endpoints (POST and GET /api/answers).
 // Run from the repository root: node tests/serve-test.js
-// It starts serve.js on a free port with ANSWERS_FILE set to a temporary file, so private/ is not touched. A small program stands in for
-// Claude Code (CLAUDE_BIN), so nothing is sent to a model.
+// It starts serve.js on a free port with ANSWERS_FILE set to a temporary file, so private/ is not touched.
 'use strict';
 const { spawn } = require('child_process');
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http'), net = require('net');
@@ -32,23 +31,7 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'serve-test-'));
   const file = path.join(dir, 'answers.jsonl');
   const port = await freePort();
-  // The stand-in: it writes down how it was started, and the first word that was said tells it what to do.
-  const claude = path.join(dir, 'claude'), started = path.join(dir, 'started.json');
-  function standIn(file) {
-    const fs = require('fs');
-    let t = '';
-    process.stdin.on('data', (c) => { t += c; }).on('end', () => {
-      const word = (/WHAT WAS SAID[^\n]*\n"""\n(\w*)/.exec(t) || [])[1], out = (o) => process.stdout.write(JSON.stringify(o)), bad = (result) => out({ type: 'result', is_error: true, result });
-      fs.writeFileSync(file, JSON.stringify({ args: process.argv.slice(2), env: process.env, cwd: process.cwd(), pid: process.pid, end: true }));
-      if (word === 'signin') bad('Not logged in. Please run /login');
-      else if (word === 'limit') bad('You have hit your usage limit.');
-      else if (word === 'broken') process.stdout.write('oops');
-      else if (word === 'wait') setTimeout(() => out({}), 20000);
-      else out({ type: 'result', is_error: false, result: '', structured_output: { points: [{ n: 1, quote: 'maps names', verdict: 'said' }, { n: 2, quote: 'never said', verdict: 'said' }], wrong: [], fix: 'Say the rest.' } });
-    });
-  }
-  fs.writeFileSync(claude, '#!' + process.execPath + '\n(' + standIn + ')(' + JSON.stringify(started) + ');\n', { mode: 0o755 });
-  const srv = spawn(process.execPath, [path.join(ROOT, 'serve.js'), String(port)], { env: Object.assign({}, process.env, { ANSWERS_FILE: file, CLAUDE_BIN: claude, ANTHROPIC_API_KEY: 'a-key-of-something-else' }), stdio: 'ignore' });
+  const srv = spawn(process.execPath, [path.join(ROOT, 'serve.js'), String(port)], { env: Object.assign({}, process.env, { ANSWERS_FILE: file }), stdio: 'ignore' });
   for (let i = 0; i < 50; i++) { const r = await req(port, 'GET', '/site/index.html'); if (r.status === 200) break; await new Promise((r2) => setTimeout(r2, 100)); }
   try {
     // Many files in one answer, zipped for a browser. Only .js files of the site: other names and missing files are left out.
@@ -146,51 +129,13 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
     r = await req(port, 'POST', '/api/answers', roles.map((x, i) => entry(50 + i, { role: x })));
     check('answers of all ' + roles.length + ' roles are accepted', r.status === 201, r.status + ' ' + r.body);
 
-    // ---------------------------------------------------------------- the check of one answer
-    const checked = (n, note) => entry(n, { kind: 'say', id: 'network#t-dns', rate: 'got', of: 5, pts: [0], by: 'check', note });
-    r = await req(port, 'POST', '/api/answers', [checked(80, 'fine'), checked(81, 'two\nlines')]);
-    check('a note of two lines is refused', r.status === 400 && JSON.parse(r.body).bad === 1, r.status + ' ' + r.body);
-    r = await req(port, 'POST', '/api/answers', [checked(80, 'Not right: \u201cx\u201d. Say y.')]);
+    // The note of a voice interview in Claude Code: one line.
+    const noted = (note) => entry(80, { kind: 'say', id: 'network#t-dns', rate: 'got', of: 5, pts: [0], mode: 'voice', note });
+    r = await req(port, 'POST', '/api/answers', [noted('two\nlines')]);
+    check('a note of two lines is refused', r.status === 400 && JSON.parse(r.body).bad === 0, r.status + ' ' + r.body);
+    r = await req(port, 'POST', '/api/answers', [noted('Say \u201cx\u201d first.')]);
     const kept = JSON.parse(fs.readFileSync(file, 'utf8').trim().split('\n').pop());
-    check('the log keeps who found the points, and the note', kept.uid === uid(80) && kept.by === 'check' && kept.note === 'Not right: \u201cx\u201d. Say y.', JSON.stringify(kept));
-    const say = (said, more) => Object.assign({ kind: 'say', ref: 'network#dns', ask: 'What is DNS?', points: ['It maps names to addresses.', 'The answer is cached.'], short: 'It maps names.', trap: '', said }, more), post = (b, h) => req(port, 'POST', '/api/check', b, h);
-    r = await post(say('It maps names to numbers.'));
-    check('POST /api/check gives each point, and only with words that were said', r.status === 200 && r.body === JSON.stringify({ points: [{ is: 'said', quote: 'maps names' }, { is: 'missing', quote: '' }], wrong: [], fix: 'Say the rest.' }), r.status + ' ' + r.body);
-    const how = JSON.parse(fs.readFileSync(started, 'utf8')), arg = (k) => how.args[how.args.indexOf(k) + 1];
-    check('Claude Code gets no tools, no settings and no other servers, and keeps no session', how.args[0] === '-p' && arg('--tools') === '' && arg('--setting-sources') === '' && ['--strict-mcp-config', '--disable-slash-commands', '--no-session-persistence'].every((k) => how.args.includes(k)), how.args.filter((a) => a.length < 60).join(' '));
-    check('it runs in an empty folder, without the key of something else and without a path of this repository', !fs.readdirSync(how.cwd).length && !('ANTHROPIC_API_KEY' in how.env) && !JSON.stringify([how.args, how.cwd]).includes(ROOT), how.cwd + ' ' + Object.keys(how.env).join());
-    const log = fs.readFileSync(path.join(dir, 'checks.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
-    check('the check is kept beside the answer log, for the comparison with a stronger model', log.length === 1 && log[0].x.said === 'It maps names to numbers.' && log[0].x.points.length === 2 && log[0].out.points[0].is === 'said' && log[0].model === arg('--model') && !('kind' in log[0].x), JSON.stringify(log).slice(0, 300));
-    for (const [word, want] of [['signin', 'signin'], ['limit', 'limit'], ['broken', 'failed']]) { r = await post(say(word)); check('when it fails, one word says why: ' + want, r.status === 503 && JSON.parse(r.body).error === want, r.status + ' ' + r.body); }
-    for (const [name, body, headers, code] of [['no words', say(' '), null, 400], ['no points', say('x', { points: [] }), null, 400], ['too many words', say('x'.repeat(8001)), null, 400], ['no JSON', 'x', null, 400], ['another kind', say('', { kind: 'shell' }), null, 400], ['a list', [say('x')], null, 400],
-      ['text', JSON.stringify(say('x')), { 'Content-Type': 'text/plain' }, 415], ['another site', say('x'), { 'Content-Type': 'application/json', Origin: 'http://evil.example' }, 403], ['another name', say('x'), { 'Content-Type': 'application/json', Host: 'evil.example' }, 403]]) {
-      r = await post(body, headers || undefined); check('POST /api/check refused: ' + name + ' is ' + code, r.status === code, r.status + ' ' + r.body.slice(0, 80));
-    }
-    r = await req(port, 'GET', '/api/check'); check('GET /api/check is 405', r.status === 405, r.status);
-    // At most 3 at the same time. When the reader goes on, the program ends too.
-    fs.rmSync(started);
-    const until = async (is) => { for (let i = 0; i < 80; i++) { if (await is()) return true; await new Promise((ok) => setTimeout(ok, 50)); } return false; }, now = () => { try { return JSON.parse(fs.readFileSync(started, 'utf8')); } catch (e) { return null; } };
-    const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return false; } };
-    const three = [1, 2, 3].map(() => { const q = http.request({ host: '127.0.0.1', port, method: 'POST', path: '/api/check', headers: { 'Content-Type': 'application/json' } }); q.on('error', () => {}); q.end(JSON.stringify(say('wait'))); return q; });
-    check('three checks run at the same time', await until(() => !!now()));
-    r = await post(say('x')); check('a fourth is refused', r.status === 503 && JSON.parse(r.body).error === 'busy', r.status + ' ' + r.body);
-    const pid = now().pid, was = alive(pid);
-    three.forEach((q) => q.destroy());
-    check('a check that nobody waits for any more ends', was && await until(() => !alive(pid)));
-    check('and makes room for the next one', await until(async () => (await post(say('It maps names.'))).status === 200));
-    // SQL: a task of the site by its id. No model.
-    const C = require('../check-answer.js'), task = C.tasks().find((t) => C.run(t, t.model).right) || {}, sql = (q, more) => Object.assign({ kind: 'sql', id: task.id, sql: q }, more), out = path.join(dir, 'taken.db');
-    if (!task.id) console.log('skipped: SQL needs Node 22.16 or later');
-    else for (const [name, q, more, want] of [
-      ['a right query', task.model, null, (x) => x.ran && x.right && x.order && x.got === x.want],
-      ['a wrong one gives both results', 'select 12345 as n', null, (x) => x.ran && !x.right && x.got === 'n\n12345' && x.want.includes('\n')],
-      ['one that the database refuses', 'select nothing_here', null, (x) => x.ran === false && x.error === 'no such column: nothing_here' && !x.other],
-      ['a task that nobody knows', 'select 1', { id: 'no-such-task' }, (x) => x.ran === null],
-      ['a query without an end is ended', 'with recursive n(i) as (select 1 union all select i + 1 from n) select count(*) from n', null, (x) => x.ran === false && /5 seconds/.test(x.error)],
-      ['tables, a script or a good query from outside are not looked at', 'select 1 as n', { exhibit: 'a:\nn\n1', setup: 'attach \'' + out + '\' as x; create table x.y (n)', model: 'select 1 as n', result: 'n\n1' }, (x) => x.ran && !x.right && !fs.existsSync(out)]
-    ]) { r = await post(sql(q, more)); check('SQL: ' + name, r.status === 200 && want(JSON.parse(r.body)), r.status + ' ' + r.body.slice(0, 300)); }
-    for (const x of [sql(' ', { id: 'a' }), sql('select 1', { id: '../x' }), sql('select 1', { id: undefined })]) { r = await post(x); check('SQL: without a query or a name of a task it is 400', r.status === 400, r.status); }
-    check('and only words are kept, no query', !fs.readFileSync(path.join(dir, 'checks.jsonl'), 'utf8').includes('select'));
+    check('the log keeps a note', r.status === 201 && kept.uid === uid(80) && kept.note === 'Say \u201cx\u201d first.', JSON.stringify(kept));
   } finally {
     srv.kill();
     fs.rmSync(dir, { recursive: true, force: true });

@@ -75,14 +75,14 @@
       o.yours = [].concat(e.chosen == null ? [] : e.chosen).map(function (i) { return F(q.o[i] || ''); }).join('<br>') + (e.guess || e.conf === 'guess' ? ' (a guess)' : '');
       return o;
     }
-    if (e.kind === 'say') { q = A().q(ref); if (!q) return null; o.ask = P().esc(q.ask); o.yours = [text && P().esc(text).replace(/\n/g, '<br>'), e.of && 'You said ' + (e.pts || []).length + ' of ' + e.of + ' key points.'].filter(Boolean).join('</p><p>'); o.href = A().href.topic(q.topic, q.ref); return o; }
+    if (e.kind === 'say') { q = A().q(ref); if (!q) return null; o.ask = P().esc(q.ask); o.yours = e.of ? 'You had ' + (e.pts || []).length + ' of ' + e.of + ' key points.' : ''; o.href = A().href.topic(q.topic, q.ref); return o; }
     q = A()['case'] && A().cases({ id: ref }).length ? A()['case'](ref) : null;
     if (q) { o.ask = q.title; o.href = A().href['case']({ id: ref }); } else {
       q = (window.SCEN || []).filter(function (y) { return y.id === e.id; })[0];
       if (!q) return null;
       o.ask = P().esc(q.title); o.href = P().href('scenarios.html', 'ids=' + e.id + '&start=1');
     }
-    o.yours = (text ? P().esc(text).replace(/\n/g, '<br>') : '') + (e.max > 1 ? (text ? '<br>' : '') + e.got + ' of ' + e.max + ' points' : '');
+    o.yours = [text && P().esc(text).replace(/\n/g, '<br>'), e.of ? 'You had ' + (e.pts || []).length + ' of ' + e.of + ' points.' : e.max > 1 && e.got + ' of ' + e.max + ' points'].filter(Boolean).join('<br>');
     return o;
   }
   // What "Again" can ask: a mock interview on the site has questions only, but one in Claude Code can hold a task too.

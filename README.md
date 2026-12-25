@@ -87,21 +87,21 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/learn.html` | One question at a time: the question, its answer, then "Got it" or "Not yet". `?topic=dns` opens a topic, `?topic=dns&q=network%23dns` one question of it. The last screen of a topic holds the rest: more questions, short questions, commands and tasks |
 | `site/topics.html` | All topics in 21 groups, and the search over questions, topics, tasks, employers and words |
 | `site/practice.html` | Where practice starts, in three choices: what (the plan, the whole job, any topics, what was missed), how (read the answers, mock interview, quick quiz, tasks, one or several in a row) and how many |
-| `site/history.js` | The history of all sessions, shown under Review: each question with the answer given, and a button to do them again. Texts written in a task, and the words said in a mock interview, are kept in the state (`wrote`), not in the answer log. A voice interview in Claude Code is listed too, with its notes |
+| `site/history.js` | The history of all sessions, shown under Review: each question with the answer given, and a button to do them again. The choices made in a task are kept in the state (`wrote`), not in the answer log. A voice interview in Claude Code is listed too, with its notes |
 | `site/review.html` | Review: the questions rated Not yet, the questions and topics marked Important, and the highlights, in one place. One button asks them all, the missed ones first |
-| `site/mock.html` | A mock interview: any number of questions in mixed order. You speak into a box with the microphone of the keyboard, or type, and the site ticks the key points that you said, names what was not right, and gives one sentence for the next time ([Checked answers](#checked-answers)). You can change every tick and choose the rating yourself |
+| `site/mock.html` | A mock interview: any number of questions in mixed order. You answer out loud or in your head, then tick the key points that you had, and rate yourself. Nothing is typed, and no microphone is used |
 | `site/listen.html` | Listen and answer: it reads a question aloud, waits 10, 20 or 40 seconds, and then reads the short answer. The same addresses as `mock.html` |
 | `site/read.html` | Cheat sheet: what a plan needs to know, as concepts to read, not as questions. 15 min has one line for each concept, 60 min adds how it works, an example and what it is not, and Full has a page for each topic with charts, commands and faults. The plan picks the topics, a tab customizes them, and a list shows one area at a time, and filters show one kind, typed words or all areas. 15 min is also the first part of set 1 of a plan: then one button leads from area to area and on to the answers. `?job=aws-support&kind=tech` |
 | `site/brief.html` | Last 10 minutes: the likely questions with a few words each, your stories, questions to ask, and a checklist on one page that prints. `?job=fde&kind=tech` |
-| `site/case.html` | Tasks to say out loud: find the cause of a fault, answer a customer, design a solution, or write something. `?topic=dns` or `?kind=fault` |
+| `site/case.html` | Tasks to say out loud: find the cause of a fault, answer a customer, design a solution, or plan a config file or a script. `?topic=dns` or `?kind=fault` |
 | `site/subject.html`, `subjects.html`, `guide.html`, `interview.html`, `prepare.html`, `study.html` | The pages before the rebuild of 2026-12-23. Each one opens the new address of what it showed (`site/old-links.js`), so old bookmarks and the links in the notes keep working |
 | `site/terms.html` | Words: those of the last plan first, then all by letter, with a search. Each one has its meaning, an example, what it is confused with and what to remember. Merged words keep the other roles' wording. Mandarin for the technician words |
 | `site/quiz.html` | The quick quiz: multiple-choice questions of a plan, a topic (`?subjects=dns,tls`) or a role, with a reason for every option, how sure you were, exhibits, diagrams, videos and sources. `?mode=missed` asks the missed ones again |
-| `site/scenarios.html` | Tasks with checks: judgment, read-and-decide, ordering, written replies, SQL, commands and small scripts, capacity calculations, business cases, design and debugging prompts. Opened through `serve.js`, a query runs on a real database ([Checked answers](#checked-answers)) |
+| `site/scenarios.html` | Tasks that work with taps only. The page checks judgment, read-and-decide, ordering and debugging. Queries, commands and scripts, replies, designs and numbers are worked out in the head or on paper: then the good answer opens, and you tick what you had and rate yourself |
 | `site/behavioral.html` | My stories: the questions about you that candidates report most, your own stories in STAR form with your notes, to read and, with Edit, to change; a story bank sorted by area, which story fits which question, and a timer to tell them, with the first words when you are stuck. `?employer=amazon` for one employer |
 | `site/workstyles.html` | The Amazon work styles drill with a consistency report (support role) |
 
-The pages are plain HTML, CSS and JavaScript and need no server and no build step. Progress is saved in this browser (localStorage key `prepSite.v1`), with a log of every answer. Opened through `serve.js`, the pages also send each answer to that computer's answer log, and have some answers checked there (see below). The only other network requests are video thumbnails from YouTube's image server, when a video card scrolls into view.
+The pages are plain HTML, CSS and JavaScript and need no server and no build step. Progress is saved in this browser (localStorage key `prepSite.v1`), with a log of every answer. Opened through `serve.js`, the pages also send each answer to that computer's answer log (see below). The only other network requests are video thumbnails from YouTube's image server, when a video card scrolls into view.
 
 **All questions and scenarios are original practice written from public sources. None are an employer's interview or assessment questions, and this project is not affiliated with any employer named.** Take every real assessment and interview yourself.
 
@@ -118,7 +118,7 @@ The pages are plain HTML, CSS and JavaScript and need no server and no build ste
 | `site/search.js`, `site/data/search.js` | The menu search and its index, written by `tools/build-search.js` |
 | `site/map.js` | Reads the map and the job families for all pages: which quiz questions a topic has, the links to a quiz, and where to read about a question |
 | `site/old-links.js`, `site/data/moved.js` | Where each old address leads now, and which question took the place of a repeated one. `tests/links-test.js` checks every link inside the site |
-| `site/sync.js` | The same plan, stories, drafts and settings on every device, through `serve.js` |
+| `site/sync.js` | The same plan, stories and settings on every device, through `serve.js` |
 | `site/marks.js` | Highlights and Important marks. They are entries of the answer log, so they go to every device that uses `serve.js` |
 | `site/data/plans.js`, `site/plan.js` | The rounds and the times to choose from, the topics that each round covers and their order, the kinds of tasks that the interviews test (`tasks`), the time of the interview, and the plans you made yourself. The sets of a plan are made in `site/ask.js`, which also picks the task of each set (`chooser`) and has all minutes of the site (`MIN`) |
 | `site/day.js` | The times of a plan, from now until the interview: its sets, and the breaks, the repeats, your stories and the last morning between and after them. It works them out again each time from the clock and the answers, so they are right after a late start or a long pause too. The numbers, such as the length of a break or when an evening ends, are in `clock` of `site/data/plans.js`, each with its meaning |
@@ -207,11 +207,11 @@ It prints an address such as `http://192.168.68.52:8080`. Open it on the other d
 
 While it runs, anyone on the same network can open the pages, so use it on a network you trust. It serves only the top-level `index.html` and the `site` folder, read-only. Everything else, including `.git`, `serve.js`, `README.md`, `research/`, `tests/` and `private/`, returns 404.
 
-**The same on every device.** Opened through `serve.js`, the pages keep one state for all devices: ratings, missed questions, highlights and Important marks in `private/answers.jsonl`, and plans, stories, drafts and settings in `private/state.json` (`site/sync.js`, `POST /api/state`). A page takes over what other devices changed when it opens. When two devices changed the same text, the later one counts, and the other one is kept in `private/state-history.jsonl`. A device without a connection keeps its changes and sends them later. Devices of the same Tailscale network can use it from anywhere. "Copy link" on a plan is for a device that does not share this state. On a page opened with `localhost`, the link gets the name of this computer (`GET /api/host`).
+**The same on every device.** Opened through `serve.js`, the pages keep one state for all devices: ratings, missed questions, highlights and Important marks in `private/answers.jsonl`, and plans, stories and settings in `private/state.json` (`site/sync.js`, `POST /api/state`). A page takes over what other devices changed when it opens. When two devices changed the same text, the later one counts, and the other one is kept in `private/state-history.jsonl`. A device without a connection keeps its changes and sends them later. Devices of the same Tailscale network can use it from anywhere. "Copy link" on a plan is for a device that does not share this state. On a page opened with `localhost`, the link gets the name of this computer (`GET /api/host`).
 
 **How many questions.** Every start has a box for any number, and the choice is kept for the next time. The tab Change of My plan has the number of questions in the plan and in a set, and the number of sets.
 
-**Always on (macOS).** A LaunchAgent in `~/Library/LaunchAgents` can start the server at login: run `node serve.js` with the variable `RESTART=1` and the key `KeepAlive`. Then the server also starts again by itself when `serve.js` or `check-answer.js` changes. Use the name of the computer as the address, such as `http://my-mac.local:8080`, because its number can change.
+**Always on (macOS).** A LaunchAgent in `~/Library/LaunchAgents` can start the server at login: run `node serve.js` with the variable `RESTART=1` and the key `KeepAlive`. Then the server also starts again by itself when `serve.js` changes. Use the name of the computer as the address, such as `http://my-mac.local:8080`, because its number can change.
 
 ### The answer log
 
@@ -230,26 +230,9 @@ node tests/serve-test.js
 
 It starts `serve.js` on a free port with a temporary log file, so `private/` is not touched.
 
-### Checked answers
-
-Opened through `serve.js`, the site checks two kinds of answers by itself (`check-answer.js`, `POST /api/check`):
-
-- **Words, in a mock interview.** Claude Code on the computer that runs the site compares them with the key points of the question. It needs a sign-in once: `claude auth login`, with a Claude plan. Each check counts toward the limits of that plan, and the words go to Anthropic, like everything that is typed in Claude Code. It gets no tools and no files. A point counts only together with words from the answer that show it. At least half of the points and nothing wrong is "Got it". That is a suggestion: you can change each tick, take a mistake away that the keyboard heard wrong, and choose the rating.
-- **SQL, in a task.** The query runs on a real database in memory (`node:sqlite`, Node 22.16 or later), with the tables of the task. Its rows decide, so a query in other words is right too. Nothing leaves the computer. A few tasks need something that SQLite doesn't have; there the page looks for the parts of a good query, as it does without a server.
-
-Without a sign-in, without a connection or at the limit of the plan, the page says so, and you tick the points yourself. As with the answer log, only this computer and private network addresses can ask for a check, and at most 3 run at once.
-
-Every check of words is kept in `private/checks.jsonl`. This reads the last 30 again with a stronger model and shows where the two differ:
-
-```sh
-node check-answer.js compare
-```
-
-`node tests/check-answer-test.js` tests the SQL and the reading of a result. `tests/serve-test.js` tests the way through the server, with a small program in the place of Claude Code (`CLAUDE_BIN`).
-
 ### What comes back
 
-The pages read the answer log (the server's when served, plus this browser's) and work out what to repeat by fixed rules, with no account, key or web request. A question rated "Not yet" comes back once at the end of the same practice, and then after 10 minutes in Review and in the next mock interview. After a second try that went well, it waits an hour when an interview is near. "Got it" with less than half of the key points ticked keeps its rating and comes back like a "Not yet". In a mock interview, less than 5 seconds without a word in the box can only be "Not yet". In the last 36 hours before an interview, each question of its plan that was said before comes once more, and none is planned for later. A task rated "Not yet" comes back after an hour when an interview is less than 2 days away, and else on the next day. For the quick quiz:
+The pages read the answer log (the server's when served, plus this browser's) and work out what to repeat by fixed rules, with no account, key or web request. A question rated "Not yet" comes back once at the end of the same practice, and then after 10 minutes in Review and in the next mock interview. After a second try that went well, it waits an hour when an interview is near. "Got it" with less than half of the key points ticked keeps its rating and comes back like a "Not yet". In a mock interview, less than 5 seconds can only be "Not yet". In the last 36 hours before an interview, each question of its plan that was said before comes once more, and none is planned for later. A task rated "Not yet" comes back after an hour when an interview is less than 2 days away, and else on the next day. For the quick quiz:
 
 - A miss comes back once at the end of the same quiz session. That repeat is logged but not counted, so the question stays missed until a later session.
 - A right answer with "I'm guessing" ticked counts as missed.
@@ -327,6 +310,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/81-technical-sets-final-loop-2026-12-24.md` | Technical questions in the final loop: which jobs have them and how often, the evidence for each job, what they bring in a test with new reports, and what is open |
 | `research/82-buyer-and-technician-questions-2026-12-24.md` | Two questions for buyers (category strategy, savings) and one for technicians (cross-connects, remote hands, returned parts): what candidates report, the sources, and what is open |
 | `research/83-missing-concepts-2026-12-24.md` | The 26 basic concepts that no word explained, from JSON, HTML and Git branch to should-cost, HEDIS and FERPA: each fact with its official source and a quote, what ran on a computer, what the second readers corrected, and what is open |
+| `research/84-practice-without-typing-2026-12-24.md` | Practice with taps only: every kind of practice that had a field to type in, which commit added it, when the plans began to lead to it, and what stands in its place |
 
 ## How reliable the content is
 

@@ -400,14 +400,14 @@
   }
 
   // ------------------------------------------------------------ tasks: the cases of the guides, by their ref ("network#nsc-17")
-  var KINDS = { fault: 'Find the cause', role: 'Role play', design: 'Design a solution', write: 'Write it yourself' };
+  var KINDS = { fault: 'Find the cause', role: 'Role play', design: 'Design a solution', write: 'Config files and scripts' };
   // The kinds of the tasks of data/scen/, those of a live round first. id: the type or types that it holds. An id can be in KINDS too, such
   // as design: those are said aloud.
   var TYPES = [
-    { id: 'sql', name: 'Write SQL' },
-    { id: 'script', name: 'Write a script or a command' },
-    { id: 'design', name: 'Design it in writing' },
-    { id: 'write', name: 'Write an email or ticket reply' },
+    { id: 'sql', name: 'SQL queries' },
+    { id: 'script', name: 'Scripts and commands' },
+    { id: 'design', name: 'Plans and designs' },
+    { id: 'write', name: 'Emails and ticket replies' },
     { id: 'mc,debug', name: 'Read and decide' },
     { id: 'judge', name: 'Pick the best answer' },
     { id: 'case', name: 'Business case' },
@@ -485,7 +485,7 @@
       each(G.ideas, 'ideas', function (x) { return { t: P().fmt(x.t), d: txt(x.d) }; });
     });
     ['short', 'see', 'cmds', 'say', 'ideas'].forEach(function (k) { out[k] = sorted(out[k], function (a, b) { return (b.imp === 'more') - (a.imp === 'more'); }); });
-    if (bare) out.sayName = 'Say it in one sentence'; else if (sql && sql === out.say.length) out.sayName = 'Write the query';
+    if (bare) out.sayName = 'Say it in one sentence'; else if (sql && sql === out.say.length) out.sayName = 'Say the query';
     out.sources = sourceList(page.order);
     return out;
   }
@@ -1253,9 +1253,8 @@
   function ms(at) { return typeof at === 'number' ? at : new Date(String(at).replace(' ', 'T')).getTime(); }
   function note(ref, r, at) { if (at && (!SAID[ref] || at >= SAID[ref].at)) SAID[ref] = { r: r, at: at }; }
   // Got it, but with less than half of the key points ticked. The rating stays, and the schedule counts it as Not yet: people pass too
-  // many of their own weak answers, and the ticks say more than the button. Nothing ticked says nothing (the old pages saved that too),
-  // except when the site itself looked for the points (by: 'check' in mock.html): then none was said.
-  function thin(x) { return !!(x && x.of && x.pts && (x.pts.length || x.by) && x.pts.length * 2 < x.of); }
+  // many of their own weak answers, and the ticks say more than the button. Nothing ticked says nothing (the old pages saved that too).
+  function thin(x) { return !!(x && x.of && x.pts && x.pts.length && x.pts.length * 2 < x.of); }
   function heard(ref, r, at, repeat, x) {
     if (at) HEARD.push({ kind: 'quiz', id: ref, ok: r === 'got' && !thin(x), at: at, repeat: !!repeat });
     if (!repeat) note(ref, r, at);
@@ -1362,7 +1361,7 @@
     if (e.kind === 'say') { heard(ref, e.rate, at, e.repeat, e); return; }
     if (e.repeat) return;
     note(ref, e.rate, at);
-    P().update(function (s) { s.scen = s.scen || { items: {}, drafts: {} }; (s.scen.items = s.scen.items || {})[ref] = { got: good, max: 1, at: P().today() }; });
+    P().update(function (s) { s.scen = s.scen || {}; (s.scen.items = s.scen.items || {})[ref] = { got: good, max: 1, at: P().today() }; });
   }
   // What the schedules of learn/review.js need to know: the next interview, from the clocks of all plans (state.planAt of plan.js, 0 when
   // none is known), and for the last round before it, which questions its sets are about. was: what the calls before this one found, for many

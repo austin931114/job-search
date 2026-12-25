@@ -1,4 +1,4 @@
-// The same plan, stories, drafts and settings on every device: window.Sync. The answers have a log of their own (record() in common.js).
+// The same plan, stories and settings on every device: window.Sync. The answers have a log of their own (record() in common.js).
 // Opened through node serve.js, each page compares what this browser saved (localStorage, prepSite.v1) with what the server last had,
 // sends what changed to /api/state, and takes over what other devices changed. The server keeps it in private/state.json.
 //

@@ -249,13 +249,13 @@
 
   // said(log, local): the answers said out loud, by key ("network#t-dns", "sec:dns"), oldest first: the say entries of the
   // answer log, and the ones a browser kept only in its own storage (state.said, before 2026-12-23).
-  // Each: { r: 'got', 'partly' or 'missed', at, secs, of, pts, by }. An answer said again in the same voice quiz (repeat) is left
+  // Each: { r: 'got', 'partly' or 'missed', at, secs, of, pts }. An answer said again in the same voice quiz (repeat) is left
   // out: right after hearing the model answer, it shows little about tomorrow.
   function said(log, local) {
     var by = {};
     function add(k, x) { if (x && x.r && x.at) (by[k] = by[k] || []).push(x); }
     Object.keys(local || {}).forEach(function (k) { (local[k] || []).forEach(function (x) { add(k, x); }); });
-    (log || []).forEach(function (e) { if (e && e.kind === 'say' && !e.repeat && e.id && e.rate) add(e.id, { r: e.rate, at: e.at, secs: e.secs, of: e.of, pts: e.pts, by: e.by }); });
+    (log || []).forEach(function (e) { if (e && e.kind === 'say' && !e.repeat && e.id && e.rate) add(e.id, { r: e.rate, at: e.at, secs: e.secs, of: e.of, pts: e.pts }); });
     Object.keys(by).forEach(function (k) {
       by[k].sort(function (a, b) { return time(a.at) - time(b.at); });
       // One rating kept in both places is one rating.

@@ -701,11 +701,9 @@ svg.vz { display: block; width: 100%; height: auto; }
 .vz-table table { width: auto; font-variant-numeric: tabular-nums; }
 
 /* ---------- scenarios ---------- */
-textarea.code { font-family: var(--mono); font-size: 0.875rem; min-height: 11rem; tab-size: 2; }
 .case-step { border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem; margin: 0.6rem 0; background: var(--card); }
 .case-step .ask { font-weight: 500; }
 .case-step .in { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap; }
-.case-step input[type="text"] { width: 9rem; font-variant-numeric: tabular-nums; }
 .case-step.right { border-color: var(--good); background: var(--good-soft); }
 .case-step.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .case-step .how { font-size: 0.9rem; margin-top: 0.5rem; }
@@ -718,8 +716,6 @@ textarea.code { font-family: var(--mono); font-size: 0.875rem; min-height: 11rem
 .jopt.wrong { border-color: var(--bad); background: var(--bad-soft); }
 .jopt .why, .opt .why, ol .why { font-size: 14.5px; margin-top: 6px; color: var(--muted); }
 .verdict { font-weight: 700; font-size: 13.5px; }
-ul.checks { list-style: none; padding: 0; margin: 8px 0; }
-ul.checks li { padding: 3px 0; max-width: none; }
 .ok { color: var(--good); font-weight: 700; }
 .no { color: var(--bad); font-weight: 700; }
 .level { font-size: 0.75rem; font-weight: 600; color: var(--muted); border: 1px solid var(--hair-strong); border-radius: 999px; padding: 0.05rem 0.55rem; margin-left: 0.4rem; }
@@ -757,11 +753,6 @@ pre.exhibit { margin: 0.2rem 0 1rem; padding: 0.8rem 1rem; border-radius: 12px; 
 .star textarea { min-height: 4.5rem; }
 
 /* ---------- Capacity calculations (from the data center capacity scenarios) ---------- */
-.calc-row { display: grid; grid-template-columns: minmax(0, 1fr) 9rem auto; gap: 0.6rem; align-items: center; margin: 0.6rem 0; }
-.calc-row input { width: 100%; font-variant-numeric: tabular-nums; }
-.calc-row .unit { color: var(--muted); font-size: 0.875rem; min-width: 3rem; }
-.calc-row .res { grid-column: 1 / 4; font-size: 0.9rem; }
-@media (max-width: 40rem) { .calc-row { grid-template-columns: minmax(0, 1fr) 6.5rem auto; } }
 pre.work { white-space: pre-wrap; }
 
 /* ---------- One site: role chip, role picker, scope switch, related items ---------- */
