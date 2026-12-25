@@ -5,8 +5,8 @@ The owner asked what is still missing on the study site, above all questions tha
 ## Result
 
 - 90% of the interview questions in the question bank that can be judged have a full answer on the site (7,028 of 7,834). A second reader who did not see the first verdicts agreed on 95% of a random sample of 480.
-- 1008 gaps are left. **Asked twice or more** (two independent interview reports, or one report and three postings): 394. **Asked once, or named in postings:** 449. **Answer exists, but comes too late in a plan or is in no plan:** 88. **Rare**, without a report: 77. Another 72 entries are small additions: the site already carries a reader through the question.
-- On 142 of the gaps the site has nothing. On 768 it has a part of the answer, and the field `missing` says which part it lacks.
+- 1009 gaps are left. **Asked twice or more** (two independent interview reports, or one report and three postings): 395. **Asked once, or named in postings:** 449. **Answer exists, but comes too late in a plan or is in no plan:** 88. **Rare**, without a report: 77. Another 72 entries are small additions: the site already carries a reader through the question.
+- On 142 of the gaps the site has nothing. On 769 it has a part of the answer, and the field `missing` says which part it lacks.
 
 | Job | Bank questions answered in full | Asked twice or more | Asked once or in postings | Too late in the plan | Rare | Small additions |
 |---|---|---|---|---|---|---|
@@ -25,8 +25,8 @@ The owner asked what is still missing on the study site, above all questions tha
 | Data engineer | 98% | 27 | 37 | 7 | 4 | 7 |
 | Data scientist | 93% | 47 | 29 | 2 | 4 | 3 |
 | Machine learning engineer | 83% | 68 | 36 | 3 | 4 | 12 |
-| AI engineer | 93% | 70 | 56 | 12 | 8 | 22 |
-| Software engineer | 80% | 143 | 95 | 11 | 4 | 36 |
+| AI engineer | 93% | 71 | 56 | 12 | 8 | 22 |
+| Software engineer | 80% | 144 | 95 | 11 | 4 | 36 |
 | Business and revenue operations | 95% | 27 | 38 | 5 | 4 | 1 |
 | Project controls | 97% | 3 | 9 | 0 | 2 | 2 |
 | Program and project manager | 94% | 33 | 40 | 4 | 6 | 5 |
