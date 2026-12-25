@@ -53,18 +53,23 @@
       .filter(function (y) { return y.min; });
   }
 
+  // Whether the answers of this set were just read, and nothing of its next part is answered yet.
+  function justRead(p, s) {
+    var g = window.Practice.goingOn(p.o, s), y = g ? window.Practice.progress(g.f).parts : [], i = y.map(function (z) { return z.done; }).lastIndexOf(true);
+    return i >= 0 && /^learn/.test(g.f.steps[i].href) && !!y[i + 1] && !y[i + 1].n;
+  }
   // The minutes that a set still takes. One that was begun has fewer: Practice.progress says how far its parts are.
   function leftOf(p, s) {
     var g = window.Practice.goingOn(p.o, s), y = g && window.Practice.progress(g.f), same = y && y.parts.length === s.parts.length;
-    return !y ? s.left || s.minutes : same ? sum(y.parts, function (z, i) { return z.done || s.parts[i].done ? 0 : s.parts[i].minutes * (1 - z.n / Math.max(1, z.states.length)); }) : s.minutes * (1 - y.n / Math.max(1, y.of));
+    return !y ? s.left || s.minutes : same ? sum(y.parts, function (z, i) { return z.done || z.skipped || s.parts[i].done ? 0 : s.parts[i].minutes * (1 - z.n / Math.max(1, z.states.length)); }) : s.minutes * (1 - y.n / Math.max(1, y.of));
   }
 
   // ------------------------------------------------------------ what was done, from the answers and the ticks
-  // here(p, now): { run, work, first, known, today, fresh, left, last, before, back, eve, again, told, write, due(t), mark(id) }
+  // here(p, now): { run, work, first, known, today, ends, fresh, left, last, before, back, eve, again, told, write, due(t), mark(id) }
   //   run     when the work since the last break began, in ms, or 0. A break: clock.pause minutes without an answer, or one that was ticked
   //   work    the same since the last long break. first: when the work on this plan began today
-  //   known   how many questions of the sets were answered so far, and today: the ones that were new today. fresh: how many questions the
-  //           sets have that were finished today. left: { number of an open set: the minutes that it still takes }
+  //   known   how many questions of the sets were answered so far, and today: the ones that were new today. ends: [the last answer, 1] for
+  //           each of these. fresh: how many questions the sets have that were finished today. left: { number of an open set: the minutes that it still takes }
   //   last    { question: its last answer }. before: { question: its last answer before today }. back: how many of these came again today
   //   eve     how many questions came again this evening, and again: { n, at } in the last hour, with the last time. An answer is a repeat
   //           when it comes after the set was done, or an hour after the first one. For an online test these are the answers of quick quizzes
@@ -72,7 +77,7 @@
   //   write   what to write first (Stories.missing), or nothing once the step for it is over
   //   due     the questions that wait for a repeat at that time. mark: when a step was ticked, or 0. An old tick was for an old interview
   function here(p, now) {
-    var c = window.PLANS.clock, from = dayOf(now), eve = hour(from, 0, c.evening - 1), start = now - (c.keep[p.o.time] || c.keep.all) * HOUR, mine = A().answers(p.o), x = { run: 0, work: 0, first: 0, known: 0, today: 0, fresh: 0, left: {}, last: {}, before: {}, back: 0, eve: 0, again: { n: 0, at: 0 }, told: { min: 0, at: 0 }, write: p.test ? [] : window.Stories.missing(p.kind, p.o.role || P().role) };
+    var c = window.PLANS.clock, from = dayOf(now), eve = hour(from, 0, c.evening - 1), start = now - (c.keep[p.o.time] || c.keep.all) * HOUR, mine = A().answers(p.o), x = { run: 0, work: 0, first: 0, known: 0, today: 0, fresh: 0, left: {}, last: {}, before: {}, back: 0, eve: 0, again: { n: 0, at: 0 }, told: { min: 0, at: 0 }, ends: [], write: p.test ? [] : window.Stories.missing(p.kind, p.o.role || P().role) };
     var by = {}, inSet = {}, done = 0, asked = {}, log, t = now, on = true, off = false, i;
     // Two steps of the last morning can also be ticked on the tab Interview of My plan.
     x.mark = function (id) { var also = { sheet: 'am:sheet', 'story:last': 'am:stories' }[id], at = Math.max(ms(SP().done(p.o, 'day:' + id)), also ? ms(SP().done(p.o, also)) : 0); return at > start ? at : 0; };
@@ -94,7 +99,7 @@
       var l = by[r].sort(function (a, b) { return a - b; }), last = x.last[r] = l[l.length - 1], old = l.filter(function (at) { return at < from; });
       if (old.length) x.before[r] = old[old.length - 1];
       if (old.length && last >= from && !p.test) x.back++;
-      if (inSet[r]) { x.known++; if (!old.length) x.today++; }
+      if (inSet[r]) { x.known++; if (!old.length) { x.today++; x.ends.push([last, 1]); } }
       if (!p.test && last > (inSet[r] > 1 ? inSet[r] + MIN : l[0] + HOUR)) came(last);
     });
     // An answer that was read has no seconds: it took the minutes that the plan counts for it.
@@ -149,14 +154,14 @@
 
   // ------------------------------------------------------------ the list
   // A day of new questions has a limit (clock.fresh), so that they come back the day after. When sets are left over, it has none. When some are
-  // left over still, your stories and the employer get a part of their minutes. When not even one set fits, it comes alone, before the last page.
+  // left over still, your stories and the employer get a part of their minutes. When not even one set fits, and none is done, the first one comes alone, before the last page.
   function list(p, now) {
     var best = [], x;
     now = now || Date.now(); best.late = []; best.work = 0;
     if (!p || !p.sets.length) return best;
     x = here(p, now); best = null;
     [1, 1, 0.7, 0.4, 0].some(function (part, i) {
-      var l = part || (!x.known && !best.some(function (s) { return s.kind === 'set'; })) ? make(p, now, x, i ? Infinity : window.PLANS.clock.fresh, part) : best;
+      var l = part || !p.sets.concat(best).some(function (s) { return s.done || s.kind === 'set'; }) ? make(p, now, x, i ? Infinity : window.PLANS.clock.fresh, part) : best;
       if (!best || l.late.length < best.late.length) best = l;
       return !best.late.length;
     });
@@ -189,7 +194,7 @@
     // What the rule looks at: the minutes since the last break (run), when the work since the last long one began (work), the questions that
     // are new today (fresh), those that are learned in this list today (sim) and the day before (prev), and when the missed ones come back
     // (miss). over: the questions of the log that came again in this list. said: when the last repeat ended, and told: your last story.
-    var S = { run: x.run ? Math.ceil((t - x.run) / FIVE) * 5 : 0, work: x.work ? Math.floor(x.work / FIVE) * FIVE : t, fresh: x.fresh, sim: 0, prev: 0, miss: [], over: {}, said: x.again.n >= Math.min(5, Math.floor((fin.repeat || 0) / 2)) ? x.again.at : 0, told: x.told.at };
+    var S = { run: x.run ? Math.ceil((t - x.run) / FIVE) * 5 : 0, work: x.work ? Math.floor(x.work / FIVE) * FIVE : t, fresh: x.fresh, sim: 0, prev: 0, miss: [], over: {}, said: x.again.n >= Math.min(5, Math.floor((fin.repeat || 0) / 2)) ? x.again.at : 0, told: x.told.at, ends: x.ends.slice() };
 
     function put(s) { s.at = t; s.day = k; t += s.min * MIN; out.push(s); if (s.kind !== 'break') S.run += s.min; }
     function rest(id, name, min, line) { put({ id: id, kind: 'break', min: min, name: name, line: line }); S.run = 0; if (min >= c.meal * 0.7) S.work = t; }
@@ -216,8 +221,8 @@
 
     // A step of work, with a break before it when it is time for one: where the work since the last break is closest to clock.block minutes.
     // on: it goes on without a break up to so many times clock.block: 1.5 for a step to say out loud, 2 for a set that was begun. cost: the
-    // minutes of the step with its break.
-    function tired(min, on) { return S.run > 0 && 2 * S.run + min > 2 * c.block && S.run + min > c.block * (on || 0); }
+    // minutes of the step with its break. The last resort has no break.
+    function tired(min, on) { return part && S.run > 0 && 2 * S.run + min > 2 * c.block && S.run + min > c.block * (on || 0); }
     function long() { return t - S.work >= c.mealAfter * MIN && (w.to - t) / MIN >= 2 * c.meal; }
     function cost(min, on) { return min + (!tired(min, on) ? 0 : long() ? c.meal + 10 : c.rest); }
     function pause() { rest('break', 'Break', c.rest, 'Stand up, and leave the screen.'); }
@@ -228,11 +233,12 @@
       } else if (tired(s.min, on)) pause();
       put(s);
     }
-    function begun(s) { return x.left[s.num] < s.minutes ? 2 : 0; }
+    // Once its answers were read, a break or what waits comes first, so that they are said after something else.
+    function begun(s) { return x.left[s.num] < s.minutes && !justRead(p, s) ? 2 : 0; }
     function set() {
       var s = sets.shift();
       step({ id: 'set:' + s.num, kind: 'set', min: five(x.left[s.num]), name: s.title, set: s.num }, begun(s));
-      gone++; S.fresh += s.refs.length; S.sim += s.refs.length;
+      gone++; S.fresh += s.refs.length; S.sim += s.refs.length; S.ends.push([t, s.refs.length]);
       // Nobody knows yet which answers will be missed: here one in clock.miss, by their place in the plan. They come once more at the end of the
       // set, and then after the time that learn/review.js gives.
       s.refs.forEach(function (r, i) { if ((place[s.num] + i) % c.miss === c.miss - 1) S.miss.push(t + wait * MIN - FIVE); });
@@ -252,20 +258,27 @@
     // So many minutes of a step, when it and what comes with it (all) have only this room left: at least the least, or 0.
     function short(min, room, all, least) { return min <= room && all <= room ? min : room < least ? 0 : Math.min(min, down(room), Math.max(least, five(min * room / all))); }
 
+    // "Later" on a repeat puts it off for an hour.
+    function later() { return !k && !out.length && now - x.mark('repeat') < HOUR; }
     // One day of study: sets and stories in turn, until nothing fits any more.
     function study() {
       var first = true, guard = 0;
+      // The last resort: one set alone, tonight or on the day of the interview, whatever else has to go.
+      if (!part) {
+        if (sets.length && !out.some(function (s) { return s.kind === 'set'; }) && (w.last ? t + five(x.left[sets[0].num]) * MIN <= end - fin.last * MIN : t < hour(day0, k, c.late))) set();
+        return;
+      }
       while (guard++ < 500) {
         // more: another day of study follows, with time for a set.
         var more = !end || days.slice(k + 1).some(function (d) { return minutes(d) - (d.last ? Math.max(0, calm() - total(fin)) : 0) >= 90; });
         var s = sets[0], on = s ? begun(s) : 0, min = s ? five(x.left[s.num]) : 0;
-        // In the evening the questions of the day come once more. Their time is kept free.
-        var late = w.last ? 0 : again(Math.min(c.again, (k ? 0 : x.today) + S.sim + (s ? s.refs.length : 0))), left = (w.to - t) / MIN - late, open = w.last ? (end - t) / MIN - calm() : left;
+        // In the evening the questions of the day come once more. Their time is kept free. A set that was begun goes on, until clock.late.
+        var go = s && !k && !w.last && x.left[s.num] < s.minutes, late = w.last || go ? 0 : again(Math.min(c.again, (k ? 0 : x.today) + S.sim + (s ? s.refs.length : 0))), left = ((go ? hour(day0, 0, c.late) : w.to) - t) / MIN - late, open = w.last ? (end - t) / MIN - calm() : left;
         // What waits comes first: after a night the questions of the day before, and later what was missed. A set that was begun goes on. In the
         // last hour before a larger repeat (in the evening, or right before the interview) there is no small one.
         var dawn = first && (k ? S.prev > 0 : x.known > 0 && !x.today && !x.back), due = !dawn || (!k && !p.test) ? waiting(t) : Math.min(most, k ? S.prev : x.known), soon = !dawn && (w.last ? w.to : hour(day0, k, c.evening)) - t < HOUR;
         first = false;
-        if (due >= c.due && !soon && !(on && !k) && cost(again(due)) <= left && !(!k && !out.length && now - x.mark('repeat') < HOUR)) {
+        if (due >= c.due && !soon && !(on && !k) && cost(again(due)) <= left && !later()) {
           if (tired(again(due))) pause();
           repeat(!dawn ? 'missed' : k ? 'yesterday' : yesterday, due, !out.length);
           continue;
@@ -286,11 +299,13 @@
         else break;
       }
     }
-    // The questions of the day once more, some hours later when there is time.
+    // The questions of the day once more, some hours later when there is time. Only those that had an hour of rest: a question that comes again
+    // at once teaches nothing more.
     function evening() {
-      var at = Math.max(t, hour(day0, k, c.evening)), had = k ? 0 : x.eve, n = Math.min(c.again, (k ? 0 : x.today) + S.sim || waiting(at)) - had;
-      if (n < (had ? 5 : 1) || t >= hour(day0, k, c.late)) return;
-      if (at - t >= 30 * MIN) rest('free', 'Free', (at - t) / MIN, 'Nothing more until the evening.');
+      var at = Math.max(t, hour(day0, k, c.evening), later() ? Math.ceil((x.mark('repeat') + HOUR) / FIVE) * FIVE : 0), had = k ? 0 : x.eve;
+      var n = Math.min(c.again, S.ends.length ? sum(S.ends, function (y) { return y[0] <= at - HOUR ? y[1] : 0; }) : waiting(at)) - had;
+      if (n < (had ? 5 : 1) || at >= hour(day0, k, c.late)) return;
+      if (at - t >= (later() ? 1 : 30) * MIN) rest('free', 'Free', (at - t) / MIN, later() ? '' : 'Nothing more until the evening.');
       else if (tired(again(n))) pause();
       repeat(S.sim || (!k && x.today) ? 'today' : 'earlier', n);
     }
@@ -298,7 +313,7 @@
     // done less than an hour before comes no second time.
     function finish() {
       var room = (end - t) / MIN, begin = Math.max(t, end - total(fin) * MIN), know = x.known + S.sim + S.prev, gap, plus;
-      var l = { repeat: know && begin - S.said >= HOUR ? Math.min(fin.repeat || 0, again(know)) : 0, story: x.mark('story:last') || begin - S.told < HOUR ? 0 : closing, sheet: x.mark('sheet') ? 0 : fin.sheet || 0, ready: fin.ready || 0, last: Math.min(room, fin.last) };
+      var l = { repeat: know && !later() && begin - S.said >= HOUR ? Math.min(fin.repeat || 0, again(know)) : 0, story: x.mark('story:last') || begin - S.told < HOUR ? 0 : closing, sheet: x.mark('sheet') ? 0 : fin.sheet || 0, ready: fin.ready || 0, last: Math.min(room, fin.last) };
       ['ready', 'sheet', 'story', 'repeat'].forEach(function (f) { var over = total(l) - room; if (over > 0) l[f] = f === 'ready' ? down(l[f] - over) : 0; });
       gap = room - total(l);
       // Some time that is left over goes to the questions, and then to the cheat sheet.
@@ -319,9 +334,9 @@
       w = end ? days[k] : dayAt(k ? now : t, k, 0, 0);
       if (k) {
         t = Math.max(t, Math.min(w.from, w.to));
-        S = { run: 0, work: t, fresh: 0, sim: 0, prev: S.sim + (k === 1 ? x.today : 0), miss: [], over: S.over, said: S.said, told: S.told };
+        S = { run: 0, work: t, fresh: 0, sim: 0, prev: S.sim + (k === 1 ? x.today : 0), miss: [], over: S.over, said: S.said, told: S.told, ends: [] };
       }
-      if (w.to > t) study();
+      if (!k || w.to > t || !part) study();
       if (!w.last) evening();
     }
     k = Math.max(0, k - 1);

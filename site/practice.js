@@ -94,7 +94,7 @@
     p = A().plan(y);
     return p && p.next ? ['Extra: the ' + p.kindName.toLowerCase() + (p.next.set > 1 ? ', set ' + p.next.set : ''), setHref(y, p.next.set, true)] : null;
   }
-  function daytime(t) { var h = new Date(t).getHours(); return h >= 4 && h < window.PLANS.clock.to; }
+  function daytime(t) { var h = new Date(t).getHours(); return h >= 4 && h < window.PLANS.clock.evening; }
   function clock(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
   // A name inside a sentence. SQL keeps its capitals.
   function low(s) { return /^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1); }
@@ -107,7 +107,7 @@
     return { kind: 'night', title: 'Go on ' + (k === 1 ? 'tomorrow ' : k > 1 ? new Date(d.at).toLocaleDateString('en-US', { weekday: 'long' }) + ' ' : '') + 'at ' + clock(d.at),
       line: (worked ? 'That\'s enough for today, and sleep helps you keep what you learned.' : 'It\'s late, and you learn more after a night of sleep.') + ' First: ' + (k === 1 ? called(d).replace('yesterday\'s', 'today\'s') : called(d)) + '.', other: anyway(o, s) };
   }
-  function freeStep(o, d, after, s) { return { kind: 'free', title: 'Free until ' + clock(d.at + d.min * 60000), line: d.line + (after ? ' Then: ' + called(after) + '.' : ''), other: anyway(o, s) }; }
+  function freeStep(o, d, after, s) { return { kind: 'free', title: 'Free until ' + clock(d.at + d.min * 60000), line: (d.line + (after ? ' Then: ' + called(after) + '.' : '')).trim(), other: anyway(o, s) }; }
   // The main button of a break opens what comes after it, and ends the break.
   function breakStep(o, p, d, after, now) {
     var n = !after ? { href: A().href.plan(o) } : after.kind === 'set' ? setStep(o, p.sets[after.set - 1]) : after.kind === 'repeat' ? repeatStep(o, p, after, now) : after;
@@ -198,9 +198,11 @@
   // done: { 0: true }, the parts that are done, in any order: the reader can jump between them (steps.js). at: the same in older ones.
   // got: { 0: [2, 5] }, how many questions of a part are answered.
   function partDone(f, i) { return f.done ? !!f.done[i] : i < (f.at || 0); }
+  // A cheat sheet that the reader went past: another part is done already. It keeps no set open, and takes no time any more.
+  function skipped(f, i) { return isSheet(f.steps[i]) && !partDone(f, i) && f.steps.some(function (s, k) { return partDone(f, k); }); }
   // The next part that is not done after i, or else the first one before it, or -1.
   function openPart(f, i) {
-    var l = f.steps.map(function (s, k) { return k; }).filter(function (k) { return !partDone(f, k); });
+    var l = f.steps.map(function (s, k) { return k; }).filter(function (k) { return !partDone(f, k) && !skipped(f, k); });
     return l.length ? l.filter(function (k) { return k > i; }).concat(l)[0] : -1;
   }
   function flowNow() {
@@ -274,7 +276,7 @@
       else if (g) states = g[2] ? g[2].split('').map(function (c) { return LETTER[c]; }) : Array.apply(null, Array(g[1])).map(function (y, q) { return q < g[0] ? 'done' : ''; });
       else { m = /(\d+) [a-z ]*(?:question|task)/i.exec(s.line || ''); states = Array.apply(null, Array(m ? Number(m[1]) : 1)).map(function () { return done ? 'done' : ''; }); }
       all = all.concat(states);
-      return { done: done, states: states, n: states.filter(Boolean).length };
+      return { done: done, skipped: skipped(f, k), states: states, n: states.filter(Boolean).length };
     }), i = partNow(f), step = f.steps[i], n = all.filter(Boolean).length;
     return { parts: parts, n: n, of: all.length, count: n + ' of ' + all.length + ' answered',
       line: (parts.length > 1 && step ? 'Part ' + (i + 1) + ' of ' + parts.length + ': ' + low(step.name) + '. ' : '') + n + ' of ' + all.length + ' answered.',
@@ -470,7 +472,7 @@
     if (f.steps.length === 1 && !o) return ''; // one part alone: the page has its own card
     k = openPart(f, i); if (k === i) k = -1;
     n = f.steps[k];
-    d = n && f.set && instead(o, f.set.num, /^learn/.test(f.steps[i].href));
+    d = n && f.set && instead(o, f.set.num);
     if (d) {
       if (d.over) d.href = n.href; else d.other = [['Go on with part ' + (k + 1) + ' of ' + f.steps.length, n.href]];
       return stepCard('Next in my plan', o, d);
@@ -500,12 +502,10 @@
   }
   function over() { var to = ahead().href; partOver(flowNow()); return to; }
   // Between two parts of a set the clock can say something else than to go on: a break, or the last hours before the interview. After the
-  // answers were read (read), it is asked as if the set had not begun. So what waits, such as a repeat, comes before the mock interview,
-  // and the answers are said after something else, and not right after they were read. null: the set goes on.
-  function instead(o, num, read) {
+  // answers were read, what waits comes first, such as a repeat (justRead in day.js, so that My plan says the same). null: the set goes on.
+  function instead(o, num) {
     var p = A().plan(o), s = p && p.sets[num - 1], d;
     if (!s || !window.Day) return null;
-    if (read) p.sets[num - 1] = copy(s, { key: '', minutes: s.left || s.minutes }); // no practice has begun a set without a key
     d = next(o, 0, p);
     return d && ['set', 'done', 'free'].indexOf(d.kind) < 0 ? d : null;
   }
@@ -531,7 +531,7 @@
     if (b.tagName === 'A') return;
     name = box && box.querySelector('h2').textContent;
     again();
-    say(id === 'repeat' ? 'It comes back in an hour.' : (name || 'It') + ': done.', function () { window.Day.unmark({ o: o }, id); again(); });
+    say(id === 'repeat' ? 'Put off for an hour.' : (name || 'It') + ': done.', function () { window.Day.unmark({ o: o }, id); again(); });
   });
 
   // ------------------------------------------------------------ what a mock interview asks

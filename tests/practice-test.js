@@ -752,6 +752,12 @@ function work(t, how) {
   w.Ask.reset(o, 1); same('after a reset the set begins with it again', [set().left, page('&set=1&go=1').went.split('?')[0]], [left, 'read.html']);
   const mine = page('&set=1'); mine.click('[data-how="read"]'); mine.click('[data-how="mock"]'); same('it never stays alone', mine.all('[data-how]').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-how')), ['sheet', 'mock']);
   check('set 2 does not have it', !page('&set=2').body.querySelector('[data-how="sheet"]') && page('&set=2').w.Ask.plan(o).sets[1].sheet === undefined);
+  // The reader goes past it with the tabs, and does the other two parts.
+  const b2 = { local: {}, session: {} }, z = page('&set=1', b2); z.click('#start');
+  const id2 = Object.keys(z.state.flows)[0], over2 = (i) => { const y = page('&flow=' + id2 + '-' + i, b2).w; y.Practice.flowCard(); }, now2 = () => page('', b2).w, min2 = () => { const y = now2(); return y.Day.list(y.Ask.plan(o), y.Date.now()).filter((s) => s.id === 'set:1').map((s) => s.min)[0]; }, was2 = min2();
+  over2(1); const mock2 = now2().Ask.plan(o).sets[0].parts.filter((s) => s.how === 'mock')[0].minutes;
+  check('a cheat sheet that was skipped takes no time any more', was2 > mock2 + 20 && Math.abs(min2() - mock2) <= 5, was2 + ' ' + min2() + ' ' + mock2);
+  over2(2); check('... and it does not keep the set open', now2().Ask.setDone(o, 1) && now2().Ask.plan(o).next.set === 2 && !now2().Practice.goingOn(o, now2().Ask.plan(o).sets[0]), JSON.stringify(now2().Ask.plan(o).next));
 }
 
 // ---------------------------------------------------------------- scenarios.html: a query, a script, a plan, a reply or a number is thought through and ticked, not typed (owner, 2026-12-24)

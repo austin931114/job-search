@@ -113,6 +113,43 @@ function reader(o, left, t, mix) {
   check('who opens the plan at night goes to bed first, and can begin anyway', n.kind === 'night' && /^It's late, and you learn more after a night of sleep\. First: set 1, /.test(n.line) && n.other[0][0] === 'Start set 1 now', n.kind + ' ' + n.line);
 }
 {
+  // The evening: "Later" works there too, a question that was answered a moment ago does not come again, and a set that was begun goes on.
+  const r = reader({ job: 'aws-support', kind: 'tech', time: '1d' }, 24, at(0, 14)), into20 = (x) => { while (/story|break|employer/.test(r.next().kind)) r.over(); };
+  r.set(1, 45, 2); r.to(at(0, 20.25)); into20(); let n = r.next();
+  check('in the evening the set of the afternoon comes once more', n.kind === 'repeat' && n.count.max === 5, n.kind + ' ' + n.title);
+  r.over(); n = r.next();
+  same('... "Later" puts it off there too, and the next set is one tap away', [n.kind, n.title, n.other.map((x) => x[0])], ['free', 'Free until 9:15 PM', ['Start set 2 now']]);
+  check('... and says what comes then', n.line === 'Then: a repeat of today\'s questions.', n.line);
+  r.to(at(0, 21.1)); same('... it stays away for the whole hour', r.next().kind, 'free');
+  r.to(at(0, 21.3)); same('... and comes back after it', r.next().kind, 'repeat');
+  const s2 = r.plan().sets[1];
+  r.w.Prep.update((s) => { s.flows = { f2: { t: r.now, u: r.now, done: {}, steps: [{ name: 'Read the answers', line: '5 questions.', label: 'Start', href: 'learn.html?set=2&flow=f2-0' }, { name: 'Mock interview', line: '5 questions.', label: 'Start', href: 'mock.html?set=2&flow=f2-1' }], got: {}, set: { o: r.o, plan: r.w.StudyPlan.key(r.o), num: 2, key: s2.key }, name: 'Set 2' } }; });
+  r.w.Day.mark({ o: r.o }, 'repeat'); r.read(2, 25); r.w.Prep.update((s) => { s.flows.f2.done = { 0: true }; s.flows.f2.u = r.now; });
+  into20(); n = r.next();
+  same('a set that was begun in the evening goes on, and its answers do not come again at once', [n.kind, n.set, n.label], ['set', 2, 'Continue']);
+  r.say(2, 15, 1); r.w.Prep.update((s) => { delete s.flows; }); into20(); n = r.next();
+  check('... also not right after it', n.kind === 'free' || n.kind === 'night', n.kind + ' ' + n.title);
+}
+{
+  // The last hour before the interview.
+  const r = reader({ job: 'aws-support', kind: 'tech', time: '1d' }, 24, at(0, 14));
+  r.set(1, 45, 2); r.to(at(1, 12.9)); let n = r.next();
+  check('in the last hour the questions come once more', n.kind === 'repeat', n.kind + ' ' + n.title);
+  r.over(); n = r.next(); check('... and "Later" leads to the next step', n.kind !== 'repeat' && !!n.label, n.kind + ' ' + n.title);
+}
+{
+  // An hour of work on something else, and then a call in one hour: its first set comes all the same, without a break before it.
+  const bad = [];
+  ['aws-support', 'data-analyst', 'dc-tech', 'pm', 'swe'].forEach((job) => KINDS.forEach((kind) => [20, 30, 45, 60, 90].forEach((min) => {
+    const w = page(into({})), role = w.StudyMap.job(job).role, o = { job, kind, time: '1h', role }, t = at(0, 11);
+    for (let m = min; m > 0; m -= 3) { w.clock(t - m * MIN); w.Prep.record({ kind: 'quiz', id: 'q' + m, topic: 'dns', ok: true, secs: 60 }); }
+    w.clock(t); w.StudyPlan.setInterview(o, t + HOUR); w.Ask.useLog();
+    const l = w.Day.list(w.Ask.plan(o), t);
+    if (!l.some((y) => y.kind === 'set') || l[l.length - 1].kind !== 'last') bad.push([job, kind, min, l.map((s) => s.id).join('+')].join(' '));
+  })));
+  check('a plan of one hour has its set, also right after other work', !bad.length, bad.length + ': ' + bad.slice(0, 4).join(', '));
+}
+{
   // A task that went wrong comes back with the questions.
   const r = reader({ job: 'aws-support', kind: 'tech', time: '1d' }, 29, at(0, 9)), A = r.w.Ask;
   r.set(1, 45, 3); r.over('break'); r.set(2, 40, 3); r.over('break'); r.to(at(0, 11));
