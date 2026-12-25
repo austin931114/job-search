@@ -12,10 +12,11 @@
 :root { --between: #fafafa; }
 @media (prefers-color-scheme: dark) { :root { --between: #161617; } }
 main.one { padding-bottom: 3rem; }
-main.one > h1 { font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem); line-height: 1.15; }
 .quiet { display: inline-flex; align-items: center; min-height: 44px; }
-main.one > .lead { margin: 0; }
-.when { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 1rem; margin: 0 0 1rem; color: var(--muted); }
+.phead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.25rem 2rem; margin: 0 0 0.9rem; }
+.phead h1 { margin: 0.25rem 0 0.35rem; font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem); line-height: 1.15; letter-spacing: -0.021em; }
+.phead .lead { max-width: none; margin: 0; color: var(--muted); }
+.when { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 1rem; margin: 0; color: var(--muted); }
 .when .btn { min-height: 44px; }
 main.one > .segs { margin: 0 0 1.1rem; }
 .mixed { margin: 0 0 1rem; color: var(--muted); font-size: 0.95rem; }
@@ -48,36 +49,56 @@ main.one > .segs { margin: 0 0 1.1rem; }
 .qs a > span { flex: 1; min-width: 0; }
 .qs i { flex: none; font-style: normal; font-size: 0.86rem; font-weight: 600; color: var(--warn); }
 .qs i.got { color: var(--good); }
-.steps:not(dialog) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--hair); }
+.steps:not(dialog) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--hair); }
+.steps:not(dialog) .linkish { font-size: 0.95rem; }
 .steps:empty { display: none; }
 .part { margin: 0 0 1rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
 .part h2 { margin: 0 0 0.7rem; font-size: 1.15rem; }
 .part h3 { margin: 1rem 0 0.4rem; font-size: 1rem; }
 .part h3.one { margin-top: 1.25rem; font-size: 1.08rem; }
-.setting { margin: 0 0 1.4rem; }
+.setting { margin: 0; }
+.settings .in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.settings .part { margin: 0; }
+.settings { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.settings h2 { font-size: 1.2rem; }
+.settings .lab { font-size: 0.98rem; }
 .setting .pick, .setting p, .setting .line { margin-bottom: 0.4rem; }
 #plans h2 { margin: 1.5rem 0 0.7rem; font-size: 1.15rem; }
 /* From an iPad on, the selected set stands beside the list. */
 @media (min-width: 46rem) {
   main.one.plan { max-width: 52rem; }
-  .plan > .when, .plan > .lead { max-width: none; }
+  .when { flex: 0 1 auto; justify-content: flex-start; }
   .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.25rem; align-items: start; }
   #pane { display: block; position: sticky; top: 4.75rem; box-sizing: border-box; max-height: calc(100dvh - 6rem); overflow: auto; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
   #pane h2 { margin: 0 0 0.35rem; font-size: 1.2rem; letter-spacing: -0.012em; line-height: 1.3; }
   .rows2.sets li > a[aria-current] { background: var(--accent-soft); }
-  .settings { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 2rem; }
+  .settings { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  .settings .wide { grid-column: 1 / -1; }
+  .settings .wide .in { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.4rem 2rem; }
   #plans .going { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; align-items: start; }
+}
+/* On an iPad held upright: what to do now, and beside it the cheat sheet, the time and the topics. */
+@media (min-width: 46rem) and (max-width: 65.99rem) {
+  main.one.plan { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto 1fr; gap: 0 1.25rem; }
+  .plan > *, .plan > .phead > div { grid-column: 1 / -1; }
+  .plan > .phead, .plan > .side { display: contents; }
+  .plan > .phead > div { grid-row: 1; }
+  main.plan > .segs { grid-row: 2; margin-top: 0.9rem; }
+  .plan .nextup { grid-area: 3 / 1 / span 2; }
+  .plan .side > .rows2 { grid-area: 3 / 2; margin: 0; }
+  .plan .when { grid-area: 4 / 2; align-self: start; margin: 0.9rem 0 1rem; line-height: 1.45; }
+  .plan > .views { grid-row: 5; }
+  .plan > #plans { grid-row: 6; }
 }
 /* On a computer: what to do now on the left, the plan on the right. */
 @media (min-width: 66rem) {
-  main.one.plan { display: grid; grid-template-columns: minmax(19rem, 24rem) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; gap: 0 2rem; max-width: 92rem; padding-left: 2rem; padding-right: 2rem; }
-  .plan > h1, .plan > .lead, .plan > .when, .plan > .segs { grid-column: 1 / -1; }
-  .plan > .lead { max-width: none; margin-bottom: 0.35rem; }
-  .plan > .when { grid-row: 3; justify-content: flex-start; gap: 0.2rem 1.5rem; margin-bottom: 1.25rem; }
-  .plan > .segs { grid-row: 4; }
-  .plan > .side { grid-area: 5 / 1; }
-  .plan > #plans { grid-area: 6 / 1; }
-  .plan > .views { grid-area: 5 / 2 / span 2; }
+  main.one.plan { display: grid; grid-template-columns: minmax(19rem, 24rem) minmax(0, 1fr); grid-template-rows: repeat(3, auto) 1fr; gap: 0 2rem; max-width: 92rem; padding-left: 2rem; padding-right: 2rem; }
+  .plan > .phead, .plan > .segs { grid-column: 1 / -1; }
+  .phead { flex-wrap: nowrap; }
+  .when { flex: none; }
+  .plan > .side { grid-area: 3 / 1; }
+  .plan > #plans { grid-area: 4 / 1; }
+  .plan > .views { grid-area: 3 / 2 / span 2; }
   .plan .nextup .segs, .plan .nextup .bars { flex-wrap: wrap; }
   .split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
   #plans h2 { margin-top: 0.25rem; }
@@ -88,6 +109,8 @@ main.one > .segs { margin: 0 0 1.1rem; }
 .line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 1.1rem; }
 .line input { min-height: 46px; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 .line input[type="text"] { flex: 1 1 14rem; min-width: 0; }
+.line input[type="datetime-local"] { flex: 0 1 15.5rem; min-width: 0; }
+.line:has([type="datetime-local"]) { flex-wrap: nowrap; }
 .line .btn { min-height: 46px; }
 #linked input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 0.4rem 0.8rem; font: inherit; font-size: 1rem; color: var(--muted); background: var(--card); border: 1px solid var(--field); border-radius: var(--radius-sm); }
 .pick .x { margin-left: 0.25rem; color: var(--muted); font-weight: 400; }
@@ -103,6 +126,27 @@ main.one > .segs { margin: 0 0 1.1rem; }
 .morning a { flex: none; margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; }
 @media (hover: hover) { .qs a:hover { color: var(--accent); } }
 @media (max-width: 40rem) { .nextup .btn.big { width: 100%; justify-content: center; } }
+/* On a phone what to do now comes first, and the time and the topics after it. The menu of the site scrolls away, and the three tabs stay. */
+@media (max-width: 45.99rem) {
+  html { scroll-padding-top: 0.5rem; }
+  body:has(> .plan) > header { position: static; }
+  main.plan { display: flex; flex-direction: column; }
+  .plan > * { order: 5; }
+  .plan > .phead { display: contents; }
+  .plan > .phead > div { order: 1; margin-bottom: 0.75rem; }
+  .plan > .segs { order: 2; margin-bottom: 0.9rem; }
+  .plan > .side { order: 3; }
+  .plan > .phead > .when { order: 4; flex-wrap: nowrap; margin: 0 0 0.75rem; line-height: 1.4; }
+  .when .btn { flex: none; }
+  .when .quiet { min-height: 0; padding: 0.3rem 0; }
+  .side .nextup { margin-bottom: 0.75rem; }
+  .side .nextup .go { gap: 0 1.5rem; }
+  .side .rows2 { margin-bottom: 0.5rem; }
+  .side .rows2 li > a { min-height: 48px; padding-top: 0.3rem; padding-bottom: 0.3rem; }
+  .side .rows2 small { display: none; }
+  .views > .pick.four { position: sticky; top: 0; z-index: 5; margin: 0 -0.5rem 0.75rem; box-shadow: 0 0 0 0.5rem var(--bg); border-radius: 12px; background: linear-gradient(var(--hover), var(--hover)), var(--card); }
+  .settings .part { padding: 1rem 1.1rem 1.1rem; }
+}
 </style>
 </head>
 <body>
@@ -190,8 +234,8 @@ main.one > .segs { margin: 0 0 1.1rem; }
       : plural(y.n, 'question') + ' in ' + plural(y.sets.length, 'set') + (y.sets.length > 1 ? ', the most asked first' : '') + '.' + (late ? room : ' A' + time + what +
         (y.more.length ? ' That\'s enough. ' + (y.more.length > 1 ? 'The other ' + y.more.length + ' sets are extra.' : 'One more set is extra.') : ''));
     var over = SP.over(p.o, now), exact = (SP.clockOf(p.o, now) || {}).set;
-    return '<h1>' + esc(m ? m.name : nameOf(x)) + '</h1><p class="lead">' + esc(who(m, xs) + line) + '</p>' +
-      '<p class="when"><span>' + (p.at ? 'Interview: ' + esc(whenText(p.at, exact, now)) + '.' : over ? 'Your interview time has passed.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (exact ? 'Change' : p.at ? 'Set the exact time' : over ? 'Set a new time' : 'Set it') + '</a></span><a class="btn" href="' + esc(A.href.edit(p.o)) + '">Edit topics</a></p>' +
+    return '<div class="phead"><div><h1>' + esc(m ? m.name : nameOf(x)) + '</h1><p class="lead">' + esc(who(m, xs) + line) + '</p></div>' +
+      '<p class="when"><span>' + (p.at ? 'Interview: ' + esc(whenText(p.at, exact, now)) + '.' : over ? 'Your interview time has passed.' : 'No interview time yet.') + ' <a class="quiet" href="#at"' + data('open', 'at') + '>' + (exact ? 'Change' : p.at ? 'Set the exact time' : over ? 'Set a new time' : 'Set it') + '</a></span><a class="btn" href="' + esc(A.href.edit(p.o)) + '">Edit topics</a></p></div>' +
       (p.setsDone && on.length <= 24 ? '<div class="segs" aria-hidden="true">' + on.map(function (s) { return '<i' + (s.done ? ' class="' + (missed(s) ? 'again' : 'on') + '"' : p.next && s.num === p.next.set ? ' class="now"' : '') + '></i>'; }).join('') + '</div>' : '');
   }
 
@@ -225,7 +269,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
   // A set that was tapped: its questions, and the way to practice them. foot: the buttons.
   function foot(p, s, open) {
-    return '<a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">' + (!s.done && window.Practice.goingOn(p.o, s) ? 'Continue' : 'Practice this set') + '</a><button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button>' + (A.started(p.o, s.num) ? '<button type="button" class="btn"' + data('reset', s.num) + '>Reset this set</button>' : '') + place(p, s, open);
+    return '<a class="btn" href="' + esc(window.Practice.setHref(p.o, s.num, true)) + '">' + (!s.done && window.Practice.goingOn(p.o, s) ? 'Continue' : 'Practice this set') + '</a><button type="button" class="linkish"' + data('mark', s.num) + data('on', s.done ? '' : '1') + '>' + (s.done ? 'Not done yet' : 'Mark as done') + '</button>' + (A.started(p.o, s.num) ? '<button type="button" class="linkish"' + data('reset', s.num) + '>Reset this set</button>' : '') + place(p, s, open);
   }
   function inside(p, s) {
     return '<p class="mixed">' + esc(A.capital(window.Practice.waysText(s, window.Practice.setWays(s)))) + '. About ' + P.mins(s.minutes) + '.</p><ul class="qs">' + s.refs.map(function (r) { return question(p, r, learnHref(p, s, r)); }).join('') + '</ul>';
@@ -308,19 +352,21 @@ main.one > .segs { margin: 0 0 1.1rem; }
     function other(k) { return function (x) { var y = { mix: o.mix, card: o.card, job: o.job, kind: o.kind, time: o.time, role: o.role }; y[k] = x.id; return data('go', A.href.plan(y)); }; }
     function group(name, html) { return '<div class="setting"><span class="lab">' + name + '</span>' + html + '</div>'; }
     function opt(html) { return '<div class="setting">' + html + '</div>'; }
-    return '<div class="settings">' +
+    // Three cards: the interview, how much, and the plan itself.
+    function box(name, html, wide) { return html ? '<section class="part' + (wide ? ' wide' : '') + '"><h2>' + name + '</h2><div class="in">' + html + '</div></section>' : ''; }
+    return '<div class="settings">' + box('The interview',
       group('The job', '<p class="mixed">' + esc(!one ? 'No job yet' : one.card ? one.card.employer + ', ' + one.card.title : one.job.name) + '. Pick another one, or paste a posting. Your own changes stay.</p><p><button type="button" class="btn"' + data('go', startHref(p, 'change')) + '>Change the job</button></p>') +
       (xs.length ? opt(choice('The round', 'kind', window.PLANS.kinds, xs[0].kind.id, m ? function (x) { return data('round', x.id); } : other('kind'))) : '') + opt(choice('Time left', 'time', window.PLANS.times, o.time, function (x) { return other('time')(x) + data('clock', x.id); })) +
-      opt('<label class="lab" for="at">Exact time of the interview</label><div class="line"><input type="datetime-local" id="at" value="' + (exact ? new Date(p.at - new Date(p.at).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '') + '"><button type="button" class="btn" data-at-save>Save</button>' + (exact ? '<button type="button" class="linkish" data-at-clear>Remove</button>' : '') + '</div>') +
+      opt('<label class="lab" for="at">Exact time of the interview</label><div class="line"><input type="datetime-local" id="at" value="' + (exact ? new Date(p.at - new Date(p.at).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '') + '"><button type="button" class="btn" data-at-save>Save</button>' + (exact ? '<button type="button" class="linkish" data-at-clear>Remove</button>' : '') + '</div>')) + box('How much',
       group('Questions in this plan', P.manyField('plan:' + SP.key(o), 0, { max: p.of, picks: [10, 20, 40], auto: 'What fits the time', label: 'Questions in this plan' }) + (p.sets.length ? P.manyField('plan:' + SP.key(o), own(p).sets.length * size, { small: true, per: size, max: p.of, label: 'Sets in this plan' }) + mixed(p) : '')) +
       group('Questions in a set', P.manyField('set', 5, { picks: [3, 5, 10], noAll: true, label: 'Questions in a set' })) +
-      opt(choice('How deep', 'depth', [{ id: 'quick', name: 'Quick review' }, { id: 'deep', name: 'Deep dive' }], p.depth, function (x) { return data('depth', x.id); })) +
+      opt(choice('How deep', 'depth', [{ id: 'quick', name: 'Quick review' }, { id: 'deep', name: 'Deep dive' }], p.depth, function (x) { return data('depth', x.id); }))) + box('This plan',
       '<div class="setting" id="second"><span class="lab">' + (xs.length ? 'A second interview' : 'Add an interview') + '</span>' + (also.length ? '<div class="pick">' + also.map(function (x) { return chip('drop-also', x.at, nameOf(x), '×', 'Drop'); }).join('') + '</div>' : '') +
         '<p class="mixed">' + (xs.length ? 'One plan for both. The questions take turns.' : 'Its questions join your plan.') + '</p><p><button type="button" class="btn"' + data('go', startHref(p, 'also')) + '>Pick the interview</button></p></div>' +
       (A.started(o) ? '<div class="setting" id="reset"><span class="lab">Start again</span><p class="mixed">All questions, quizzes and tasks on the topics of this plan are new again. The plan stays as it is.</p><p><button type="button" class="btn" data-reset="">Reset this plan</button></p></div>' : '') +
       (m ? '<div class="setting" id="name"><label class="lab" for="planName">Name of this plan</label><div class="line"><input type="text" id="planName" maxlength="60" value="' + esc(m.name) + '"><button type="button" class="btn" data-rename>Save</button></div></div>' : '') +
       '<div class="setting" id="copy"><span class="lab">For another device, or for a similar job</span><div class="line"><button type="button" class="btn" data-link>Copy link</button><button type="button" class="btn" data-copy>Copy this plan</button>' + (m ? '<button type="button" class="linkish" data-delete>Delete this plan</button>' : '') + '</div><div id="linked" role="status"></div></div>' +
-      '</div><p><button type="button" class="linkish"' + data('go', P.href(P.START, '', o.role) + '#other') + '>Prepare for another interview</button></p>';
+      '<div class="setting"><span class="lab">Another plan</span><p class="mixed">This one stays as it is.</p><p><button type="button" class="btn"' + data('go', P.href(P.START, '', o.role) + '#other') + '>Prepare for another interview</button></p></div>', true) + '</div>';
   }
   // The address that opens this plan on another device: for a plan of your own, with its choices in it (StudyPlan.linkOf).
   function address(p) { var m = mixOf(p); return m ? 'plan.html?' + SP.linkOf(m, p.o.time) : A.href.plan(p.o); }
@@ -536,9 +582,12 @@ Ask.ready(function () {
     if (t) t.focus({ preventScroll: true });
   }
   function view(id) {
+    var box = main.querySelector('.views');
     st.view = id;
     [].forEach.call(main.querySelectorAll('.tab'), function (d) { d.hidden = d.id !== 'v-' + id; });
     [].forEach.call(main.querySelectorAll('[data-view]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === id)); });
+    // On a phone the tabs stay while the page scrolls. Another tab begins at its top.
+    if (box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: 'start' });
   }
   // A set, or the questions in no set: beside the list, or in a sheet when there is no room.
   function select(sel) {

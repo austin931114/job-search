@@ -290,7 +290,7 @@ const leads = (t) => { t.went = null; t.click('#start'); return t.went; }, follo
 const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'true'; if (!on(t.one('[data-how="' + h + '"]'))) t.click('[data-how="' + h + '"]'); t.all('[data-how]').filter((b) => on(b) && b.getAttribute('data-how') !== h).forEach((b) => t.click(b)); };
 {
   const t = look(open('practice.html?role=support'), 'practice.html', 20), pressed = () => t.all('[aria-pressed="true"]').map(text);
-  same('three questions on the page, one main button', [t.all('h2').map(text), t.all('.primary').map(text)], [['What do you want to practice?', 'How? Choose one or more', 'How many?'], ['Start 5 questions']]);
+  same('two questions on the page, one main button', [t.all('h2').map(text), t.all('.primary').map(text)], [['What do you want to practice?', 'How, and how many? Choose one or more'], ['Start 5 questions']]);
   same('four ways, each with a line that says what it is', t.all('[data-how]').map((b) => [text(b.querySelector('b')), text(b.querySelector('small')).length > 30]), [['Read the answers', true], ['Mock interview', true], ['Quick quiz', true], ['Tasks', true]]);
   check('without a plan it starts with the whole job', /^mock\.html\?n=5&role=support/.test(leads(t)), t.went);
   t.click('[data-from="topics"]');
@@ -298,16 +298,16 @@ const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'tr
   look(t, 'practice.html, the topics', 24);
   const some = t.all('#picker .hits [data-topic]').slice(0, 3).map((b) => b.getAttribute('data-topic'));
   some.forEach((id) => t.click('#picker .hits [data-topic="' + id + '"]'));
-  type(t, '#many input', 7);
+  type(t, '.picks input', 7);
   same('any number of topics, any number of questions', [new URL(leads(t), 'http://x/').searchParams.get('topic'), new URL(t.went, 'http://x/').searchParams.get('n')], [some.join(), '7']);
   check('and the mock interview has them', /of 7$/.test(follow(t).at('.where')));
-  how(t, 'quiz'); type(t, '#many input', 9);
+  how(t, 'quiz'); type(t, '.picks input', 9);
   { const q = follow(t), ids = q.w.Practice.uniq(some.flatMap((id) => q.w.PICKS[id].q.split(' ')));
     check('the quick quiz: 9 questions of the three topics', /of 9\b/.test(q.at('#qProgress')) && new URL(t.went, 'http://x/').searchParams.get('subjects') === some.join() && ids.length > 9, t.went); }
-  how(t, 'read'); type(t, '#many input', 6);
+  how(t, 'read'); type(t, '.picks input', 6);
   { const key = new URL(leads(t), 'http://x/').searchParams.get('list'), l = t.w.Prep.getList(key);
     check('reading: 6 questions of these topics', /^learn\.html\?list=/.test(t.went) && l.length === 6 && l.every((r) => some.includes(A.topicOf(r))) && new Set(l.map(A.topicOf)).size > 1, t.went); }
-  how(t, 'tasks'); type(t, '#many input', 2);
+  how(t, 'tasks'); type(t, '.picks input', 2);
   { const c = follow(t), u = new URL(t.went, 'http://x/').searchParams;
     check('tasks: 2 of these topics, of one kind', u.get('kind') === 'fault' && u.get('topic') === some.join() && /of 2$/.test(c.at('.where')), t.went + ' ' + c.at('.where')); }
   t.click('#picker .hits [data-topic="' + some[0] + '"]');
@@ -348,8 +348,8 @@ const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'tr
 {
   const t = open('practice.html?role=support'); t.click('[data-from="topics"]'); t.click('#picker .hits [data-topic]');
   ['read', 'quiz'].forEach((h) => t.click('[data-how="' + h + '"]')); t.click('[data-how="tasks"]'); look(t, 'practice.html, four ways', 30);
-  same('four ways at once, each with its number', [t.all('.parts label').map(text), t.all('.parts input').length, t.at('#start')], [['Read the answers', 'Mock interview', 'Quick quiz', 'Tasks'], 4, 'Start the 4 parts']);
-  type(t, '.parts [data-many="read"] input', 2); type(t, '.parts [data-many="mock"] input', 2); type(t, '.parts [data-many="quiz"] input', 3); type(t, '.parts [data-many="task"] input', 1);
+  same('four ways at once, each with its number', [t.all('.num label').map(text), t.all('.num input').length, t.at('#start')], [['Read the answers: how many', 'Mock interview: how many', 'Quick quiz: how many', 'Tasks: how many'], 4, 'Start the 4 parts']);
+  type(t, '.num [data-many="read"] input', 2); type(t, '.num [data-many="mock"] input', 2); type(t, '.num [data-many="quiz"] input', 3); type(t, '.num [data-many="task"] input', 1);
   const steps = () => Object.values(t.state.flows).sort((a, b) => b.t - a.t)[0].steps, first = leads(t), l = (h) => t.w.Prep.getList(new URL(h, 'http://x/').searchParams.get('list'));
   check('it starts with reading, and the mock interview asks the same questions', /^learn\.html\?list=/.test(first) && l(steps()[1].href).join() === l(first).join() && l(first).length === 2, first);
   same('the parts in order', steps().map((s) => s.href.split('.')[0]), ['learn', 'mock', 'quiz', steps()[3].href.split('.')[0]]);
@@ -650,7 +650,7 @@ function work(t, how) {
   same('the set is chosen, with the mix of the plan', [t.one('[data-from="set"]').getAttribute('aria-pressed'), on(), t.at('#start')], ['true', ['sheet', 'read', 'mock'], 'Start the 3 parts']);
   check('it says that the plan mixed it', /^The plan mixed this/.test(t.at('#setName').split('. ')[1]) && !t.body.querySelector('#auto'), t.at('#setName'));
   t.click('[data-how="sheet"]'); same('the cheat sheet can be left out, and the plan still mixes the rest', [on(), t.state.practice.setSheet, t.state.practice.setOwn, !!t.one('#auto')], [['read', 'mock'], false, undefined, true]);
-  t.click('[data-how="read"]'); t.click('[data-how="quiz"]'); type(t, '.parts [data-many="setquiz"] input', 3);
+  t.click('[data-how="read"]'); t.click('[data-how="quiz"]'); type(t, '.num [data-many="setquiz"] input', 3);
   same('its own ways are kept, and apart from the others', [t.state.practice.setOwn, t.state.practice.hows], [['mock', 'quiz'], undefined]);
   t.click('[data-from="job"]'); t.click('[data-from="set"]'); same('... and still chosen after a look at another choice', on(), ['mock', 'quiz']);
   const go = open('practice.html?set=1&go=1&' + at, box), done = () => open('practice.html?' + at, box).w.Ask.plan(o).sets[0].done;

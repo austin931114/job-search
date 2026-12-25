@@ -322,6 +322,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/74-data-center-operations-plan.md` | The plan for data center operations and the new order of the technician plan: what 69 interview reports ask, where the new answers come from, and what is open |
 | `research/75-specialties-and-tools-for-every-job-2026-12-24.md` | The specialties and tools that the start page offers for each job: how they were counted, what is thin, and how well "Paste the job posting" reads saved postings |
 | `research/78-machine-learning-engineer-2026-12-24.md` | The plan for machine learning engineers: what 110 interview reports ask, the eight new answers and their sources, and what is open |
+| `research/79-plan-and-practice-layout-2026-12-24.md` | The layout of My plan and Practice on a phone, an iPad and a computer: what was measured, what the sources say, and what was built |
 
 ## How reliable the content is
 
