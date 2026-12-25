@@ -795,6 +795,295 @@ window.GUIDE = (window.GUIDE || []).concat([
     "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li>Back-schedule from the on-site date to the latest order date.</li>\n            <li>Prequalify the bidders, send one bid package, and answer questions to all bidders by addendum.</li>\n            <li>Level the bids to the same scope, list exclusions, and compare total cost and schedule in a bid tabulation.</li>\n            <li>Recommend the award in writing, then issue the PO or the subcontract.</li>\n            <li>After award: submittals, delivery tracking, written change orders, and money held back until the work is right.</li>\n          </ul>\n        </div>\n        <p class=\"small muted\">More important for procurement agents, supply chain specialists and site procurement managers on construction projects. Their postings name this cycle step by step; few candidate reports describe it.</p>\n\n        <h3>The bid cycle, from requisition to award <span class=\"tier tier-more\">More important</span></h3>\n        <ol>\n          <li><b>Requisition.</b> Engineering sends the specification, drawings, quantities and the date the material must be on site. Back-schedule from that date, as in <a href=\"guide.html?role=dc-capacity#dcc-supply\">Lead times, inventory, and logistics</a>.</li>\n          <li><b>Bidders' list.</b> Choose the companies to invite and prequalify them: capacity, safety record, financial health and past work.</li>\n          <li><b>Bid package.</b> Scope, drawings, commercial terms and a due date, the same for everyone.</li>\n          <li><b>Questions and addenda.</b> Every question and its answer goes to all bidders as a written addendum, so everyone prices the same scope.</li>\n          <li><b>Bid tabulation.</b> Level each bid to the same scope, list exclusions and exceptions, add missing costs such as freight, and compare total cost and schedule side by side.</li>\n          <li><b>Award recommendation.</b> A short written case for approval: who, why, the price and the risks.</li>\n          <li><b>Award.</b> Issue the purchase order for material, or the subcontract for work done on site.</li>\n        </ol>\n        <p>One engineering and construction firm's supply chain posting names this whole cycle: bidders' lists, prequalification, bid packages with questions and addenda, commercial bid tabulations, award recommendations, and change orders and amendments. An electrical contractor's posting adds scope leveling and a procurement plan after award.</p>\n        <div class=\"callout tip\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>Walk me through how you would buy a package for a construction project.</b></p>\n          <p>It starts with the requisition from engineering: the specification, the drawings, the quantities and the date the material must be on site. I back-schedule from that date to find the latest order date. Next I build a bidders' list and prequalify each company on capacity, safety record, financial health and past work. The bid package goes out with the scope, the commercial terms and a due date, and every question and answer goes to all bidders as an addendum, so everyone prices the same thing. When bids come back, I build a commercial bid tabulation: I level each bid to the same scope, list exclusions and exceptions, add missing costs such as freight, and compare total cost and schedule. Then I write a short award recommendation for approval. After award, I issue the purchase order or subcontract, track submittals and deliveries, and accept changes only through written change orders.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Bidders' list</b>: the companies invited to bid. <b>Prequalification</b>: checking a bidder's capacity, safety record, finances and past work before inviting it. <b>Bid package</b>: the scope, drawings, terms and due date sent to every bidder. <b>Addendum</b>: a written change or answer sent to all bidders before bids are due. <b>Bid tabulation</b>: a side-by-side table of the bids, leveled to the same scope. <b>Subcontract</b>: a contract with another company to do part of the work on site.</p>\n\n        <h3>After award: submittals, changes, retainage and bonds <span class=\"tier tier-less\">Less important</span></h3>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><td>Submittal</td><td>Shop drawings and product data that show how the contractor will meet the specification. On federal work, approval does not excuse a deviation the contractor did not describe in writing (FAR 52.236-21)</td></tr>\n          <tr><td>Change order</td><td>A written change to scope, price or schedule. Agree it before the work is done</td></tr>\n          <tr><td>Retainage</td><td>Part of a progress payment held back to protect the buyer. Under the federal clause, payment is made in full while progress is satisfactory, and up to 10% may be held while it is not (FAR 52.232-5). Private contracts set their own terms</td></tr>\n          <tr><td>Performance and payment bonds</td><td>Surety bonds: one guarantees the work, the other that subcontractors and suppliers get paid. Required on federal construction contracts above $150,000, before work starts (FAR 28.102-1)</td></tr>\n        </table></div>\n        <p class=\"small\">FAR amounts and thresholds change with updates, so check the current text before you quote one. Submittals, change orders and acceptance are covered in more depth under <a href=\"guide.html?role=pm#pm-vendors\">Vendors, contracts and procurement</a>.</p>\n        <p class=\"small muted\">Sources: <a href=\"https://freehire.me/jobs/supply-chain-specialist-bechtel-yrcgs7cr\" target=\"_blank\" rel=\"noopener\">Bechtel Supply Chain Specialist posting (closed December 2026, copy on freehire)</a>, <a href=\"https://www.acquisition.gov/far/52.232-5\" target=\"_blank\" rel=\"noopener\">FAR 52.232-5</a>, <a href=\"https://www.acquisition.gov/far/28.102-1\" target=\"_blank\" rel=\"noopener\">FAR 28.102-1</a>, <a href=\"https://www.acquisition.gov/far/52.236-21\" target=\"_blank\" rel=\"noopener\">FAR 52.236-21</a>.</p>\n      </div>\n\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <p class=\"muted small\">Answer out loud first, then open the answer.</p>\n        <details><summary>Why does every bidder get the answer to one bidder's question?</summary><p class=\"ans\">So that all bids price the same scope. A written addendum keeps the competition fair.</p></details>\n        <details><summary>What goes into a bid tabulation?</summary><p class=\"ans\">Each bid leveled to the same scope, the exclusions and exceptions, the missing costs added, and the total cost and schedule side by side.</p></details>\n        <details><summary>Bid A is $1.20 million without crane and permits; bid B is $1.32 million with both. Crane $60,000, permits $25,000. Which is lower?</summary><p class=\"ans\">A: $1,285,000 against $1,320,000, lower by $35,000, not by the raw $120,000.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"quiz.html?ids=pr-16,pr-17,pr-04,pr-06&amp;start=1\">Quiz me on bids <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
   },
   {
+    "id": "dcc-category",
+    "title": "Category strategy",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "order": 9,
+    "from": "research/66-check-datacenter-supply.md#G8",
+    "sub": "One plan for everything you buy from the same market: how much money is in it, how hard it is to get, and how you buy it because of that.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "Which two questions decide how you buy a category?",
+        "a": "How much money is in it, and how hard it is to get."
+      },
+      {
+        "q": "A cheap spare part has only one maker. What do you do?",
+        "a": "Keep some in stock, and look for a second source. The part is cheap, but waiting for it is not."
+      },
+      {
+        "q": "What turns an analysis into a strategy?",
+        "a": "A decision, with steps, owners, dates and the numbers that will show if it works."
+      }
+    ],
+    "sources": [
+      {
+        "title": "CIPS: Kraljic matrix",
+        "url": "https://www.cips.org/intelligence-hub/supplier-relationship-management/kraljic-matrix",
+        "why": "The two questions, the four kinds of purchases, and how to buy each (read 2026-12-24)."
+      },
+      {
+        "title": "CIPS: Category management",
+        "url": "https://www.cips.org/intelligence-hub/category-management",
+        "why": "What a category is, and the steps: spend and market, the people who use it, a strategy with goals, and a regular review (read 2026-12-24)."
+      },
+      {
+        "why": "How to buy each kind, such as long agreements or a safety stock, what the plan covers, how often to check it, and the usual mistakes (read 2026-12-24).",
+        "title": "Amazon Business: How to build a category strategy",
+        "url": "https://business.amazon.com/en/blog/category-strategy"
+      },
+      {
+        "title": "pv magazine: U.S. transformer market faces severe supply constraints (2026)",
+        "url": "https://www.pv-magazine.com/2026/05/12/u-s-transformer-market-faces-severe-supply-constraints/",
+        "why": "Data center operators and power companies compete for production slots, and some buy them before the site is chosen (read 2026-12-24)."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "How would you build a category strategy?",
+        "p": "A category is everything we buy from the same market, such as switchgear. First I find out three things: what we spend and with whom, what the engineers really need, and who can make it. Then I ask two questions: how much money is in it, and how hard is it to get? If many suppliers can deliver, I let them compete. If only a few can, as with transformers, I work closely with two or three, sign longer agreements and reserve capacity early. The result is a plan for one to three years, with owners, dates and numbers. I check the important ones once a year.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Spend, need and market come first: what we buy and from whom, what the engineers really need, and who can make it.",
+          "Two questions decide the way to buy: how much money is in it (the financial impact), and how hard it is to get (the supply risk). This tool is called the Kraljic matrix.",
+          "Easy to get: suppliers compete for the price. Hard to get: a safe supply comes first, and then the price.",
+          "Engineering, operations and finance work on it from the start, because they have to live with the choice.",
+          "The result is a decision with steps, owners, dates and numbers, for one to three years."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**You have 20 minutes to present a new strategy for one category. What do you show?** First the decision that I need. Then what we buy today, from whom, and what goes wrong. Then the market: who can make it, and where prices and lead times are going. Then two or three options with their costs and risks, and the one I recommend. I end with the first steps, their dates, and the numbers that will show if it works.",
+          "**Can you tell me about a sourcing strategy of yours, and its results?** Use one real purchase or project: what was bought before and what was wrong with it, what you found out about the need and the market, what you chose and why, and the result as a number. Say also what you would do differently today.",
+          "**Do you want one supplier or two?** One supplier gets the whole volume, so the price is better and there is less work. But if it fails, we stop. A second one takes time to approve and splits the volume. For things that are hard to get I want two, if the design allows it.",
+          "**The engineers accept only one brand. What do you do?** I ask what this brand does that others don't: size, power, approvals, spare parts. We write that down as a requirement, without the name, and check together who else meets it. If nobody does, I treat the item as hard to get, and we try to open the next design to a second maker.",
+          "**When do you change the strategy?** I look at the important categories once a year, and at once when the market moves: lead times grow, a supplier is sold, a new tariff comes, or our own demand doubles. Something that was easy to get can become hard to get.",
+          "**How is this different from sourcing one item?** Sourcing one item ends with a contract. A category strategy decides for a few years how all such items are bought: from how many suppliers, with which kind of agreement, and what we make standard. Each single purchase then follows it."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Pressing for the lowest price everywhere.** That works where many can deliver. Where only a few can, a low price is worth nothing if the part comes too late and the site can't open.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Stopping at the analysis.** Fifty pages about a market decide nothing. Without an owner and a date for each step, nobody acts on them.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "Four kinds of purchases, four ways to buy",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Kind",
+            "Example in a data center",
+            "How to buy it"
+          ],
+          "rows": [
+            [
+              "Strategic: much money, hard to get",
+              "Transformers, switchgear, generators",
+              "A few suppliers, long agreements, capacity reserved early"
+            ],
+            [
+              "Leverage: much money, easy to get",
+              "Racks and cable in large numbers",
+              "Let suppliers compete, and buy for all sites together"
+            ],
+            [
+              "Bottleneck: little money, hard to get",
+              "A control board for an old UPS",
+              "Keep some in stock, and look for a second source"
+            ],
+            [
+              "Routine: little money, easy to get",
+              "Gloves, labels, screws",
+              "Order from a catalog, with as little work as possible"
+            ]
+          ]
+        }
+      },
+      {
+        "part": "deep",
+        "h": "What is in the written plan",
+        "tier": "more",
+        "ul": [
+          "Today: what we buy, from whom, under which agreements, and what goes wrong.",
+          "The need: what the engineers must have, and what could become standard.",
+          "The market: who can make it, how long it takes, and where the prices are going.",
+          "The choice: two or three options with their costs and risks, and the one you recommend.",
+          "The steps: who does what by when, and the numbers that show if it works."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dcc-savings",
+    "title": "Savings and cost avoidance",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "order": 9,
+    "from": "research/66-check-datacenter-supply.md#G9",
+    "sub": "What is a saving, what is cost avoidance, which price you compare with, and when finance believes the number.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "The supplier asks for 8% more, and you agree on 3%. Is that a saving?",
+        "a": "No, it is cost avoidance. If the price was $100, we now pay $103 and not $108, but that is still more than before."
+      },
+      {
+        "q": "What is the baseline?",
+        "a": "The price that you compare with. Finance agrees to it before the negotiation."
+      },
+      {
+        "q": "Last year 1,000 units at $100, this year 1,200 at $92. How much did the lower price save?",
+        "a": "$8 on each of 1,200 units: $9,600. The spending still rose, because you bought more."
+      }
+    ],
+    "sources": [
+      {
+        "title": "GEP: Procurement cost savings vs. cost avoidance (2026)",
+        "url": "https://www.gep.com/blog/strategy/procurement-cost-savings-vs-cost-avoidance",
+        "why": "The two definitions, the formulas, a baseline agreed before the negotiation, and why the two numbers stay apart (read 2026-12-24)."
+      },
+      {
+        "title": "Arizona State University: Cost savings and cost avoidance calculations (2021, PDF)",
+        "url": "https://www.asu.edu/purchasing/forms/Cost-Savings-Cost-Avoidance.pdf",
+        "why": "The rules of one large buyer: which price to compare with, and what it is then called (read 2026-12-24)."
+      },
+      {
+        "title": "NLPA: 3 different cost savings definitions",
+        "url": "https://www.certitrek.com/nlpa/?p=10711",
+        "why": "The lower price times the units bought, and three ways to count it: the whole contract, twelve months, or from year to year (read 2026-12-24)."
+      },
+      {
+        "title": "US Department of Energy, Inspector General: Implementation of Strategic Sourcing (2014, PDF)",
+        "url": "https://www.energy.gov/sites/default/files/2014/12/f19/OAS-L-15-05.pdf",
+        "why": "The audit that found reported savings overstated by about 22 percent at six sites (read 2026-12-24)."
+      },
+      {
+        "why": "Ways to save besides the negotiation, and the numbers to follow (read 2026-12-24).",
+        "title": "Amazon Business: How to build a category strategy",
+        "url": "https://business.amazon.com/en/blog/category-strategy"
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "How do you measure savings?",
+        "p": "I keep two numbers apart. A saving is money that we no longer spend: the same item cost $100 last year and costs $92 now. Cost avoidance is a cost that did not happen: the supplier asked for 8% more, and we agreed on 3%. Both are worth something, but I never add them together, because finance can find only the saving in the accounts. Before I negotiate, I agree with finance on the baseline, the price that I compare with. And a saving counts only when it shows in the invoices: the difference in price, times the quantity that we really bought.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Saving: the same thing costs less than before. The accounts show it.",
+          "Cost avoidance: a cost that did not happen, such as the part of a price increase that you talked down. It protects the budget, but no account shows it.",
+          "The baseline is the price that you compare with. Finance agrees to it before the negotiation, not after.",
+          "Both numbers stand side by side in a report, and never as one total.",
+          "A saving counts when the new price is paid: the difference in price, times the quantity really bought."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Where do your savings come from, only from negotiation?** No. Some come from what we buy: a standard version instead of a special one, or fewer types. Some come from how we buy: one order for all sites, or more suppliers who compete. A price that stays fixed, or fewer rush orders, is usually cost avoidance, so I report it there. For each number I can say where it comes from.",
+          "**What was the biggest saving you made for a company?** Use one real purchase: the price before, what you did, the price after, how many were bought, and who confirmed the number. Say whether it was a saving or cost avoidance, and be ready to show the calculation.",
+          "**How do you save money and keep the quality?** I start with what the user doesn't notice: the same part in larger orders, from fewer suppliers, or under a longer agreement. If I change the part itself, engineering tests it first and agrees in writing. And I compare the total cost: a cheaper part that fails more often saves nothing.",
+          "**Which numbers show how well buying saves money?** Savings and cost avoidance against the goal, each on its own. The share of the spending that uses our agreements, because a good price helps only if people use it. The total cost, with freight, energy and repairs. And how often suppliers deliver on time, so that a low price doesn't hide late parts.",
+          "**The price went down, but we spend more than last year. Did you save?** Yes, if we bought more. An example: 1,000 units at $100 were $100,000 last year. This year 1,200 units at $92 are $110,400. At the old price they would have been $120,000, so we saved $9,600. I show price and quantity apart, so that finance can follow it.",
+          "**You buy something for the first time. What do you compare with?** There is no old price. I compare with the budget that was approved before the bids came in, or with the average of the other bids, for the same scope. Some companies call that a saving, others call it cost avoidance. So I follow the company's rule, and I say which one it is."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Counting the gap between the first offer and the final price.** A first offer can be high on purpose, so this gap proves nothing. Compare with a price that was paid, an approved budget, or other bids. It is different when a supplier announces a higher price for something that you already buy. Keep the letter, and check it against a market index.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Reporting a number that finance has not confirmed.** In 2014, auditors looked at the savings that six sites of the US Department of Energy had reported. About 22% of the amount was wrong: errors in the calculation, and savings of a kind that the rules did not count.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "Which price you compare with",
+        "tier": "more",
+        "table": {
+          "head": [
+            "What happened",
+            "Compare with",
+            "What it is called"
+          ],
+          "rows": [
+            [
+              "You buy the same item again, for less",
+              "The price that you paid last time",
+              "Saving"
+            ],
+            [
+              "The supplier wants more, and you agree on less",
+              "The increase that the supplier announced",
+              "Cost avoidance"
+            ],
+            [
+              "The last purchase was years ago",
+              "The old price plus inflation",
+              "Cost avoidance"
+            ],
+            [
+              "Several bids came in, and there is no recent price",
+              "The average of the other bids",
+              "Cost avoidance"
+            ]
+          ]
+        }
+      },
+      {
+        "part": "deep",
+        "h": "The rules differ",
+        "tier": "more",
+        "p": "The lines of this table come from Arizona State University and from GEP, a purchasing consultancy. Other companies draw the line in another place. They also count the same lower price over different times: the whole agreement, twelve months, or this year only. So in an interview, say which rule you use, and in a new job ask finance for theirs."
+      }
+    ]
+  },
+  {
     "id": "dcc-qmsr",
     "title": "Supplier controls in regulated buying (FDA QMSR)",
     "roles": [

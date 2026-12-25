@@ -227,6 +227,10 @@ ups, uninterruptible power supply, generator, backup generator, chiller, chilled
 pdu = dc-power
 fire suppression, fire alarm, sprinkler, sprinklers = dco-fire
 trip unit, trip units, trip settings, lsig, gfci, gfi, selective coordination, coordination study, tripped breaker = dco-breaker
+category strategy, category strategies, category management, sourcing strategy, sourcing strategies, kraljic, kraljic matrix = dcc-category
+cost savings, cost saving, cost avoidance, hard savings, soft savings, cost reduction, measure savings, save money = dcc-savings
+cross connect, cross connects, cross-connect, remote hands, smart hands, letter of authorization, loa = dct-request dc-capacity
+rma, return a part, return merchandise authorization, failed part = dct-request gi-sh-track
 alarm flood, alarm handling, alarm management, alarm response, nuisance alarm, nuisance alarms = dco-alarm
 group by, having, group by having = coding#having bi#sql
 two sum = coding#hashmap

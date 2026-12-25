@@ -110,7 +110,7 @@ The pages are plain HTML, CSS and JavaScript and need no server and no build ste
 | Path | Content |
 |---|---|
 | `site/data/files.js` | The data files of each kind, in load order. A new data file must be listed here |
-| `site/data/subjects.js` | The subject map: 280 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
+| `site/data/subjects.js` | The subject map: 282 subjects in 21 groups. For each one, what to be able to do, what to read (the best place first), what stays closed until there is time, the same subject in other guides, and which cases, questions, exercises and terms belong to it. The comment at the top explains the fields |
 | `site/data/paths.js` | The study sheets: 25 job families with the titles that belong to them, their rounds, and the subjects of each round in order of importance |
 | `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows, which files its page has to load, and what a plan has to know about a task before it chooses one (`EX_ABOUT`: type, level, tags and the questions that it practices). Don't edit it by hand |
 | `site/ask.js`, `site/data/asked.js`, `site/data/asked-src.js` | The question engine: every text of the guides as one interview question, how often candidates report it, and the plan made from them. `asked.js` is written by `tools/build-asked.mjs`. Don't edit it by hand |
@@ -325,6 +325,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/79-plan-and-practice-layout-2026-12-24.md` | The layout of My plan and Practice on a phone, an iPad and a computer: what was measured, what the sources say, and what was built |
 | `research/80-review-and-stories-layout-2026-12-24.md` | The layout of Review and My stories on a phone, an iPad and a computer: what was measured, what the sources say, and what was built |
 | `research/81-technical-sets-final-loop-2026-12-24.md` | Technical questions in the final loop: which jobs have them and how often, the evidence for each job, what they bring in a test with new reports, and what is open |
+| `research/82-buyer-and-technician-questions-2026-12-24.md` | Two questions for buyers (category strategy, savings) and one for technicians (cross-connects, remote hands, returned parts): what candidates report, the sources, and what is open |
 
 ## How reliable the content is
 

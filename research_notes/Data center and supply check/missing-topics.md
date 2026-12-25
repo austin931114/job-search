@@ -173,6 +173,8 @@ Must not: look into a fiber or a connector. NOT checked at a manufacturer (Cisco
 **E. Deploy and remove a rack, step by step.** 7 of 22 name removal, 5 of 8. The parts exist (dct-rack, dct-safe, gi-sh-track); one task that joins them is missing.
 
 ### Purchasing: MUST HAVE
+**Both are on the site since later the same day,** and so are cross-connects, remote hands and returns for technicians. `research/82-buyer-and-technician-questions-2026-12-24.md` says how. What follows are the drafts.
+
 **14. Category strategy.** Category management or sourcing strategy 17 of 21, 3 of 5 employers (Amazon has 15 of the 21). One list. Searched: Kraljic, category strategy, sourcing strategy, segmentation (0; one company line in behavioral.js). Place: buying, vendors.
 Say: "A category is a group of things we buy from the same market, for example switchgear. I start with the spend: what we buy, from whom, on which contracts. Then the need: volume, dates and what the engineers really require. Then the market: who can make it, lead times, what drives the price. I place it by profit impact and supply risk. A high-risk item needs long agreements and a second source; an easy one goes to competition. The result is a plan for two or three years with savings, risks and dates."
 Source: CIPS on the Kraljic matrix (confirmed by the main reviewer). Kraljic's own article is from Harvard Business Review, 1983 (not opened).

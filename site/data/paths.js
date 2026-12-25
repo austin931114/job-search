@@ -271,7 +271,7 @@ window.PATHS = {
             ['hw-safety', '11 of 37 reports ask about fiber: a link that is down, the types, and cleaning.'],
             ['stories', 'Have one about safety, and one about following a procedure.'],
             'people-lead'
-          ], less: ['dc-power', 'ip', 'tcp', 'dns', 'disk', 'dc-plant', ['boot', 'Reports ask more about the Linux commands that show a fault. They are under Server hardware.'], 'os', 'net-tools', 'reply', 'ind-dc', ['gpu', 'Vultr FDE\'s card sends its prep to this sheet, and its posting names GPU faults: Xids, ECC errors and link flaps.']] },
+          ], less: ['dc-power', ['dc-work', 'No report names it, but postings do: cross-connects at 4 of 8 employers, and inventory, shipping and receiving at 6 of 8.'], 'ip', 'tcp', 'dns', 'disk', 'dc-plant', ['boot', 'Reports ask more about the Linux commands that show a fault. They are under Server hardware.'], 'os', 'net-tools', 'reply', 'ind-dc', ['gpu', 'Vultr FDE\'s card sends its prep to this sheet, and its posting names GPU faults: Xids, ECC errors and link flaps.']] },
         { id: 'final', kind: 'final', less: ['hw-safety'] }
       ] },
 
@@ -764,7 +764,8 @@ window.PATHS = {
         { id: 'tech', name: 'Interviews with the buying team', short: 'Team interviews', time: 'up to an hour each',
           what: 'Microsoft names two to four talks of up to an hour. Agilent names a recruiter call, then at least one interview with behavioral questions. Expect the buying cycle, a supplier that let you down, and a negotiation.',
           more: [
-            ['vendors', 'One large report site lists a difficult negotiation as the most common buyer question. Construction bids come first if the job buys for construction projects, and supplier controls if the employer makes medical devices or lab products.']
+            ['vendors', 'One large report site lists a difficult negotiation as the most common buyer question. Construction bids come first if the job buys for construction projects, and supplier controls if the employer makes medical devices or lab products.'],
+            ['spend', 'Six reports name it: four ask about savings, and two about a strategy for what you buy.']
           ],
           less: [['dc-supply', 'MRP first, if the job buys parts for a factory.'], 'excel', ['sc-case', 'If a supply chain panel gives you a case to talk through.'], ['ind-dc', 'If the employer builds or supplies data centers.'], ['trade-risk', 'First, if the posting names EAR, ITAR or OFAC, as TTM Technologies does.']],
           skip: [['dc-power', 'Buyers of power equipment need only the names of the gear.']] },
@@ -791,7 +792,7 @@ window.PATHS = {
             ['gpu', 'Nebius names exposure to GPU infrastructure; know what a GPU cluster build is made of.'],
             ['ship-data', 'First, for a logistics analyst or a supply planner: freight costs, the delivery forecast, and TMS records, tracking and freight audit data, which Legrand and Nebius name.']
           ],
-          less: ['vendors', 'reconcile', ['dc-capacity', 'If the job plans data center capacity.'], ['ind-dc', 'If the employer builds or supplies data centers.'], ['trade-risk', 'First, for hardware shipped across borders, such as GPU servers at Nebius: export licenses, customs and sanctions screening.']],
+          less: ['vendors', ['spend', 'For its question on savings: some reports describe a freight savings case.'], 'reconcile', ['dc-capacity', 'If the job plans data center capacity.'], ['ind-dc', 'If the employer builds or supplies data centers.'], ['trade-risk', 'First, for hardware shipped across borders, such as GPU servers at Nebius: export licenses, customs and sanctions screening.']],
           skip: ['dc-power'] },
         { id: 'test', name: 'Excel test or a data set', short: 'Excel test',
           what: 'Several candidate reports for logistics and supply chain analysts describe an Excel test, an Excel task during the interview, or a data set to analyze and present. No employer here publishes one, so ask the recruiter.',
@@ -834,7 +835,7 @@ window.PATHS = {
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
         { id: 'tech', name: 'Interviews with the team', short: 'Team interviews', time: 'up to an hour each',
           what: 'No capacity analyst report was found. At CoreSite, reports for other roles describe a recruiter screen, a hiring manager call and sometimes an on-site day with several departments. Expect inventory accuracy, capacity forecasts, power at the level of the capacity stack, drawings and dashboards, and competing requests from sales and engineering.',
-          more: ['dc-capacity', 'dc-power'], less: ['dc-supply', 'vendors', 'sql', ['dc-build', 'First, if the job supports a data center build.'], 'ind-dc', ['dc-data', 'Power data behind capacity reports; CoreSite names inventory software, not meters.'], ['gpu', 'GPU servers set the power per cabinet; the Vultr TPM card adds this sheet, but no capacity posting names GPUs.']] },
+          more: ['dc-capacity', 'dc-power'], less: ['dc-supply', 'vendors', 'spend', 'sql', ['dc-build', 'First, if the job supports a data center build.'], 'ind-dc', ['dc-data', 'Power data behind capacity reports; CoreSite names inventory software, not meters.'], ['gpu', 'GPU servers set the power per cabinet; the Vultr TPM card adds this sheet, but no capacity posting names GPUs.']] },
         { id: 'case', name: 'A case with numbers', short: 'Case',
           what: 'No employer on our list publishes one. The exercises are what the job does: a circuit, sellable power, a run-out date, and PUE in dollars.',
           more: ['dc-capacity', 'excel', 'dc-power'], less: ['pm-budget', 'reconcile'] },

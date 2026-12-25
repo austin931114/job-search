@@ -9,7 +9,8 @@ window.CONCEPTS.add('dc', {
     'dc-supply': 'supply-lead-time back-schedule safety-stock mrp dh-bom net-requirement purchase-order shortage-report expediting incoterms fob',
     hw: 'server hot-swap psu dimm ecc drive raid smart nic bmc post dh-diag',
     gpu: 'dh-gpu dh-links infiniband roce xid-error dh-xidsteps dcgm row-remapping gpu-device-plugin mig gpu-time-slicing dh-cluster',
-    'hw-safety': 'dh-stop loto esd fiber optic mop dh-fire ab-feed iec-c13-c19 sanitize dh-wiring cat6a'
+    'hw-safety': 'dh-stop loto esd fiber optic mop dh-fire ab-feed iec-c13-c19 sanitize dh-wiring cat6a',
+    'dc-work': 'cross-connect remote-hands rma'
   },
   lines: {
     'dh-commissioning': 'Tests what was built against the owner\'s requirements',
@@ -54,6 +55,7 @@ window.CONCEPTS.add('dc', {
     'capacity-forecast': 'When power, cooling and space will be used up',
     cage: 'Cabinet: lockable rack; cage: area with mesh walls; suite: larger',
     'cross-connect': 'Link from customer equipment to a carrier, cloud or partner',
+    'remote-hands': 'On-site work for a customer: racking, cabling or swapping a part',
     dcim: 'Software with the inventory of space, power, cooling and connections',
     'dh-alarm': 'People, then load, then equipment; first alarm usually points to the cause',
     'dh-cmms': 'System of record for maintenance: assets, work orders, preventive schedules',
@@ -156,7 +158,8 @@ window.CONCEPTS.add('dc', {
     'dh-sellable': { name: 'Sellable power', what: 'dcc-capacity.points:2', how: 'dcc-capacity.trap:2/2-3', ex: 'dcc-capacity.next:1', vs: '-' },
     'capacity-forecast': { how: 'dcc-capacity.points:3-5', ex: '1', vs: '1', not: 'a budget' },
     cage: { how: '1', ex: '1', vs: '-', also: 'remote-hands flat-rate-power metered-power wholesale-retail powered-shell' },
-    'cross-connect': { how: '1', ex: '1', vs: '1', not: 'cabling inside one rack' },
+    'cross-connect': { how: '1 dct-request.points:2', ex: '1', vs: '1', not: 'cabling inside one rack', also: 'letter-of-authorization' },
+    'remote-hands': { how: '1 dct-request.points:4', ex: '1', vs: '-', texts: 'dct-request' },
     dcim: { how: '1', ex: '1', vs: '1', not: 'a BMS' },
 
     bms: { how: '1', ex: '1', vs: '1', not: 'an EPMS', texts: 'ginf-dcdata' },

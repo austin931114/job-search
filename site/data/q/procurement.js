@@ -817,5 +817,175 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "supply-gaps-2026-12-23:pr-24"
     ]
+  },
+  {
+    "id": "pr-25",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Only a few makers can build the transformers that your sites need, and delivery takes long. Which way to buy fits?",
+    "o": [
+      "Ask for new bids for every order, and take the lowest price",
+      "Long agreements with two or three makers, and capacity reserved early",
+      "Order one from a catalog each time a site asks for it",
+      "Order when the site is nearly ready, so that no money is tied up early"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Much money and hard to get: this is a strategic purchase. A safe supply comes first, so you work closely with a few makers and reserve capacity before others do. The price still counts, but a cheap transformer that comes too late keeps a site closed.",
+    "w": [
+      "That works where many can deliver. Where only a few can, each new order starts at the end of their queue.",
+      "",
+      "A catalog fits what is cheap and easy to get. A transformer is neither.",
+      "Delivery takes long, so the finished site would wait for its transformer."
+    ],
+    "s": "https://business.amazon.com/en/blog/category-strategy",
+    "from": [
+      "research/66-check-datacenter-supply.md#G8"
+    ]
+  },
+  {
+    "id": "pr-26",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A control board for an old UPS costs $300, and only one maker still has it. Without the board, the UPS can't be repaired. What do you do?",
+    "o": [
+      "Nothing special, because $300 is too little to plan for",
+      "Ask five suppliers for bids, and take the lowest price",
+      "Keep some in stock, and look for a second source",
+      "Press this maker for a lower price before the next order"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Little money, but hard to get: this is a bottleneck. The risk is the waiting time and not the price. A few boards on the shelf cost little, and a second source ends the dependence on one maker.",
+    "w": [
+      "The part is cheap, but the UPS stays broken until the board arrives.",
+      "There is only one maker, so nobody competes.",
+      "",
+      "A few dollars less don't help. The danger is that the board is not there when you need it."
+    ],
+    "s": "https://business.amazon.com/en/blog/category-strategy",
+    "from": [
+      "research/66-check-datacenter-supply.md#G8"
+    ]
+  },
+  {
+    "id": "pr-27",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A part costs $100. The supplier writes that it will cost $108. You agree on $103. How do you report this?",
+    "o": [
+      "As a saving of $5 for each part, added to the other savings",
+      "As cost avoidance of $5 for each part, apart from the savings",
+      "As a saving of $3 for each part, because that is what changed",
+      "Not at all, because the price still went up"
+    ],
+    "a": [
+      1
+    ],
+    "e": "You pay more than before, so the accounts show no saving. But each part costs $5 less than the supplier wanted, and its letter proves that. This is cost avoidance. It stands beside the savings, and not in the same total.",
+    "w": [
+      "Finance will look for a lower bill and find a higher one. Mixed into one total, it makes the real savings look doubtful too.",
+      "",
+      "$3 is the increase that you accepted. It is a cost and not a saving.",
+      "It is worth reporting. Without your work, the price would be $108."
+    ],
+    "s": "https://www.gep.com/blog/strategy/procurement-cost-savings-vs-cost-avoidance",
+    "from": [
+      "research/66-check-datacenter-supply.md#G9"
+    ]
+  },
+  {
+    "id": "pr-28",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Last year you bought 1,000 units at $100. This year you buy 1,200 of the same units at $92. How much did the lower price save?",
+    "o": [
+      "$8,000",
+      "$9,600",
+      "$10,400",
+      "Nothing, because you spent more"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The price fell by $8, and you bought 1,200 units: 1,200 × $8 = $9,600. You still spend $110,400 instead of $100,000, because you bought more. Show price and quantity apart, so that finance can follow it.",
+    "w": [
+      "That is $8 times last year's 1,000 units. The saving counts for the units that you really bought.",
+      "",
+      "That is how much more you spend: $110,400 less $100,000.",
+      "The spending rose because you bought more. At the old price, these units would have cost $120,000."
+    ],
+    "s": "https://www.certitrek.com/nlpa/?p=10711",
+    "from": [
+      "research/66-check-datacenter-supply.md#G9"
+    ]
+  },
+  {
+    "id": "pr-29",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A new agreement saves $120,000 a year. It starts on July 1, and you buy about the same amount every month. Finance counts a saving when the new price is paid. How much do you report for this calendar year?",
+    "o": [
+      "$120,000",
+      "About $60,000",
+      "About $10,000",
+      "Nothing before the year is over"
+    ],
+    "a": [
+      1
+    ],
+    "e": "You pay the new price in six of the twelve months, so about half of the yearly amount belongs to this year. The other half shows next year.",
+    "w": [
+      "That is the amount for twelve months. This year has only six of them at the new price.",
+      "",
+      "That is one month.",
+      "You can report each month as soon as its invoices are paid."
+    ],
+    "s": "https://www.asu.edu/purchasing/forms/Cost-Savings-Cost-Avoidance.pdf",
+    "from": [
+      "research/66-check-datacenter-supply.md#G9"
+    ]
   }
 ]);

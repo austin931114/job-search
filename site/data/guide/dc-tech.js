@@ -465,6 +465,190 @@ window.GUIDE = (window.GUIDE || []).concat([
     "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Light first:</b> read the receive power of the optic. Near -40 dBm means that no light arrives. Never look into a fiber.</li>\n            <li><b>Type:</b> multimode (aqua) for short runs, single-mode (yellow) for long ones. Keep transmit to receive.</li>\n            <li><b>Clean:</b> inspect, clean and inspect again before every connection.</li>\n          </ul>\n        </div>\n        <h3>Types, colors, connectors and light levels <span class=\"tier tier-more\">More important</span></h3>\n        <div data-diagram=\"diag-link\"></div>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Topic</th><th>Fact</th></tr>\n          <tr><td>Types and colors</td><td>Multimode for short runs: OM3 and OM4 aqua, OM5 lime green, the older OM1 and OM2 orange. Single-mode (OS2) for long runs: yellow. Connector bodies on single-mode: UPC blue, APC green. Never mate APC with UPC.</td></tr>\n          <tr><td>Reach</td><td>10GBASE-SR 300 m on OM3, 400 m on OM4. 10GBASE-LR 10 km on single-mode.</td></tr>\n          <tr><td>Connectors</td><td>LC duplex (two fibers, one transmit and one receive) on most optics. MPO, also sold as MTP, holds 12, 16 or 24 fibers in one connector, for parallel optics from 40G to 400G and for trunk cables. Polarity has to line up so that each transmit reaches a receive.</td></tr>\n          <tr><td>Cleaning</td><td>Inspect, clean, re-inspect, then connect. Never cotton swabs or cloth. Dust caps stay on unused ends.</td></tr>\n          <tr><td>Light levels</td><td>DOM shows transmit and receive power in dBm. Receive near -40 dBm means no light arrives. Compare readings with the range on the optic's data sheet.</td></tr>\n          <tr><td>Eye safety</td><td>Never look into a fiber end or an optic port. Check with a power meter that the fiber is dark before you use a scope. A video scope is safer, because it shows the end on a screen.</td></tr>\n        </table></div>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>A fiber link is down. What do you check?</b></p>\n          <p>First: is light arriving? I read the optic's light levels on the switch or the server, the DOM readings. A receive power near minus 40 dBm means no light gets there at all, while a weak but present reading points at dirt or a bad patch cord. I never look into the fiber to check. Then I check the physical path, one change at a time: both ends seated, the fiber type matching the optics, multimode aqua for short-reach SR optics and single-mode yellow for LR, and transmit going to receive, because swapped strands are a common cause after recabling. I inspect the connector ends with a video scope, or make sure first that the fiber is dark. I clean them, and inspect again before I reconnect. If it is still down, I swap the patch cord, then the optic, and I record each step and reading in the ticket.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Multimode</b>: fiber for short runs inside a building; aqua for OM3 and OM4. <b>Single-mode</b>: fiber for long runs; yellow, OS2. <b>LC</b>: the small two-fiber connector on most optics. <b>MPO</b>: a connector that holds 12, 16 or 24 fibers, for parallel optics from 40G to 400G and for trunk cables. <b>DOM</b>: digital optical monitoring, the optic's own readings of light power and temperature.</p>\n        <h3>Fiber or copper <span class=\"tier tier-more\">More important</span></h3>\n        <p>Inside one rack the links are short, so copper is common there: it costs less. Links to other racks are often fiber, because they are longer. Cat6A carries 10 gigabit over 100 m, but it needs more power than fiber and thicker cables. The lines that come in from outside are single-mode fiber.</p>\n        <h3>A link that goes up and down <span class=\"tier tier-more\">More important</span></h3>\n        <p>A signal that is just strong enough can hold for a while and then drop. So the light level comes first, then cleaning and reseating. To find the bad part, swap one thing at a time with a good one: the patch cord, then the optic. Does the fault move with the part, or does it stay with the port? A different speed or error correction (FEC) setting at the two ends can also stop a link from staying up, and that is a case for the network team.</p>\n        <p class=\"small muted\">Sources: <a href=\"https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html\" target=\"_blank\" rel=\"noopener\">Cisco fiber cleaning</a>, <a href=\"https://thefoa.org/tech/ref/termination/cleaning.html\" target=\"_blank\" rel=\"noopener\">FOA cleaning</a>, <a href=\"https://www.thefoa.org/tech/ColCodes.htm\" target=\"_blank\" rel=\"noopener\">FOA color codes</a>, <a href=\"https://www.thefoa.org/tech/ref/testing/test/scope.html\" target=\"_blank\" rel=\"noopener\">FOA on scopes and eye safety</a>, <a href=\"https://www.thefoa.org/tech/ref/testing/test/test-MPO.html\" target=\"_blank\" rel=\"noopener\">FOA MPO</a>, <a href=\"https://networkingdocs.hpe.com/documentation/us/en/hardware/400g-optics-cables-guide/optics/topics/concept/400g-connector-types.html\" target=\"_blank\" rel=\"noopener\">HPE: connectors for 400G</a>, <a href=\"https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-516/Monitoring-and-Troubleshooting/Troubleshooting-Network-Interfaces/Troubleshoot-Layer-1/\" target=\"_blank\" rel=\"noopener\">NVIDIA: troubleshoot layer 1</a>, <a href=\"https://www.thefoa.org/tech/ref/appln/datacenters.html\" target=\"_blank\" rel=\"noopener\">FOA on data centers</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <p class=\"muted small\">Answer out loud first, then open the answer.</p>\n        <details><summary>A link is down after recabling and switch Rx is -40 dBm. Where do you look?</summary><p class=\"ans\">The path into the switch: the patch at the server end, Tx and Rx swapped, dirt. One change at a time.</p></details>\n      </div>"
   },
   {
+    "id": "dct-request",
+    "title": "Customer requests: cross-connects, remote hands and returns",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "rack",
+      "datacenter"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/66-check-datacenter-supply.md#R3",
+    "sub": "What to check before you touch a customer's equipment, what to test, and what goes into the ticket.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What does a letter of authorization (LOA) tell you?",
+        "a": "That the party at the other end allows the connection, and for which port, panel or cage. It runs out, often after 90 days."
+      },
+      {
+        "q": "Where does the data center's part of a cross-connect end?",
+        "a": "At the panel on each side, the demarcation point. Behind it, each side runs its own cable to its own device."
+      },
+      {
+        "q": "What do you write down when a failed part goes back?",
+        "a": "The return number (RMA), the serial numbers of the old and the new part, and the tracking number."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Equinix: Cross Connect",
+        "url": "https://docs.equinix.com/cross-connect/",
+        "why": "What a cross-connect is, the A-side and the Z-side, and the test from one demarcation point to the other (read 2026-12-24)."
+      },
+      {
+        "title": "Equinix: Order a cross connect with a letter of authorization",
+        "url": "https://docs.equinix.com/cross-connect/ordering/xc-order-cc-with-loa/",
+        "why": "What an order names, and the light reading after the work (read 2026-12-24)."
+      },
+      {
+        "title": "Equinix: Issue a digital letter of authorization",
+        "url": "https://docs.equinix.com/digital-loa/xc-loa-create/",
+        "why": "What the letter names, and that it runs out after three months unless another date is set (read 2026-12-24)."
+      },
+      {
+        "title": "Equinix: Order a cross connect without a letter of authorization",
+        "url": "https://docs.equinix.com/cross-connect/ordering/xc-order-cc-without-loa/",
+        "why": "An order can come without the letter. Then it has to say everything about both sides (read 2026-12-24)."
+      },
+      {
+        "title": "Equinix: Demarcations",
+        "url": "https://docs.equinix.com/cross-connect/installation/xc-demarcations/",
+        "why": "Every cross-connect ends at a demarcation point. From there to the device, the customer does the cabling (read 2026-12-24)."
+      },
+      {
+        "title": "Equinix: Remove a cross connect",
+        "url": "https://docs.equinix.com/cross-connect/managing/xc-remove-cc/",
+        "why": "What happens when there is still live traffic (read 2026-12-24)."
+      },
+      {
+        "title": "Equinix: Smart Hands order types",
+        "url": "https://docs.equinix.com/smart-hands/ordering/order-types/",
+        "why": "What customers order as remote hands (read 2026-12-24)."
+      },
+      {
+        "title": "Equinix: How a Smart Hands order is processed",
+        "url": "https://docs.equinix.com/smart-hands/ordering/sh-order-process-standard/",
+        "why": "An order waits when information is missing, and the customer hears about a new time (read 2026-12-24)."
+      },
+      {
+        "title": "Equinix: Return Material Authorizations (RMA)",
+        "url": "https://docs.equinix.com/smart-hands/shipping-receiving/sh-rma-shipments/",
+        "why": "The old part goes back in the packaging of the new one (read 2026-12-24)."
+      },
+      {
+        "title": "AWS: Requesting cross connects at Direct Connect locations",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Colocation.html",
+        "why": "The letter runs out after 90 days (read 2026-12-24)."
+      },
+      {
+        "title": "Dell: Limited Hardware Warranty",
+        "url": "https://www.dell.com/en-us/legal/lp/art-limited-hardware-warranties",
+        "why": "The old part has to be back within 10 days, or Dell can charge for it. The customer removes confidential data (read 2026-12-23)."
+      },
+      {
+        "title": "Oracle: Customer Data and Device Retention (2026, PDF)",
+        "url": "https://www.oracle.com/a/ocom/docs/data-retention-ds-405152.pdf",
+        "why": "A support service that lets the customer keep a failed drive (read 2026-12-24)."
+      },
+      {
+        "title": "The Fiber Optic Association: Testing the installed cable plant",
+        "url": "https://www.thefoa.org/tech/ref/basic/test.html",
+        "why": "After it is installed, every cable is tested from end to end. Check with a power meter that there is no light before you look into a connector (read 2026-12-24)."
+      },
+      {
+        "title": "The Fiber Optic Association: Fiber optic link polarity",
+        "url": "https://www.thefoa.org/tech/ref/install/polarity.html",
+        "why": "Swapped fibers are one of the most common faults in a new link (read 2026-12-24)."
+      },
+      {
+        "title": "Digital Realty: Remote Hands Data Center Technician III (posting of 2026-12-02)",
+        "url": "https://hdep.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/9192",
+        "why": "An employer names this work: requests by ticket within an agreed time, and cross-connects in copper and fiber (read 2026-12-24)."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "A customer orders a cross-connect. How do you do the work?",
+        "p": "A cross-connect is a cable from a customer's equipment to another party in the same building, such as a carrier. First I read the order: panel and port at both ends, the cable type, and the other party's permission, often a letter of authorization (LOA). On site I check that the labels match and both ports are free. Then I run the cable and label both ends. With fiber, I check that no light comes out, then inspect and clean the connectors. I plug it in, test from panel to panel, and write the result into the ticket. If the order and the rack don't match, I stop and ask.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Every request goes the same way: read it, check that it is allowed and complete, find the equipment by its labels, do only what it says, test, and write it down.",
+          "A cross-connect has two ends: the A-side belongs to the customer who orders, the Z-side to the other party. The data center's part ends at a panel on each side, the demarcation point.",
+          "The letter of authorization (LOA) says what it covers on the Z-side: one port, a panel or a whole cage. It runs out, often after 90 days. If there is none, the order itself has to say everything about both ends.",
+          "Remote hands is work that you do on the customer's own equipment, because the customer is not there. Touch only what the ticket names.",
+          "Each request has an agreed time. The customer hears from you before that time is over, also when something is missing."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**What is remote hands, and what do you need to know before you start?** The customer is not on site, so I do the work for them: restart a device, move a cable, swap a part or send a photo. I need the cabinet, the label or serial number of the device, the port, the steps in order, and a person I can reach while I work. If something is missing, the ticket waits and I ask. I don't guess on somebody else's equipment.",
+          "**A failed part has to go back to the maker. What do you do?** Before I pull it, I check that its serial number is the one that the maker approved for the return. The approval has a number, the RMA. The old part goes into the box of the new one. I note both serial numbers and the tracking number. It has to leave soon: under its basic warranty, Dell can charge if the old part is not back 10 days after the new one came. A drive still holds data, so I lock it up and ask whether it may leave.",
+          "**The port in the order is already in use. What do you do?** I unplug nothing. I compare the label with the record, write down what is in the port, and put the order on hold. The owner of that panel then names a free port. If that is the other party, the LOA has to cover the new port too.",
+          "**The cable is in, but the link stays down. What do you check?** First our part: does the light get from panel to panel, and does transmit at one end reach receive at the other? Swapped fibers are one of the most common faults in a new link. If our part is good, I tell the customer what I measured. Behind the panels are their patch cord (the short cable to the device), their optic (the small module that sends the light) and their port. I touch those only when an order says so.",
+          "**A customer cancels a cross-connect. How do you take it out?** I find both ends by their labels and the record, and check that nothing runs over it any more. If there is still traffic, I stop and ask the customer. Then I take the cable out, put caps on the open ports, and update the record, so that the ports are free for the next order.",
+          "**You can't finish in the agreed time. What do you do?** I say so before the time is over: what is done, what is missing, and when it will be ready. I write it into the ticket and tell my lead, who can send help or decide what comes first."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Pulling a cable because it has no link light.** It can be somebody's second path, or the device behind it is only switched off. Check the label and the record, and ask.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Doing a little more because you are there anyway.** On a customer's equipment, only what the ticket says is allowed. Write down what else you saw, and let the customer decide.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "Three requests side by side",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Request",
+            "Check before you start",
+            "Write into the ticket"
+          ],
+          "rows": [
+            [
+              "Cross-connect",
+              "The other party's permission (LOA), panel and port at both ends, type of cable and connector",
+              "Test result, both labels, the time"
+            ],
+            [
+              "Remote hands",
+              "Cabinet, device, port, every step, and whom to call",
+              "What you did and when, and a photo if the customer asked for one"
+            ],
+            [
+              "Return of a failed part",
+              "Return number (RMA), serial number, and whether a drive may leave",
+              "Old and new serial number, tracking number"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
     "id": "dct-cli",
     "title": "Linux and network commands",
     "roles": [

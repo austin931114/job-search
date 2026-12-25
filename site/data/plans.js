@@ -165,7 +165,7 @@ window.PLANS = {
     'swe': { test: 'script:code-puzzle script:code-puzzle script:code-build', other: 'script:code-puzzle script:code-puzzle script:code-puzzle script:code-build design:design-blocks design:design-blocks script' },
     'dc-tech': { test: 'mc,debug judge', other: 'mc,debug:hw mc,debug:hw fault rank:hw' },
     'dc-capacity': { test: 'calc', other: 'calc:dc-power calc:dc-capacity mc,debug:dc-capacity case' },
-    procure: { test: 'calc', other: 'role case calc mc,debug' },
+    procure: { test: 'calc', other: 'role:vendors case:spend calc mc,debug' },
     pm: { test: 'judge', other: 'case mc,debug calc judge' }
   }
 };

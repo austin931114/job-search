@@ -539,13 +539,17 @@ window.SUBJECTS = [
       read: 'ginf-gpu', q: 'ginf-gpu-01 ginf-gpu-02 ginf-gpu-03 ginf-gpu-04 ginf-gpu-05 ginf-gpu-06', ex: 'ginf-gpu-s1', term: 'xid-error dcgm row-remapping mig gpu-time-slicing gpu-device-plugin infiniband roce', links: [['Server hardware: parts, drives, RAID and faults (SEL, corrected and uncorrected ECC, rasdaemon)', 'subject.html?id=hw'], ['Kubernetes: a Pod that will not run (the case of the GPU job that nobody picks up)', 'subject.html?id=k8s-bad'], ['How language models work (prefill, decode, the KV cache and vLLM)', 'subject.html?id=ml'], ['Data center power and cooling (liquid cooling and coolant distribution)', 'subject.html?id=dc-power'], ['Capacity planning (kW per cabinet, and whether space or power ends first)', 'subject.html?id=dc-capacity'], ['Lead times, stock, MRP and shortages (how to quote and plan around lead times)', 'subject.html?id=dc-supply']] },
     { id: 'hw-safety', name: 'Safety, racks and cabling', can: 'Say when to stop work, find out why a fiber link is down, cable and label a rack, and know the fire systems and what their alarms mean.',
       read: 'dct-safe dct-rack dct-fiber dco-fire network#cable',
-      q: 'cl-12', all: 'safety rack', ex: 'pm-j08 dct-j02 dct-j03 dct-j04 dct-j05 dct-r04' }
+      q: 'cl-12', all: 'safety rack', ex: 'pm-j08 dct-j02 dct-j03 dct-j04 dct-j05 dct-r04' },
+    { id: 'dc-work', name: 'Daily work: requests, spare parts and shifts', can: 'Check a customer\'s request before you start, run and test a cross-connect, work on a customer\'s equipment as remote hands, and send a failed part back.',
+      read: 'dct-request', q: 'rk-18 rk-19 rk-20 gi-sh-04 cp-07 dc-13', term: 'cross-connect letter-of-authorization remote-hands rma advance-replacement', links: [['Safety, racks and cabling (labels, fiber and when to stop)', 'subject.html?id=hw-safety'], ['Server hardware: parts, drives, RAID and faults', 'subject.html?id=hw']] }
   ] },
 
   { id: 'buying', name: 'Buying, logistics and industrial engineering', list: [
     { id: 'vendors', name: 'Vendors and buying: sourcing, bids, contracts and negotiation', can: 'Tell an RFI from an RFP and an RFQ, level bids before you compare them, and plan a negotiation with a target and a walk-away point.',
       read: 'pm-vendors dcc-proc dcc-negotiate dcc-bids', deeper: 'dcc-qmsr chg-vendors',
       q: 'pr-16 pr-17 pr-04 pr-06 pr-18 pr-19 pr-14 pr-15 pr-23 pr-24', all: 'vendors procurement', cases: 'se#ss-31', ex: 'pm-j01 dcc-c06 dcc-j02 dcc-k01 dcc-c12 dcc-m01 dcc-m04 dcc-m06 dcc-r01 dcc-w01 dcc-w03' },
+    { id: 'spend', name: 'Costs: spend, categories and savings', can: 'Make a plan for everything you buy from the same market, and say what is a saving, what is cost avoidance, and which price you compare with.',
+      read: 'dcc-category dcc-savings', q: 'pr-25 pr-26 pr-27 pr-28 pr-29', ex: 'dcc-k02', term: 'category-strategy cost-avoidance', links: [['Vendors and buying: sourcing, bids, contracts and negotiation', 'subject.html?id=vendors'], ['Freight, shipment records and deliveries (savings in a year of freight bills)', 'subject.html?id=ship-data']] },
     { id: 'ie', name: 'Industrial engineering and chip fabs', can: 'Say how a chip is built and what a tool must have before it runs product, work out how many tools a step needs, pick the next lot by critical ratio, and read a control chart.',
       read: 'dcc-ie pm-fab', ex: 'dcc-c10',
       all: 'fab' },

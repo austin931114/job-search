@@ -477,5 +477,110 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "dc-it-2026-12-23:rk-17"
     ]
+  },
+  {
+    "id": "rk-18",
+    "t": "rack",
+    "topics": [
+      "rack",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "The order for a cross-connect and its letter of authorization (LOA) name port 12 on the other party's panel. A cable is already in port 12. What do you do?",
+    "o": [
+      "Unplug the cable, because the letter names this port",
+      "Use port 13, which is free, and note it in the ticket",
+      "Leave it, put the order on hold and ask for a free port",
+      "Plug in the new cable as soon as the old link shows no light"
+    ],
+    "a": [
+      2
+    ],
+    "e": "The cable may carry somebody's traffic. The letter is good for the port that it names, so the other party has to name a free one, and the letter has to show it. Write down what you found, with the label on the cable.",
+    "w": [
+      "The letter lets your customer use the port. It doesn't let you cut off somebody else.",
+      "The letter doesn't cover port 13, and it can be reserved for another customer.",
+      "",
+      "No light can mean a device that is switched off, or a second path that waits."
+    ],
+    "s": "https://docs.equinix.com/digital-loa/xc-loa-create/",
+    "from": [
+      "research/66-check-datacenter-supply.md#R3"
+    ]
+  },
+  {
+    "id": "rk-19",
+    "t": "rack",
+    "topics": [
+      "rack",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A new cross-connect is in. From panel to panel the light is good, and transmit reaches receive. But the customer's link stays down. Where is the fault most likely?",
+    "o": [
+      "In the cable between the two panels, so you pull a new one",
+      "Behind one of the panels: a patch cord, an optic, or a port that is off",
+      "In the letter of authorization, which has run out by now",
+      "In the label, which names the wrong customer"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The test shows that the part between the panels works. What is left is behind them: the patch cord (the short cable to the device), the optic (the small module that sends the light), or a port that is not switched on. That part belongs to the customer or to the other party, so tell them what you measured.",
+    "w": [
+      "The test has just shown that light gets through this cable.",
+      "",
+      "The letter is a permission. It doesn't change what the light does.",
+      "A wrong label leads to wrong work later. It doesn't stop a link."
+    ],
+    "s": "https://docs.equinix.com/cross-connect/",
+    "from": [
+      "research/66-check-datacenter-supply.md#R3"
+    ]
+  },
+  {
+    "id": "rk-20",
+    "t": "rack",
+    "topics": [
+      "rack",
+      "datacenter"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A drive in a customer's server has failed. The maker has sent a new one and wants the old one back. What do you do first with the old drive?",
+    "o": [
+      "Ship it today, so that the maker doesn't send a bill",
+      "Lock it up, and ask whether it may leave the building",
+      "Format it in another server, and ship it after that",
+      "Throw it away, because it is broken anyway"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A failed drive can still hold the customer's data, and some support contracts let the customer keep it. So lock it up, ask, and write the answer into the ticket with both serial numbers. Then watch the date: under its basic warranty, Dell can charge if the old part is not back 10 days after the new one came.",
+    "w": [
+      "A bill for a late part does less harm than customer data that leaves the building.",
+      "",
+      "A failed drive often can't be erased, and another server is not the place to try it.",
+      "Somebody could read the data, and the maker expects the drive back."
+    ],
+    "s": "https://www.dell.com/en-us/legal/lp/art-limited-hardware-warranties",
+    "from": [
+      "research/66-check-datacenter-supply.md#R3"
+    ]
   }
 ]);

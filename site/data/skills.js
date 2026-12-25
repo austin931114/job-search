@@ -75,6 +75,7 @@ window.SKILLS = {
     ['Laptops and printers', /\blaptops?\b|\bprinters?\b|peripherals/i, 'it-desk'],
     ['Server hardware', /server hardware|\bRAID\b|\bIPMI\b|\bBMC\b|bare[- ]metal|break[- ]?fix/i, 'hw'],
     ['Racks and cables', /\bracks?\b|\bcabling\b/i, 'hw-safety'],
+    ['Cross-connects and remote hands', /\bcross[- ]?connects?\b|\b(?:remote|smart) hands\b/i, 'dc-work'],
     ['Power and cooling', /\bUPS systems?\b|backup generators?|switchgear|\bcooling\b|\bHVAC\b|chillers?/i, 'dc-power dc-plant'],
     // ------------------------------------------------ web and connected systems
     ['APIs', /\bREST(?:ful)?\b|\bAPIs?\b|\b[Ww]ebhooks?\b/, 'api'],
@@ -150,6 +151,7 @@ window.SKILLS = {
     ['Capital projects', /capital projects?/i, 'pm-capital'],
     ['Construction', /\bcommissioning\b|general contractors?|\bsubcontractors?\b/i, 'dc-build'],
     ['Vendors and bids', /vendor (?:management|selection|performance)|\bprocurement\b|purchase orders?|\bsourcing\b|\bsuppliers?\b|\bAriba\b/i, 'vendors'],
+    ['Category strategies', /\bcategory strateg|\bsourcing strateg|\bspend analy|\bcost avoidance\b/i, 'spend'],
     ['Stock and lead times', /supply chain|\binventory\b|\bMRP\b|lead times?/i, 'dc-supply'],
     ['Freight', /\bfreight\b|\bshipments?\b/i, 'ship-data'],
     ['Demand forecasts', /demand (?:planning|forecast)|\bS&OP\b/i, 'demand'],

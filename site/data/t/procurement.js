@@ -643,5 +643,69 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "supply-2026-12-23:itar"
     ]
+  },
+  {
+    "id": "category-strategy",
+    "term": "Category strategy",
+    "full": "",
+    "topic": "procurement",
+    "match": [
+      "category strategy",
+      "category strategies",
+      "category management",
+      "Kraljic matrix"
+    ],
+    "short": "One plan for everything that a company buys from the same market, such as switchgear.",
+    "more": "Two questions decide it: how much money is in the category (financial impact), and how hard it is to get (supply risk). The table with these two questions is called the Kraljic matrix.",
+    "ex": "Transformers are expensive and hard to get, so the plan is two or three makers, long agreements and capacity reserved early.",
+    "vs": "Sourcing one item ends with a contract. A category strategy says for a few years how all such items are bought.",
+    "test": "Take one category, and say how much money is in it, how hard it is to get, and how you buy it because of that.",
+    "see": [
+      "tco",
+      "dual-sourcing",
+      "request-for-proposal"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "from": [
+      "research/66-check-datacenter-supply.md#G8"
+    ]
+  },
+  {
+    "id": "cost-avoidance",
+    "term": "Cost avoidance",
+    "full": "",
+    "topic": "procurement",
+    "match": [
+      "cost avoidance"
+    ],
+    "short": "A cost that did not happen because of what the buyer did, such as the part of a price increase that was talked down.",
+    "more": "It protects the budget, but no account shows it. So it stands beside the savings in a report, and never in the same total.",
+    "ex": "The supplier asks for $108 instead of $100, and you agree on $103. The $5 in between is the cost that you avoided.",
+    "vs": "A saving means that the same thing costs less than before, and the accounts show it.",
+    "test": "Say what you compare with: a written price increase, the average of the other bids, or an old price plus inflation.",
+    "see": [
+      "category-strategy",
+      "tco"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "from": [
+      "research/66-check-datacenter-supply.md#G9"
+    ]
   }
 ]);

@@ -2,6 +2,7 @@
 window.CONCEPTS.add('buying', {
   topics: {
     vendors: 'procure-to-pay request-for-information request-for-proposal request-for-quotation bid-leveling tco by-contracts statement-of-work purchase-order three-way-match supplier-scorecard batna',
+    spend: 'category-strategy cost-avoidance tco dual-sourcing',
     ie: 'wafer-fab tool-qualification bottleneck by-tools takt-time oee die-yield x-factor littles-law critical-ratio control-limits dmaic',
     'sc-case': 'mece sizing-estimate break-even',
     demand: 'by-naive forecast-error mape by-smoothing by-tracking-signal by-sop safety-stock by-range by-regression by-arima by-forest by-time-test',
@@ -23,6 +24,8 @@ window.CONCEPTS.add('buying', {
     'three-way-match': 'Pays only when PO, receipt and invoice agree',
     'supplier-scorecard': 'Regular rating on agreed measures, such as delivery, quality, cost',
     batna: 'Best option if this negotiation ends with no deal',
+    'category-strategy': 'One plan for everything a company buys from the same market',
+    'cost-avoidance': 'Cost that did not happen; no account shows it',
     'wafer-fab': 'Factory that builds integrated circuits on silicon wafers',
     'tool-qualification': 'Approves a tool for a recipe; single-path: only one tool qualified',
     bottleneck: 'Step that holds up everything else; work piles up there',
@@ -93,6 +96,9 @@ window.CONCEPTS.add('buying', {
     'three-way-match': { how: '1', ex: '1-2', vs: '1', not: 'a two-way match' },
     'supplier-scorecard': { how: 'pm-vendors.deep:8', ex: '1', vs: '1', not: 'a weighted evaluation', texts: 'dcc-qmsr', also: 'qmsr' },
     batna: { how: '1-2', ex: '1-2', vs: '-', texts: 'dcc-negotiate', also: 'reservation-price zopa' },
+
+    'category-strategy': { how: '1 dcc-category.points:3', ex: '1', vs: '1-2', not: 'sourcing one item', texts: 'dcc-category' },
+    'cost-avoidance': { how: '1-2', ex: '1-2', vs: '1', not: 'a saving', texts: 'dcc-savings' },
 
     'wafer-fab': { how: '1', ex: 'pm-fab.next:4/2', vs: '-', texts: 'pm-fab', also: 'lithography cmp cleanroom semi-e10' },
     'tool-qualification': { how: '1-2', ex: '1', vs: '-' },
@@ -181,6 +187,7 @@ window.CONCEPTS.add('buying', {
         ['60', 'by-lastmile', 'Failing webhook at Svix', 'Up to eight tries over about 27.5 hours. A 410 answer turns the endpoint off', 'gi-sh-lastmile.points:5']
       ],
       formulas: [
+        ['60', 'cost-avoidance', 'Saving', 'Difference in price, times the quantity really bought', 'dcc-savings.points:5'],
         ['15', 'takt-time', 'Takt time', 'Available production time ÷ customer demand', 'takt-time.short'],
         ['15', 'oee', 'OEE', 'Availability × performance × quality', 'oee.short:1'],
         ['15', 'littles-law', 'Little\'s Law', 'Average work in process = throughput × average cycle time', 'littles-law.short'],
@@ -219,6 +226,7 @@ window.CONCEPTS.add('buying', {
       ['15', 'by-contracts', 'Fixed price and time and materials', 'time-and-materials.vs:1-2'],
       ['60', 'supplier-scorecard', 'Supplier scorecard and weighted scorecard', 'weighted-scorecard.vs:1'],
       ['60', 'dual-sourcing', 'Single source and sole source', 'sole-source.vs:1'],
+      ['60', 'cost-avoidance', 'Saving and cost avoidance', 'dcc-savings.points:1/1 dcc-savings.points:2/1'],
       ['15', 'takt-time', 'Takt time and cycle time', 'takt-time.vs:1-2'],
       ['15', 'control-limits', 'Control limits and specification limits', 'control-limits.vs:1'],
       ['60', 'safety-stock', 'Reorder point and EOQ', 'reorder-point.vs:1'],

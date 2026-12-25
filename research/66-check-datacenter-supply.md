@@ -15,7 +15,8 @@ This report covers four areas of the study site: `dc`, `buying`, `industry` and 
 - **Notes not corrected:** the raw notes in [`research_notes/Industry knowledge for interviews/`](https://github.com/austin931114/job-search/tree/1d7f9c79c3b86dc28c07786d42cb6f2862d48ac9/research_notes/Industry%20knowledge%20for%20interviews) and the long version in `reports/`. Both were deleted on 2026-12-24. Their last version, at commit `1d7f9c79`, still says the old things about numbers 6 to 10, 13 and 14.
 - **Nine points of Part 2 are done:** the plan for data center operations (G1), the questions on the UPS (G2), the generator (G3), the chilled water plant (G4), alarms (G5), fire systems (G6) and breakers (G7), the order of the technician plan (R1), and the job titles (R2). `research/74-data-center-operations-plan.md` says how, with the counts and the sources.
 - **The answers on alarms and breakers say more than G5 and G7 below,** because a second reader corrected them. Only large breakers have the four settings. After an unknown cause a qualified person tests too. And the first alarm points to the cause only when the clocks of the systems agree.
-- **Still open:** G8, G9, R3 and the list "Useful" in Part 2, the four additions under "Safety statements", and the points under "Optional" and "Not confirmed".
+- **Category strategy (G8), how savings are measured (G9) and the technician half of R3** (cross-connects, remote hands, returned parts) are on the site too. `research/82-buyer-and-technician-questions-2026-12-24.md` says how, and where the answers differ from the drafts below.
+- **Still open:** the other half of R3 (risk from the suppliers of your suppliers, for supply chain) and the list "Useful" in Part 2, the four additions under "Safety statements", and the points under "Optional" and "Not confirmed".
 
 ## Result
 
