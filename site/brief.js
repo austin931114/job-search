@@ -1,7 +1,7 @@
 // The page for the last 10 minutes before an interview (brief.html): one screen, or one printed page.
 //   brief.html?card=<id> or job=<family>, with kind= and time=, or mix=<name>. An address without a plan shows the plan opened last.
 // The parts are drawn by functions from data to HTML (window.BriefPage), which tests/brief-test.js runs without a browser.
-// The stories are read from this device's storage and are only shown: this page sends nothing of them.
+// The stories (stories.js) are read from this device's storage and are only shown: this page sends nothing of them.
 (function () {
   'use strict';
   var TOP = 6, AGAIN = 5, STORIES = 5, WORDS = 12;
@@ -89,48 +89,25 @@
     var again = l.map(function (x) { return x.ref; }).filter(function (r) { return top.indexOf(r) < 0 && A().state(r) === 'again'; }).slice(0, AGAIN);
     return { top: top, again: again };
   }
-  function item(ref, o) {
-    var q = A().q(ref, o);
+  // With the reader's own answer in the place of the general one, once it is written: that one is only a frame for it.
+  function item(ref, o, beh) {
+    var q = A().q(ref, o), mine = window.Stories.card(ref, true, beh);
     if (!q) return '';
-    return '<li><details><summary><b>' + esc(q.ask) + '</b><span class="cue">' + esc(cue(q)) + (A().state(ref) === 'again' ? '<span class="flag">Not yet</span>' : '') + '</span></summary>' +
-      '<div class="short">' + q.short + '</div></details></li>';
+    return '<li><details><summary><b>' + esc(q.ask) + '</b><span class="cue">' + esc(mine ? window.Stories.cue(ref, beh) : cue(q)) + (A().state(ref) === 'again' ? '<span class="flag">Not yet</span>' : '') + '</span></summary>' +
+      '<div class="short">' + (mine || q.short) + '</div></details></li>';
   }
   function section(title, inside) { return '<section><h2>' + title + '</h2>' + inside + '</section>'; }
   function cards(items) { return '<ul class="card2">' + items.join('') + '</ul>'; }
 
   // ------------------------------------------------------------ stories
-  // The prompts of behavioral.html about the person (intro, why, leaving, strengths, weakness): answers, but not stories.
-  var YOU = { intro: ['all-b02'], why: ['all-b04', 'dct-b11', 'all-b05', 'p12', 'cb-09', 'nf-04', 'dcc-b25'], leaving: ['all-b01'], strengths: ['all-b11', 'pm-s18', 'pm-s19'], weakness: ['all-b03', 'sef-p13'] };
-  // Stories asked about most: the complex project, a conflict, a mistake, a hard problem, something made simpler.
-  var WORK = ['all-b06', 'pm-s01', 'ae-p01', 'sef-p06', 'ana-b12', 'all-b07', 'sup-b19', 'ana-b13', 'pm-s13', 'pm-s09', 'dcc-b04', 'cc-02', 'p03', 'dct-b02', 'sup-b18', 'sef-p05', 'ana-b02',
-    'sup-b02', 'dcc-b16', 'ae-p05', 'sup-b22', 'pm-s08', 'p10', 'cb-06', 'dcc-b21', 'dcc-b26', 'sup-b14', 'ana-b06'];
-  var ORDER = { recruiter: YOU.intro.concat(YOU.why, YOU.leaving, YOU.strengths, WORK), tech: WORK, final: WORK.concat(YOU.why, YOU.strengths, YOU.weakness) };
-  function text(v) { return typeof v === 'string' ? v.trim() : ''; }
-  function short(t) {
-    var x = text(t).replace(/^S(ituation)?:\s*/i, '').split(/(?:[.!?](?=\s|$)|\n)/)[0].replace(/\s+/g, ' ');
-    x = x.charAt(0).toUpperCase() + x.slice(1);
-    return x.length > 64 ? x.slice(0, 60).replace(/\s+\S*$/, '').replace(/[,;:]$/, '') + '...' : x;
-  }
-  // The saved stories that fit the round, the best ones first: [{ id, name }].
-  function stories(beh, kind) {
-    beh = beh || {};
-    var out = [], order = ORDER[kind] || WORK;
-    function add(id, pid, x) {
-      if (!x || !['s', 't', 'a', 'r', 'text', 'st'].some(function (k) { return text(x[k]); })) return;
-      var at = order.indexOf(pid);
-      out.push({ id: id, name: text(x.title) || short(x.s || x.st || x.text || x.a || x.t || x.r), at: at < 0 ? order.length : at, n: out.length });
-    }
-    Object.keys(beh.stories || {}).forEach(function (k) { add('s:' + k, k.replace(/\.\d+$/, ''), beh.stories[k]); });
-    (beh.bank || []).forEach(function (x) { if (x) add('b:' + x.id, '', x); });
-    return out.sort(function (a, b) { return a.at - b.at || a.n - b.n; }).slice(0, STORIES).map(function (x) { return { id: x.id, name: x.name }; });
-  }
   var PERSON = {
     recruiter: [['all-b02', 'Tell me about yourself.'], ['all-b04', 'Why do you want to work here, in this job?'], ['all-b01', 'Why did you leave your last job?']],
     other: [['all-b04', 'Why do you want to work here, in this job?'], ['all-b06', 'Walk me through the most complex project you led.'], ['all-b07', 'Tell me about a conflict with a coworker or another team.']]
   };
-  function storyPart(beh, kind, role) {
-    var l = stories(beh, kind), link = function (q, name) { return '<li><a href="' + esc(P().href('behavioral.html', q, role)) + '">' + esc(name) + '</a></li>'; };
-    if (l.length) return section('Your stories', cards(l.map(function (x) { return link('story=' + encodeURIComponent(x.id), x.name || 'A story'); })));
+  // shown: the questions on the left. Their stories stand there already.
+  function storyPart(beh, kind, role, shown) {
+    var S = window.Stories.make(), all = S.list(beh || {}).length, l = window.Stories.ready(kind, role, STORIES, shown.map(function (r) { return ((S.forRef(beh || {}, r) || {}).x || {}).id; }), beh || {}), link = function (q, name) { return '<li><a href="' + esc(P().href('behavioral.html', q, role)) + '">' + esc(name) + '</a></li>'; };
+    if (all) return !l.length ? '' : section('Your stories', cards(l.map(function (x) { return link('story=' + encodeURIComponent(x.id), x.name || 'A story'); })));
     return section('Have an answer ready', cards((PERSON[kind] || PERSON.other).map(function (x) { return link('q=' + x[0], x[1]); })) +
       '<a class="more-link" href="' + esc(P().href('behavioral.html', '', role)) + '">My stories</a>');
   }
@@ -168,9 +145,9 @@
   // body(o, beh): the page for one plan. The answers of picks(o) must be loaded.
   function body(o, beh) {
     var m = o.mix ? SP().mixOf(o.mix) || {} : o, c = SP().card(m.card), K = (SP().kind(m.kind) || SP().kind('tech')).id, job = c ? c.job : m.job, p = picks(o);
-    var left = section('They will probably ask', cards(p.top.map(function (r) { return item(r, o); }))) +
-      (p.again.length ? section('Rated Not yet', cards(p.again.map(function (r) { return item(r, o); }))) : '');
-    var right = (K === 'test' ? '' : storyPart(beh, K, o.role)) +
+    var left = section('They will probably ask', cards(p.top.map(function (r) { return item(r, o, beh || {}); }))) +
+      (p.again.length ? section('Rated Not yet', cards(p.again.map(function (r) { return item(r, o, beh || {}); }))) : '');
+    var right = (K === 'test' ? '' : storyPart(beh, K, o.role, p.top.concat(p.again))) +
       section(K === 'test' ? 'Ask the recruiter' : 'Ask them', cards(ask(o, K, job).map(function (x) { return '<li><span class="text">' + esc(x) + '</span></li>'; }))) + checkPart(K);
     return head(o) + '<div class="cols"><div>' + left + '</div><div>' + right + '</div></div>';
   }
@@ -206,5 +183,5 @@
     }, { need: ['terms'] });
   }
 
-  window.BriefPage = { start: start, body: body, picks: picks, cue: cue, stories: stories, ask: ask };
+  window.BriefPage = { start: start, body: body, picks: picks, cue: cue, ask: ask };
 })();

@@ -227,6 +227,30 @@ check('text of a story is never read as HTML', !/<img/.test(open('behavioral.htm
   check('and no word of it is lost', shownNote === words(note), shownNote);
 }
 
+// ---------------------------------------------------------------- My stories: which one to tell next
+{
+  // Every question has a story. The plan gives 4 minutes for each telling. go(): tells what the page offers, n times from t (hours) on.
+  const H = 3600000, T0 = Date.UTC(2026, 11, 20, 10), full = () => { const s = {}; S.kinds.forEach((k) => { s[S.lead(k.id, 'all')] = { s: 'We had 3 lifts.', t: 'One stood.', a: 'I called.', r: 'It ran.', at: '2026-12-01' }; }); return { stories: s }; };
+  const seven = S.talks.concat(S.first('all')).map((k) => k.id), go = (b, t, n, o, rate) => { const l = []; for (let i = 0, skip; i < n; i++) { const at = T0 + t * H + i * 4 * 60000, p = S.nextTell(b, 'all', at, skip, o); S.mark(b, p, { rate: rate || 'got', secs: 90 }, at); l.push(S.kindOf(p).id); skip = p; } return l; };
+  const b = full(), day1 = go(b, 0, 9), later = go(b, 4.8, 3), next = go(b, 24, 6), morning = go(copy(b), 25, 9, { soon: true });
+  same2('the seven that are asked most come first', day1.slice(0, 7), seven);
+  check('then others, until the time of the seven comes again, hours later', day1.slice(7).every((k) => !seven.includes(k)) && later.every((k, i) => k === seven[i]) && next.slice(0, 4).every((k) => seven.slice(3).includes(k)), [day1, later, next]);
+  check('close to the interview nothing new comes', morning.every((k) => day1.concat(later, next).includes(k)) && morning.slice(0, 3).every((k) => seven.includes(k)), morning);
+  const c = full(), none = go(c, 0, 7), due = (t) => S.nextTell(c, 'all', T0 + t * H, '', { due: true });
+  check('when all seven were told, it is enough for now, and later it is not', none.length === 7 && due(1) === '' && due(5) !== '', [due(1), due(5)]);
+  const d = full(); S.mark(d, S.lead('conflict', 'all'), { rate: 'again', secs: 90 }, T0);
+  check('one that went wrong comes back after ten minutes, before all others', S.kindOf(S.nextTell(d, 'all', T0 + 5 * 60000)).id !== 'conflict' && S.kindOf(S.nextTell(d, 'all', T0 + 11 * 60000)).id === 'conflict');
+  // The first telling asks in the words of the list, and each later one in another real wording, so that the reader learns to find the story.
+  const e = full(), pid = S.lead('conflict', 'all'), ask = () => S.asked(e, pid, 'all'), w1 = ask(); S.mark(e, pid, { rate: 'got', secs: 90 }, T0); const w2 = ask();
+  check('the second telling asks in other words', w1 === S.question(pid, 'all').ask && w2 !== w1 && S.question(pid, 'all').also.includes(w2), [w1, w2]);
+  check('a short answer keeps its question', (() => { S.mark(e, 'all-b02', { rate: 'got', secs: 60 }, T0); return S.asked(e, 'all-b02', 'all') === S.question('all-b02', 'all').ask; })());
+  // After a telling the reader ticks the parts of the own story. Without one, the points of a good answer.
+  const tell = (beh) => { const w = open('behavioral.html', '?q=' + pid + '&tell=1', box({ beh })); w.get('main').querySelector = () => ({ focus() {} }); w.get('start').onclick.call({}); const at = Date.now(); w.Prep.awake = () => at + 90000; w.get('start').onclick.call({}); return plain(w.get('card').innerHTML); };
+  const own = tell(full()), general = tell({});
+  check('after telling, the own story is the list to tick', /My story: We had 3 lifts/.test(own) && /Got it means: all of it, without looking\./.test(own) && own.indexOf('One stood.') < own.indexOf('What a good answer has'), own.slice(0, 300));
+  check('... and without a story, what a good answer has', /What a good answer has Tick what you said\./.test(general) && !/Got it means/.test(general), general.slice(0, 300));
+}
+
 // ---------------------------------------------------------------- My stories: nothing leaves the browser
 const src = read('behavioral.html'), fields = [...src.matchAll(/P\.record\(\{([^}]*)\}\)/g)].map((m) => m[1].split(',').map((x) => x.trim().split(':')[0]));
 check('the answer log gets numbers and ids, never the text of a story', fields.length === 2 && fields.every((l) => l.every((f) => ['kind', 'id', 'type', 'rate', 'secs', 'checks', 'of', 'words', 'drill', 'chosen', 'ok'].indexOf(f) >= 0)), fields);

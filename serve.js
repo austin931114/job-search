@@ -284,9 +284,12 @@ const server = http.createServer((req, res) => {
     // The browser checks each file on every load (no-cache) and gets a short 304 when it has not changed.
     const tag = '"' + st.size.toString(36) + '-' + Math.floor(st.mtimeMs).toString(36) + '"';
     if (req.headers['if-none-match'] === tag) { res.writeHead(304, { ETag: tag, 'Cache-Control': 'no-cache' }); return res.end(); }
-    res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, ETag: tag, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+    // Text goes zipped, so that a page also opens fast over a mobile network.
+    const zip = /text|json/.test(type) && zips(req), head = { 'Content-Type': type, ETag: tag, 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding', 'X-Content-Type-Options': 'nosniff' };
+    res.writeHead(200, Object.assign(head, zip ? { 'Content-Encoding': 'gzip' } : { 'Content-Length': st.size }));
     if (req.method === 'HEAD') return res.end();
-    fs.createReadStream(file).on('error', () => res.destroy()).pipe(res);
+    const text = fs.createReadStream(file).on('error', () => res.destroy());
+    (zip ? text.pipe(zlib.createGzip({ level: 5 })) : text).pipe(res);
   });
 });
 

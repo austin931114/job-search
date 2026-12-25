@@ -42,7 +42,7 @@ async function run(browser, U, name, size, out) {
     await p.fill('[data-q]', 'fiber'); await p.waitForTimeout(350);
 
     // From My plan.
-    check('My plan says what set 1 begins with', /about 45 min\. Read the cheat sheet and the answers, then a mock interview\. Start/.test(await card()), await text('.nextup'));
+    check('My plan says what set 1 begins with', /about 45 min\. Read the cheat sheet and the answers, then a mock interview\. You can stop after any question\. Start/.test(await card()), await text('.nextup'));
     await go(); await shot('open');
     check('one tap opens the sheet as the first part, whatever was chosen on the sheet alone', (await all('.ptabs a')).join() === 'Cheat sheet,Read the answers,Mock interview' && await p.getAttribute('.ptabs [aria-current]', 'href') !== null && await area() === alone.first && await text('[data-sum]') === alone.sum, [await all('.ptabs a'), await area(), await text('[data-sum]'), alone]);
     check('it has one heading, one main button, and nothing to set', (await all('h1')).join() === 'Cheat sheet' && (await all('.btn.primary')).length === 1 && !(await all('[data-f], [data-v], [data-print], [data-tab], [data-filters], .after button')).length, await all('.btn, select'));
@@ -61,14 +61,14 @@ async function run(browser, U, name, size, out) {
     // From area to area.
     const word = await text(button); await p.tap(button); await p.waitForTimeout(150); const second = await area();
     check('the button leads to the next area, from its top', second !== alone.first && word.startsWith('Next: ') && (await all('.area')).length === 1 && await top('.area.on') >= 0 && await top('.area.on') < size.height / 2, [word, second, await top('.area.on')]); await shot('area');
-    check('My plan goes on with it', /Part 1 of 3: cheat sheet\. 0 of 10 answered\. Continue/.test(await card()), await text('.nextup'));
+    check('My plan goes on with it', /Part 1 of 3: cheat sheet, about 1\d min left\. 0 of 10 answered\. Continue/.test(await card()), await text('.nextup'));
     await go(); check('... at the same area', await area() === second, await area());
     let n = 0; while (await p.$('[data-dock] [data-next]') && n++ < 40) { await p.tap(button); await p.waitForTimeout(60); }
     check('after the last area comes the next part', await text(button) === 'Next: Read the answers', await text(button)); await shot('last');
     if (name !== 'phone') { await p.tap('[data-area="*"]'); await p.waitForTimeout(150); check('"All at once" leads there too', (await all('.area')).length > 3 && await text(button) === 'Next: Read the answers'); }
     await p.tap(button); await p.waitForSelector('[data-act=open]');
     check('it opens, and the sheet is done', /learn\.html\?set=1&/.test(p.url()) && (await all('.ptabs a')).join() === 'Cheat sheet Done,Read the answers,Mock interview', await all('.ptabs a')); await shot('answers');
-    check('the plan is at part 2, and the time of the sheet is not left any more', /Part 2 of 3: read the answers\. 0 of 10 answered\./.test(await card()) && await p.evaluate(() => { const o = window.StudyPlan.last ? window.StudyPlan.last() : null, s = window.Ask.plan(o || { job: 'dc-tech', kind: 'tech', time: '1d' }).sets[0]; return s.minutes - s.left; }) === 15, await text('.nextup'));
+    check('the plan is at part 2, and the time of the sheet is not left any more', /Part 2 of 3: read the answers, about 20 min left\. 0 of 10 answered\./.test(await card()) && await p.evaluate(() => { const o = window.StudyPlan.last ? window.StudyPlan.last() : null, s = window.Ask.plan(o || { job: 'dc-tech', kind: 'tech', time: '1d' }).sets[0]; return s.minutes - s.left; }) === 15, await text('.nextup'));
     // Back at the sheet, which is done: its button leads to the part that is open.
     await p.goto(U + 'practice.html?set=1&go=1&' + PLAN); await p.waitForSelector('.ptabs'); await p.tap('.ptabs a >> nth=0'); await drawn();
     while (await p.$('[data-dock] [data-next]') && n++ < 80) { await p.tap(button); await p.waitForTimeout(60); }

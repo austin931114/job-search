@@ -231,6 +231,15 @@ const log = (t) => (t.state.log || []).map((e) => [e.kind, e.id, e.rate]);
   same('and a link to the mock interview', t.all('a.primary').map((a) => a.href), ['mock.html?topic=dns&role=support']);
 }
 
+{
+  // Listen is a practice of its own: closed after two questions, it goes on with the third one, and what was rated stays.
+  const box = {}, w = open('listen.html?topic=dns,tls&role=support', box).w, href = w.Practice.startFlow([{ name: 'Listen', line: '5 questions.', label: 'Start', href: 'listen.html?topic=dns,tls&role=support' }], null, 'DNS and TLS');
+  const t = open(href, box).click('#start'); t.talk(); t.click('[data-r="got"]'); t.click('#next'); t.click('[data-r="again"]'); t.click('#next');
+  const asked = t.at('h1'), u = open(href, box), row = w.Practice.progress(u.state.flows[/flow=(\w+)/.exec(href)[1]]);
+  same('closed and opened again: it goes on at the same question', [u.at('#start'), u.click('#start').at('h1'), where(u)], ['Go on with question 3', asked, 'Question 3 of 5']);
+  check('... and the list of open practices says how far it is', /^2 of 5 answered/.test(row.line) && u.state.flows[/flow=(\w+)/.exec(href)[1]].steps[0].href.startsWith('listen.html'), row.line);
+}
+
 // ---------------------------------------------------------------- addresses
 {
   const PLAN = 'job=aws-support&kind=tech&time=1d', o = { job: 'aws-support', kind: 'tech', time: '1d', role: 'support' };

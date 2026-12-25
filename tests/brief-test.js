@@ -27,7 +27,7 @@ function page(address, box, cards) {
   const done = new Set();
   Object.keys(w.DATA_FILES).forEach((k) => w.DATA_FILES[k].forEach((f) => { if (!done.has(f) && !/card\//.test(f)) { done.add(f); w.run(f); } }));
   cards.forEach((id) => w.run('data/card/' + id + '.js'));
-  ['data/asked.js', 'map.js', 'plan.js', 'learn/review.js', 'sections.js', 'interview.js', 'ask.js', 'brief.js'].forEach(w.run);
+  ['data/asked.js', 'map.js', 'plan.js', 'learn/review.js', 'sections.js', 'interview.js', 'ask.js', 'stories.js', 'brief.js'].forEach(w.run);
   return w;
 }
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -79,11 +79,18 @@ check('checklist follows the round', !bad.check.length, bad.check.slice(0, 4));
 
 const card = B.ask({ card: CARDS[0] }, 'tech', 'support');
 check('an employer card gives its own questions, without quotes', /posting|on-call/.test(card.join(' ')) && !/^"/.test(card[0]), card[0]);
-const s = B.stories(beh, 'recruiter').map((x) => x.name);
+const T = W.Stories, s = T.ready('recruiter', 'all', 5, [], beh).map((x) => x.name);
 check('recruiter call: the introduction comes first', s[0] === 'My introduction', s);
-const t = B.stories(beh, 'tech').map((x) => x.name);
+const t = T.ready('tech', 'all', 5, [], beh).map((x) => x.name);
 check('technical round: work stories first, an empty one is left out', t[0] === 'The release team and I disagreed about a date' && t.length === 4, t);
-check('at most 5 stories', B.stories({ bank: Array.from({ length: 9 }, (_, i) => ({ id: 'k' + i, title: 'S' + i, st: 'x' })) }, 'tech').length === 5);
+check('at most 5 stories', T.ready('tech', 'all', 5, [], { bank: Array.from({ length: 9 }, (_, i) => ({ id: 'k' + i, title: 'S' + i, st: 'x' })) }).length === 5);
+{
+  // A written answer stands in the place of the general one, in the reader's words, and not a second time under "Your stories".
+  const rec = plans.filter((x) => x.job === 'support' && x.kind === 'recruiter')[0], first = plain((/<li><details>[\s\S]*?Tell me about yourself[\s\S]*?<\/details><\/li>/.exec(B.body(rec, beh)) || [''])[0]), none = plain((/<li><details>[\s\S]*?Tell me about yourself[\s\S]*?<\/details><\/li>/.exec(B.body(rec, {})) || [''])[0]);
+  check('the own answer comes in the place of the one with blanks', /^Tell me about yourself\. My introduction /.test(first) && !/\[your title\]/.test(first) && /\[your title\]/.test(none), first.slice(0, 200));
+  check('... and only once', B.body(rec, beh).split('My introduction').length === 3 && !/Your stories[\s\S]*My introduction/.test(B.body(rec, beh)), B.body(rec, beh).split('My introduction').length - 1);
+  check('the first five words of each part help to remember it', T.cue('hire#conflict', beh) === 'The release team and I' && T.cue('hire#conflict', {}) === '' && T.cue('network#dns', beh) === '', T.cue('hire#conflict', beh));
+}
 
 const o = plans.filter((x) => x.job === 'support' && x.kind === 'tech')[0], top = B.picks(o).top;
 const rest = A.list(o).map((x) => x.ref).filter((r) => !top.includes(r)).slice(0, 7);

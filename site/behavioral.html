@@ -82,6 +82,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
 .mine .head p b { color: var(--text); }
 .mine .head .btn { flex: none; min-height: 44px; margin-top: -0.35rem; padding: 0 1.15rem; border: 0; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .tale { margin: 0; }
+.points .part { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.9rem; font-weight: 600; line-height: 1.5; }
 .tale dt { margin: 0 0 0.1rem; color: var(--muted); font-size: 0.9rem; font-weight: 600; line-height: 1.5; }
 .tale dd { margin: 0 0 1.1rem; }
 .tale dd:last-child { margin-bottom: 0; }
@@ -200,9 +201,15 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
 <main id="main" class="one"><p class="muted">Loading.</p></main>
 <script src="data/files.js"></script>
 <script src="common.js"></script>
+<script src="map.js"></script>
+<script src="plan.js"></script>
+<script src="learn/review.js"></script>
 <script src="marks.js"></script>
+<script src="ask.js"></script>
 <script src="old-links.js"></script>
+<script src="practice.js"></script>
 <script src="stories.js"></script>
+<script src="day.js"></script>
 <script>
 // My stories. The address says what is open:
 //   behavioral.html                      the questions they ask most, and what is written for them
@@ -216,10 +223,10 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
 // What is written here goes to no other place than the private folder of the owner's own server (sync.js). The answer log gets the rating, the time and the number of words, never the text.
 (function () {
   'use strict';
-  var P = window.Prep, K = window.Marks, esc = P.esc, fmt = P.fmt, main = document.getElementById('main');
-  var PAGE = 'behavioral.html', S = null, B = null, ROLE = 'all', form = null, clock = 0;
+  var P = window.Prep, K = window.Marks, A = window.Ask, X = window.Practice, SP = window.StudyPlan, esc = P.esc, fmt = P.fmt, main = document.getElementById('main');
+  var PAGE = 'behavioral.html', S = null, B = null, ROLE = 'all', form = null, clock = 0, SHORT = 5;
 
-  P.ready(function () {
+  A.ready(function () {
     B = window.BEHAVIORAL; ROLE = P.role;
     P.nav(PAGE);
     if (!B) return;
@@ -235,7 +242,15 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
       e.preventDefault(); go(a.getAttribute('data-v'));
     });
     draw(0);
-  }, { need: ['behavioral'] });
+  }, { need: ['behavioral'], more: function () { return SP.cardFiles(X.plan()); } });
+
+  // ------------------------------------------------------------ the plan that was opened last
+  // Its next step. While that is a story, the page offers the next one by itself.
+  function step() { var o = X.plan(); return o ? X.next(o) : null; }
+  function isTale(n) { return !!n && n.kind === 'story'; }
+  // The interview is less than half a day away: no new story any more.
+  function soon() { var o = X.plan(), t = o && SP.interviewAt(o); return !!t && t - Date.now() < 12 * 3600000; }
+  function toTell(skip, due) { return S.nextTell(beh(), ROLE, Date.now(), skip, { soon: soon(), due: due }); }
 
   // ------------------------------------------------------------ addresses
   function beh() { return P.load().beh || {}; }
@@ -252,7 +267,7 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
     var o = { emp: S.emp[a.get('employer')] || null, value: S.value[a.get('value')] || null };
     main.className = 'one';
     if (a.get('practice') === '1' && !q) {
-      q = S.nextTell(beh(), ROLE, Date.now());
+      q = toTell();
       if (!q) { go('q=' + S.nextWrite(beh(), ROLE), true); return; }
       go('q=' + q + '&tell=1', true); return;
     }
@@ -302,8 +317,8 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
     var most = five.map(function (k) { return S.lead(k.id, ROLE); }), short = S.talks.map(function (k) { return S.lead(k.id, ROLE); }), seven = most.concat(short), said = seven.map(function (p) { return S.last(b, p); }), told = said.filter(Boolean).length;
     var bar = all ? said.map(function (x) { return !x ? '' : x.rate === 'got' ? 'on' : 'again'; }) : five.map(function (k) { return has(k) ? 'on' : ''; }), act;
     if (all) {
-      var pid = S.nextTell(b, ROLE, Date.now()), x = S.forQ(b, pid), last = S.last(b, pid);
-      act = '<section class="nextup"><p class="eyebrow">' + (!last ? 'Tell this one next' : last.rate === 'got' ? 'Tell it again, so that it stays easy' : 'Not yet, the last time') + '</p><h2>' + esc(S.question(pid, ROLE).ask) + '</h2><p>' + (S.question(pid, ROLE).talk ? 'A short answer' : esc(x.name)) + (S.secs(x) < 25 ? '' : ', about ' + P.fmtDur(Math.round(S.secs(x) / 10) * 10)) + '</p><a class="btn primary big" ' + to('q=' + pid + '&tell=1') + '>Tell it out loud</a><a class="quiet" ' + to('q=' + pid) + '>Read it first</a></section>';
+      var pid = toTell(), x = S.forQ(b, pid), last = S.last(b, pid), talk = S.question(pid, ROLE).talk;
+      act = '<section class="nextup"><p class="eyebrow">' + (!last ? 'Tell this one next' : last.rate === 'got' ? 'Tell it again, so that it stays easy' : 'Not yet, the last time') + '</p><h2>' + esc(S.asked(b, pid, ROLE)) + '</h2><p>' + (talk ? 'A short answer' : last ? 'Which of your stories fits?' : esc(x.name)) + (S.secs(x) < 25 || (last && !talk) ? '' : ', about ' + P.fmtDur(Math.round(S.secs(x) / 10) * 10)) + '</p><a class="btn primary big" ' + to('q=' + pid + '&tell=1') + '>Tell it out loud</a><a class="quiet" ' + to('q=' + pid) + '>Read it first</a></section>';
     } else {
       // Three stories first, then telling them is worth more than writing the next one.
       var write = w ? button(ready < 3, 'q=' + w + '&edit=1', n ? 'Write the next story' : 'Write my first story') : '', tell = n ? button(ready > 2, 'practice=1', 'Practice: tell a story') : '';
@@ -551,45 +566,47 @@ h2.sub { margin: 0 0 0.6rem; font-size: 1.15rem; }
 
   // ------------------------------------------------------------ tell it out loud: the question, a clock, then the points
   function tellView(pid, o) {
-    var b = beh(), q = S.question(pid, ROLE, !!o.emp), x = S.forQ(b, pid), t = S.last(b, pid), left = t && t.pts && t.of === q.look.length ? q.look.filter(function (l, i) { return t.pts.indexOf(i) < 0; }) : [];
+    var b = beh(), q = S.question(pid, ROLE, !!o.emp), x = S.forQ(b, pid), t = S.last(b, pid), ask = o.emp ? q.ask : S.asked(b, pid, ROLE), inPlan = isTale(step());
+    // What the reader ticks: the parts of the own story, or without one the points of a good answer.
+    var list = x ? S.beats(x) : q.look.map(function (l) { return { p: l }; }), left = t && t.pts && !!t.own === !!x && t.of === list.length ? list.filter(function (l, i) { return t.pts.indexOf(i) < 0; }) : [];
     var min = q.talk ? '60 to 90 seconds' : '2 minutes', from = 0, secs = 0;
-    put(top('q=' + pid + came(o), q.talk ? 'My answer' : 'My story', 'Tell it out loud') + '<article class="q" id="card"><h1>' + esc(q.ask) + '</h1><p class="hint">Take about ' + min + '. Do not read it.' +
-      (left.length && t.pts.length ? ' <b>Last time you left out:</b> ' + fmt(left[0]) : '') + '</p><p class="clock" id="clock" role="timer">0:00</p><button type="button" class="btn primary big wide" id="start">Start the clock</button>' +
+    put(top('q=' + pid + came(o), q.talk ? 'My answer' : 'My story', 'Tell it out loud') + '<article class="q" id="card"><h1>' + esc(ask) + '</h1><p class="hint">Take about ' + min + '. Do not read it.' +
+      (left.length && t.pts.length ? ' <b>Last time you left out:</b> ' + (x ? esc(left[0].p.split(/\s+/).slice(0, 8).join(' ')) + ' ...' : fmt(left[0].p)) : '') + '</p><p class="clock" id="clock" role="timer">0:00</p><button type="button" class="btn primary big wide" id="start">Start the clock</button>' +
       (x ? '<div class="stuck" id="stuck"><button type="button" class="linkish" id="hint">Stuck? Show the first words</button></div>' : '') + '</article>');
     if ($('hint')) $('hint').onclick = function () { $('stuck').innerHTML = '<p class="hint" tabindex="-1">' + (q.talk ? '' : '<b>' + esc(x.name) + '.</b> ') + 'These are the first words of each part. Say the rest yourself.</p>' + tale(x, q, true); $('stuck').firstChild.focus({ preventScroll: true }); };
     $('start').onclick = function () {
-      if (from) { clearInterval(clock); secs = (Date.now() - from) / 1000; points(); return; }
-      from = Date.now(); this.textContent = 'I am done';
+      if (from) { clearInterval(clock); secs = (P.awake() - from) / 1000; points(); return; }
+      from = P.awake(); this.textContent = 'I am done';
       clock = setInterval(function () {
-        var n = Math.floor((Date.now() - from) / 1000), c = $('clock');
+        var n = Math.floor((P.awake() - from) / 1000), c = $('clock');
         c.textContent = time(n); c.classList.toggle('long', n > q.secs + 15);
       }, 250);
     };
     function time(n) { return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); }
     function points() {
-      var n = Math.round(secs), slow = n > q.secs + 15, fast = n < (q.talk ? 30 : 45);
-      $('card').innerHTML = '<h1>' + esc(q.ask) + '</h1><p class="hint"><b>' + time(n) + '.</b> ' + (slow ? 'Too long: cut the start.' : fast ? 'Short: say more about what you did.' : 'Good length.') + '</p>' +
-        '<div class="answer"><div><h2 tabindex="-1">What a good answer has</h2><p class="hint">Tick what you said.</p><ul class="points">' + q.look.map(function (l, i) { return '<li><label class="check"><input type="checkbox" data-i="' + i + '"><span>' + fmt(l) + '</span></label></li>'; }).join('') + '</ul>' +
+      // In a few seconds nobody can have told it, so there is only Not yet, as in the mock interview.
+      var n = Math.round(secs), slow = n > q.secs + 15, fast = n < (q.talk ? 30 : 45), quick = n < SHORT, my = q.talk ? 'My answer' : 'My story';
+      $('card').innerHTML = '<h1>' + esc(ask) + '</h1><p class="hint"><b>' + time(n) + '.</b> ' + (quick ? 'Too short to count, so this one is Not yet.' : slow ? 'Too long: cut the start.' : fast ? 'Short: say more about what you did.' : 'Good length.') + '</p>' +
+        '<div class="answer"><div><h2 tabindex="-1">' + (x ? my + (q.talk ? '' : ': ' + esc(x.name)) : 'What a good answer has') + '</h2><p class="hint">Tick what you said.' + (x ? ' Got it means: all of it, without looking.' : '') + '</p><ul class="points">' + list.map(function (l, i) {
+          return '<li>' + (l.k && (!i || list[i - 1].k !== l.k) ? '<p class="part">' + esc(l.k === 'text' ? 'My draft from before' : q.fields[S.fields.indexOf(l.k)][0]) + '</p>' : '') + '<label class="check"><input type="checkbox" data-i="' + i + '"><span>' + (x ? esc(l.p) : fmt(l.p)) + '</span></label></li>';
+        }).join('') + '</ul>' +
         '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + fmt(q.next[((t || {}).n || 0) % q.next.length].q) + '</p></section></div>' +
-        (x ? P.panel([['mine', q.talk ? 'My answer' : 'My story', tale(x, q)], ['notes', 'My notes', notes(pid, x)]], 'What I wrote') : '') + '</div>';
+        (x ? P.panel([['notes', 'My notes', notes(pid, x)], ['look', 'What a good answer has', ul(q.look)]], 'Help with this ' + (q.talk ? 'answer' : 'story')) : '') + '</div>';
       main.classList.add('docked');
-      main.insertAdjacentHTML('beforeend', '<div class="dock"><button type="button" class="btn" data-r="again">Not yet</button><button type="button" class="btn primary" data-r="got">Got it</button></div>');
+      main.insertAdjacentHTML('beforeend', '<div class="dock"><button type="button" class="btn' + (quick ? ' primary' : '') + '" data-r="again">Not yet</button>' + (quick ? '' : '<button type="button" class="btn primary" data-r="got">Got it</button>') + '</div>');
       window.scrollTo(0, 0);
       main.querySelector('.answer h2').focus({ preventScroll: true });
       each('[data-r]', function (z) { z.onclick = function () { rate(z.getAttribute('data-r')); }; });
     }
     function rate(r) {
       var pts = [].filter.call(main.querySelectorAll('[data-i]'), function (c) { return c.checked; }).map(function (c) { return Number(c.getAttribute('data-i')); }), words = x ? S.words(S.fields.concat(['text']).map(function (k) { return x[k]; }).join(' ')) : 0;
-      P.update(function (s) {
-        var y = s.beh = s.beh || {}, was = (y.told = y.told || {})[pid] || {};
-        y.told[pid] = { rate: r, secs: Math.round(secs), n: (was.n || 0) + 1, t: Date.now() };
-        if (pts.length) { y.told[pid].pts = pts; y.told[pid].of = q.look.length; }
-      });
-      P.record({ kind: 'beh-story', id: pid, type: 'tell', rate: r === 'got' ? 'got' : 'missed', secs: secs, checks: pts.length || undefined, of: pts.length ? q.look.length : undefined, words: words || undefined });
-      var y = beh(), n = S.nextTell(y, ROLE, Date.now(), pid), again = n === pid || !n, w = S.nextWrite(y, ROLE);
+      P.update(function (s) { S.mark(s.beh = s.beh || {}, pid, pts.length ? { rate: r, secs: Math.round(secs), pts: pts, of: list.length, own: x ? 1 : undefined } : { rate: r, secs: Math.round(secs) }, Date.now()); });
+      A.useLog(A.since(0).concat(P.record({ kind: 'beh-story', id: pid, type: 'tell', rate: r === 'got' ? 'got' : 'missed', secs: secs, checks: pts.length || undefined, of: pts.length ? list.length : undefined, words: words || undefined })));
+      // A telling for the plan goes on until its time for stories is over. Else it goes on while one of the most asked ones is due. Then the plan comes.
+      var y = beh(), n = toTell(pid), again = n === pid || !n, w = S.nextWrite(y, ROLE), to1 = step(), over = r === 'got' && !!to1 && !isTale(to1) && (inPlan || !toTell(pid, true));
       put(top(o.emp ? 'employer=' + o.emp.id : '', o.emp ? o.emp.name : 'My stories') + '<div class="score"><h1>' + (r === 'got' ? 'Got it' : 'Not yet') + '</h1><p>' + (r === 'got' ? 'You told it in ' + time(Math.round(secs)) + '.' : (x ? 'Read your ' + (q.talk ? 'answer' : 'story') + ' once more' : 'Look at the example') + ', then tell it again.') + '</p></div>' +
-        (r !== 'got' ? next('Next', q.ask, 'q=' + pid + came(o), x ? 'Read it' : 'See the example') : !again ? next('Next', S.question(n, ROLE).ask, 'q=' + n + '&tell=1', 'Tell this one') : w ? next('Next', S.question(w, ROLE).ask, 'q=' + w + '&edit=1', 'Write this story') : next('Next', q.ask, 'q=' + pid + '&tell=1', 'Tell it again')) +
-        '<p class="more"><a ' + to(r !== 'got' ? 'q=' + pid + '&tell=1' + came(o) : '') + '>' + (r !== 'got' ? 'Tell it again now' : 'My stories') + '</a></p>');
+        (over ? X.nextCard(X.plan()) : r !== 'got' ? next('Next', q.ask, 'q=' + pid + came(o), x ? 'Read it' : 'See the example') : !again ? next('Next', S.asked(y, n, ROLE), 'q=' + n + '&tell=1', 'Tell this one') : w ? next('Next', S.question(w, ROLE).ask, 'q=' + w + '&edit=1', 'Write this story') : next('Next', q.ask, 'q=' + pid + '&tell=1', 'Tell it again')) +
+        '<p class="more"><a ' + to(r !== 'got' ? 'q=' + pid + '&tell=1' + came(o) : over && !again ? 'q=' + n + '&tell=1' : '') + '>' + (r !== 'got' ? 'Tell it again now' : over && !again ? 'Tell one more' : 'My stories') + '</a></p>');
       window.scrollTo(0, 0);
       var h = main.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true });
     }

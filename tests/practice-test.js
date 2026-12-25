@@ -235,7 +235,7 @@ same('a day', [X.day(P.today()), X.day('2026-03-04 10:00')], ['Today', 'Mar 4'])
 {
   const box = { local: {}, session: {} }, w = open('practice.html?' + PLAN + '&role=support', box).w, S = w.Practice, Q = w.Ask, sets = Q.plan(o).sets;
   const a = S.next(o);
-  check('first learn set 1, with the time that the plan page shows for the set', a.set === 1 && a.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support/.test(a.href) && a.line === '5 questions, about ' + w.Prep.mins(sets[0].minutes) + '. Read the cheat sheet and the answers, then a mock interview.' && w.Prep.mins(sets[0].minutes) === '45 min', JSON.stringify(a));
+  check('first learn set 1, with the time that the plan page shows for the set', a.set === 1 && a.what === 'learn' && /^practice\.html\?set=1&go=1&job=aws-support/.test(a.href) && a.line === '5 questions, about ' + w.Prep.mins(sets[0].minutes) + '. Read the cheat sheet and the answers, then a mock interview. You can stop after any question.' && w.Prep.mins(sets[0].minutes) === '45 min', JSON.stringify(a));
   sets[0].refs.forEach((r) => Q.rate(r, 'got'));
   const b = S.next(o);
   check('then its mock interview, with the time that is left of the set', b.set === 1 && b.what === 'mock' && /^practice\.html\?set=1&go=1&/.test(b.href) && b.line === 'You read the answers. Now a mock interview, about 10 min.', JSON.stringify(b));
@@ -428,6 +428,16 @@ function mock(t, how, ticks) {
   same('the step "Why this job" has its two questions, is ticked after them, and the next step of the plan comes', [said.length, before, step(), /^Next in my plan/.test(why.at('.nextup'))], [2, 0, ['day:employer'], true]);
   const odd = open('mock.html?refs=hire%23ask&' + PLAN + '&step=set:1&role=support'); mock(odd, 'g', 0);
   same('no other step can be ticked by an address', JSON.stringify(odd.state.planDone || {}).includes('day:'), false);
+  // A question about the reader, answered here with their own story for it, was told. My stories asks for another one then.
+  const beh = { stories: { 'all-b07': { s: 'Two shops wanted the same van.', a: 'I asked both.', r: 'They took turns.', at: '2026-12-20' } } }, tale = open('mock.html?refs=hire%23conflict,network%23dns&role=support', { local: { 'prepSite.v1': JSON.stringify({ beh }) } });
+  mock(tale, 'g', 0);
+  same('a story told in a mock interview counts as told', [Object.keys(tale.state.beh.told), tale.state.beh.told['all-b07'].rate, tale.state.beh.told['all-b07'].n], [['all-b07'], 'got', 1]);
+  const bare = open('mock.html?refs=hire%23conflict&role=support', { local: { 'prepSite.v1': JSON.stringify({ beh: { stories: {} } }) } }); mock(bare, 'g', 0);
+  same('... and without a story nothing was told', (bare.state.beh || {}).told, undefined);
+  // The phone locks for 40 minutes in the middle of an answer: that is no time for the answer (Prep.awake).
+  const lock = open('mock.html?topic=dns&n=1&role=support'), after = (min) => { lock.w.Date = CLOCK.ahead(() => min * 60000); }, hide = (on) => { lock.w.document.hidden = on; fire('visibilitychange', lock.w.document.body); };
+  after(1); hide(true); after(41); hide(false); after(42); lock.click('#done'); lock.click('[data-r="got"]');
+  same('a locked phone stops the clock of an answer', lock.state.log.filter((e) => e.kind === 'say').map((e) => Math.round(e.secs / 60)), [2]);
   const slow = open('mock.html?topic=dns&n=5&role=support');
   slow.w.Date = CLOCK.ahead(() => 121000);
   check('the clock counts up', /^\d+:\d\d$/.test(slow.at('#clock')), slow.at('#clock'));
@@ -603,7 +613,7 @@ function work(t, how) {
   const m = open(go.went, box); mock(m, 'g', 0);
   same('after the mock interview the set is not done yet', [done(), m.at('.nextup .eyebrow')], [false, 'Next: part 2 of 2']);
   const w = open('practice.html?' + at, box).w;
-  check('the plan goes on where it was left', /^Part 2 of 2: quick quiz\. 5 of 8 answered\.$/.test(w.Practice.next(o).line) && (w.Practice.next(o).segs.match(/class="on"/g) || []).length === 5 && w.Practice.next(o).label === 'Continue', JSON.stringify(w.Practice.next(o)));
+  check('the plan goes on where it was left, at the open part itself, and says how long that part takes', /^Part 2 of 2: quick quiz, about \d+ min left\. 5 of 8 answered\.$/.test(w.Practice.next(o).line) && /^quiz\.html\?.*&flow=/.test(w.Practice.next(o).href) && (w.Practice.next(o).segs.match(/class="on"/g) || []).length === 5 && w.Practice.next(o).label === 'Continue', JSON.stringify(w.Practice.next(o)));
   const again = open('practice.html?set=1&go=1&' + at, box); check('and so does its button', /^quiz\.html\?.*flow=\w+-1/.test(again.went), again.went);
   const q = open(again.went, box); play(q, 'r');
   check('the last part makes the set done, and set 2 is next', done() && /^Set 1 is done\. Next in my plan$/.test(q.at('.nextup .eyebrow')) && /^practice\.html\?set=2&go=1&/.test(q.one('.nextup .primary').getAttribute('href')), q.at('.nextup'));
@@ -747,7 +757,7 @@ function work(t, how) {
   const steps = () => Object.values(t.state.flows)[0].steps; t.click('#start');
   same('it opens first, in the short version', [t.went || t.w.location.href, steps().map((s) => s.name)].map(String).map((x) => /^read\.html\?.*&v=15&flow=\w+-0$/.test(x) || x), [true, 'Cheat sheet,Read the answers,Mock interview']);
   const id = Object.keys(t.state.flows)[0], part = (i) => page('&flow=' + id + '-' + i).w, f = () => page().w.Prep.load().flows[id];
-  same('it has no questions, so it does not count as answered', (({ of, n, line }) => [of, n, line])(t.w.Practice.progress(f())), [10, 0, 'Part 1 of 3: cheat sheet. 0 of 10 answered.']);
+  same('it has no questions, so it does not count as answered', (({ of, n, line }) => [of, n, line])(t.w.Practice.progress(f())), [10, 0, 'Part 1 of 3: cheat sheet, about 15 min left. 0 of 10 answered.']);
   const parts = (...l) => t.w.Practice.progress({ done: {}, steps: l.map((name) => ({ name, line: '2 tasks.', href: 'scenarios.html' })) }).line;
   same('a name inside a sentence begins small, but SQL keeps its capitals', [parts('SQL queries', 'Mock interview'), parts('Scripts and commands', 'SQL queries')], ['Part 1 of 2: SQL queries. 0 of 4 answered.', 'Part 1 of 2: scripts and commands. 0 of 4 answered.']);
   check('nothing is begun yet', page().w.Practice.next(o).label === 'Start');
@@ -827,7 +837,7 @@ function work(t, how) {
   start('quiz'); same('a practice without an answer is not in the list', list().body.querySelectorAll('.going li').length, 1);
   const q = start('quiz'); q.click('#reveal'); q.click('.opt'); q.click('[data-conf="sure"]'); q.click('#next');
   let l = list(), rows = l.body.querySelectorAll('.going li');
-  check('both are there, the last one first, with how far they are', rows.length === 2 && /^Quick quiz ?.+ 1 of 10 answered\. Details/.test(text(rows[0])) && /^Mock interview ?.+ 1 of 5 answered\. Details/.test(text(rows[1])), rows.map(text).join(' | '));
+  check('both are there, the last one first, with how far they are', rows.length === 2 && /^Quick quiz ?.+ 1 of 10 answered, about 15 min left\. Details/.test(text(rows[0])) && /^Mock interview ?.+ 1 of 5 answered, about 8 min left\. Details/.test(text(rows[1])), rows.map(text).join(' | '));
   same('a segment for each question says how it went, and one tap goes on', [rows[1].querySelectorAll('.segs i').map((i) => i.className), rows.map((r) => text(r.querySelector('a.on')))], [['on', '', '', '', ''], ['Continue', 'Continue']]);
   box.session = {}; // another tab, or another device
   fire('click', rows[1].querySelector('.face')); const sheet = () => l.w.document.body.querySelector('.sheet'), inside = sheet().querySelector('.in');

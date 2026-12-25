@@ -8,8 +8,8 @@
 //   bank: [{ title, st, a, r }]                                       st: situation and task in one field.
 //   done, choices, emp, converted
 // Added by this page: title in a story, id and t in a bank story, use: { <prompt id>: 's:<key>' or 'b:<id>' } for a story chosen
-// for a question, and told: { <prompt id>: { rate, secs, n, t, pts, of } } for the last time it was told out loud (pts: the points
-// of the list that were ticked).
+// for a question, and told: { <prompt id>: { rate, secs, n, t, pts, of, own } } for the last time it was told out loud (pts: the parts of the
+// own story that were ticked, or without own the points of a good answer).
 (function () {
   'use strict';
   var FIELDS = ['s', 't', 'a', 'r'];
@@ -420,6 +420,8 @@
       return 'Ready to tell.';
     }
 
+    // The paragraphs of a story in the order of the page: what the reader ticks after telling it. [{ k: 'a', p: 'I first listed ...' }]
+    function beats(x) { return [].concat.apply([], ['text'].concat(FIELDS).map(function (k) { return paras(x[k]).map(function (p) { return { k: k, p: p }; }); })); }
     // The paragraphs of a text, and the first words of each one: what helps to go on while telling. [{ k: 'a', l: ['I moved the', ...] }]
     function paras(t) { return str(t).split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean); }
     function cues(x) {
@@ -460,11 +462,28 @@
       (k ? k.ids : [pid]).forEach(function (x) { var t = (b.told || {})[x]; if (t && (!best || t.t > best.t)) best = t; });
       return best;
     }
-    // The question to tell next: one rated Not yet some time ago, then one never told, then the one told longest ago.
-    function nextTell(b, role, now, skip) {
-      var l = KINDS.map(function (k, i) { return { pid: lead(k.id, role), i: i }; }).filter(function (x) { return x.pid !== skip && !!forQ(b, x.pid); });
-      l.forEach(function (x) { var t = last(b, x.pid); x.t = t ? t.t : 0; x.rank = !t ? 1 : t.rate !== 'got' ? (now - t.t > 10 * 60000 ? 0 : 3) : 2; });
+    // It was told out loud: in My stories, or as the answer in a mock interview (Stories.said). v: { rate, secs, pts, of, own }.
+    function mark(b, pid, v, now) { v.n = ((last(b, pid) || {}).n || 0) + 1; v.t = now; (b.told = b.told || {})[pid] = v; }
+    // The words of the question for the next telling: its own the first time, then the other ways people ask it, one after the other. So the
+    // reader learns to find the story, and not the answer to one sentence.
+    function asked(b, pid, role) {
+      var q = question(pid, role), n = (last(b, pid) || {}).n || 0, l = q.talk ? [] : q.also.filter(function (y) { return /^(Tell me|Describe|Walk me)/.test(y); });
+      return n && l.length ? l[(n - 1) % l.length] : q.ask;
+    }
+    // The question to tell next. 0: rated Not yet some time ago. 1: one of the seven that are asked most (TALKS and first) and that nobody told
+    // yet. 2: one of the seven whose time has come again (AGAIN: hours after the first, the second and each later telling). 3: another one that
+    // nobody told. 4: the one told longest ago. 5: rated Not yet just now. o.soon: the interview is close, so nothing new comes, only the seven
+    // again. o.due: only 0 to 2, and '' says that it is enough for now.
+    var AGAIN = [4, 20, 72];
+    function nextTell(b, role, now, skip, o) {
+      var top = TALKS.concat(first(role).map(function (k) { return k.id; })), l; o = o || {};
+      l = KINDS.map(function (k, i) { var n = top.indexOf(k.id); return { pid: lead(k.id, role), top: n >= 0, i: n < 0 ? i + top.length : n }; }).filter(function (x) { return x.pid !== skip && !!forQ(b, x.pid); });
+      l.forEach(function (x) {
+        var t = last(b, x.pid), h = t ? (now - t.t) / 3600000 : 0; x.t = t ? t.t : 0;
+        x.rank = !t ? (x.top ? 1 : o.soon ? 4.5 : 3) : t.rate !== 'got' ? (h > 1 / 6 ? 0 : 5) : x.top && h > (o.soon ? 1 : AGAIN[Math.min(t.n || 1, AGAIN.length) - 1]) ? 2 : 4;
+      });
       l.sort(function (m, n) { return m.rank - n.rank || m.t - n.t || m.i - n.i; });
+      if (o.due) return l.length && l[0].rank < 3 ? l[0].pid : '';
       return l.length ? l[0].pid : skip && forQ(b, skip) ? skip : '';
     }
     // The first question that needs a story and has none: one of the first five, then the most asked of the others.
@@ -570,7 +589,7 @@
       would: WOULD, kinds: KINDS, groups: GROUPS, first: first, also: also, offer: offer, think: THINK, talks: TALKS.map(function (id) { return KIND[id]; }), fields: FIELDS, emp: EMP, value: VALUE, prompt: PROMPT,
       kindOf: kindOf, lead: lead, own: own, values: valuesOf, ofRole: ofRole, question: question, name: name, freq: freq, clean: clean, words: words,
       hasText: hasText, told: told, read: read, list: list, forQ: forQ, forRef: forRef, fits: fits, count: count, fresh: fresh, write: write, use: use, remove: remove,
-      shelves: shelves, near: near, change: change, paras: paras, cues: cues, lines: lines, secs: secs, coach: coach, ready: ready, last: last, drill: drill, nextTell: nextTell, nextWrite: nextWrite, brief: brief, expect: expect, convert: convert
+      shelves: shelves, near: near, change: change, paras: paras, beats: beats, cues: cues, lines: lines, secs: secs, coach: coach, ready: ready, last: last, mark: mark, asked: asked, drill: drill, nextTell: nextTell, nextWrite: nextWrite, brief: brief, expect: expect, convert: convert
     };
   }
 
@@ -586,10 +605,10 @@
   }
   // For a practice page, with the answer to a question of the guides (ref). card: the reader's own story, with the first words of each part, or all
   // of it (whole), and a link to it. start: when there is none yet, a link to write one, or to the story that can answer this too. Both are '' for
-  // a question that no story answers, and one of them always is.
+  // a question that no story answers, and one of them always is. b: the saved stories, when they are not those of this browser (tests).
   function link(f, text, more) { return '<p class="links"><a href="' + window.Prep.esc(window.Prep.href('behavioral.html', 'q=' + f.pid + (more || ''))) + '">' + text + '</a></p>'; }
-  function card(ref, whole) {
-    var S = logic(), f = S.forRef(saved(), ref), esc = window.Prep.esc, my, names, parts;
+  function card(ref, whole, b) {
+    var S = logic(), f = S.forRef(b || saved(), ref), esc = window.Prep.esc, my, names, parts;
     if (!f || !f.x) return '';
     my = f.talk ? 'answer' : 'story'; names = f.talk ? LABELS[f.kind.id] : STAR.map(function (y) { return y[0]; });
     parts = whole ? ['text'].concat(FIELDS).filter(function (k) { return full(f.x[k]); }).map(function (k) { return { k: k, l: S.paras(f.x[k]) }; }) : S.cues(f.x);
@@ -598,10 +617,32 @@
       return '<dt>' + esc(i < 0 ? 'My draft' : names[i]) + '</dt><dd>' + c.l.map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</dd>';
     }).join('') + '</dl>' + link(f, 'Open my ' + my) + '</section>';
   }
+  // The first five words of each part, in one line: what is enough to remember it by. '' without an answer of one's own.
+  function cue(ref, b) {
+    var f = logic().forRef(b || saved(), ref);
+    return !f || !f.x ? '' : logic().beats(f.x).slice(0, 4).map(function (y) { return y.p.split(/\s+/).slice(0, 5).join(' ').replace(/[,;:.]+$/, ''); }).join(' \u00b7 ');
+  }
+  // The stories to have ready for this round, those that are asked most first, as on My stories: at most n of [{ id, name }]. not: the ids that
+  // the page shows already.
+  function ready(round, role, n, not, b) {
+    var S = logic(), by = {}, seen = {}, me = { recruiter: 'intro why leaving strengths', final: 'why strengths weakness' }[round]; b = b || saved();
+    S.kinds.forEach(function (k) { by[k.id] = k; });
+    me = me ? me.split(' ').map(function (id) { return by[id]; }) : [];
+    return (round === 'recruiter' ? me.concat(S.first(role)) : S.first(role).concat(me)).map(function (k) { return S.forQ(b, k.ids[0]); }).concat(S.list(b)).filter(function (x) {
+      return x && !seen[x.id] && (seen[x.id] = true) && (not || []).indexOf(x.id) < 0;
+    }).slice(0, n).map(function (x) { return { id: x.id, name: x.name }; });
+  }
   function start(ref) {
     var f = logic().forRef(saved(), ref);
     if (!f || f.x) return '';
     return f.may ? '<p>Your story "' + window.Prep.esc(f.may.name) + '" can answer this too.</p>' + link(f, 'Use it here, or write another one') : link(f, 'Write my ' + (f.talk ? 'answer' : 'story') + ' for this question', '&edit=1');
   }
-  window.Stories = { make: make, asked: ASKED, none: NO_STORY, missing: missing, card: card, start: start };
+  // A question of the guides was answered out loud in a mock interview, and the reader has a story for it: it was told now.
+  function said(ref, rate, secs) {
+    var f = logic().forRef(saved(), ref);
+    if (f && f.x) window.Prep.update(function (s) { logic().mark(s.beh = s.beh || {}, f.pid, { rate: rate, secs: secs }, Date.now()); });
+  }
+  // How many stories and answers went wrong the last time, for Review.
+  function missed() { var t = saved().told || {}; return logic().kinds.filter(function (k) { var x = logic().last({ told: t }, k.ids[0]); return x && x.rate !== 'got' && logic().forQ(saved(), k.ids[0]); }).length; }
+  window.Stories = { make: make, asked: ASKED, none: NO_STORY, missing: missing, card: card, cue: cue, ready: ready, start: start, said: said, missed: missed };
 })();

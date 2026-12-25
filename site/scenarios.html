@@ -389,7 +389,7 @@ Prep.ready(function (R) {
   }
   function nextTask() { return window.Steps.nextOpen(queue.length, idx, function (k) { return !session[k]; }); }
   function show() {
-    cur = queue[idx]; view = { submitted: false }; shownAt = Date.now();
+    cur = queue[idx]; view = { submitted: false }; shownAt = P.awake();
     var kind = label(cur.type), from = cur.who && !/^all /i.test(cur.who) ? cur.who : /^(job|options|kind)$/.test(choice.what) ? fromRole(cur) : '';
     $('typeTag').textContent = [kind, cur.area && kind.indexOf(cur.area) < 0 ? cur.area : '', from].filter(Boolean).join(' · ');
     $('pos').textContent = queue.length === 1 ? '' : 'Task ' + (idx + 1) + ' of ' + queue.length;
@@ -428,12 +428,12 @@ Prep.ready(function (R) {
     if (cur.type === 'rank') return view.order.map(function (v, i) { return (i + 1) + '. ' + (cur.items[v].t || cur.items[v]); }).join('\n');
     return o(view.sel);
   }
-  var shownAt = Date.now();
+  var shownAt = P.awake();
   // why: the reason in the list of the last screen, for a task below full points. had: { of, pts }, the points that the reader ticked.
   function finish(got, max, why, had) {
     view.submitted = true;
     P.wrote(cur.id, answerText());
-    if (P.record) P.record({ kind: 'scen', id: cur.id, type: cur.type, topic: cur.topics && cur.topics[0], got: got, max: max, of: had && had.of, pts: had && had.pts, secs: ((view.opened || Date.now()) - shownAt) / 1000 });
+    if (P.record) P.record({ kind: 'scen', id: cur.id, type: cur.type, topic: cur.topics && cur.topics[0], got: got, max: max, of: had && had.of, pts: had && had.pts, secs: ((view.opened || P.awake()) - shownAt) / 1000 });
     session[idx] = ({ id: cur.id, title: cur.title, type: cur.type, got: got, max: max, why: why || '', item: cur });
     DONE[cur.id] = { got: got, max: max, at: P.today() };
     var id = cur.id;
@@ -573,7 +573,7 @@ Prep.ready(function (R) {
   // The answer is open, and two buttons rate it. rate(r): one tap saves the task and goes on. Ticks on fewer than half of the points count as
   // Not yet, as in a mock interview (Ask.thin). why(pts): what the last screen says about a task that comes again.
   function opened(why) {
-    view.submitted = true; view.opened = Date.now(); view.why = why;
+    view.submitted = true; view.opened = P.awake(); view.why = why;
     hide('submit'); hide('notYet', false); hide('gotIt', !!view.wrong);
     $('notYet').classList.toggle('primary', !!view.wrong);
   }

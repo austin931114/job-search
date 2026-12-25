@@ -90,9 +90,9 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/history.js` | The history of all sessions, shown under Review: each question with the answer given, and a button to do them again. The choices made in a task are kept in the state (`wrote`), not in the answer log. A voice interview in Claude Code is listed too, with its notes |
 | `site/review.html` | Review: the questions rated Not yet, the questions and topics marked Important, and the highlights, in one place. One button asks them all, the missed ones first |
 | `site/mock.html` | A mock interview: any number of questions in mixed order. You answer out loud or in your head, then tick the key points that you had, and rate yourself. Nothing is typed, and no microphone is used |
-| `site/listen.html` | Listen and answer: it reads a question aloud, waits 10, 20 or 40 seconds, and then reads the short answer. The same addresses as `mock.html` |
+| `site/listen.html` | Listen and answer: it reads a question aloud, waits 10, 20 or 40 seconds, and then reads the short answer. Closed in between, it goes on at the same question. The same addresses as `mock.html` |
 | `site/read.html` | Cheat sheet: what a plan needs to know, as concepts to read, not as questions. 15 min has one line for each concept, 60 min adds how it works, an example and what it is not, and Full has a page for each topic with charts, commands and faults. The plan picks the topics, a tab customizes them, and a list shows one area at a time, and filters show one kind, typed words or all areas. 15 min is also the first part of set 1 of a plan: then one button leads from area to area and on to the answers. `?job=aws-support&kind=tech` |
-| `site/brief.html` | Last 10 minutes: the likely questions with a few words each, your stories, questions to ask, and a checklist on one page that prints. `?job=fde&kind=tech` |
+| `site/brief.html` | Last 10 minutes: the likely questions with a few words each, from your own answer where you wrote one, your stories, questions to ask, and a checklist on one page that prints. `?job=fde&kind=tech` |
 | `site/case.html` | Tasks to say out loud: find the cause of a fault, answer a customer, design a solution, or plan a config file or a script. `?topic=dns` or `?kind=fault` |
 | `site/subject.html`, `subjects.html`, `guide.html`, `interview.html`, `prepare.html`, `study.html` | The pages before the rebuild of 2026-12-23. Each one opens the new address of what it showed (`site/old-links.js`), so old bookmarks and the links in the notes keep working |
 | `site/terms.html` | Words: those of the last plan first, then all by letter, with a search. Each one has its meaning, an example, what it is confused with and what to remember. Merged words keep the other roles' wording. Mandarin for the technician words |
@@ -115,7 +115,7 @@ The pages are plain HTML, CSS and JavaScript and need no server and no build ste
 | `site/data/picks.js` | Written by `tools/subject-picks.js` from the map and the data: which items each subject shows, which files its page has to load, and what a plan has to know about a task before it chooses one (`EX_ABOUT`: type, level, tags and the questions that it practices). Don't edit it by hand |
 | `site/ask.js`, `site/data/asked.js`, `site/data/asked-src.js` | The question engine: every text of the guides as one interview question, how often candidates report it, and the plan made from them. `asked.js` is written by `tools/build-asked.mjs`. Don't edit it by hand |
 | `site/concepts.js`, `site/data/concepts.js`, `site/data/concepts/` | The cheat sheet. The files in `data/concepts/`, one for each area, say which concepts a topic has, their short lines, and which checked sentences of the words and texts each one shows. `concepts.js` makes the sheet of a plan from them. `node tests/concepts-test.js --show tcp` prints an entry with the place of every sentence |
-| `site/stories.js` | Your own stories for all pages: which story answers which question (`make`), which questions of the guides are about you and what kind of story each one asks for (`ASKED`), the box with your story beside an answer (`card`), and what is not written yet (`missing`), so that the plan can give time for it |
+| `site/stories.js` | Your own stories for all pages: which story answers which question (`make`), which questions of the guides are about you and what kind of story each one asks for (`ASKED`), the box with your story beside an answer (`card`), which one to tell next (`nextTell`), and what is not written yet (`missing`), so that the plan can give time for it |
 | `site/search.js`, `site/data/search.js` | The menu search and its index, written by `tools/build-search.js` |
 | `site/map.js` | Reads the map and the job families for all pages: which quiz questions a topic has, the links to a quiz, and where to read about a question |
 | `site/old-links.js`, `site/data/moved.js` | Where each old address leads now, and which question took the place of a repeated one. `tests/links-test.js` checks every link inside the site |
@@ -198,7 +198,7 @@ It loads the data the way a page does and checks duplicate ids, missing fields, 
 
 ### Study on an iPad or phone
 
-`serve.js` serves the site from this computer to other devices on the same Wi-Fi. It needs Node.js and no packages. A page gets all its data files in one zipped answer (`/site/files`, used by `fetchFiles` in `site/common.js`), so it also opens quickly away from home. On another server the files load one by one.
+`serve.js` serves the site from this computer to other devices on the same Wi-Fi. It needs Node.js and no packages. A page gets all its data files in one zipped answer (`/site/files`, used by `fetchFiles` in `site/common.js`), so it also opens quickly away from home. Pages and scripts are zipped too. On another server the files load one by one.
 
 ```sh
 node serve.js

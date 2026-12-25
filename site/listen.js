@@ -107,10 +107,11 @@
     if (x.topics) x.topics = x.topics.filter(function (id) { return A.topic(id); });
     plan = x.topics || x.again ? null : x.set || x.refs ? SP.here() : X.plan();
     if (!x.set && !x.topics && !x.refs && !x.again && plan) { var p = A.plan(plan); if (p.next) x.set = p.next.set; }
-    var c = X.pick(x, plan);
+    var was = X.held(), c = was && was.list ? { refs: was.list.map(function (y) { return y.ref; }), set: 0 } : X.pick(x, plan);
     if (!c || !c.refs.length) { nothing(); return; }
     A.load(c.refs, function () {
       S = { refs: c.refs, set: c.set || 0, i: 0, j: 0, on: false, rated: {}, steps: null, left: 0 };
+      if (was && was.list) { S.i = was.i; was.list.forEach(function (y) { if (y.r) S.rated[y.ref] = y.r; }); }
       start();
     }, { src: false });
   }, { more: function () { return SP.cardFiles(X.plan()); } });
@@ -161,7 +162,7 @@
     var n = S.refs.length;
     main.innerHTML = '<div class="stepline">' + back() + '<span class="where">Listen</span></div><article class="q"><h1>Listen and answer</h1>' +
       '<p class="hint"><span id="heard">' + n + (n === 1 ? ' question.' : ' questions.') + '</span> Answer each one out loud. Keep the screen on: the sound stops when it locks.</p>' +
-      (free ? '<p class="choose">How many questions</p>' + P.manyField('mock', 5, { now: S.set ? n : x.n }) : '') + settings() + '<button type="button" class="btn primary big" id="start">Start</button></article>';
+      (free && !S.i ? '<p class="choose">How many questions</p>' + P.manyField('mock', 5, { now: S.set ? n : x.n }) : '') + settings() + '<button type="button" class="btn primary big" id="start">' + (S.i ? 'Go on with question ' + (S.i + 1) : 'Start') + '</button></article>';
   }
 
   // ------------------------------------------------------------ one question
@@ -183,6 +184,8 @@
     if (i < S.refs.length - 1) out.push({ gap: AFTER }); else out.push({ say: 'That was the last question.', part: 'end' });
     return out;
   }
+  // The place is kept with the practice, for later and for any device.
+  function place() { X.hold({ i: S.i, list: S.refs.map(function (r) { return { ref: r, r: S.rated[r] || '' }; }) }); }
   function stateOf(r) { return S.rated[r] === 'got' ? 'on' : S.rated[r] ? 'again' : ''; }
   function menu() { window.Steps.use({ at: S.i, go: go, items: S.refs.map(function (r) { return { text: esc(spoken(A.q(r).ask)), topic: A.q(r).topicName, state: stateOf(r) }; }) }); }
   function screen() {
@@ -261,7 +264,7 @@
   function go(i) {
     if (i >= S.refs.length) { end(); return; }
     stop();
-    S.i = i; S.j = 0; S.left = 0; S.on = true; S.steps = steps(S.refs[i], i);
+    S.i = i; S.j = 0; S.left = 0; S.on = true; S.steps = steps(S.refs[i], i); place();
     screen(); run();
   }
   // The last question was read to its end. Its screen stays, so that it can still be rated.
@@ -270,12 +273,12 @@
     var ref = S.refs[S.i], r = b.getAttribute('data-r');
     if (S.rated[ref] === r) return;
     S.rated[ref] = r;
-    A.rate(ref, r);
+    A.rate(ref, r); place();
     menu();
     [].forEach.call(main.querySelectorAll('[data-r]'), function (o) { o.setAttribute('aria-pressed', String(o === b)); });
   }
   function end() {
-    stop(); S.on = false; window.Steps.use(null, S.refs.map(stateOf));
+    stop(); S.on = false; window.Steps.use(null, S.refs.map(stateOf)); X.hold(null);
     var rated = Object.keys(S.rated), got = rated.filter(function (r) { return S.rated[r] === 'got'; }).length, s;
     if (rated.length) X.keep({ mode: 'listen', right: got, total: rated.length, topics: X.uniq(rated.map(A.topicOf)) });
     // A set whose questions were all answered and rated here counts as its mock interview.
@@ -293,7 +296,7 @@
     if (!b || !S) return;
     if (b.hasAttribute('data-wait') || b.hasAttribute('data-speed')) choose(b);
     else if (b.hasAttribute('data-r')) rate(b);
-    else if (b.id === 'start') { P.startRun(); go(0); }
+    else if (b.id === 'start') { P.startRun(); go(S.i); }
     else if (b.id === 'over') { S.rated = {}; go(0); }
     else if (b.id === 'pause') { if (S.on) pause(); else resume(); }
     else if (b.id === 'again') go(S.i);

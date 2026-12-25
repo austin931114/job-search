@@ -87,7 +87,7 @@ h1:focus { outline: none; }
 // missed (rated Not yet), important (questions and topics with a star) and the highlights. #important or #highlights opens a list.
 (function () {
   'use strict';
-  var P = window.Prep, A = window.Ask, K = window.Marks, X = window.Practice, SP = window.StudyPlan, esc = P.esc, main = document.getElementById('main'), quiz = 0, tab = P.params.get('tab') || location.hash.slice(1);
+  var P = window.Prep, A = window.Ask, K = window.Marks, X = window.Practice, SP = window.StudyPlan, esc = P.esc, main = document.getElementById('main'), quiz = 0, tales = 0, tab = P.params.get('tab') || location.hash.slice(1);
   var TABS = [['missed', 'Missed'], ['important', 'Important'], ['highlights', 'Highlights'], ['history', 'History']], H = window.History2, PAST = [], kind = '', shownN = 30;
   var EMPTY = {
     missed: 'Nothing missed. A question that you rate Not yet comes here by itself.',
@@ -117,7 +117,7 @@ h1:focus { outline: none; }
   function known(l) { return l.filter(function (r) { return A.q(r); }); }
   function lists() { return { missed: known(A.missed()).filter(mine), important: known(K.stars('q')).filter(mine), topics: K.stars('topic').filter(function (id) { return A.topic(id) && (!W || W.topic(id)); }), highlights: known(K.refs()).filter(mine) }; }
   function mine(ref) { return !W || W.has(ref); }
-  function count(l, k) { return k === 'history' ? past().length : k === 'important' ? l.important.length + l.topics.length : k === 'missed' ? l.missed.length + quiz : l[k].length ? l[k].reduce(function (n, r) { return n + K.texts(r).length; }, 0) : 0; }
+  function count(l, k) { return k === 'history' ? past().length : k === 'important' ? l.important.length + l.topics.length : k === 'missed' ? l.missed.length + quiz + (tales ? 1 : 0) : l[k].length ? l[k].reduce(function (n, r) { return n + K.texts(r).length; }, 0) : 0; }
   function link(ref) { return esc(A.href.topic(A.topicOf(ref), ref)); }
   function when(at) { var d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 86400000); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago'; }
   function row(ref, small, end) { var q = A.q(ref); return '<li><a href="' + link(ref) + '"><span class="t"><b>' + esc(q.ask) + '</b><small>' + esc(q.topicName + small) + '</small></span></a>' + (end || '') + '</li>'; }
@@ -133,7 +133,7 @@ h1:focus { outline: none; }
     },
     missed: function (l) {
       // The missed quiz questions are one row, because their words are in another file. So the list has as many as its tab says.
-      return rows((quiz ? ['<li class="quizzed"><a href="' + esc(quizHref()) + '"' + P.manyLink('quiz') + '><span class="t"><b>' + X.many(quiz, 'question') + ' from the quick quiz</b><small>Answer ' + (quiz === 1 ? 'it' : 'them') + ' again</small></span><span class="m start">Quick quiz</span></a></li>'] : []).concat(l.missed.map(function (r) { return row(r, ', missed ' + when(A.last(r).at)); })));
+      return rows((quiz ? ['<li class="quizzed"><a href="' + esc(quizHref()) + '"' + P.manyLink('quiz') + '><span class="t"><b>' + X.many(quiz, 'question') + ' from the quick quiz</b><small>Answer ' + (quiz === 1 ? 'it' : 'them') + ' again</small></span><span class="m start">Quick quiz</span></a></li>'] : []).concat(tales ? ['<li><a href="' + esc(P.href('behavioral.html', 'practice=1')) + '"><span class="t"><b>' + X.many(tales, 'story', 'stories') + ' of mine</b><small>Tell ' + (tales === 1 ? 'it' : 'them') + ' again</small></span><span class="m start">My stories</span></a></li>'] : [], l.missed.map(function (r) { return row(r, ', missed ' + when(A.last(r).at)); })));
     },
     important: function (l) {
       return rows(l.topics.map(function (id) { var t = A.topic(id); return '<li><a href="' + esc(A.href.learn({ topic: id })) + '"><span class="t"><b>' + esc(t.name) + '</b><small>Topic, ' + X.many(t.core.length, 'question') + '</small></span></a>' + K.starButton('topic', id, true) + '</li>'; })
@@ -194,6 +194,8 @@ h1:focus { outline: none; }
   A.ready(function () {
     P.nav('review.html');
     plansNow();
+    // The reader's own stories that did not go well the last time. They belong to every plan.
+    tales = window.Stories.missed();
     if (P.params.get('run')) { P.answers(function (log) { PAST = H.sessions(log); session(P.params.get('run')); }); return; }
     // The words of some questions are in the file of their answer.
     A.load(K.mine(), function () {

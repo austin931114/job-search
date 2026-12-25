@@ -121,7 +121,7 @@
   // A part of the site whose own text is a title is asked the way a person says it.
   function spoken(t) { return /[?.!"']$/.test(t) ? t : 'Tell me about this: ' + t + '.'; }
   function show() {
-    var y = S.list[S.i], a = A.q(y.ref), t0 = Date.now();
+    var y = S.list[S.i], a = A.q(y.ref), t0 = P.awake();
     save(); open = '';
     main.innerHTML = top(y) + '<article class="q" id="q"><h1 tabindex="-1">' + esc(spoken(a.ask)) + '</h1><p class="hint">Answer out loud or in your head.</p></article><div class="dock" id="dock"><button class="btn primary" id="done">I have answered</button></div>';
     window.Steps.use({ at: S.i, go: function (i) { clearInterval(timer); S.i = i; show(); }, items: S.list.map(function (z) { return { text: esc(spoken(A.q(z.ref).ask)), topic: A.q(z.ref).topicName, state: z.r === 'got' ? 'on' : z.r ? 'again' : '', note: z.again && !z.r ? 'Once more' : '', extra: z.again }; }) });
@@ -129,10 +129,10 @@
     if (S.i) main.querySelector('h1').focus({ preventScroll: true });
     clearInterval(timer);
     timer = setInterval(function () {
-      var s = Math.floor((Date.now() - t0) / 1000), c = document.getElementById('clock');
+      var s = Math.floor((P.awake() - t0) / 1000), c = document.getElementById('clock');
       c.textContent = clock(s); c.classList.toggle('long', s >= AMBER);
     }, 500);
-    document.getElementById('done').onclick = function () { clearInterval(timer); y.secs = Math.round((Date.now() - t0) / 1000); answer(y, a); };
+    document.getElementById('done').onclick = function () { clearInterval(timer); y.secs = Math.round((P.awake() - t0) / 1000); answer(y, a); };
   }
   // The reader's own story for a question about them, or a link to write one (stories.js). '' for any other question.
   function myStory(ref) { return window.Stories.card(ref) || window.Stories.start(ref); }
@@ -179,6 +179,7 @@
       y.r = r;
       if (pts.length) { y.pts = pts; y.of = n; }
       A.rate(y.ref, y.r, { secs: y.secs, of: y.of, pts: y.pts, repeat: y.again ? true : undefined });
+      window.Stories.said(y.ref, y.r, y.secs);
       // The last screen says itself how it went.
       if (S.list.some(function (z) { return !z.r; }) || (y.r === 'again' && !y.again)) K.toast(y.r === 'again' ? 'Saved in Review.' + (y.again ? '' : ' You get it once more at the end.') : A.state(y.ref) !== 'got' ? 'Better. It stays in Review for one more try.' : 'Got it.' + (A.comes(y.ref) ? ' It comes back ' + A.comes(y.ref) + '.' : ''));
       if (y.r === 'again' && !y.again) S.list.push({ ref: y.ref, again: true });

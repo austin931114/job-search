@@ -114,7 +114,11 @@
   // load(refs, cb, opts), for questions and tasks: one load at a time, so that no file runs twice. fetchFiles skips the files that
   // are there already. opts.src false: the page does not say where a question was asked, so that file stays away. Tasks have none.
   var waiting = [], busy = false;
-  function load(refs, cb, opts) { queue(files(refs).concat((opts && opts.src === false) || ![].concat(refs || []).some(isQuestion) ? [] : ['data/asked-src.js']), cb); }
+  // The words are the same for every set, so they come as a pack of their own, and the browser has it from the first time on.
+  function load(refs, cb, opts) {
+    var same = P().kinds(['terms', 'diagrams', 'media']), l = files(refs).concat((opts && opts.src === false) || ![].concat(refs || []).some(isQuestion) ? [] : ['data/asked-src.js']);
+    queue(same); queue(l.filter(function (f) { return same.indexOf(f) < 0; }), cb);
+  }
   function isQuestion(ref) { return topicOf(ref) && !isTask(ref); }
   function queue(list, cb) { waiting.push([list, cb]); if (!busy) nextLoad(); }
   function nextLoad() {

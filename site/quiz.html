@@ -415,7 +415,7 @@ Prep.ready(function (R) {
   function shownTopic(item) { var r = readAgain(item.q); return r ? X.short(r.id) : topicName(home(item)); }
   // Time on the question shown now is added to its item when you check it or move away.
   function tick() {
-    var s = session, now = Date.now();
+    var s = session, now = P.awake();
     if (s && s.cur >= 0 && s.items[s.cur]) s.items[s.cur].spent += now - s.since;
     if (s) s.since = now;
   }
@@ -494,7 +494,7 @@ Prep.ready(function (R) {
   function renderQ() {
     var s = session, item = s.items[s.i], q = item.q, multi = q.a.length > 1;
     var t = home(item);
-    if (s.cur !== s.i) { s.cur = s.i; s.since = Date.now(); }
+    if (s.cur !== s.i) { s.cur = s.i; s.since = P.awake(); }
     $('qAgain').textContent = item.repeat ? (item.repeat === 'guess' ? 'Again: you guessed this one earlier.' : 'Again: you missed this one earlier.') :
       session.retry ? 'Once more. It counts as missed until you get it right another day.' : '';
     $('qAgain').classList.toggle('hidden', !item.repeat && !session.retry);

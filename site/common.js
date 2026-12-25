@@ -627,6 +627,10 @@
       single(files, done);
     });
   }
+  // The time for the clock of an answer. It stands still while the page is hidden: a phone that locks, or another app in front, is no part of it.
+  var slept = 0, hid = 0;
+  if (document.addEventListener) document.addEventListener('visibilitychange', function () { if (document.hidden) hid = Date.now(); else if (hid) { slept += Date.now() - hid; hid = 0; } });
+  function awake() { return (hid || Date.now()) - slept; }
   // Files load 6 at a time; within a batch, async = false keeps the list order, and batches run in turn.
   function single(files, done) {
     files = files.filter(function (f) { return !got[f]; });
@@ -825,7 +829,7 @@
   window.Prep = {
     sheet: sheet, closeSheet: closeSheet, grab: grab, leave: leave, get sheetNow() { return open; }, panel: panel, pane: pane, areas: areas,
     putList: putList, getList: getList, startRun: startRun, wrote: wrote, get run() { return run; }, get broken() { return broken; },
-    ALL: ALL, many: many, setMany: setMany, onMany: onMany, manyRead: manyRead, manyField: manyField, manyWords: manyWords, manyMark: manyMark, manyLink: manyLink,
+    awake: awake, ALL: ALL, many: many, setMany: setMany, onMany: onMany, manyRead: manyRead, manyField: manyField, manyWords: manyWords, manyMark: manyMark, manyLink: manyLink,
     load: load, save: save, update: update, esc: esc, fmt: fmt, shuffle: shuffle, el: el, copyText: copyText,
     today: today, mins: mins, fmtDur: fmtDur, table: table, exhibit: exhibit, params: params,
     get role() { return role; }, roleById: function (id) { return ROLE_BY[id] || null; },

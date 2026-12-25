@@ -308,7 +308,7 @@
   // Shows another area in the same place. to: go to its title, for a reader who comes from the end of the one before.
   function choose(id, to) {
     var top = part('areas');
-    if (flow()) window.Practice.hold({ at: id });
+    if (flow()) window.Practice.hold({ at: id, i: now.findIndex(function (a) { return a.id === id; }), n: now.length });
     else keep(function (r) { r.at = r.at && typeof r.at === 'object' ? r.at : {}; r.at[SP().key(ctx.o)] = id; });
     each(box.querySelectorAll('[data-area]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-area') === id)); });
     each(box.querySelectorAll('.area'), function (el) { el.classList.toggle('on', id === ALL || el.getAttribute('data-of') === id); });

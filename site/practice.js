@@ -64,11 +64,12 @@
   function setNow(p) { return p.next && !p.roundDone ? p.sets[p.next.set - 1] : null; }
   function setStep(o, s) {
     var n = goingOn(o, s), ways = waysLeft(s), first = ways.filter(function (h) { return h !== 'sheet'; })[0], head = { kind: 'set', set: s.num, what: first === 'read' ? 'learn' : first || 'sheet', title: 'Set ' + s.num + ': ' + s.title };
-    head.href = setHref(o, s.num, true); head.label = n ? 'Continue' : 'Start';
+    // What was begun goes on at its open part, without the page in between.
+    head.href = n ? n.step.href : setHref(o, s.num, true); head.label = n ? 'Continue' : 'Start';
     if (n) head.segs = progress(n.f).segs;
     head.line = n ? progress(n.f).line
       : s.learned && first !== 'read' ? 'You read the answers. Now ' + waysText(s, ways) + ', about ' + P.mins(s.left) + '.'
-      : many(s.refs.length, 'question') + ', about ' + P.mins(s.left || s.minutes) + '. ' + A().capital(waysText(s, ways)) + '.';
+      : many(s.refs.length, 'question') + ', about ' + P.mins(s.left || s.minutes) + '. ' + A().capital(waysText(s, ways)) + '.' + (s.num === 1 ? ' You can stop after any question.' : '');
     return head;
   }
   // The plan page has the full mock interview and the extra sets. d: the free time of the day, when there is one. lead: how the line begins, for the
@@ -281,6 +282,11 @@
   // (steps.js). parts: [{ done, states }], one state for each question as the numbers inside show it, n of them answered, of all.
   // A part to read has the state of its questions now, wherever they were answered. The others are as their page left them (f.got). The cheat
   // sheet has no questions, so it has no state.
+  // The minutes that the open part still takes, for a reader who has only a few of them. The cheat sheet has no questions: its areas count.
+  function minutesLeft(f, i, p) {
+    var h = f.steps[i].href, w = /^learn/.test(h) ? 'read' : /^(mock|listen)/.test(h) ? 'say' : /^quiz/.test(h) ? 'quiz' : /^case/.test(h) ? 'task' : '', n = p.states.length - p.n, y = (f.keep || {})[i];
+    return isSheet(f.steps[i]) ? A().minutes('sheet', y && y.n ? 1 - Math.max(0, y.i) / y.n : 1) : w && n > 0 ? A().minutes(w, n) : 0;
+  }
   function progress(f) {
     var all = [], parts = f.steps.map(function (s, k) {
       var done = partDone(f, k), g = (f.got || {})[k], l = /^learn/.test(s.href) ? itemsOf(f, k).filter(function (y) { return y.ref; }) : [], m, states;
@@ -290,9 +296,9 @@
       else { m = /(\d+) [a-z ]*(?:question|task)/i.exec(s.line || ''); states = Array.apply(null, Array(m ? Number(m[1]) : 1)).map(function () { return done ? 'done' : ''; }); }
       all = all.concat(states);
       return { done: done, skipped: skipped(f, k), states: states, n: states.filter(Boolean).length };
-    }), i = partNow(f), step = f.steps[i], n = all.filter(Boolean).length;
+    }), i = partNow(f), step = f.steps[i], n = all.filter(Boolean).length, min = step ? minutesLeft(f, i, parts[i]) : 0, left = min ? ', about ' + P.mins(min) + ' left' : '', several = parts.length > 1 && step;
     return { parts: parts, n: n, of: all.length, count: n + ' of ' + all.length + ' answered',
-      line: (parts.length > 1 && step ? 'Part ' + (i + 1) + ' of ' + parts.length + ': ' + low(step.name) + '. ' : '') + n + ' of ' + all.length + ' answered.',
+      line: (several ? 'Part ' + (i + 1) + ' of ' + parts.length + ': ' + low(step.name) + left + '. ' : '') + n + ' of ' + all.length + ' answered' + (several ? '' : left) + '.',
       segs: parts.length < 2 || all.length > 40 ? lineOf(all) : '<span class="bars" aria-hidden="true">' + parts.filter(function (p) { return p.states.length; }).map(function (p) { return lineOf(p.states).replace('class="segs"', 'class="segs" style="flex-grow:' + p.states.length + '"'); }).join('') + '</span>' };
   }
   function flowRow(x) {

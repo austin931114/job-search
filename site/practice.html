@@ -260,7 +260,9 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
     }
 
     // ------------------------------------------------------------ where the button leads
-    function target(how, kind) {
+    var heard = false; // Listen: the mock interview, read aloud. It is a practice of its own, so it goes on there.
+    function target(how, kind) { var h = aim(how, kind); return heard ? h.replace('mock.html', 'listen.html') : h; }
+    function aim(how, kind) {
       var n = P.many(key(how), first(how)), role = plan && plan.role, both = st.hows.indexOf('read') >= 0 && how === 'mock', ctx = st.from === 'plan' ? SP.ctx(plan) : '';
       if (how === 'tasks') return kind.href;
       if (st.from === 'set') return how === 'quiz' ? X.quizHref({ set: set.num, plan: plan, n: n }) : A.href[how === 'read' ? 'learn' : 'mock']({ set: set.num, plan: plan }) + (how === 'read' ? '&go=1' : '');
@@ -279,7 +281,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
         if (!n && !(how === 'quiz' && st.from === 'job')) return;
         (how === 'tasks' ? kindsNow() : [null]).forEach(function (k) {
           var line = words(how, k ? k.n : n);
-          steps.push({ name: k ? k.name : nameOf(how), line: line.charAt(0).toUpperCase() + line.slice(1) + '.', label: 'Start ' + line, href: target(how, k) });
+          steps.push({ name: k ? k.name : heard && how === 'mock' ? 'Listen' : nameOf(how), line: line.charAt(0).toUpperCase() + line.slice(1) + '.', label: 'Start ' + line, href: target(how, k) });
         });
       });
       // Each practice is kept (startFlow), so that several can go on at the same time, and one can be left and taken up again.
@@ -311,7 +313,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
         save(st.from === 'set'); amount(); [].forEach.call(main.querySelectorAll('[data-kind]'), function (y) { if (y.getAttribute('data-kind') === k) y.focus({ preventScroll: true }); });
       }
       else if (b.id === 'start') { save(); location.href = start(); }
-      else if (b.id === 'listen') { save(); location.href = start().replace('mock.html', 'listen.html'); }
+      else if (b.id === 'listen') { save(); heard = true; location.href = start(); }
     });
     // &go=1: the button "Start" of the plan. It starts the set at once, or goes on where it was left.
     var go = set && P.params.get('go') === '1', on = go && X.goingOn(plan, set);

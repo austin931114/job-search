@@ -48,6 +48,13 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
       const bad = ['../serve.js', '..%2Fserve.js', '..%2F..%2Fprivate%2Fstate.json', 'data/../../serve.js', '/etc/passwd', '.git/config', 'index.html', 'data/no-such-file.js', '..%5Cserve.js', ''], none = await pack(bad.join(','));
       check('files outside the site, hidden ones, pages and missing ones are left out', none.status === 200 && none.body === '{}', none.body.slice(0, 80));
     }
+    // A page and a script are zipped for a browser too, and come as they are for anybody else.
+    for (const f of ['index.html', 'common.js', 'ui.css']) {
+      const raw = await req(port, 'GET', '/site/' + f), zip = await new Promise((ok) => http.get({ host: '127.0.0.1', port, path: '/site/' + f, headers: { 'Accept-Encoding': 'gzip' } }, (r) => { const l = []; r.on('data', (c) => l.push(c)); r.on('end', () => ok({ headers: r.headers, body: Buffer.concat(l) })); }));
+      const file0 = fs.readFileSync(path.join(ROOT, 'site', f));
+      check(f + ' is zipped for a browser, and unzips to the same file', zip.headers['content-encoding'] === 'gzip' && zip.body.length < file0.length / 2 && require('zlib').gunzipSync(zip.body).equals(file0) && !raw.headers['content-encoding'] && Number(raw.headers['content-length']) === file0.length, zip.body.length + ' of ' + file0.length);
+      check('... and an unchanged one is a 304', (await req(port, 'GET', '/site/' + f, null, { 'Accept-Encoding': 'gzip', 'If-None-Match': zip.headers.etag })).status === 304);
+    }
     // Files served and refused.
     for (const p of ['/', '/index.html', '/site/index.html', '/site/data/files.js']) check('GET ' + p + ' is 200', (await req(port, 'GET', p)).status === 200);
     // The short plans: the page with a plan in its address, the code, the plan data, the list of cards and the text of one card.
