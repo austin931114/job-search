@@ -7,6 +7,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const CLOCK = require('./lib/clock.js'); // it is ten in the morning
+const { into, WRITTEN } = require('./lib/written.js');
 const SITE = path.join(__dirname, '..', 'site'), PAGE = fs.readFileSync(path.join(SITE, 'learn.html'), 'utf8');
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
@@ -109,7 +110,7 @@ const [PARTS, OWN] = [/<script id="parts">([\s\S]*?)<\/script>/, /<script>([\s\S
 // The history: each step has its address and its state. local outlives a page, as in a browser. late: ms that have passed.
 // A <div> that a script makes has no querySelector: so the engine leaves a drawing as a placeholder (drawn in ask.js).
 class Tab {
-  constructor(local) { this.local = local || {}; this.session = {}; this.steps = []; this.now = -1; this.late = 0; }
+  constructor(local) { this.local = into(local || {}); this.session = {}; this.steps = []; this.now = -1; this.late = 0; }
   open(address) { this.steps = this.steps.slice(0, this.now + 1).concat({ address, state: null }); this.now++; return this.load(); }
   load() {
     const tab = this, copy = (s) => JSON.parse(JSON.stringify(s)), listen = (on) => (t, fn) => { (on[t] = on[t] || []).push(fn); }, body = new El('body'), box = new El('main', { id: 'learn' }, body);
@@ -639,6 +640,28 @@ const four = topics.filter((id) => A.topic(id).core.length === 5 && A.topic(id).
     x = open(); show(x); x.t.load();
     same('and a reload keeps the question', [x.t.q, x.t.has('.answer .lead'), x.t.go(-1).has('.rows2')], [F.core[0], true, true]);
   });
+}
+
+// ---------------------------------------------------------------- a question about the reader: their own story
+// Every story here is made up (tests/lib/written.js).
+{
+  const at = (ref, beh) => goto('learn.html?q=' + encodeURIComponent(ref) + '&role=support', beh && { 'prepSite.v1': JSON.stringify({ beh }) }).click('[data-act]'), all = WRITTEN.stories, main = (x) => x.at('.answer .main'), link = (x, name) => (x.box.querySelectorAll('.answer .links a').filter((a) => text(a) === name)[0] || { getAttribute: () => '' }).getAttribute('href');
+  let t = at('hire#conflict');
+  same('the answer begins with it: its name, its four parts and a link to it', [main(t).startsWith('My story: Friday or Monday'), t.box.querySelectorAll('.mystory dt').map(text), /^behavioral\.html\?q=all-b07&/.test(link(t, 'Open my story'))], [true, ['Situation', 'My task', 'What I did', 'Result'], true]);
+  check('... and the frame of the site comes after it', main(t).indexOf('Only a frame') > main(t).indexOf('Open my story'), main(t).slice(0, 400));
+  const long = { 'all-b07': Object.assign({}, all['all-b07'], { a: 'First I asked their lead for ten quiet minutes, with nobody else in the room.\n\nThen I showed the test.' }) };
+  t = at('hire#conflict', { stories: long }); const quick = t.at('.mystory'); t.click('[data-depth="deep"]');
+  same('a quick review has the first words of each part, and a deep dive all of them', [/for ten quiet \.\.\./.test(quick), /nobody else/.test(quick), /with nobody else in the room\. Then I showed the test\./.test(t.at('.mystory'))], [true, false, true]);
+  t = at('hire#intro');
+  same('a short answer about the reader has the names of its own parts', [t.at('.mystory h2'), t.box.querySelectorAll('.mystory dt').map(text)], ['My answer', ['What I do now']]);
+  t = at('hire#conflict', { stories: {} });
+  same('without a story there is a link to write it, in the same question of My stories', [t.has('.mystory'), /^behavioral\.html\?q=all-b07&edit=1&/.test(link(t, 'Write my story for this question'))], [false, true]);
+  t = at('hire#disagree', { stories: { 'all-b07': all['all-b07'] } });
+  check('... or the story that can answer this too', !t.has('.mystory') && /Your story "Friday or Monday" can answer this too\./.test(main(t)) && /q=pm-s04&(?!edit)/.test(link(t, 'Use it here, or write another one')), main(t).slice(-300));
+  t = at('hire#conflict', { stories: { 'all-b07': { title: '<img src=x>', s: '<b>bold</b>' } } });
+  check('its text is never read as HTML', !t.has('.mystory img') && !t.has('.mystory b') && /<b>bold<\/b>/.test(t.at('.mystory')), t.at('.mystory'));
+  t = at(F.core[0]);
+  check('a question that no story answers has none of it', !t.has('.mystory') && !/my story|my stories/i.test(main(t)));
 }
 
 // ---------------------------------------------------------------- how to answer

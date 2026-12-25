@@ -73,7 +73,7 @@
   }
 
   // ------------------------------------------------------------ the highlights in the page
-  var BLOCK = 'p, li, td, th, dd, dt, figcaption, .ln, .a, .trap', OUT = 'summary, .from, .kind, .hint, .links, .again-say, .then .eyebrow, .trap > b, .name, .rows2, svg, button:not(.term)';
+  var BLOCK = 'p, li, td, th, dd, dt, figcaption, .ln, .a, .trap', OUT = 'summary, .from, .kind, .mystory, .hint, .links, .again-say, .then .eyebrow, .trap > b, .name, .rows2, svg, button:not(.term)';
   function able() { return !!(document.createTreeWalker && window.getSelection && window.Range); }
   // The letters of a block, with one blank for each gap, and where each letter stands: { t, at: [[node, offset]] }.
   function letters(block) {

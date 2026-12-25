@@ -24,6 +24,8 @@
 //           again, fresh     at most 15 questions in the repeat of the evening, and at most 25 new ones in a day while other days follow
 //           old              how many questions of the days before come again in one day, so that new sets still fit
 //           story, tell      a part of the minutes for your stories is about 25 long, and one story takes 4
+//           write            the minutes to write one story, in a few words for each part, and to tell it. While fewer than three are written, the
+//                            first part of these minutes is for writing them (research/72-plan-review-datacenter-program.md, change 3)
 //           keep             for so many hours a story that was told and a step that was ticked count. After that they were for another interview
 //           quiet            no new set in these minutes before the interview, once half of the sets are done
 //           close            the minutes right before the interview, in this order: the questions once more, your stories, the cheat sheet, a
@@ -73,7 +75,7 @@ window.PLANS = {
     from: 9, to: 21, evening: 20, late: 23, short: 6,
     block: 50, rest: 10, pause: 10, meal: 60, mealAfter: 170,
     miss: 3, due: 5, again: 15, fresh: 25, old: { '1h': 0, '4h': 10, '1d': 25, '2d': 25 },
-    story: 25, tell: 4,
+    story: 25, tell: 4, write: 15,
     keep: { '1h': 2, '4h': 6, '1d': 36, '2d': 60, all: 720 },
     quiet: { '1h': 15, '4h': 60, '1d': 180, '2d': 180 },
     close: { '1h': { repeat: 5, last: 10 }, '4h': { repeat: 20, story: 5, ready: 10, last: 10 }, '1d': { repeat: 20, story: 10, sheet: 15, ready: 10, last: 10 }, '2d': { repeat: 20, story: 10, sheet: 15, ready: 10, last: 10 } }

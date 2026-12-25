@@ -5,6 +5,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 require('./lib/clock.js'); // it is ten in the morning
+const { into } = require('./lib/written.js');
 const SITE = path.join(__dirname, '..', 'site');
 const same2 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 let pass = 0, fail = 0;
@@ -21,7 +22,7 @@ const inline = (f) => (SCRIPTS['inline ' + f] = SCRIPTS['inline ' + f] || new vm
 // page(address, box, cards): the global object of a page opened at that address. box: the saved progress of the browser. cards:
 // which employer cards are loaded, as Ask.ready does for the plan in the address.
 function page(address, box, cards) {
-  box = box || {};
+  box = into(box || {});
   const u = new URL('http://localhost:8080/site/' + address), node = () => ({ style: {}, dataset: {}, children: [], setAttribute() {}, addEventListener() {}, appendChild() {} });
   const w = { console, Date, URLSearchParams, setTimeout, clearTimeout, navigator: {}, history: { replaceState() {} }, addEventListener() {}, fetch: () => new Promise(() => {}),
     location: { protocol: u.protocol, search: u.search, pathname: u.pathname, hash: u.hash, href: u.href, origin: u.origin },
@@ -33,7 +34,7 @@ function page(address, box, cards) {
   ['data/files.js', 'common.js'].forEach(w.run);
   ['base', 'map', 'plan'].forEach((k) => w.DATA_FILES[k].forEach(w.run));
   (cards === 'all' ? w.CARDS.map((c) => c.id) : cards || []).forEach((id) => w.run('data/card/' + id + '.js'));
-  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'focus.js', 'practice.js', 'day.js'].forEach(w.run);
+  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js', 'focus.js', 'practice.js', 'stories.js', 'day.js'].forEach(w.run);
   [w.Prep.START, 'plan.html'].forEach((f) => inline(f).runInContext(w));
   return w;
 }

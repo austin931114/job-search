@@ -7,7 +7,7 @@
 // list is the one that a button "Next" offers, and the two can never disagree:
 //   a break       where the work since the last one is closest to clock.block minutes, and a long one after some blocks
 //   a repeat      first thing after a night, when enough missed questions wait, before a long break, and in the evening
-//   your stories  in turn with the sets, spread over the whole plan
+//   your stories  in turn with the sets, spread over the whole plan. Who has not written them yet does that first, after the first set
 //   a set         when it fits before the evening and before the interview, and leaves the time for your stories
 //   why this job  when no set is left to come
 //   the end       right before the interview: the questions once more, your stories, the cheat sheet, a break, and the page "Last 10 minutes"
@@ -60,7 +60,7 @@
   }
 
   // ------------------------------------------------------------ what was done, from the answers and the ticks
-  // here(p, now): { run, work, first, known, today, fresh, left, last, before, back, eve, again, told, due(t), mark(id) }
+  // here(p, now): { run, work, first, known, today, fresh, left, last, before, back, eve, again, told, write, due(t), mark(id) }
   //   run     when the work since the last break began, in ms, or 0. A break: clock.pause minutes without an answer, or one that was ticked
   //   work    the same since the last long break. first: when the work on this plan began today
   //   known   how many questions of the sets were answered so far, and today: the ones that were new today. fresh: how many questions the
@@ -69,9 +69,10 @@
   //   eve     how many questions came again this evening, and again: { n, at } in the last hour, with the last time. An answer is a repeat
   //           when it comes after the set was done, or an hour after the first one. For an online test these are the answers of quick quizzes
   //   told    { min, at }: the minutes of your stories in the time that this plan takes, and when the last one was told
+  //   write   what to write first (Stories.missing), or nothing once the step for it is over
   //   due     the questions that wait for a repeat at that time. mark: when a step was ticked, or 0. An old tick was for an old interview
   function here(p, now) {
-    var c = window.PLANS.clock, from = dayOf(now), eve = hour(from, 0, c.evening - 1), start = now - (c.keep[p.o.time] || c.keep.all) * HOUR, mine = A().answers(p.o), x = { run: 0, work: 0, first: 0, known: 0, today: 0, fresh: 0, left: {}, last: {}, before: {}, back: 0, eve: 0, again: { n: 0, at: 0 }, told: { min: 0, at: 0 } };
+    var c = window.PLANS.clock, from = dayOf(now), eve = hour(from, 0, c.evening - 1), start = now - (c.keep[p.o.time] || c.keep.all) * HOUR, mine = A().answers(p.o), x = { run: 0, work: 0, first: 0, known: 0, today: 0, fresh: 0, left: {}, last: {}, before: {}, back: 0, eve: 0, again: { n: 0, at: 0 }, told: { min: 0, at: 0 }, write: p.test ? [] : window.Stories.missing(p.kind, p.o.role || P().role) };
     var by = {}, inSet = {}, done = 0, asked = {}, log, t = now, on = true, off = false, i;
     // Two steps of the last morning can also be ticked on the tab Interview of My plan.
     x.mark = function (id) { var also = { sheet: 'am:sheet', 'story:last': 'am:stories' }[id], at = Math.max(ms(SP().done(p.o, 'day:' + id)), also ? ms(SP().done(p.o, also)) : 0); return at > start ? at : 0; };
@@ -104,12 +105,13 @@
     });
     // Steps that were ticked. Stories that were told before the tick are in the log already.
     for (i = 1; i < 10; i++) tick('story:' + i, c.story);
+    for (i = 1; i < 4; i++) { tick('write:' + i, i * c.write); if (x.mark('write:' + i)) x.write = []; }
     talksOf(p, timeOf(p)).concat({ id: 'sheet', min: A().minutes('sheet', 1) }).forEach(function (y) { tick(y.id, y.min); });
     // The cheat sheet at the start of set 1 has no answers either. Practice ticks it.
     worked(ms(SP().done(p.o, 'sheet')), A().minutes('sheet', 1));
     function tick(id, min) {
       var at = x.mark(id);
-      if (at && /^story/.test(id) && !log.some(function (e) { return e.kind === 'beh-story' && e.at <= at && e.at > at - HOUR; })) { x.told.min += min; x.told.at = Math.max(x.told.at, at); }
+      if (at && /^(story|write)/.test(id) && !log.some(function (e) { return e.kind === 'beh-story' && e.at <= at && e.at > at - HOUR; })) { x.told.min += min; x.told.at = Math.max(x.told.at, at); }
       worked(at, min);
     }
     function worked(at, min) { if (at) log.push({ kind: 'tick', at: at, from: at - min * MIN }); }
@@ -173,8 +175,11 @@
       time = TIMES[Math.min(TIMES.indexOf(time), hours > 1.5 ? 1 : 0)];
       fin = part ? c.close[time] : { last: c.close[time].last }; days = daysOf(t, end, total(fin));
     }
-    // Your stories come in parts of about clock.story minutes. parts: how many are left, each: the minutes of one.
-    var tales = share(p, time, 'stories'), closing = Math.min(fin.story || 0, tales), rest1 = (tales - closing) * part - x.told.min, parts = Math.max(0, Math.round(rest1 / c.story)) || (rest1 >= 8 && !x.told.min ? 1 : 0), each = parts ? five(rest1 / parts) : 0, told = x.told.min, nr = Math.round(told / c.story) + 1;
+    // Your stories come in parts of about clock.story minutes. parts: the minutes of each one that is left. The first part is for what is not
+    // written yet (write: how many), with clock.write minutes for each one, as far as the minutes go.
+    var tales = share(p, time, 'stories'), closing = Math.min(fin.story || 0, tales), rest1 = (tales - closing) * part - x.told.min, told = x.told.min, nr = Math.round(told / c.story) + 1, parts = shares(rest1, rest1 >= 8 && !told), write = parts.length ? x.write.length : 0;
+    if (write) { parts = [five(Math.min(write * c.write, rest1))]; parts = parts.concat(shares(rest1 - parts[0])); }
+    function shares(min, one) { var n = Math.max(0, Math.round(min / c.story)) || (one ? 1 : 0), l = []; while (l.length < n) l.push(five(min / n)); return l; }
     var talks = part ? talksOf(p, time).filter(function (y) { return !x.mark(y.id); }).map(function (y) { y.min = five(y.min * part); return y; }) : [];
     // The most older questions that come again on one day, and what they are called.
     var most = c.old[timeOf(p)], older = Object.keys(x.before), yesterday = older.filter(function (r) { return x.before[r] >= hour(day0, -1, 4); }).length * 2 >= older.length ? 'yesterday' : 'earlier';
@@ -233,7 +238,15 @@
       s.refs.forEach(function (r, i) { if ((place[s.num] + i) % c.miss === c.miss - 1) S.miss.push(t + wait * MIN - FIVE); });
     }
     function tale(id, min, line) { return { id: id, kind: 'story', min: min, name: 'My stories', line: line, href: P().href('behavioral.html', '', p.o.role), label: 'Open My stories' }; }
-    function stories(min) { parts--; told += min; step(tale('story:' + nr++, min, 'Tell your stories out loud, about 2 minutes each.')); S.told = t; }
+    // A few words for each part are enough to tell a story. n: how many fit into these minutes. A recruiter call asks for short answers first. The
+    // button opens the first one that is missing.
+    function writing(min) {
+      var n = Math.max(1, Math.min(write, Math.round(min / c.write))), short = p.kind === 'recruiter', what = (n > 1 ? ['two', 'three'][n - 2] : 'one') + (short ? ' short answer' : ' true ' + (n > 1 ? 'stories' : 'story')) + (short && n > 1 ? 's' : '');
+      var s = tale('write:' + n, min, 'Write ' + what + ', a few words for each part, here or on paper. Then say ' + (n > 1 ? 'them' : 'it') + ' out loud.');
+      s.name = short ? 'Write my short answers' : 'Write my stories'; s.href = P().href('behavioral.html', 'q=' + x.write[0].ids[0], p.o.role); write = 0;
+      return s;
+    }
+    function stories(min) { parts.shift(); told += min; step(write ? writing(min) : tale('story:' + nr++, min, 'Tell your stories out loud, about 2 minutes each.')); S.told = t; }
     function talk(min) { var y = talks.shift(); step({ id: y.id, kind: 'employer', min: min, name: y.name, line: y.line, href: A().href.plan(p.o) + '#about', label: 'Open' }, 1.5); }
 
     // So many minutes of a step, when it and what comes with it (all) have only this room left: at least the least, or 0.
@@ -257,17 +270,18 @@
           repeat(!dawn ? 'missed' : k ? 'yesterday' : yesterday, due, !out.length);
           continue;
         }
-        // Your stories go as far as the sets: as large a share of them is told. But a set that was begun comes first.
-        var behind = parts > 0 && !on && told + each * 0.45 <= (told + parts * each) * gone / Math.max(1, all.length);
+        // Your stories go as far as the sets: as large a share of them is told. But a set that was begun comes first. Writing comes after the first
+        // set, so that every later mock interview has a story to tell.
+        var each = parts[0] || 0, untold = total(parts), behind = each > 0 && !on && (write ? gone > 0 : told + each * 0.45 <= (told + untold) * gone / Math.max(1, all.length));
         // What the last day of study keeps free behind a new set.
-        var talking = sum(talks, function (y) { return y.min; }), keep = more ? 0 : parts * each + talking;
+        var talking = sum(talks, function (y) { return y.min; }), keep = more ? 0 : untold + talking;
         var fits = s && cost(min, on) <= Math.min(left, open) && cost(min, on) + keep <= left && !(more && S.fresh > 0 && S.fresh + s.refs.length > fresh);
         // The minutes for a part of the stories (a) and for the employer (b). When the time gets short, both get shorter by the same share.
-        var a = short(each, left - cost(each) + each, parts * each + talking, 10), y = talks.length ? talks[0].min : 0, b = short(y, left - cost(y, 1.5) + y, talking, 5);
+        var a = short(each, left - cost(each) + each, untold + talking, 10), y = talks.length ? talks[0].min : 0, b = short(y, left - cost(y, 1.5) + y, talking, 5);
         if (behind && (more ? cost(each) <= left : a)) stories(more ? each : a);
         else if (fits) set();
         else if (s && more) break;
-        else if (parts > 0 && a) stories(a);
+        else if (each && a) stories(a);
         else if (b) talk(b);
         else break;
       }

@@ -5,7 +5,7 @@
 // It touches no file, starts no server and sends nothing.
 'use strict';
 const fs = require('fs'), path = require('path');
-const { SITE, page, tally } = require('./lib/page.js'), { check, same, end } = tally();
+const { SITE, page, tally } = require('./lib/page.js'), { check, same, end } = tally(), { into } = require('./lib/written.js');
 const MIN = 60000, HOUR = 60 * MIN, KINDS = ['recruiter', 'test', 'tech', 'final'], TIMES = ['1h', '4h', '1d', '2d', 'all'], LEFT = { '1h': 1, '4h': 4, '1d': 29, '2d': 53, all: 0 };
 const at = (d, h) => new Date(2027, 0, 10 + d, Math.floor(h), Math.round((h % 1) * 60)).getTime();
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, '\'').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -14,7 +14,7 @@ const hrefs = (h) => (h.match(/href="[^"]*"/g) || []).map((x) => x.slice(6, -1).
 // reader(o, left, t): someone who has this plan at the time t, with the interview so many hours later (0: no time is known).
 // mix: the choices of a plan of your own, such as one with two interviews.
 function reader(o, left, t, mix) {
-  const w = page(); ['plan.html', 'index.html'].forEach(w.draws);
+  const w = page(into({})); ['plan.html', 'index.html'].forEach(w.draws);
   if (mix) w.StudyPlan.saveMix(Object.assign({ name: o.mix }, mix));
   const A = w.Ask, r = { w, o: Object.assign({ role: w.StudyMap.job((mix || o).job).role }, o), now: t };
   r.to = (x) => { r.now = x; w.clock(x); }; r.to(t);

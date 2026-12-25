@@ -41,6 +41,16 @@ main.one > .lead { color: var(--muted); margin: 0 0 1.25rem; }
 .answer .trap b { color: var(--warn); margin-right: 0.35rem; }
 /* A line above the answer: it is only a sample, or a frame with blanks. */
 .answer .kind { margin: 0 0 0.35rem; font-size: 0.94rem; font-weight: 600; color: var(--warn); }
+/* The reader's own story for the question (stories.js card), above the answer of the site. */
+.mystory { margin: 0 0 1.4rem; padding: 0.9rem 1.1rem 0.25rem; border-radius: var(--radius-sm); background: var(--hover); }
+.answer .mystory h2 { margin: 0 0 0.6rem; font-size: 1.08rem; line-height: 1.35; }
+.mystory dl { margin: 0; }
+.mystory dt { color: var(--muted); font-size: 0.88rem; font-weight: 600; line-height: 1.5; }
+.mystory dd { margin: 0 0 0.6rem; line-height: 1.45; }
+.mystory dd p { margin: 0 0 0.35rem; }
+.mystory .links { margin: 0; }
+.mystory .links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 40.01rem) { .mystory dl:not(.talk) { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0 1rem; align-items: baseline; } }
 
 /* What the learner marks (marks.js): the two buttons above an answer, the highlights, and the small button next to selected words. */
 :root { --hl: #ffe98a; }

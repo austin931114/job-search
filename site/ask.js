@@ -1040,7 +1040,9 @@
   // no mock interview, but a quick quiz with two questions for each one of the set. In a technical round and in a test, a task comes with
   // every second set, from the second one on. In a technical round the sets between them have a quick quiz. It is shorter, so there is less
   // quiz than tasks (owner, 2026-12-24). A round where people write code or SQL (typed) has a task there too, and no quiz. A recruiter call
-  // and a final loop have neither. When this role has no task on the topics of a set, the next set gets it.
+  // and a final loop have neither. When this role has no task on the topics of a set, the next set gets it. A set that is mostly about the
+  // reader (storyGroups in data/plans.js) has no quiz either: to pick the right sentence doesn't train to tell a story (owner, 2026-12-24,
+  // research/72-plan-review-datacenter-program.md, change 3).
   // The ways that the reader chose for sets (state.practice.setOwn) take the place of this mix. setquiz, settask: their numbers.
   var MORE = 1.8, TYPED = 0.1;
   function mixer(kind, role, depth, typed, choose) {
@@ -1052,7 +1054,7 @@
       quiz = Math.min(there(function (id) { return M().split(M().picks(id).q); }), quizzes || (test ? 2 * n : n));
       task = Math.min(there(function (id) { return M().tasksFor(id, role).concat(topic(id).cases); }), most);
       if (auto) {
-        if (!test && (kind !== 'tech' || turn)) quiz = 0;
+        if (!test && (kind !== 'tech' || turn || s.refs.filter(aboutYou).length * 2 > n)) quiz = 0;
         if (first || !turn || (kind !== 'tech' && !test)) task = 0;
         // turn: whose turn the next set is, a task's or not. A task that found no set yet keeps it.
         turn = typed || !turn || !task; first = false;

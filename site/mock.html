@@ -51,6 +51,7 @@
 <script src="ask.js"></script>
 <script src="old-links.js"></script>
 <script src="practice.js"></script>
+<script src="stories.js"></script>
 <script src="day.js"></script>
 <script src="steps.js"></script>
 <script>
@@ -133,6 +134,8 @@
     }, 500);
     document.getElementById('done').onclick = function () { clearInterval(timer); y.secs = Math.round((Date.now() - t0) / 1000); answer(y, a); };
   }
+  // The reader's own story for a question about them, or a link to write one (stories.js). '' for any other question.
+  function myStory(ref) { return window.Stories.card(ref) || window.Stories.start(ref); }
   function answer(y, a) {
     var log = A.saidNow(P.load().log || [])[A.keyOf(a.ref)] || [], last = log[log.length - 1], n = a.points.length;
     // One of the questions that they ask next, another one each time.
@@ -144,7 +147,7 @@
       return '<li' + (last && last.pts && i < (last.of || 0) && last.pts.indexOf(i) < 0 ? ' class="missed-last"' : '') + '><label class="check"><input type="checkbox" data-i="' + i + '"><span>' + h + '</span></label></li>';
     }).join('') + '</ul>' : short) +
       (a.trap.length ? '<div class="trap"><b>' + esc(a.trapName || 'Common mistake') + '</b> ' + a.trap[0] + '</div>' : '') + '</div>' +
-      (n || then ? '<aside class="extra" aria-label="More about this question">' + (n ? '<h2>The 30-second answer</h2>' + short : '') + (then ? '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + then.q + '</p>' + (then.a ? '<button type="button" class="btn" data-show>Show the answer</button><p tabindex="-1" hidden>' + then.a + '</p>' : '') + '</section>' : '') + '</aside>' : '');
+      (n || then ? '<aside class="extra" aria-label="More about this question">' + myStory(y.ref) + (n ? '<h2>The 30-second answer</h2>' + short : '') + (then ? '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + then.q + '</p>' + (then.a ? '<button type="button" class="btn" data-show>Show the answer</button><p tabindex="-1" hidden>' + then.a + '</p>' : '') + '</section>' : '') + '</aside>' : '');
     document.querySelector('#q .hint').remove();
     document.getElementById('q').insertAdjacentHTML('beforeend', K.tools(a.ref));
     document.getElementById('q').appendChild(box);

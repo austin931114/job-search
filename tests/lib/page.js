@@ -20,7 +20,7 @@ function page(box, cards, own) {
   ['data/files.js', 'common.js'].forEach(run);
   ['base', 'map', 'plan'].forEach((k) => w.DATA_FILES[k].forEach(run));
   (cards || []).forEach((id) => run('data/card/' + id + '.js'));
-  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js'].concat(own ? [] : ['focus.js', 'practice.js', 'day.js']).forEach(run);
+  ['data/asked.js', 'old-links.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js'].concat(own ? [] : ['focus.js', 'practice.js', 'stories.js', 'day.js']).forEach(run);
   if (!own) w.DATA_FILES.posting.concat('posting.js').forEach(run);
   // sheet(): the cheat sheet (concepts.js) with the words that it counts.
   w.sheet = () => { ['terms', 'concepts'].forEach((k) => w.DATA_FILES[k].forEach(run)); w.GLOSSARY_ALL = w.GLOSSARY; run('concepts.js'); return w.Concepts; };

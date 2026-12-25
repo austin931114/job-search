@@ -4,14 +4,15 @@
 // It touches no file, starts no server and sends nothing.
 'use strict';
 const fs = require('fs'), path = require('path');
-const { SITE, page, tally } = require('./lib/page.js'), { check, same, end } = tally(), W = page(), CLOCK = W.PLANS.clock;
+const { SITE, page, tally } = require('./lib/page.js'), { check, same, end } = tally(), W = page(), CLOCK = W.PLANS.clock, { WRITTEN } = require('./lib/written.js');
 const MIN = 60000, HOUR = 60 * MIN, KINDS = ['recruiter', 'test', 'tech', 'final'], HOURS = { '1h': 1, '4h': 4, '1d': 24, '2d': 48, all: 0 };
 const day = (d, time) => new Date('2027-01-' + (10 + d) + 'T' + time).getTime(), MORNING = day(1, '09:00');
 const clock = (t) => new Date(t).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' }), say = (s) => clock(s.at) + ' ' + s.min + ' min ' + s.id + (s.n ? ' (' + s.n + ')' : ''), ids = (l) => l.map((s) => s.id).join(' ');
 const sum = (l, f) => l.reduce((a, x) => a + f(x), 0), only = (l, kind) => l.filter((s) => s.kind === kind), hourOf = (t) => new Date(t).getHours() + new Date(t).getMinutes() / 60;
 
 // ---------------------------------------------------------------- readers
-// reader({ job, kind, time, start, hours }): someone who opens a plan at this moment, with the interview so many hours later (0: no time is known).
+// reader({ job, kind, time, start, hours, blank }): someone who opens a plan at this moment, with the interview so many hours later (0: no time is
+// known). blank: they have not written their stories yet.
 function reader(x) {
   const w = x.w || page(), o = { job: x.job || 'aws-support', kind: x.kind || 'tech', time: x.time || '1d' }, A = w.Ask, r = { w, o, start: x.start || MORNING }, hours = x.hours == null ? HOURS[o.time] : x.hours;
   o.role = w.StudyMap.job(o.job).role;
@@ -19,6 +20,7 @@ function reader(x) {
   r.wait = (t) => { r.now = t; w.clock(t); };
   r.wait(r.start); r.end = hours ? r.start + hours * HOUR : 0;
   w.StudyPlan.setInterview(o, r.end);
+  if (!x.blank) w.Prep.update((s) => { s.beh = WRITTEN; });
   // The plan and its list, as a page sees them that was just opened.
   r.plan = () => { A.useLog(); return (r.p = A.plan(o)); };
   r.list = () => w.Day.list(r.plan(), r.now);
@@ -140,6 +142,28 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   const r = reader({ kind: 'test' }), test = r.list(), call = reader({ kind: 'recruiter' }).list();
   check('an online test has no stories, and a quick quiz in place of each repeat', !only(test, 'story').length && only(test, 'repeat').length > 1 && only(test, 'repeat').every((s) => /^practice\.html\?again=/.test(s.href) && /^Quick quiz/.test(s.name)), only(test, 'repeat').map((s) => s.name).join(' | '));
   check('a recruiter call has why this job and your questions as two steps', /employer .*ask/.test(ids(call)), ids(call));
+}
+
+// ---------------------------------------------------------------- your stories, before they are written
+{
+  // Who has no stories yet writes three of them right after the first set, so that every later mock interview has one to tell.
+  const r = reader({ blank: true }), l = r.until('story'), s = l[0], D = W.PLANS.day.tech['1d'];
+  same('without stories the first set is followed by writing three of them', [r.p.sets.filter((y) => y.done).length, s.id, s.name, s.min], [1, 'write:3', 'Write my stories', 3 * CLOCK.write]);
+  // In support, people were asked about an upset customer (p05) more than about anything else.
+  check('... and the button opens the first one that is missing', /^behavioral\.html\?q=p05\b/.test(s.href) && /^Write three true stories/.test(s.line), s.href + ' ' + s.line);
+  check('... in the minutes that the plan has for stories', sum(only(l, 'story'), (y) => y.min) <= D.stories, only(l, 'story').map(say).join(' | '));
+  rules(l, r);
+  // It ends when they are written, or with "Mark as done".
+  const mark = (y, id) => { y.wait(y.now + 45 * MIN); y.w.Day.mark(y.p, id); return ids(y.list()); };
+  check('"Mark as done" ends it, also when nothing was written', !/write/.test(mark(r, s.id)) && !/story:\d/.test(ids(r.list())), ids(r.list()));
+  const two = reader({ blank: true }); two.until('story'); two.w.Prep.update((y) => { y.beh = { stories: { 'pm-s09': WRITTEN.stories['pm-s09'], 'sup-b02': WRITTEN.stories['all-b06'] } }; });
+  same('with two stories it is one more, the most asked that is missing', [two.list()[0].id, two.list()[0].min, /q=p05\b/.test(two.list()[0].href)], ['write:1', CLOCK.write, true]);
+  two.w.Prep.update((y) => { y.beh = WRITTEN; });
+  check('with three it is time to tell them', !/write/.test(ids(two.list())) && /story:1/.test(ids(two.list())), ids(two.list()));
+  // A recruiter call asks for two short answers first, and an online test for none.
+  const call = reader({ blank: true, kind: 'recruiter' }).list().find((y) => y.kind === 'story');
+  same('before a recruiter call the two short answers come first', [call.id, call.name, /^Write two short answers/.test(call.line), /q=all-b02\b/.test(call.href)], ['write:2', 'Write my short answers', true, true]);
+  check('an online test has nothing to write', !/write|story/.test(ids(reader({ blank: true, kind: 'test' }).list())));
 }
 
 // ---------------------------------------------------------------- short of time

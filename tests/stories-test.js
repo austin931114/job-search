@@ -11,7 +11,7 @@ function check(name, ok, detail) {
   console.log((ok ? 'ok    ' : 'FAIL  ') + name + (ok || detail == null ? '' : ' (' + (typeof detail === 'string' ? detail : JSON.stringify(detail)).slice(0, 400) + ')'));
 }
 const read = (f) => fs.readFileSync(path.join(SITE, f), 'utf8');
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), same2 = (name, got, want) => check(name, same(got, want), 'got ' + JSON.stringify(got) + ', want ' + JSON.stringify(want));
 const copy = (x) => JSON.parse(JSON.stringify(x));
 
 // ---------------------------------------------------------------- the stand-in for a browser
@@ -281,6 +281,24 @@ const ws = open('workstyles.html', '', box({ ws: { pairs: { at: '2026-12-01 09:0
 check('Work Styles says in 2 sentences who needs it', (lead.match(/[.!?](\s|$)/g) || []).length === 2 && /online assessment/.test(lead), lead);
 check('the last result of the old page is shown', /2026-12-01, 18 pairs, 7\.4 seconds/.test(plain(ws)), plain(ws).slice(0, 300));
 check('both parts open', (open('workstyles.html', '?part=pairs', {}).html().match(/class="opt"/g) || []).length === 2 && (open('workstyles.html', '?part=rate', {}).html().match(/class="opt"/g) || []).length === 5);
+
+// ---------------------------------------------------------------- the questions of the guides that a story answers
+{
+  const site = require('./lib/page.js').page(), A = site.Ask, X = site.Stories, L = X.make(), refs = Object.keys(X.asked), ids = L.kinds.map((k) => k.id), T = A.topic('stories');
+  check('each of them is on the site, and names kinds that exist', refs.every((r) => A.topicOf(r) && X.asked[r].split(' ').every((k) => ids.includes(k))), refs.filter((r) => !A.topicOf(r) || !X.asked[r].split(' ').every((k) => ids.includes(k))));
+  const open1 = T.core.concat(T.extra).filter((r) => !X.asked[r] && !X.none.includes(r));
+  check('every question of the topic "stories" has its kind, or stands in NO_STORY', !open1.length, open1);
+  // The kinds stand in their order: the story of the closest one counts, then that of the next one, and then one that fits too.
+  const tale = (s) => ({ s, t: 'b', a: 'c', r: 'd', at: '2026-12-24' }), at = (stories, ref) => L.forRef({ stories }, ref), name = (f) => [f.kind.id, f.pid, f.x && f.x.s, f.may && f.may.s];
+  same2('the closest kind first', name(at({ 'pm-s02': tale('A late date'), p06: tale('A no') }, 'se#stories')), ['bad-news', 'pm-s02', 'A late date', null]);
+  same2('then the next one', name(at({ p06: tale('A no') }, 'se#stories')), ['say-no', 'p06', 'A no', null]);
+  same2('without one, the first kind, and the story that can answer it too', name(at({ 'pm-s09': tale('A mistake') }, 'se#stories')), ['bad-news', 'pm-s02', null, 'A mistake']);
+  check('a question about the work has no story', at({ 'pm-s02': tale('A late date') }, 'network#dns') === null);
+  // The link of a practice page opens the story that the page shows, for every question and also when a kind has two stories.
+  const many = {}; L.kinds.forEach((k) => k.ids.forEach((id, i) => { many[id] = Object.assign(tale(k.id + ' ' + i), { at: '2026-12-' + (10 + i) }); }));
+  const other = refs.filter((r) => { const f = at(many, r); return S.forQ({ stories: many }, f.pid).id !== f.x.id; });
+  check('My stories opens the same story that a practice page shows', !other.length, other);
+}
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

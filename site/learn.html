@@ -152,6 +152,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 <script src="marks.js"></script>
 <script src="ask.js"></script>
 <script src="practice.js"></script>
+<script src="stories.js"></script>
 <script src="day.js"></script>
 <script src="steps.js"></script>
 <script src="old-links.js"></script>
@@ -581,10 +582,13 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   var KIND = { sample: 'Only a sample. Use your own words and examples.', frame: 'Only a frame. Fill it with your own facts.' };
   // answer(q, depth, test): the answer, and what the tabs beside it hold (fill). test: it's for a written test.
   function answer(q, depth, test) {
-    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), chart = q.chart || '', l = layout(d.parts, deep ? 57 - tall(chart) : 24), name = q.trapName || 'Common mistake', fill = { chart: chart }, pts = q.points.concat(d.points), some = deep ? pts.length : few(q, t[0], 2), code = deep ? '' : exhibit(q);
+    var deep = depth === 'deep', d = deepParts(q), t = q.trap.concat(d.traps), chart = q.chart || '', l = layout(d.parts, deep ? 57 - tall(chart) : 24), name = q.trapName || 'Common mistake', fill = { chart: chart }, pts = q.points.concat(d.points), some, code = deep ? '' : exhibit(q);
+    // A question about the reader: first their own story for it, and without one a link to write it, below the frame (stories.js).
+    var mine = window.Stories.card(q.ref, deep), begin = window.Stories.start(q.ref);
     // A deep dive shows the full answer only, when it has the words of the short one and not much more.
     var full = deep && l.open && d.parts[0].name === 'The full answer' && plainWords(d.parts[0].html).split(' ').length < 1.9 * plainWords(q.short).split(' ').length && repeats(q.short, [d.parts[0].html], 0.8) && d.parts.shift().html;
     if (full) l = layout(d.parts, 57 - tall(chart));
+    some = deep ? pts.length : few(q, t[0], mine ? 7 : 2);
     var story = d.stories || (split(window.PLANS && window.PLANS.storyGroups).indexOf((M.groupOf(q.topic) || {}).id) >= 0 && /class="(own|blank)"/.test(q.deep));
     fill.next = asks(d.next);
     function list(name, l) { return l.length ? '<h2>' + name + '</h2><ul class="pts">' + l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : ''; }
@@ -597,8 +601,8 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     }).join('');
     fill.look = code;
     fill.sources = (q.src.length ? '<h2>Where this was asked</h2>' + reported(q) : '') + (q.media || '') + (q.sources ? '<h2>Sources</h2>' + q.sources : '');
-    var html = '<div class="main">' + (KIND[q.shortKind] ? '<p class="kind">' + KIND[q.shortKind] + '</p>' : '') + (full ? full.replace(/<p>/g, '<p class="lead">') : '<p class="lead">' + q.short + '</p>') + (deep ? chart : '') + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', pts.slice(0, some)) + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
-      (story ? '<p class="links">' + link(P.href('behavioral.html'), 'My stories') + '</p>' : '') +
+    var html = '<div class="main">' + mine + (KIND[q.shortKind] ? '<p class="kind">' + KIND[q.shortKind] + '</p>' : '') + (full ? full.replace(/<p>/g, '<p class="lead">') : '<p class="lead">' + q.short + '</p>') + (deep ? chart : '') + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', pts.slice(0, some)) + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
+      (begin || (story && !mine ? '<p class="links">' + link(P.href('behavioral.html'), 'My stories') + '</p>' : '')) +
       (deep ? '<div class="again-say"><h2>' + (test ? 'Now answer it from memory' : 'Now say it') + '</h2><p>' + esc(q.ask) + '</p></div>' : '') + '</div>' +
       panel([!deep && chart && ['chart', 'Picture'], code && ['look', exhibit(q, true)], q.next.length && ['next', 'They ask next', q.next.length], fill.detail && ['detail', 'More detail'], fill.sources && ['sources', 'Sources']].filter(Boolean));
     return { html: html, fill: fill };

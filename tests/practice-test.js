@@ -7,6 +7,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const CLOCK = require('./lib/clock.js'); // it is ten in the morning
+const { into } = require('./lib/written.js');
 const SITE = path.join(__dirname, '..', 'site'), read = (f) => fs.readFileSync(path.join(SITE, f), 'utf8');
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
@@ -128,7 +129,7 @@ PAGES.forEach((f) => {
 // open(address, box, how): a page. box: the saved progress of the browser ({ local, session }), which outlives the page. how: the
 // type of the visit ('navigate', 'reload' or 'back_forward').
 function open(address, box, how) {
-  box = box || {}; box.local = box.local || {}; box.session = box.session || {};
+  box = box || {}; box.local = into(box.local || {}); box.session = box.session || {};
   const u = new URL('file:///site/' + address), page = u.pathname.split('/').pop(), store = (b) => ({ getItem: (k) => (k in b ? b[k] : null), setItem: (k, v) => { b[k] = String(v); }, removeItem: (k) => { delete b[k]; } });
   const body = new El('body'), onDocument = {}, t = { box, went: null, address };
   body.up = onDocument;
@@ -379,6 +380,11 @@ function mock(t, how, ticks) {
   check('then the points to tick, the short answer, the next question without its answer, and two buttons', t.all('[data-i]').length > 1 && t.at('.answer h2') === 'What a good answer has' && !t.all('.answer details').length && /30-second/.test(t.at('.extra h2')) && t.all('[data-show]').length <= 1 && t.all('.then p').every((p) => /asks|eyebrow/.test(p.className)) && t.all('#dock button').map(text).join() === 'Not yet,Got it');
   t.click(t.all('[data-i]')[0]); t.click('[data-r="again"]');
   same('the next question', t.at('.where'), 'Question 2 of ' + n);
+  // A question about the reader: their own story stands beside the points, or a link to write one. Never before the answer.
+  const own = (ref, beh) => { const y = open('mock.html?refs=' + encodeURIComponent(ref) + '&role=support', beh && { local: { 'prepSite.v1': JSON.stringify({ beh }) } }), early = !!y.body.querySelector('.mystory'); answered(y); return [early, y.at('.extra .mystory h2'), y.all('.extra .links a').map(text).join()]; };
+  same('a question about the reader shows their own story with the answer', own('hire#conflict'), [false, 'My story: Friday or Monday', 'Open my story']);
+  same('... or a link to write one', own('hire#conflict', { stories: {} }), [false, '', 'Write my story for this question']);
+  same('... and any other question has neither', own('network#dns'), [false, '', '']);
   const re = open(address, box, 'reload');
   same('a reload goes on at the same question', [re.at('.where'), re.at('h1')], [t.at('.where'), t.at('h1')]);
   const asked = mock(re, 'g', 3);

@@ -196,7 +196,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     if (D && p.sets[p.enough] && p.enough < A.list(o).need && used + cost(p.sets[p.enough]) / 2 <= room) bad.push(id + ' has room for one more set');
     // The mix. A recruiter call and a final loop: read, then say. A test has a quiz in every set. In a technical round a set has a quiz or a
     // task and never both, the first set has neither, and there is less quiz than tasks (owner, 2026-12-24). The task stands between reading and
-    // saying, so that the answers are not said right after they were read.
+    // saying, so that the answers are not said right after they were read. A set that is mostly about the reader has no quiz.
     const ways = p.sets.map((s) => s.parts.map((x) => x.how).filter((x) => x !== 'sheet').join()), time2 = (h) => p.sets.slice(0, p.enough).reduce((a, s) => a + s.parts.filter((x) => x.how === h).reduce((b, x) => b + x.minutes, 0), 0);
     if (p.sets.some((s) => s.minutes !== s.parts.reduce((a, x) => a + x.minutes, 0) || !(kind === 'test' ? /^(sheet,)?read,quiz/ : /^(sheet,)?read,(tasks,)?mock/).test(s.parts.map((x) => x.how).join()))) bad.push(id + ' has a set without reading or with a wrong time');
     // Set 1 begins with the cheat sheet when the time left has its minutes free (owner, 2026-12-24). They come on top of the sets that fit.
@@ -205,6 +205,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     if (/recruiter|final/.test(kind) && ways.some((x) => x !== 'read,mock')) bad.push(id + ' has a quiz or a task');
     if (kind === 'test' && ways.some((x) => !/quiz/.test(x))) bad.push(id + ' has a set without a quiz');
     if (kind === 'tech' && (ways.some((x) => /quiz/.test(x) && /tasks/.test(x)) || ways[0] !== 'read,mock' || time2('quiz') > time2('tasks'))) bad.push(id + ' has more quiz than tasks: ' + time2('quiz') + ' and ' + time2('tasks') + ', ' + ways.join(' '));
+    if (kind === 'tech' && p.sets.some((s, i) => /quiz/.test(ways[i]) && s.refs.filter((r) => W.PLANS.storyGroups.split(' ').includes((W.StudyMap.groupOf(A.topicOf(r)) || {}).id)).length * 2 > s.refs.length)) bad.push(id + ' has a quiz in a set about the reader');
     if (!room && p.left.length) bad.push(id + ' leaves questions out');
     if (room && p.left.length && p.sets.length < p.enough * 1.5) bad.push(id + ' has only ' + p.sets.length + ' sets with the extra ones');
     if (!p.next || p.next.set !== 1 || p.next.what !== 'learn') bad.push(id + ' does not start with set 1');
