@@ -2,7 +2,7 @@
 
 This report covers six areas of the study site: net, linux, web, aws, trouble and customer. Part 1 lists wrong facts. Part 2 lists missing topics. The texts were read at commit `1059107c`, and the texts added later that day at `f31af2b5`. The line numbers were checked again at `00663b61`. Paths start at `site/data/`.
 
-**Status:** the 14 errors of Part 1 were corrected on the site on the same day, in commit `9862ad0f`. "Now" and the line numbers show the texts from before. The two must-have topics of Part 2 were added on the same day, in commits `5ab4ade4` and `c4ee03c7`. Numbers 3 and 4 followed later that day, as one follow-up each, and numbers 5 to 10 in commit `f0b0ae2a`. Still open: the 11 small additions in the table "one follow-up or one line in an answer that exists".
+**Status:** the 14 errors of Part 1 were corrected on the site on the same day, in commit `9862ad0f`. "Now" and the line numbers show the texts from before. The two must-have topics of Part 2 were added on the same day, in commits `5ab4ade4` and `c4ee03c7`. Numbers 3 and 4 followed later that day, as one follow-up each, and numbers 5 to 10 in commit `f0b0ae2a`. The 11 small additions in the table "one follow-up or one line in an answer that exists" came last, in commit `e20d2793`. Nothing of this report is open.
 
 **Corrected date:** the first version of this report dated a review on the slow LAMP server to late 2025. It is from December 3, 2021.
 
@@ -15,7 +15,7 @@ The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12
 - **No answer is badly wrong.** There are 14 errors: 2 medium, 12 low.
 - **No quiz question has a wrong answer key.** All 771 questions of the six areas were read.
 - **Two topics were missing that candidates should know:** a slow LAMP server with Nginx, and a Java app that hangs. Both are on the site now.
-- 8 more topics were thin, and 11 need one follow-up or one line. All 8 are on the site now. The 11 are open.
+- 8 more topics were thin, and 11 need one follow-up or one line. All of them are on the site now.
 - 1,376 facts were compared with an official page or with a command. On 4 points AWS's own pages disagree.
 
 ## Part 1: facts to correct
@@ -230,6 +230,14 @@ Nobody needs to check these again: S3 serves 11,000 reads per second for each pr
 - **Explanation:** Split the time in two. The wait for the first word grows with the length of the input. The writing grows with the length of the answer. If the input or the answers got longer, something changed at the customer's end. If the tokens per second fell, it's the service. If the first word comes later although the input is the same, the prompt cache may not be used any more, so compare the cached tokens. 429 means that this customer is over a limit. 503 means that the service has too little capacity right now. An answer that stops in the middle has often reached `max_tokens`. Sources: [Bedrock on slow answers](https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-otps.html), [429 and 503](https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html), [prompt caching](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html).
 
 ### Useful: one follow-up or one line in an answer that exists
+
+All 11 are on the site since the same day (commit `e20d2793`). Each source page was read again before that. Three texts say more than this table:
+
+- **Costs:** an hour of full use costs less on Fargate or EC2 than on Lambda. My sum for one month without a pause, at the prices for US East (N. Virginia) on December 24, 2026: $86.40 for a function with 2 GB (about 1.2 vCPU), and $35.55 for a Fargate task with 1 vCPU and 2 GB. Sources: [Lambda](https://aws.amazon.com/lambda/pricing/), [Fargate](https://aws.amazon.com/fargate/pricing/).
+- **Access Troubleshooter:** AWS keeps the details for at least 24 hours. The [list of services](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied-authorization-id.html) names EC2, KMS and SQS, for example, but not yet S3. Not tried in an AWS account.
+- **Mail ports:** EC2 blocks port 25 to the internet by default ([AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html)).
+
+The reports on BGP and on the mail ports are not in the question banks, so no plan changed. The Amazon report belongs to the reports that `research/70-plan-review-support.md` tests the plans with.
 
 | Gap | Where | Evidence | What to add | Source |
 |---|---|---|---|---|
