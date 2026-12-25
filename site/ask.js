@@ -670,6 +670,7 @@
     function calm(r) { var x = own(L.of, nameIn(r)) && L.of[nameIn(r)]; return !!x && x.level === 'normal' && level(r) === 'normal' && mine('add').indexOf(nameIn(r)) < 0; }
     fronts = [focus.filter(function (r) { return level(r) === 'more' || post.indexOf(r) >= 0; }), raised(mine('more').concat(mine('add'), lone), mine('more'), rows).filter(function (r) { return level(r) !== 'off' && !calm(r); }).concat(focus.filter(has('normal')).filter(function (r) { return !by[r] || by[r].later; }))];
     flat(fronts).concat(low).forEach(function (r) { if (!by[r] || (by[r].later && low.indexOf(r) < 0)) by[r] = { ref: r, n: asked(r).n, freq: best(r), all: true }; if (low.indexOf(r) < 0) by[r].hit = true; });
+    L.up.forEach(function (u) { u.ids.filter(isOne).map(refOf).forEach(function (r) { if (by[r] && ABOUT.test(areaIn(topicOf(r)))) by[r].one = true; }); });
     lists = lists.concat(fronts).filter(function (l) { return l.length; });
     // One list alone has no turns to take: it keeps its order and what each question is worth.
     if (lists.length < 2 && !low.length) return flat(lists).map(function (r) { return by[r]; });
@@ -867,16 +868,17 @@
   // about(id): what data/picks.js knows of a task of data/scen/ before its file is loaded: { type, level, imp, asks }.
   function about(id) { return at(window.EX_ABOUT, id) || {}; }
   function isPuzzle(id) { return about(id).type === 'script' && split(M().picks('code-puzzle').ex).indexOf(id) >= 0; }
-  // The list in sets, in order. A set of 5 has at most 2 questions of one topic, but one of a topic about you, and 3 stories. A question
+  // The list in sets, in order. A set of 5 has at most 2 questions of one topic, but one of a topic about you, and 3 stories. A single question
+  // about you that the focus brings (one), such as "Why the change?", takes no place away from another one of its topic. A question
   // comes one set earlier when it is worth nearly as much as the next one and its area is in the set already, but the next one does not
   // wait when it has more reports than every question of the set. The sets depend on nothing
   // else, so they are the same for every time left, on every day, and after every rating.
   // most: how many questions of one topic a set of this size takes. The size comes from cut, because size() reads the whole saved state.
   function most(x, size) { return Math.ceil((STORIES.test(x.topic) ? 3 : ABOUT.test(x.area) ? 1 : 2) * size / 5); }
   function cut(l) {
-    var SIZE = size(), left = l.map(function (x, i) { var t = topicOf(x.ref); return { ref: x.ref, v: x.v, n: x.n, later: x.later, topic: t, area: areaIn(t), home: Math.floor(i / SIZE), fix: x.fix }; }), out = [], set, free, x;
+    var SIZE = size(), left = l.map(function (x, i) { var t = topicOf(x.ref); return { ref: x.ref, v: x.v, n: x.n, later: x.later, topic: t, area: areaIn(t), home: Math.floor(i / SIZE), fix: x.fix, one: x.one }; }), out = [], set, free, x;
     // fix: a question that was moved here comes now, and not a set earlier.
-    function few(y) { return y.home <= out.length + (y.fix ? 0 : 1) && set.filter(function (z) { return z.topic === y.topic; }).length < most(y, SIZE); }
+    function few(y) { return y.home <= out.length + (y.fix ? 0 : 1) && (y.one || set.filter(function (z) { return z.topic === y.topic && !z.one; }).length < most(y, SIZE)); }
     function fits(y) { return y.v * 2 >= left[0].v && few(y); }
     function top(z) { return z.n < x.n; }
     function near(y) { return y.later === x.later && y.v * 1.25 >= x.v && set.some(function (z) { return z.area === y.area; }); }

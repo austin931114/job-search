@@ -147,6 +147,14 @@ const level = (choices, ids) => { const of = T.StudyPlan.levels(T.StudyPlan.choi
   const off = NA.change(N.StudyPlan.choices({ job, kind: 'tech', spec: ['web'], more: ['aieng#b-embed'], drop: ['aieng#r-chunk'] }), 'rag', 'off');
   same('Off for a whole topic takes back what you had raised in it', [off.more, off.drop], [[], ['aieng#r-chunk', 'rag']]);
 }
+// Career change: a real entry. "Why the change?" comes in the first set before a recruiter call, and takes no place away from "Why this job?".
+{
+  const X = page(), get = (j, c, time) => X.Ask.plan({ choices: Object.assign({ job: j, kind: 'recruiter' }, c), time: time || '1h' }), one = X.FOCUS.specialties.filter((s) => s.id === 'switch')[0], real = JOBS.filter((j) => j !== 'calls').sort();
+  same('Career change is there for every job, and goes with every role', [Object.keys(one.jobs).sort().join(), one.field.split(' ').sort().join()], [real.join(), real.join()]);
+  same('with 1 hour left, both questions are in the set', real.filter((j) => !['hire#switch', 'hire#manager', 'hire#intro'].every((r) => get(j, { spec: ['switch'] }).sets[0].refs.includes(r))), []);
+  same('it is in the first two sets of a technical round and in the first of a final loop', real.filter((j) => !get(j, { kind: 'tech', spec: ['switch'] }, '1d').sets.slice(0, 2).some((s) => s.refs.includes('hire#switch')) || !get(j, { kind: 'final', spec: ['switch'] }, '1d').sets[0].refs.includes('hire#switch')), []);
+  same('it moves nothing to the extra sets', real.filter((j) => Object.values(X.StudyPlan.levels(X.StudyPlan.choices({ job: j, kind: 'tech', spec: ['switch'] })).of).some((x) => x.level === 'extra')), []);
+}
 // The round, the employer card, and names that changed.
 {
   // A recruiter call and an online test only ask what they ask. A focus changes their own topics, and brings no others.
@@ -155,6 +163,10 @@ const level = (choices, ids) => { const of = T.StudyPlan.levels(T.StudyPlan.choi
   same('an online test takes the ones that it asks about', [level({ kind: 'test', spec: ['big'] }, 'stream docker'), level({ kind: 'test', spec: ['ship'] }, 'stream docker')], ['stream more, docker normal', 'stream extra, docker normal']);
   same('a recruiter call stays as it is', level({ kind: 'recruiter', spec: ['big'], tools: ['azure'] }, 'stream docker azure lambda'), 'stream normal, docker normal, azure normal, lambda normal');
   same('a plan without a job takes them all', level({ job: '', kind: '', spec: ['ship'] }, 'docker pipeline'), 'docker more, pipeline more');
+  T.FOCUS.specialties.pop();
+  // A single question counts in such a round when a report on that round names it, so a recruiter call gets no technical question.
+  T.FOCUS.specialties.push({ id: 'one', name: 'One', jobs: { 'aws-support': 9 }, up: 'hire#switch network#bgp', own: '', source: 'test' });
+  same('a recruiter call takes a single question that recruiters ask', [level({ kind: 'recruiter', spec: ['one'] }, 'hire#switch network#bgp'), level({ kind: 'recruiter', job: '', spec: ['one'] }, 'hire#switch network#bgp')], ['hire#switch more, network#bgp normal', 'hire#switch more, network#bgp normal']);
   T.FOCUS.specialties.pop();
 
   // One entry serves several jobs. A topic with ? comes only to a job that has it in one of its own rounds, also for a single question.

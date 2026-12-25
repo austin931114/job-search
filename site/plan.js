@@ -286,8 +286,12 @@
   function levels(m) {
     var out = { of: {}, up: [] }, part = 0, F = focus(), basic = {}, rounds = roundsOf(m), names = named(m);
     // A technical round and a final loop ask about every topic of a focus. Another round has only its own ones: the parts of an online
-    // test can follow the specialty, and a recruiter call is the same for all.
-    function asks(id) { return (rounds.length ? rounds : [{ job: '', kind: m.kind || 'tech' }]).some(function (r) { return split(PL().otherKinds).indexOf(r.kind) >= 0 || pool(r.job, r.kind).some(function (x) { return x.id === id; }); }); }
+    // test can follow the specialty, and a recruiter call is the same for all. A single question counts there when a report on that round names it.
+    function asks(id) { return (rounds.length ? rounds : [{ job: '', kind: m.kind || 'tech' }]).some(function (r) { return split(PL().otherKinds).indexOf(r.kind) >= 0 || pool(r.job, r.kind).some(function (x) { return x.id === id; }) || reported(r, id); }); }
+    function reported(r, id) {
+      var by = (window.ASKED || {}).jobs || {}, ref = id.replace(/^sec:/, '');
+      return /#|^sec:/.test(id) && (r.job ? [r.job] : Object.keys(by)).some(function (j) { return ((at(by, j) || {})[r.kind] || []).some(function (x) { return x[0] === ref; }); });
+    }
     // wanted(ids): the topics of an entry that count in this plan. One with ? at the end is for the jobs that have it in one of their own rounds.
     function listed(id) { return rounds.some(function (r) { return PL().kinds.some(function (k) { return pool(r.job, k.id).some(function (x) { return x.id === id; }); }); }); }
     function wanted(ids) { return split(ids).filter(function (id) { return !/\?$/.test(id) || !rounds.length || listed(topicIn(id.slice(0, -1))); }).map(function (id) { return id.replace(/\?$/, ''); }).filter(asks); }

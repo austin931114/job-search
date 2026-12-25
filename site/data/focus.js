@@ -477,7 +477,14 @@ window.FOCUS = {
       up: 'ind-voice aieng#d-voice design#livetext aieng#d-stream',
       own: 'ind-voice',
       find: '\\bvoice (?:agents?|AI|bots?)\\b|\\btext.to.speech\\b|\\bspeech.to.text\\b|\\btelephony\\b|\\bcontact cent(?:er|re)s?\\b|\\bSIP\\b',
-      source: 'Voice employers in research/45 and 52' }
+      source: 'Voice employers in research/45 and 52' },
+    { id: 'switch', name: 'Career change',
+      jobs: { 'aws-support': 1, 'it-gov': 0, support: 1, devops: 2, 'dc-tech': 0, 'dc-ops': 0, solutions: 2, fde: 0, implementation: 1, gtm: 0, 'analytics-eng': 0, 'data-analyst': 0, 'data-eng': 0, 'data-sci': 0, 'ml-eng': 0, 'ai-eng': 0, swe: 0, bizops: 0, controls: 0, pm: 3, procure: 0, logistics: 0, ie: 0, 'dc-capacity': 0 },
+      field: 'aws-support it-gov support devops dc-tech dc-ops solutions fde implementation gtm analytics-eng data-analyst data-eng data-sci ml-eng ai-eng swe bizops controls pm procure logistics ie dc-capacity',
+      up: 'hire#switch',
+      own: '',
+      find: '\\bcareer.chang(?:e|er|ers|ing)\\b|\\bchang(?:e|ing) careers?\\b|\\btransferable skills?\\b|\\breturnship\\b',
+      source: 'For everybody who comes from another kind of work. The reports do not say who does, so few of them name it. research/42, 72' }
   ],
   tools: [
     { id: 'python', name: 'Python', group: 'language',

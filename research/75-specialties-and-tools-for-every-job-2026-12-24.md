@@ -4,7 +4,7 @@ What the start page of the practice site offers under Focus for 23 jobs, how it 
 
 ## The short answer
 
-- The site has 60 specialties and 70 tools. Each is one entry, and many serve several jobs.
+- The site has 61 specialties and 70 tools. Each is one entry, and many serve several jobs. One goes with every job: Career change brings "Why the change?" into the first set (`research/72`, change 9).
 - There was no new deep research for this. The specialties come from our earlier notes and from the interview reports. The numbers of the tools come from surveys in those notes, from our saved postings, and from a sample of public postings read on December 24, 2026.
 - "First calls and final steps" (`calls`) is not a job, so it has no specialties and no tools.
 - 3 jobs have tools but no specialties: GTM engineer, Industrial engineer, DC capacity. Our notes and reports name no real ones.
