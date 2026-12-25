@@ -987,5 +987,277 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "research/66-check-datacenter-supply.md#G9"
     ]
+  },
+  {
+    "id": "pr-30",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "You get a year of purchase data from five systems, and it is full of mistakes. What do you clean first?",
+    "o": [
+      "Every line, from the first one to the last one",
+      "The product descriptions, because they have the most mistakes",
+      "The names of the suppliers with the most money",
+      "Nothing, because the total stays the same anyway"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A few suppliers usually make up most of the spend. When each of them has one name, the picture is nearly right, and you can already see where the money goes.",
+    "w": [
+      "That takes weeks, and most lines are small. Start where the money is.",
+      "They matter later, for sorting. A supplier under three names already hides the largest amounts.",
+      "",
+      "The total stays the same, but one supplier under three names looks like three small ones."
+    ],
+    "s": "https://suplari.com/spend-analysis-explained/",
+    "from": [
+      "plan-review-2026-12-24:pr-30"
+    ]
+  },
+  {
+    "id": "pr-31",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "One site buys 10,000 cables a year at $12. Another site buys 5,000 of the same cable at $9. From now on both pay $9. What does the company save in a year?",
+    "o": [
+      "$15,000",
+      "$30,000",
+      "$45,000",
+      "$90,000"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Only the first site pays less than before: $3 less for each of 10,000 cables, so $30,000.",
+    "w": [
+      "That is $3 times the 5,000 cables of the second site. This site paid $9 before, so nothing changes there.",
+      "",
+      "That is $3 times all 15,000 cables. The second site already paid $9.",
+      "That is what the first site will pay in total. The saving is the difference to the old price."
+    ],
+    "s": "https://www.nigp.org/resource/global-best-practices/Spend%20Analysis%20Best%20Practices.pdf?dl=true",
+    "from": [
+      "plan-review-2026-12-24:pr-31"
+    ]
+  },
+  {
+    "id": "pr-32",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Your spend analysis is ready. What do you compare its total with before you show it to the head of finance?",
+    "o": [
+      "The payments in the books for the same time",
+      "The budget for next year",
+      "The sum of all orders, paid or not",
+      "The total of the largest ten suppliers"
+    ],
+    "a": [
+      0
+    ],
+    "e": "If your total and the books differ, something is missing or counted twice. Finance will look for exactly this, so find it first.",
+    "w": [
+      "",
+      "A budget is a plan. It doesn't say what was paid.",
+      "Some orders are canceled, changed or paid later, so this sum is another number.",
+      "That is only a part of your own list, so it can't show what is missing."
+    ],
+    "s": "https://www.nigp.org/resource/global-best-practices/Spend%20Analysis%20Best%20Practices.pdf?dl=true",
+    "from": [
+      "plan-review-2026-12-24:pr-32"
+    ]
+  },
+  {
+    "id": "pr-33",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Steel is 20% of the cost of a part, and steel gets 10% more expensive. The supplier wants 10% more for the part. What do you answer?",
+    "o": [
+      "\"All right, steel did go up by 10%.\"",
+      "\"No, a price can't change in the middle of a contract.\"",
+      "\"We can pay 5% more, so we meet in the middle.\"",
+      "\"Steel explains about 2%. What explains the rest?\""
+    ],
+    "a": [
+      3
+    ],
+    "e": "10% of 20% is 2%. The question about the rest is fair: other costs may have gone up too, and the supplier can show them.",
+    "w": [
+      "Only a fifth of the cost is steel, so the part gets about 2% more expensive, and not 10%.",
+      "It can, if the contract says so. Read it first.",
+      "The middle between two numbers says nothing about the cost. Ask for the reason.",
+      ""
+    ],
+    "s": "https://artofprocurement.com/blog/should-cost-analysis-my-guide-for-procurement",
+    "from": [
+      "plan-review-2026-12-24:pr-33"
+    ]
+  },
+  {
+    "id": "pr-34",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A mold costs $60,000. You order 200,000 pieces, and the mold is used for nothing else. What does it add to each piece?",
+    "o": [
+      "$0.03",
+      "$3.00",
+      "$0.30",
+      "Nothing, because it is paid for only once"
+    ],
+    "a": [
+      2
+    ],
+    "e": "$60,000 ÷ 200,000 = $0.30. With 2 million pieces it would be 3 cents. That is why the quantity changes the cost of each piece.",
+    "w": [
+      "That would be right for 2 million pieces.",
+      "That would be right for 20,000 pieces.",
+      "",
+      "It is paid for once, but somebody has to earn it back, so it is shared out over the pieces."
+    ],
+    "s": "https://artofprocurement.com/blog/should-cost-analysis-my-guide-for-procurement",
+    "from": [
+      "plan-review-2026-12-24:pr-34"
+    ]
+  },
+  {
+    "id": "pr-35",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A finished steel part weighs 3 kg. It is cut out of a plate of 4 kg, and steel costs $1.50 a kilogram. What does the steel for one part cost?",
+    "o": [
+      "$6.00",
+      "$4.50",
+      "$1.50",
+      "$7.50"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The supplier pays for the whole plate: 4 × $1.50 = $6.00. What is cut away brings back only a little, when it is sold as scrap.",
+    "w": [
+      "",
+      "That is the steel in the finished part. The supplier also buys the kilogram that is cut away.",
+      "That is only the kilogram that is cut away.",
+      "That is the price of 5 kg. The plate has only 4 kg."
+    ],
+    "s": "https://artofprocurement.com/blog/should-cost-analysis-my-guide-for-procurement",
+    "from": [
+      "plan-review-2026-12-24:pr-35"
+    ]
+  },
+  {
+    "id": "pr-36",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Only one supplier can make a part. How does a should-cost help you?",
+    "o": [
+      "It doesn't help, because it needs several bids",
+      "You can ask which part of the cost explains the price",
+      "The supplier has to show you its books",
+      "You can order at the price that you worked out"
+    ],
+    "a": [
+      1
+    ],
+    "e": "There is no other bid to compare with. Your own number still gives you a question about facts: is it the material, the time or the overhead?",
+    "w": [
+      "Comparing bids needs several bids. A should-cost needs only the cost of making the part.",
+      "",
+      "You can ask for it, but the supplier may say no.",
+      "It is your estimate. The supplier decides on its price."
+    ],
+    "s": "https://artofprocurement.com/blog/should-cost-analysis-my-guide-for-procurement",
+    "from": [
+      "plan-review-2026-12-24:pr-36"
+    ]
+  },
+  {
+    "id": "pr-37",
+    "t": "procurement",
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Which cost is not part of a should-cost, but part of the total cost of ownership?",
+    "o": [
+      "The waste of material when the machine is made",
+      "The profit of the supplier",
+      "The overhead of the factory",
+      "The energy that the machine needs after you bought it"
+    ],
+    "a": [
+      3
+    ],
+    "e": "A should-cost asks what it costs to make a product. The total cost of ownership also counts what you pay later: energy, repairs, and getting rid of it.",
+    "w": [
+      "That belongs to the material, and so to the should-cost.",
+      "A fair profit is one of the parts of a should-cost.",
+      "A share of the overhead is one of the parts of a should-cost.",
+      ""
+    ],
+    "s": "https://artofprocurement.com/blog/should-cost-analysis-my-guide-for-procurement",
+    "from": [
+      "plan-review-2026-12-24:pr-37"
+    ]
   }
 ]);

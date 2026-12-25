@@ -116,8 +116,8 @@ window.CONCEPTS.add('buying', {
     dmaic: { how: '1', ex: '1', vs: '-', also: 'five-whys root-cause' },
 
     mece: { how: 'vs:1', ex: '1', vs: '-', texts: 'dcc-case' },
-    'should-cost': { how: '1', ex: '1-3', vs: '1', not: 'price analysis' },
-    'spend-analysis': { how: '1', ex: '1-2', vs: '1', not: 'procure to pay' },
+    'should-cost': { how: '1', ex: '1-3', vs: '1', not: 'price analysis', texts: 'dcc-should' },
+    'spend-analysis': { how: '1', ex: '1-2', vs: '1', not: 'procure to pay', texts: 'dcc-spend' },
     'eight-disciplines': { how: '1', ex: '1-2', vs: '1', not: '5 Whys' },
 
     'by-naive': { name: 'Naive forecast', what: 'dcc-demand.points:1', how: 'analytics#arima.more:4/4', ex: '-', vs: '-', texts: 'dcc-demand' },

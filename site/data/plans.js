@@ -143,6 +143,7 @@ window.PLANS = {
   techSets: { 'aws-support': 2, 'it-gov': 2, devops: 2, 'dc-ops': 3, fde: 2, 'analytics-eng': 3, 'data-analyst': 2, 'data-eng': 2, 'data-sci': 2, 'ml-eng': 2, 'ai-eng': 2, swe: 2 },
   first: {
     'dc-tech': { recruiter: 'hire#intro dct-shift', tech: 'dct-hire' },
+    procure: { tech: 'hire#manager' },
     'aws-support': { final: 'hire#intro hire#manager' },
     'it-gov': { final: 'hire#intro hire#manager' },
     'devops': { final: 'hire#intro hire#manager' },
@@ -166,7 +167,7 @@ window.PLANS = {
     'swe': { test: 'script:code-puzzle script:code-puzzle script:code-build', other: 'script:code-puzzle script:code-puzzle script:code-puzzle script:code-build design:design-blocks design:design-blocks script' },
     'dc-tech': { test: 'mc,debug judge', other: 'mc,debug:hw mc,debug:hw fault rank:hw' },
     'dc-capacity': { test: 'calc', other: 'calc:dc-power calc:dc-capacity mc,debug:dc-capacity case' },
-    procure: { test: 'calc', other: 'role:vendors case:spend calc mc,debug' },
+    procure: { test: 'calc', other: 'role:vendors case:spend calc' },
     pm: { test: 'judge', other: 'case mc,debug calc judge' }
   }
 };

@@ -1566,5 +1566,175 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "supply-gaps-2026-12-23:su-46"
     ]
+  },
+  {
+    "id": "su-47",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "You have parts on the shelf that cost $100 each. A dealer pays $60 today. In six months you might get $65. Keeping one part costs $2 a month. What is best?",
+    "o": [
+      "Wait, because $65 is more than $60",
+      "Sell them today for $60",
+      "Keep them, because both prices are below $100",
+      "Sell half today and half in six months"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Waiting brings $65 less 6 × $2, so $53. That is less than $60. The $100 are gone, whatever you do.",
+    "w": [
+      "Six months on the shelf cost $12, so only $53 are left. And the $65 are not sure.",
+      "",
+      "The $100 were paid long ago. Keeping the parts doesn't bring them back.",
+      "Each part that waits brings $53 in place of $60, so half of them lose money."
+    ],
+    "s": "https://quickbooks.intuit.com/r/growing-complex-businesses/carrying-costs/",
+    "from": [
+      "plan-review-2026-12-24:su-47"
+    ]
+  },
+  {
+    "id": "su-48",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "Which cost doesn't count when you decide what to do with old stock?",
+    "o": [
+      "The rent for the space until it is sold",
+      "The freight to the buyer",
+      "The insurance for the next six months",
+      "The price that you paid for it"
+    ],
+    "a": [
+      3
+    ],
+    "e": "The price was paid, whatever you decide now. Only costs that are still to come can be different from one choice to the other.",
+    "w": [
+      "You save this rent if you sell today, so it counts.",
+      "You pay it only if you sell, so it counts.",
+      "You save it if you sell today, so it counts.",
+      ""
+    ],
+    "s": "https://quickbooks.intuit.com/r/growing-complex-businesses/carrying-costs/",
+    "from": [
+      "plan-review-2026-12-24:su-48"
+    ]
+  },
+  {
+    "id": "su-49",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "1,200 pieces are on the shelf, and you use 100 a month. You want to keep enough for four months. How many are too many?",
+    "o": [
+      "800",
+      "400",
+      "1,000",
+      "1,100"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Four months are 4 × 100 = 400 pieces. 1,200 − 400 = 800.",
+    "w": [
+      "",
+      "That is what you want to keep.",
+      "That would leave enough for two months only.",
+      "That would leave enough for one month only."
+    ],
+    "s": "https://www.shopify.com/retail/obsolete-inventory",
+    "from": [
+      "plan-review-2026-12-24:su-49"
+    ]
+  },
+  {
+    "id": "su-50",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "You hold parts worth $500,000 that nobody uses. Keeping stock costs 24% of its value in a year. What do these parts cost you in six months?",
+    "o": [
+      "$120,000",
+      "$10,000",
+      "$60,000",
+      "$20,000"
+    ],
+    "a": [
+      2
+    ],
+    "e": "24% of $500,000 is $120,000 for a year, and half of that for six months. It is money for space, insurance, money that is tied up, and parts that lose their value.",
+    "w": [
+      "That is a whole year.",
+      "That is one month.",
+      "",
+      "That is two months."
+    ],
+    "s": "https://quickbooks.intuit.com/r/growing-complex-businesses/carrying-costs/",
+    "from": [
+      "plan-review-2026-12-24:su-50"
+    ]
+  },
+  {
+    "id": "su-51",
+    "t": "supply",
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "q": "A product changes, and an old part isn't needed for it any more. 300 pieces are in stock. What do you do first?",
+    "o": [
+      "Recycle them to have free shelves",
+      "Wait until somebody asks for them",
+      "Ask if another site or product can use them",
+      "Lower the price until somebody buys them"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Using them somewhere else brings the full value. Next come the supplier who may take them back, and a buyer. Recycling is the last step.",
+    "w": [
+      "That is the last step, when nobody can use or buy them.",
+      "Each month costs money, and the parts lose value.",
+      "",
+      "Perhaps later. A sale usually brings less than using them yourself."
+    ],
+    "s": "https://www.shopify.com/retail/obsolete-inventory",
+    "from": [
+      "plan-review-2026-12-24:su-51"
+    ]
   }
 ]);

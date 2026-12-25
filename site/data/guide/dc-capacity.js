@@ -1084,6 +1084,271 @@ window.GUIDE = (window.GUIDE || []).concat([
     ]
   },
   {
+    "id": "dcc-spend",
+    "title": "Spend analysis",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "order": 9,
+    "from": "research/72-plan-review-datacenter-program.md",
+    "sub": "From a messy list of payments to a short list of places where the company can save money.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "Which data do you need at the least?",
+        "a": "What was paid to whom: the paid invoices from accounts payable."
+      },
+      {
+        "q": "Why do you clean the supplier names first?",
+        "a": "One supplier under three names looks small. Together it may be your largest."
+      },
+      {
+        "q": "You buy 10,000 cables at $12 and 5,000 of the same cable at $9. What does one price of $9 save in a year?",
+        "a": "$3 on each of 10,000 cables: $30,000."
+      }
+    ],
+    "sources": [
+      {
+        "title": "NIGP and CIPS: the standard for spend analysis (PDF)",
+        "url": "https://www.nigp.org/resource/global-best-practices/Spend%20Analysis%20Best%20Practices.pdf?dl=true"
+      },
+      {
+        "title": "Suplari: Spend analysis explained",
+        "url": "https://suplari.com/spend-analysis-explained/"
+      },
+      {
+        "title": "Jaggaer: A spend analysis in seven steps",
+        "url": "https://www.jaggaer.com/mena/how-to-conduct-a-spend-analysis-in-seven-steps"
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "You get a year of messy purchase data. How do you find out where the company can save money?",
+        "p": "First I ask where the data comes from and what is missing. The least I need is the list of paid invoices. Then I clean it: no duplicates, one currency, and one name for each supplier, because the same supplier can be in there under three names. I sort every line into a category, such as cables or freight. Then I look for four things: the largest categories, many suppliers for one thing, one item at different prices, and money without a contract. From that I pick two or three ideas, each with a number, a risk and a first step. And I check that my total matches the books.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Start with the paid invoices. Then add company cards, orders and contracts, because each source knows something that the others don't.",
+          "Clean before you count: duplicates out, credits in, one currency, one name for each supplier.",
+          "Sort each line into a category that fits how the company buys. If a lot ends up under \"Other\", the sorting isn't finished.",
+          "Look for four signs: a lot of money, many suppliers for one thing, different prices for one item, and purchases without a contract.",
+          "End with a short list: what to do, what it brings in a year, and what could go wrong."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**The data is a mess: free text, empty fields, five systems. What do you do first?** I don't clean everything. I sort the suppliers by money and start at the top, because a few suppliers usually make up most of the spend. Those I clean and sort by hand. Simple rules do a part of the rest, for example: every invoice from this carrier is freight. What is still open gets a line of its own, with its amount, so that everybody can see how sure the picture is.",
+          "**Which numbers do you show the head of finance?** The total, and that it matches the books. The five largest categories with their share. How much of the money is under contract. And how many suppliers there are for each category. Then the ideas: what each one saves in a full year, how much of that comes this year, and how sure I am.",
+          "**You find the same cable at two prices. What do you do next?** First I check that it really is the same: part number, length, quantity and delivery terms. A higher price can include a rush delivery. If it is the same, I ask why one site pays more. Often it doesn't know about the contract of the other one. An example: we buy 10,000 cables at $12 and 5,000 at $9. With one price of $9, we save $30,000 a year.",
+          "**How much spend did you manage in past roles?** Say a true number with its unit: [so many dollars a year, for which things, with how many suppliers]. Then say what you could decide alone, and what you only prepared. If you never had a budget of your own, say so, and name the nearest thing: [an order, a project or a tool that you chose, and what it cost]. A small true number is better than a large one that falls apart at the next question.",
+          "**Where would you not save?** Where a failure costs more than the purchase. For a critical part from a single supplier, for safety, and for spare parts of a system that has to run, a safe supply comes first. I also leave alone what is too small. Half a day of my work on an invoice of $200 costs more than it can bring."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Showing savings before the data is right.** If finance finds one supplier twice in your list, they stop believing the rest. Compare your total with the books first.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Cutting suppliers only because there are many.** Nine cable suppliers can be too many. Or there is a reason, such as nine sites in nine regions. Ask the people who order before you promise a saving.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "What you see, and what it can mean",
+        "tier": "more",
+        "table": {
+          "head": [
+            "What you see",
+            "What it can mean",
+            "What to check next"
+          ],
+          "rows": [
+            [
+              "Many suppliers for one thing",
+              "Every site buys for itself",
+              "Is it the same item, and who orders it?"
+            ],
+            [
+              "One item at different prices",
+              "Not everybody uses the contract",
+              "Quantity, delivery terms and date"
+            ],
+            [
+              "A lot of money without a contract",
+              "Nobody agreed on a price",
+              "Will we buy it again, or was it once?"
+            ],
+            [
+              "Many small invoices",
+              "The work costs more than the goods",
+              "One catalog, or one invoice a month"
+            ],
+            [
+              "One supplier for a whole category",
+              "Perhaps a good price, but also a risk",
+              "What happens if this supplier fails?"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dcc-should",
+    "title": "Should-cost: what a product should cost",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "order": 9,
+    "from": "research/72-plan-review-datacenter-program.md",
+    "sub": "Add up what it costs to make a product, so that you can talk with the supplier about facts.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "Which six parts does a price have?",
+        "a": "Material, work and machine, tools, packing and freight, overhead, and profit."
+      },
+      {
+        "q": "Steel is 20% of the cost of a part, and it gets 10% more expensive. By how much may the cost go up?",
+        "a": "By 2%: 10% of 20%."
+      },
+      {
+        "q": "A mold costs $50,000. What does it add to each piece if you make 1 million, and if you make 100,000?",
+        "a": "5 cents, and 50 cents."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Art of Procurement: Should-cost analysis, a guide",
+        "url": "https://artofprocurement.com/blog/should-cost-analysis-my-guide-for-procurement"
+      },
+      {
+        "title": "US federal buying rules: FAR 15.407-4, should-cost review",
+        "url": "https://www.ecfr.gov/current/title-48/section-15.407-4"
+      },
+      {
+        "title": "Wikipedia: Bic Cristal (what a simple pen is made of)",
+        "url": "https://en.wikipedia.org/wiki/Bic_Cristal"
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "Take this pen. What should it cost, and what is its cost made of?",
+        "p": "I build the cost from the bottom up. First the material: plastic for the barrel and the cap, the metal tip with its ball, the ink and its tube, and what is wasted. Then the work: the machines that form the plastic and put the pen together, and the people who run them. Next the tools, such as the molds, shared out over all pens they make. Then packing and freight, the overhead of the factory, and a fair profit. I say each number as a guess, with its unit. At the end I know roughly what it should cost, which part decides the price, and what to ask.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Six parts: material, work and machine, tools, packing and freight, overhead, and profit.",
+          "Material is more than what you hold in your hand. Add what is cut away or thrown away.",
+          "Tools such as molds are paid for once and shared out over all pieces. So the quantity changes the cost of each piece.",
+          "Say every guess aloud, with its unit, and say which one you trust least.",
+          "The result opens a talk and doesn't end it: \"I get to about $26. Where is your cost higher than I think?\""
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Put numbers on it.** Yes, and all of them are guesses. About 5 grams of plastic at $2 a kilogram are 1 cent. The tip, the ball and the ink are 3 cents, and the machines and people 2 cents. Molds for $200,000 that make 100 million pens add 0.2 cents. Packing and freight are 1 cent. Together 7.2 cents. With 15% for overhead and 10% for profit, I get to about 9 cents. So if somebody asks for 15 cents, I want to know why.",
+          "**Where do you get the numbers?** I weigh the part, and the drawing says which material it is. For metals and plastics there are public price lists, called indexes. For wages there are public statistics. How long the machine needs, I ask our engineers. For overhead and profit I take what is usual in this industry. And I ask the supplier, who often corrects a wrong guess at once.",
+          "**The supplier asks for 30% more than your result. What do you do?** First I doubt my own number. Then I go through the parts with the supplier: material, time, waste, freight. Often one part explains most of the gap, such as a small batch or a special coating. If the cost is real, we look for a way to lower it together, for example a larger order or a simpler part. If nobody can explain the gap, I get a second quote.",
+          "**How is this different from comparing bids, and from total cost?** Comparing bids shows what others would charge. A should-cost shows what it costs to make the product, so it also helps when there is only one supplier. The total cost of ownership looks at our side: what we pay after the purchase too, such as energy, repairs and disposal. For a large purchase I use all three.",
+          "**When is it worth the work?** When there is a lot of money in one item, when only one supplier can make it, or when a supplier wants a higher price because of the material. Then I can check the reason. If steel is 20% of the cost and gets 10% more expensive, the cost goes up by 2%, and not by 10%. For small purchases, two quotes are faster.",
+          "**You get a case about a cost model. How do you present it?** The result first, in one sentence. Then the parts in a small table, from the largest to the smallest, with my guesses marked. Then I change the two numbers that I trust least, and show how far the result moves: for example from $24 to $31. I end with what I would ask the supplier, and what I would do if the answer is no.",
+          "**Which cost models have you built?** Use one real case: [what you had to find out, which parts you added up, where each number came from, and what was decided because of it]. Name the number that was wrong at first, and how you found out. If you never built one for a product, take the nearest thing: [what a project, a move or a tool would cost, part by part]. The method is the same, and you can say so."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Forgetting the profit, or setting it to zero.** A supplier who earns nothing leaves, or saves on quality. Name a fair profit, for example 10%.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Acting as if your number were the truth.** It is built from guesses. Show a range, and name the part that makes the difference.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "The six parts, in a simple pen",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Part",
+            "In a pen",
+            "How to estimate it"
+          ],
+          "rows": [
+            [
+              "Material",
+              "Plastic for barrel and cap, metal tip and ball, ink and its tube",
+              "Weight times the price for a kilogram, plus waste"
+            ],
+            [
+              "Work and machine",
+              "Forming the plastic, putting the pen together",
+              "Seconds for each pen, times the cost of the machine and its worker"
+            ],
+            [
+              "Tools",
+              "The molds for barrel and cap",
+              "Price of the mold, divided by the pens that it makes"
+            ],
+            [
+              "Packing and freight",
+              "Box, pallet, truck or ship",
+              "Freight for a pallet, divided by the pens on it"
+            ],
+            [
+              "Overhead",
+              "Building, energy, planning, sales",
+              "A share on top, as is usual in this industry"
+            ],
+            [
+              "Profit",
+              "What the supplier earns",
+              "A share of all costs, for example 10%"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
     "id": "dcc-qmsr",
     "title": "Supplier controls in regulated buying (FDA QMSR)",
     "roles": [
@@ -1237,6 +1502,136 @@ window.GUIDE = (window.GUIDE || []).concat([
       }
     ],
     "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li>MRP turns the build plan into part needs through the bill of materials.</li>\n            <li>Net requirement = gross need − stock on hand − orders already placed and due.</li>\n            <li>Order date = need date − lead time.</li>\n            <li>Work the shortage and past-due reports every day, starting with the part that would stop a line first.</li>\n            <li>Tell planning the real date early, with options: a partial shipment, faster freight or an approved alternate part.</li>\n          </ul>\n        </div>\n        <p class=\"small muted\">More important for buyers at manufacturers. A few candidate reports for buyers at manufacturers ask how MRP and the shortage report work in the ERP system. Other roles in this family can treat this as background.</p>\n\n        <h3>How MRP works out what to order <span class=\"tier tier-more\">More important</span></h3>\n        <p>MRP, material requirements planning, starts from the build plan: how many units of each product to make in each week. It breaks each product down through its bill of materials, then nets and offsets:</p>\n        <ol>\n          <li><b>Gross requirement:</b> units to build × quantity per unit from the bill of materials.</li>\n          <li><b>Net requirement:</b> gross requirement − projected stock on hand − scheduled receipts, which are orders already placed and due.</li>\n          <li><b>Planned order release:</b> the net requirement, ordered one lead time before it is needed.</li>\n        </ol>\n        <p><b>Worked example.</b> A board needs 2 connectors. The plan builds 150 boards in week 6, so the gross requirement is 300 connectors. 60 connectors are in stock and not needed before then, and an order of 40 is due in week 5. The net requirement is 300 − 60 − 40 = 200. With a 2-week lead time, the planned order of 200 is released in week 4.</p>\n        <p>The buyer turns planned orders into purchase orders and gets each supplier to confirm a date. Real systems also round orders to lot sizes and add safety stock, so the numbers are rarely this clean.</p>\n        <div class=\"callout tip\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>How does MRP work?</b></p>\n          <p>MRP starts from the build plan: how many units of each product we will make in each week. It multiplies that plan through the bill of materials to get the gross requirement for every part. Then it nets: it subtracts the stock on hand and the scheduled receipts, which are the orders already placed and due. What is left is the net requirement. Then it offsets by the lead time. So if we need 200 connectors in week 6 and the supplier takes two weeks, the system plans an order release in week 4. As the buyer, I turn those planned orders into purchase orders, check the price and the quantity, and get the supplier to confirm a date. If the confirmed date is later than the need date, the plan has a shortage, and I work it before it reaches the line.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>MRP</b>: material requirements planning; works out what to order and when, from the build plan, the bill of materials, stock and lead times. <b>Bill of materials (BOM)</b>: the list of parts and quantities in one unit of a product. <b>Gross requirement</b>: units to build × quantity per unit. <b>Net requirement</b>: gross requirement minus projected stock on hand minus scheduled receipts. <b>Scheduled receipt</b>: an order already placed and expected to arrive. <b>Planned order release</b>: when to place the order: the need date minus the lead time.</p>\n\n        <h3>Working the shortage report <span class=\"tier tier-more\">More important</span></h3>\n        <ul>\n          <li><b>Shortage report:</b> the list, from the ERP system, of parts whose supply does not cover demand. ERP is the company's main business system, such as SAP or Oracle.</li>\n          <li><b>Open order and past-due reports:</b> purchase orders not yet received, and those already late.</li>\n        </ul>\n        <p>Work them in order of impact: the part that would stop a line first comes first. For that part:</p>\n        <ol>\n          <li>Get the real date from the supplier, in writing.</li>\n          <li>Ask for a partial shipment of what is ready, or for faster freight.</li>\n          <li>Check approved alternate parts and stock at other sites.</li>\n          <li>Tell planning the real date early, with the options and their cost, so they can change the build schedule before the line stops.</li>\n          <li>Record the cause, so repeat problems show up on the supplier's scorecard.</li>\n        </ol>\n        <div class=\"callout tip\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>A part will run out before the supplier's next delivery. What do you do?</b></p>\n          <p>First I find out how big the problem is: when we run out, which build stops, and how many units are at risk. I check the shortage report against the real stock, because a wrong count makes everything else wrong. Then I call the supplier and get a confirmed date in writing. I ask what they can ship now, even a partial quantity, and whether faster freight would pull the date in. At the same time I look for other supply: an approved alternate part, stock at another site, or another qualified supplier. Then I tell planning the real date and the options early, with the cost of each, such as air freight against a one-week slip. They decide the build schedule with the facts in hand. Afterward I record the cause, so repeat problems show up in the supplier's scorecard.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Shortage report</b>: the ERP list of parts whose supply does not cover demand. <b>Past-due order</b>: a purchase order not received by its confirmed date. <b>Expediting</b>: pushing an order to arrive sooner, for example by faster freight or a partial shipment. <b>Partial shipment</b>: shipping the part of an order that is ready now. <b>Approved alternate</b>: another part that engineering has approved to use in place of the usual one. <b>ERP</b>: the company's main business system, such as SAP or Oracle, where MRP runs.</p>\n        <h3>Planner KPIs <span class=\"tier tier-more\">More important</span></h3>\n        <p class=\"small\">Candidate reports for planners at manufacturers ask which KPIs a planner watches, then what a planner does from end to end and how to improve the planning process. Targets differ by company, so say how you would set one: from what the business needs, last year's level and the cost of each point.</p>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><td>Measure</td><td>What it measures</td><td>What moves it</td></tr>\n          <tr><td>Supplier on-time delivery</td><td>Lines received by the confirmed date ÷ all lines due. Agree whether the confirmed or the requested date counts</td><td>Late confirmations, supplier capacity, lead times set too short</td></tr>\n          <tr><td>Fill rate or service level</td><td>Share of demand met from stock, against the level set for each item class</td><td>Safety stock, forecast bias, supplier delivery</td></tr>\n          <tr><td>Past-due orders</td><td>Open lines past their confirmed date, by count and value, and how old they are</td><td>How often you follow up, supplier problems</td></tr>\n          <tr><td>Shortages that stopped work</td><td>Line stops or late builds caused by a missing part. The one leaders care about most; aim for none</td><td>All the other measures in this table, and how early shortages are seen</td></tr>\n          <tr><td>Inventory turns or days of supply</td><td>Cost of goods sold ÷ average inventory; 365 ÷ turns. Set with finance for each item class</td><td>Lot sizes, safety stock, orders placed too early</td></tr>\n          <tr><td>Excess and obsolete stock</td><td>Value of stock above the demand in the planning horizon, or with no demand at all</td><td>Forecast bias, last-time buys, design changes</td></tr>\n          <tr><td>Forecast accuracy and bias</td><td>Weighted MAPE and bias by product family. Bias should stay near zero</td><td>The demand review, new products, promotions</td></tr>\n          <tr><td>Premium freight</td><td>Money spent to expedite</td><td>Late orders, changes inside the lead time</td></tr>\n        </table></div>\n        <div class=\"callout tip\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>Which KPIs would you watch as a planner?</b></p>\n          <p>I would watch a few that cover service, supply and money. For service, the fill rate against the target for each item class, and above all any shortage that stopped a line, because that is what the business feels. For supply, supplier on-time delivery against the confirmed date, and the past-due orders by age, because they show the shortages coming. For money, inventory turns or days of supply, excess and obsolete stock, and premium freight, because a planner can buy service with inventory and expediting. And forecast bias by product family, because a bias that nobody measures drives both shortages and excess. I would look at the trend each week, not one number, and agree the targets with operations and finance.</p>\n        </div>\n\n        <h3>The planning cycle and how to improve it <span class=\"tier tier-more\">More important</span></h3>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><td>Every day</td><td>Work the shortage and past-due reports; confirm dates; expedite what would stop a line</td></tr>\n          <tr><td>Every week</td><td>Refresh demand, run MRP, work its exception messages (orders to release, pull in, push out or cancel), turn planned orders into purchase orders, check supplier confirmations against need dates</td></tr>\n          <tr><td>Every month</td><td>Bring the supply gaps and options to the S&amp;OP supply review; review the KPIs and the planning settings of the items that missed most</td></tr>\n        </table></div>\n        <p><b>How to improve it</b>, in the order that usually pays most:</p>\n        <ol>\n          <li><b>Fix the master data.</b> Set lead times from actual receipts, not from the quote, and correct lot sizes and units of measure.</li>\n          <li><b>Set safety stock by item class</b>, from a service level, not one number for every item.</li>\n          <li><b>Firm the near weeks.</b> A planning time fence stops MRP changing the plan by itself inside the supplier's lead time, so the supplier is not chasing changes.</li>\n          <li><b>Cut exception noise.</b> Fix the settings that cause the most exception messages, so the real ones stand out.</li>\n          <li><b>Share the forecast</b> with key suppliers so they can plan their capacity.</li>\n          <li><b>Measure the result</b> with the planner KPIs, before and after each change.</li>\n        </ol>\n        <h3>Follow-up chain: from MRP to a better plan <span class=\"tier tier-more\">More important</span></h3>\n        <ol>\n          <li><strong>They ask:</strong> How does MRP work? <strong>You say:</strong> It takes the build plan through the bill of materials to gross needs, subtracts stock and open orders to get net needs, and offsets each by its lead time to say when to order.</li>\n          <li><strong>Then:</strong> Which KPIs would you watch? <strong>You say:</strong> Shortages that stopped work and fill rate for service; supplier on-time delivery and past-due orders for supply; turns, excess stock and premium freight for money; and forecast bias.</li>\n          <li><strong>Then:</strong> Walk me through what a planner does from end to end. <strong>You say:</strong> Daily shortages and confirmations, a weekly MRP run with its exception messages and new purchase orders, and the monthly S&amp;OP supply review with the gaps and options.</li>\n          <li><strong>Then:</strong> How would you improve our planning process? <strong>You say:</strong> First I would check the master data, because wrong lead times make every plan wrong. Then safety stock by item class, a time fence on the near weeks, and fewer false exception messages, measured with the same KPIs before and after.</li>\n        </ol>\n        <p class=\"small\"><b>Key terms:</b> <b>Exception message</b>: an MRP note telling the planner to release, pull in, push out or cancel an order. <b>Planning time fence</b>: the period near today inside which the plan is not changed automatically. <b>Excess and obsolete stock</b>: stock beyond foreseeable demand, or with none at all. <b>Premium freight</b>: extra freight cost paid to speed up a shipment. <b>Master data</b>: the lead times, lot sizes, units and suppliers that the plan uses.</p>\n        <p class=\"small muted\">Sources: <a href=\"https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/4eec617bb52d64f4ea1bed6d9905bc00_MIT2_854F16_MatrialRequire.pdf\" target=\"_blank\" rel=\"noopener\">MIT OpenCourseWare, material requirements planning</a>, <a href=\"https://www.bauer.uh.edu/egardner/3301H%20Operations%20Management/OM%20Text/4MRP-1.pdf\" target=\"_blank\" rel=\"noopener\">University of Houston MRP notes</a>, <a href=\"https://en.wikiversity.org/wiki/Materials_Requirements_Planning\" target=\"_blank\" rel=\"noopener\">Wikiversity, materials requirements planning</a>, <a href=\"https://www.mty.ascm.org/s/CPIM-8-ECM.pdf\" target=\"_blank\" rel=\"noopener\">ASCM CPIM 8.0 exam content manual, planning measures and time fences</a>, <a href=\"https://docs.oracle.com/cd/E18727_01/doc.121/e15188/T478564T479135.htm\" target=\"_blank\" rel=\"noopener\">Oracle, time fence control</a>.</p>\n      </div>\n\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <p class=\"muted small\">Answer out loud first, then open the answer.</p>\n        <details><summary>Gross need 300, on hand 60, scheduled receipt 40. What is the net requirement?</summary><p class=\"ans\">300 − 60 − 40 = 200.</p></details>\n        <details><summary>A part is needed in week 6 and takes 2 weeks to arrive. When is the order released?</summary><p class=\"ans\">Week 4.</p></details>\n        <details><summary>Who decides whether to change the build schedule when a part is late?</summary><p class=\"ans\">Planning, using the real date and the options, with their cost, that the buyer brings.</p></details>\n        <details><summary>Name one planner KPI each for service, supply and money.</summary><p class=\"ans\">For example: shortages that stopped work, supplier on-time delivery, and inventory turns.</p></details>\n        <details><summary>What does a planning time fence do?</summary><p class=\"ans\">It stops the plan changing automatically inside the near weeks, so suppliers are not chasing changes inside their lead time.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"quiz.html?ids=su-14,su-15,su-31,su-32&amp;start=1\">Quiz me on MRP <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
+  },
+  {
+    "id": "dcc-excess",
+    "title": "Old and excess stock",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "order": 10,
+    "from": "research/72-plan-review-datacenter-program.md",
+    "sub": "Sell now or wait, who can still use it, and how to keep it from happening again.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "Which number doesn't count when you decide about old stock?",
+        "a": "What you paid for it. That money is gone, whatever you do."
+      },
+      {
+        "q": "You get $60 for a part today, or perhaps $65 in six months. Keeping it costs $2 a month. What do you do?",
+        "a": "Sell today: $65 less $12 is $53."
+      },
+      {
+        "q": "1,200 pieces are on the shelf, and you use 100 a month. How long does the stock last?",
+        "a": "12 months."
+      }
+    ],
+    "sources": [
+      {
+        "title": "QuickBooks: What are carrying costs?",
+        "url": "https://quickbooks.intuit.com/r/growing-complex-businesses/carrying-costs/"
+      },
+      {
+        "title": "Journal of Accountancy: Stock is measured at the lower of cost and net realizable value",
+        "url": "https://www.journalofaccountancy.com/news/2015/jul/fasb-inventory-measurement-guidance-201512693/"
+      },
+      {
+        "title": "Shopify: Obsolete inventory, how to find it and what to do with it",
+        "url": "https://www.shopify.com/retail/obsolete-inventory"
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "Old stock sits on the shelf. Do you sell it now, or wait for a better price?",
+        "p": "I look forward, not back. What we paid is gone, so it doesn't decide. First I ask if somebody can still use it: another site, another product, or the supplier, who may take it back. If not, I compare two numbers: what I get today, and what I expect to get later, less the cost of keeping it until then. That cost is the money that is tied up, the space, the insurance, and the risk that the part loses its value. Electronics usually get cheaper with time, so I sell now, unless I have a real buyer with a date. Then I find out why we had too much.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "What you paid is gone, whatever you do. It doesn't count in the decision.",
+          "Keeping stock costs money, often 15% to 30% of its value in a year: money that is tied up, space, insurance, and parts that get lost or too old.",
+          "Look for the best use first: use it elsewhere, give it back, sell it, take it apart for spare parts, recycle it.",
+          "Waiting needs a reason: a buyer, a date and a price. Hope isn't one.",
+          "Talk to finance early. In the books, old stock may have to be written down to what it can still bring."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Can you show me the calculation?** We have 500 parts that cost $100 each. Today a dealer pays $60. In six months we might get $65. Keeping a part costs about 2% of its price a month, so $2, and $12 in six months. $65 less $12 is $53, and that is less than $60. So I sell today and get $30,000. To make waiting worth it, somebody would have to pay more than $72.",
+          "**How do you know that something is too much?** I compare the stock with what we use. An example: 1,200 pieces are on the shelf, and we use 100 a month, so they last a year. If a delivery takes two months, four months of stock are enough, and about 800 pieces are too many. I also look for parts that nobody has touched for a year. But before I call them dead, I ask the engineers. A spare part for an old machine can lie still for years and still be needed.",
+          "**What is the difference between excess and obsolete stock?** Excess stock is still good, but it is more than we need: enough for a year, when four months would do. Obsolete stock has no use any more, for example because the product changed. Excess gets smaller by itself if we stop ordering. Obsolete stock doesn't, so somebody has to decide what happens to it.",
+          "**Finance doesn't want to sell below the value in the books. What do you say?** The loss is there already. Selling only shows it. Under US accounting rules, stock that will bring less than it cost has to be written down anyway. I show both ways side by side: the money today, and the smaller amount later, after the cost of keeping it. Finance decides on the date, because the loss shows in the result of that quarter.",
+          "**How do you keep it from happening again?** I look for the cause of each large case. Often it is one of four: the forecast was too high, the smallest order was larger than the need, a product changed and nobody told the buyer, or somebody ordered more to be safe. Then we change that: smaller orders more often, a date for the last order when a product ends, and a list every month of the parts that no longer move.",
+          "**What do you do with old servers and drives?** The data comes first. No drive leaves before it was erased or destroyed, with a record of its serial number. Then it is the same question again: can another site use the machines, does the maker take them back, or does a dealer buy them? The rest goes to a recycler with a certificate, and I keep the proof."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**\"We paid $100 for it, so we can't sell it for $60.\"** The $100 are gone either way. Only what comes next counts.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Throwing everything out to have empty shelves.** First check for spare parts that a running system needs, for drives with data, and for parts that the law calls hazardous waste, such as some batteries.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "h": "Five ways out, in this order",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Way",
+            "When it fits",
+            "What to watch"
+          ],
+          "rows": [
+            [
+              "Use it somewhere else",
+              "Another site or product needs it",
+              "The freight, and whether the version still fits"
+            ],
+            [
+              "Give it back to the supplier",
+              "It is new, and the contract allows it",
+              "A fee for the return, and the last date for it"
+            ],
+            [
+              "Sell it",
+              "Somebody still buys it",
+              "The price after freight and work, and no data on it"
+            ],
+            [
+              "Take it apart for spare parts",
+              "You still run the same machines",
+              "Keep only what you will use"
+            ],
+            [
+              "Recycle it",
+              "Nobody pays for it any more",
+              "Proof of what happened to drives and batteries"
+            ]
+          ]
+        }
+      }
+    ]
   },
   {
     "id": "dcc-freight",

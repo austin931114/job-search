@@ -8103,7 +8103,7 @@
   },
   {
    "id": "SUP-U5",
-   "ref": "",
+   "ref": "dcc-excess",
    "jobs": [
     "procure",
     "logistics"
@@ -9720,17 +9720,6 @@
     "procure"
    ],
    "why": "No part covers it: the currency of the contract, a fixed rate for some months, a clause that shares the risk, and a forward contract with a bank."
-  },
-  {
-   "ask": "Old stock sits on the shelf. Sell it now, or wait for a better price?",
-   "rows": [
-    "SUP-U5"
-   ],
-   "jobs": [
-    "procure",
-    "logistics"
-   ],
-   "why": "dcc-mrp only names old stock as a measure. No part weighs a sale today against the cost and the risk of keeping it."
   }
  ],
  "dupes": [

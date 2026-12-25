@@ -195,7 +195,7 @@ window.CONCEPTS.add('dc', {
     expediting: { how: '1', ex: '1', vs: '-' },
     fob: { how: 'dcc-supply.trap:3/2', ex: '1', vs: 'fob.more:1', not: 'Incoterms FOB' },
     incoterms: { how: '2-3', ex: '1', vs: '1-2', not: 'payment terms', also: 'fob ltl freight-class demurrage hts bill-of-lading' },
-    'inventory-turns': { how: '1-2', ex: '1', vs: '1', not: 'days of supply' },
+    'inventory-turns': { how: '1-2', ex: '1', vs: '1', not: 'days of supply', texts: 'dcc-excess', also: 'excess-stock carrying-cost' },
 
     server: { how: '1-2', ex: '1', vs: '1', not: 'a blade server', also: 'cpu fpga heatsink backplane riser cmos fru' },
     'hot-swap': { how: '1-2', ex: '1', vs: '1', not: 'cold swap', texts: 'dct-hw' },

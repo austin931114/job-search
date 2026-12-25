@@ -774,5 +774,73 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "imp": {
       "dc-capacity": "more"
     }
+  },
+  {
+    "id": "carrying-cost",
+    "term": "Carrying cost",
+    "topic": "supply",
+    "match": [
+      "carrying cost",
+      "carrying costs",
+      "holding cost",
+      "holding costs"
+    ],
+    "short": "What it costs to keep stock, usually given as a share of its value for one year.",
+    "more": "It has four parts: the money that is tied up, the space, services such as insurance, and the risk that goods get lost or too old. Often it is 15% to 30% of the value of the stock in a year.",
+    "ex": "$500,000 of parts at 24% a year cost $120,000 in a year, so $10,000 a month.",
+    "vs": "The purchase price is paid once. The carrying cost comes again every month.",
+    "test": "\"It is paid for\" is no reason to keep parts that nobody uses: they still cost money every month.",
+    "see": [
+      "eoq",
+      "safety-stock",
+      "inventory-turns",
+      "excess-stock"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "from": [
+      "plan-review-2026-12-24:carrying-cost"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    }
+  },
+  {
+    "id": "excess-stock",
+    "term": "Excess stock",
+    "topic": "supply",
+    "match": [
+      "excess stock",
+      "excess inventory",
+      "obsolete stock",
+      "obsolete inventory",
+      "dead stock"
+    ],
+    "short": "More stock than you will use or sell in a sensible time.",
+    "more": "Obsolete stock goes further: nobody will use or buy it any more, for example because the product changed. What you paid for it no longer counts (this is called a sunk cost). Compare what you get today with what you expect later, less the cost of keeping it until then.",
+    "ex": "1,200 parts are on the shelf, 100 are used each month, and enough for four months is the goal. So 800 are too many.",
+    "vs": "Safety stock is kept on purpose, for more demand or later deliveries than planned.",
+    "test": "Nobody has touched a part for a year: ask the engineers if it is a spare part or dead stock.",
+    "see": [
+      "safety-stock",
+      "inventory-turns",
+      "carrying-cost"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "from": [
+      "plan-review-2026-12-24:excess-stock"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    }
   }
 ]);
