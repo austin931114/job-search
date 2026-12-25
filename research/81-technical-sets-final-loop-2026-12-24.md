@@ -1,6 +1,6 @@
 # Technical sets in the final loop (2026-12-24)
 
-`research/70-plan-review-support.md` and `research/73-plan-review-study-method.md` found the same gap: the last day of a technical job also has technical interviews, but the plan for the final loop had almost no technical question. The owner approved a change on 2026-12-24. This note says what was built, which jobs have it and why, what it brings, and what is open.
+`research/70-plan-review-support.md` and `research/73-plan-review-study-method.md` found the same gap: the last day of a technical job also has technical interviews, but for most of these jobs the plan for the final loop had almost no technical question. The owner approved a change on 2026-12-24. This note says what was built, which jobs have it and why, what it brings, and what is open.
 
 ## What is new
 
@@ -8,18 +8,20 @@
 - **Set 1 begins with "Tell me about yourself" and "Why do you want to work on this team?"** With fewer sets about the person, both would have dropped out of a 1-day plan. In our question banks, 45 and 44 reported questions from last rounds ask for them.
 - **More questions fit,** because an answer about yourself takes longer than a technical one.
 
-| Time left | Before | Now, every second set | Now, every third set |
+| Time left | Before, for nine of the jobs | Now, every second set | Now, every third set |
 |---|---|---|---|
-| 1 hour | 5 questions | 5, none technical | 5, none technical |
-| 4 hours | 15 | 15, 5 technical | 15, 5 technical |
-| 1 day | 20 | 25, 10 technical | 25, 5 technical |
-| 2 days | 35 | 40, 20 technical | 40, 10 technical |
+| 1 hour | 5 questions, none technical | 5, none technical | 5, none technical |
+| 4 hours | 15, at most 1 technical | 15, 5 technical | 15, 5 technical |
+| 1 day | 20, 1 to 3 technical | 25, 10 technical | 25, 5 technical |
+| 2 days | 35, 2 to 6 technical | 40, 20 technical | 40, 10 technical |
+
+**Three jobs had more technical questions before,** because some reports on their last rounds name them, so they gain less. For 1 day, data analysts had 6 of 25, software engineers 7 and AI engineers 8. For 2 days, it was 8 of 35, 15 of 40 and 19 of 40.
 
 County IT and data center operations have only 12 and 9 technical questions that a report names. So their 2-day plans have 10 and 5 of them, and the one for data center operations stays at 35 questions.
 
 The other rounds and the other jobs have the same plans as before.
 
-**The cause.** The question banks file a question by its type, so a technical question from a last round stands under the technical round (`tools/build-asked.mjs`). The list of the final loop could not know that it was asked there.
+**The cause.** The question banks file a question by its type, so a technical question from a last round mostly stands under the technical round (`tools/build-asked.mjs`). The list of the final loop could not know that it was asked there.
 
 ## Which jobs, and how often
 

@@ -42,7 +42,7 @@
 //         list goes through all kinds in turn.
 // techSets  the jobs whose final loop also has sets about the work itself (owner, 2026-12-24): 2 is every second set, 3 every third. Their
 //         questions come from the technical round (woven in ask.js), and set 1 is always about you. The last day of these jobs has technical
-//         interviews, but the question banks file a technical question under the technical round, so the list of the final loop had none.
+//         interviews, but the question banks file a technical question under the technical round, so the list of the final loop had few.
 //         research/81-technical-sets-final-loop-2026-12-24.md has the evidence for each job, and for the jobs without such sets: there the
 //         last interviews are about you and the customer. A job without a line has none.
 // first   the questions that a round of a job begins with, in this order. They stay in set 1 when a report on this round names them. A job
