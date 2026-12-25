@@ -308,7 +308,6 @@ Official sources that disagree:
 - Sorting: the Python guide says Timsort. CPython's notes and the changelog of 3.11 say that the order of the merges now comes from powersort. "Timsort" is still the name in the current guide (3.15).
 
 Not confirmed, or weaker:
-- "In normal code the built-in sort is the usual choice" is the sentence I'm least sure of as a general statement. The only official advice I found is for C++. For Python and Java the pages show what the built-in sort gives, not that you should use it.
 - "Merge sort is stable" holds for the usual version, in which the left item wins a tie. Princeton's page also shows a faster merge that isn't stable. "Usually not stable" for quicksort: my own version with extra lists did keep ties in order, the usual version in place doesn't.
 - `Unexpected token '<'` is the wording of Node 22; other parsers use other words.
 - Specificity comes from Selectors Level 4, which is still a Working Draft (22 January 2026).
@@ -536,9 +535,9 @@ Not confirmed, or weaker:
 - ACH, two banking days for "insufficient funds": I didn't read Nacha's full rulebook, which Nacha offers by subscription. The table comes from Nacha's own draft of changes of May 2023, which prints the rules with the proposed changes. Two later Nacha papers (the rule page for October 2024 and the sheet "Originator Essentials" of 2024) call two days the standard.
 - ACH, 60 days isn't a hard end: after it the receiving bank can no longer return the debit, but it can still claim the money from the sending bank (see the facts). The card says "about 60 days" and speaks only of the return.
 - ACH, rights of consumers under Regulation E (the US rule on electronic transfers): not covered. The pages of the rule at the eCFR and the CFPB gave no text.
-- "A plain subquery runs once" is what the manuals of SQLite and PostgreSQL say and what PostgreSQL did in my test. I didn't run MySQL or SQL Server; what I say about them comes from their manuals.
+- Subquery: the card says that the database can run a plain subquery once. In my test PostgreSQL did, but its manual names conditions. I didn't run MySQL or SQL Server; what I say about them comes from their manuals.
 - PostgreSQL: I tested version 16.15; the pages are for version 19.
-- The sentence I'm least sure of: "Repay first what causes the most extra work or blocks planned features, and carry the rest forward." It is my summary. The SEI lists what to look at when deciding, but gives no fixed order.
+- Technical debt, the sentence on sorting the items by the rework that they cause and the features that they slow down is a summary. The SEI lists what to look at when deciding, but gives no fixed order.
 - Sources that are blogs by form: the Salesforce page on sales velocity (Salesforce's own definition, already the source of `sales-velocity` on this site) and three SEI posts by its researchers. The SEI report of 2023 also says that debt is distinct from defects, but only the post says what users can see.
 
 Sources that I didn't use or couldn't read:
@@ -709,12 +708,12 @@ Sources that I didn't use or couldn't read:
 ### What stays open in this group
 
 **Where official sources disagree**
-- Bullwhip, how common it is: the 1997 article describes the effect as a general pattern. Cachon, Randall and Schmidt conclude from US industry data that "the bullwhip effect is not widespread in the U.S. economy". Their result depends on the data: without seasonal swings, all retail industries showed it. The card therefore says "tendency". I read the version of April 29, 2005; the page of the published version (INFORMS) is blocked, so I don't give a publication year.
+- Bullwhip, how common it is: the 1997 article describes the effect as a general pattern. Cachon, Randall and Schmidt conclude from US industry data that "the bullwhip effect is not widespread in the U.S. economy". Their result depends on the data: without seasonal swings, all retail industries showed it. The card therefore says "tendency", and gives the result of a later study of 4,689 US companies: about two thirds of them. I read the version of April 29, 2005; the page of the published version (INFORMS) is blocked, so I don't give a publication year.
 - Bullwhip, why it happens: the 1997 article says that the effect comes from rational decisions ("a consequence of the players’ rational behavior"), and in the same text it reports that Sterman's experiments point to human misjudgment. The card names only the four causes.
 - 8D, names of the steps: every organization uses its own names, and the VDA version has no D0. The card uses plain words and not one official list. ASQ's own step names could not be read.
 - Inventory turns, formula: Penn State and LibreTexts use cost; the Saylor textbook uses sales on purpose, because its industry data use sales. Some books count 360 days and not 365 (Penn State says so).
 - Route planning, number of orders: Google's page says 362,880 for ten locations "not counting the starting point". That is 9!, but ten stops after a fixed start have 10! = 3,628,800 orders, and Google's own number for 20 locations is 20!. The MIT book on urban operations research gives (n - 1)!/2, because a tour can run in two directions, but its number for 10 points (1,814,400) is 10!/2. The card uses n! for n stops from a fixed start, both directions counted; I calculated the numbers.
-- Should-cost has at least four meanings: the buyer's estimate (general practice), the review of a contractor (US federal rule), the whole-life model (UK government) and the savings target (US defense programs). The card defines the first one; the rows name the others. "Should-cost review" is left out of `match` for this reason. "Should-cost model" is in `match`, although UK government texts mean the whole-life model by it.
+- Should-cost has at least four meanings: the buyer's estimate (general practice), the review of a contractor (US federal rule), the whole-life model (UK government) and the savings target (US defense programs). The card defines the first one and names the second. "Should-cost review" is left out of `match` for this reason. "Should-cost model" is in `match`, although UK government texts mean the whole-life model by it.
 
 **Rules that are changing**
 - US federal should-cost: the codified section is FAR 15.407-4 (page version of March 13, 2026). The text that agencies use under the FAR overhaul, and a proposed rule of September 18, 2026 (91 FR 59406, comments until October 19, 2026), number it 15.405-4. I saw no final rule. The card gives no section number.
@@ -730,7 +729,7 @@ Sources that I didn't use or couldn't read:
 **Sentences I am least sure of**
 - Route planning, `ex`: "about 77 years" is right only for the assumed speed of one billion orders per second. The speed is my assumption, not a measured value.
 - Bullwhip, `ex`: the rule "two weeks of the latest sales" is a simple model of one cause (forecasts updated from orders). Real shops use other rules.
-- Category strategy, `vs`: CIPS itself calls strategic sourcing "a continuous process", so the border between the two terms isn't sharp.
+- Category strategy: "Sourcing one item ends with a contract" is a simple picture. CIPS calls strategic sourcing "a continuous process", so the border between the two terms isn't sharp.
 
 **Could not be read (blocked or login; left alone)**
 - asq.org, quality.org (Chartered Quality Institute), the ANSI preview of AS13000, waru.edu (formerly Defense Acquisition University), cape.osd.mil (newer DoD cost guide), esd.whs.mil, gao.gov (read through the official GPO copy), ftc.gov, pubsonline.informs.org, the main pages of ascm.org, the AESQ page of RM13000, Ford's supplier portal.
@@ -921,7 +920,7 @@ Sources that I didn't use or couldn't read:
 
 - **HEDIS, number of people.** NCQA disagrees with itself: "More than 235 million people are enrolled in plans that report HEDIS results." (https://www.ncqa.org/hedis/) and "More than 228 million people are enrolled in plans that report HEDIS results." (https://www.ncqa.org/hedis/measures/). The card uses neither.
 - **HEDIS, number of measures.** 93 measures in 6 domains holds for measurement year 2026. For 2027, NCQA adds 6, retires 10 and drops one domain, but I found no official new total. NCQA's main page still says "more than 90 measures across 6 domains". The card gives no total.
-- **HEDIS, duty to report.** The plain sentence "must submit audited HEDIS data" is in a Medicare manual chapter from 2014. The current rule (42 CFR 422.152) says that plans must measure with the tools Medicare requires and report, and it names HEDIS only in the exception for 2021. The definitions of the administrative and hybrid methods come from NCQA's text for marketplace plans (measurement year 2025), because the full HEDIS volume is sold.
+- **HEDIS, duty to report.** The plain sentence "must submit audited HEDIS data" is in a Medicare manual chapter from 2014. The current rule (42 CFR 422.152) says that plans must measure with the tools Medicare requires and report, and it names HEDIS only in the exception for 2021. The 2027 technical notes (p. 18) confirm the duty for 2025, with exemptions that Medicare approves. The definitions of the administrative and hybrid methods come from NCQA's text for marketplace plans (measurement year 2025), because the full HEDIS volume is sold.
 - **HEDIS in the Star Ratings.** "16 of 43" is my own count of the line "Primary Data Source" in the 2027 technical notes (version of November 4, 2026). CMS doesn't print this number. Two measures from the same health survey (C04, C05) name only the survey, so I left them out.
 - **Star Ratings, what is final and what is not.** The 2028 ratings lose the call center measures and one statin measure (final rule, April 2026). The cut to 15 measures, the end of the reward factor and the start with the 2030 ratings are only proposed (November 20, 2026). The card mentions none of the proposals. Check this again when that rule is final.
 - **Star Ratings, the bonus in the card is simplified.** The 5 points are doubled in some counties, limited by a cap, and new or very small contracts have their own rules. The drug-only plans (Part D) get stars but no such bonus: the payment rules quoted here are for Medicare Advantage.
