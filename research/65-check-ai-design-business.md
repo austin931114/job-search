@@ -21,7 +21,7 @@ This report covers four areas of the study site: `ai`, `design`, `pm` and `biz`.
   - The question bank has eight of the reports that are linked below: Coforge, Epsilon, Booz Allen Hamilton and Morgan Stanley (BI-161 to BI-176), Palo Alto Networks and Fortinet (SE-70 to SE-77), Deloitte and Macquarie (PM79 and PM80 in `dc-buying-program.json`).
   - Left out, because a plan without a date would get one set longer, and the owner doesn't want that: the link of row TAM-44 (support), and one question of the Epsilon report, what the candidate knew about the company (business operations).
   - The new texts were compared with their sources a second time on the same day, and what that found is corrected.
-  - Still open: the points under "Not confirmed".
+  - Still open: four points under "Not confirmed".
 - **The facts hold up well.** 1,385 checks were made, against official pages, papers, laws or by calculation. 24 points need a change: 9 medium, 15 low, none high. Ten of them were right once and are outdated now.
 - **No quiz question has a wrong answer key.** All 589 were read. One can't be answered on its own.
 - **The arithmetic in the design answers is right.** I recomputed all estimates myself. The only two calculation errors are in two writing tasks, one for project managers and one for analysts.
@@ -241,14 +241,14 @@ How serious an error is in an interview:
 
 ### Not confirmed
 
-Nothing suggests that these are wrong. No official page could be read.
+Nothing suggests that these are wrong. A second try on December 24, 2026 found more for two of them.
 
-- **Debit fee cap:** the request of the Fed is known from a law firm. The court's own list of filings was not opened.
-- **Quiz `pay-04`:** Capital One's "issuer rate" and the move of its debit cards were read in a copy of the annual report, not at the SEC.
-- **HubSpot Credits "(June 2025)"** (`guide/gaps-data-biz.js:2747`): HubSpot's pages refuse scripts. A search result puts the start of its credits in September 2024.
-- **Salesforce, `interview/se-topics-2.js:1028`:** "Child elements don't exist yet in either hook." The page refuses scripts. A search result shows this only for `connectedCallback()`.
-- **Mastercard's rule for Level 1 merchants:** the page refuses scripts.
-- **Quiz `so-43`** rests on the site's own count of postings, which was not repeated.
+- **HubSpot Credits "(June 2025)":** search results of [HubSpot's own release](https://ir.hubspot.com/node/14426/pdf) name June 2, 2025 as the start. The page refuses to open.
+- **Mastercard's rule for Level 1 merchants:** search results of [Mastercard's own page](https://www.mastercard.com/us/en/business/cybersecurity-fraud-prevention/site-data-protection-pci.html) say what the site says: a yearly Report on Compliance, by a QSA or a certified internal assessor. The page refuses to open.
+- **Still open: debit fee cap.** The request of the Fed is known from a law firm. The court's own list of filings was not opened.
+- **Still open: quiz `pay-04`.** Capital One's "issuer rate" and the move of its debit cards were read in a copy of the annual report. The report at the SEC opens only in part.
+- **Still open: Salesforce,** `interview/se-topics-2.js`, "Child elements don't exist yet in either hook." The page refuses scripts. A search result shows this only for `connectedCallback()`.
+- **Still open: quiz `so-43`** rests on the site's own count of postings, which was not repeated.
 
 ## Part 2: missing topics
 

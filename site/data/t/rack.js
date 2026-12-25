@@ -170,7 +170,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "bend radius"
     ],
     "short": "The tightest curve a cable may take without damage or loss.",
-    "more": "TIA-568.0-D: UTP at least 4 times its diameter. Fiber is more sensitive; tight bends cause loss that a visual fault locator can show.",
+    "more": "TIA-568, the cabling standard: UTP at least 4 times its diameter, unless the maker gives another value. Fiber is more sensitive; tight bends cause loss that a visual fault locator can show.",
     "ex": "A fiber pinched in a rack door shows high loss.",
     "vs": "Cable length limits are separate from bend limits.",
     "test": "Do not zip-tie fiber tightly.",

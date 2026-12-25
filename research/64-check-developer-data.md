@@ -13,7 +13,7 @@ This report covers four areas of the study site: code, ship, db and data. Part 1
 - **New reports in the question bank:** 14 questions of the DevOps interview at Meesho (DEV-94 to DEV-107).
 - **Left out, because a plan without a date would get longer, and the owner doesn't want that:** the new links of rows 2074, 0756 and SQL-071 (one or two sets more for software engineers or data engineers), and three questions of the Meesho report (two puzzles, and moving from AWS to Google Cloud). Row 1487 (SQL triggers) has no link either: with it, a question with fewer reports would come before one with more in the final loop of software engineers. And number 5: isolation levels and Git would add two sets to the list of data engineers, and no report of a data engineer names them.
 - **Second reading:** the new texts were compared with their sources once more on the same day, and the commands on copying a table and on `commit` were run on PostgreSQL 16 again. What that found is corrected.
-- **Still open:** the points under "Not confirmed".
+- **Still open:** three points under "Not confirmed". A second try settled the others.
 
 ## Result
 
@@ -110,19 +110,20 @@ This report covers four areas of the study site: code, ship, db and data. Part 1
 
 ### Not confirmed
 
-These were not called wrong. No source was found, or the sources disagree.
+**Second try on December 24, 2026.** Many pages that refuse a script opened for another reader, so most points are settled. None of them was wrong.
 
-- **Excel:** Is PIVOTBY only in Microsoft 365 (`guide/changes.js:2597`)? Microsoft's list of functions says so. Its own PIVOTBY page also names Excel 2024 and 2021.
-- **Power BI:** the end date of standalone Copilot, "by the end of January 2027" (`guide/changes.js:2391`). The end is confirmed, the date is not.
-- **dbt:** that 1.13 is the last minor version with larger new features.
-- **MySQL:** 151 connections by default, error 1093, and the automatic commit of `ALTER` and `TRUNCATE`. MySQL's own pages disagree about the default form of `EXPLAIN`.
-- **Kafka:** the defaults `latest` and 7 days. They match what is commonly known, but the lines were not seen in the 4.4 pages.
-- **Kubernetes:** the Vertical Pod Autoscaler 1.6.0 note (`t/k8s.js:568`).
-- **Terraform 1.16:** import blocks in child modules. Only the title of the page was seen.
-- **GitHub:** the end of Node 20 on runners in September 2026.
-- **AWS:** the date in quiz `iacx-02`, "Before December 2026".
-- **Snowflake:** the launch dates of the Cortex functions and Openflow in `gdb-snowflake`.
-- **OpenAI and Astral:** the purchase was announced on March 19, 2026. No source says that it is complete. The site says "will buy", which fits.
+- **Confirmed: Power BI.** Microsoft's page [What's new](https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new) says that standalone Copilot is planned to end "by the end of January 2027". Its notice to administrators says mid-January.
+- **Confirmed: dbt.** [dbt Labs](https://docs.getdbt.com/blog/comparing-dbt-and-dbt-oss) calls 1.13 "the final minor release to add meaningful functionality".
+- **Confirmed: MySQL.** 151 connections [by default](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html), and `ALTER TABLE` and `TRUNCATE TABLE` [commit by themselves](https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html).
+- **Confirmed: Kafka.** `auto.offset.reset` is [`latest`](https://kafka.apache.org/44/configuration/consumer-configs/), and `retention.ms` is [7 days](https://kafka.apache.org/44/configuration/topic-configs/).
+- **Confirmed: Kubernetes.** InPlaceOrRecreate is generally available [since version 1.6.0](https://github.com/kubernetes/autoscaler/releases/tag/vertical-pod-autoscaler-1.6.0) of the Vertical Pod Autoscaler.
+- **Confirmed: Terraform.** 1.16 is [from August 26, 2026](https://github.com/hashicorp/terraform/releases/tag/v1.16.0), and [allows import blocks in modules](https://www.hashicorp.com/blog/terraform-116-completes-actions-lifecycles-and-brings-imports-into-child-modules).
+- **Confirmed: GitHub.** Node 20 left the runners on [September 23, 2026](https://blog.github.com/changelog/2026-09-24-node-20-is-no-longer-available-in-github-actions/).
+- **Confirmed: AWS, quiz `iacx-02`.** The key for a restored snapshot came with version 2.44.1 of the [AWS CLI](https://raw.githubusercontent.com/aws/aws-cli/v2/CHANGELOG.rst), of December 15, 2026.
+- **Confirmed: Snowflake,** by its release notes of [June 2](https://docs.snowflake.com/en/release-notes/2025/other/2025-06-02-cortex-aisql-public-preview), [November 4](https://docs.snowflake.com/en/release-notes/2025/other/2025-11-04-cortex-aisql-operators-ga) and [November 21, 2025](https://docs.snowflake.com/en/release-notes/2025/other/2025-11-21-ai-complete-ga), [January 22](https://docs.snowflake.com/en/release-notes/2026/other/2026-01-22-ai-filter-ga) and [November 18, 2026](https://docs.snowflake.com/en/release-notes/2026/other/2026-11-18-cortex-search-retrieve-ga), and for Openflow of [May 30, 2025](https://docs.snowflake.com/en/release-notes/2025/other/2025-05-30-openflow). Two dates were not opened: Cortex Search (October 4, 2024) and the Openflow that Snowflake hosts itself.
+- **OpenAI and Astral:** still no report that the purchase is complete. "Will buy" fits.
+- **Still open: Excel.** Microsoft's pages disagree. Its page on PIVOTBY names Excel 2024 and 2021, its page on GROUPBY only Microsoft 365.
+- **Still open: MySQL,** error 1093 and the default form of `EXPLAIN`.
 
 ## Part 2: missing topics
 

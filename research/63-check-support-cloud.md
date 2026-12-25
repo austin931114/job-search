@@ -139,10 +139,12 @@ The number 63 stands twice in this folder. `63-cloud-support-specialties-2026-12
 
 ### Not confirmed
 
-- **Reboot of a Multi-AZ database** (`scen/write.js:151`, task `sup-w03`): "On a Multi-AZ instance you can reboot with failover to shorten this." [AWS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RebootInstance.html) names other reasons for a failover and says that an outage occurs both ways.
-- **503 from an HTTP API** when Lambda throttles (`web#lam-conc`, `web#apigw-throttle`, `guide/support-deploy.js:1031`): no AWS page says it. The number comes from a public test.
-- **GitLab** and a blocked address: "a blocked user may simply see a 404" (`t/api.js:767`). GitLab's pages name no status code.
-- **Numbers from GitLab's handbook** on demos and follow-ups, "at least 3" and "24 to 48 hours" (`interview/se-topics-1.js:378` and `:379`, `t/demo.js:48` and `:109`, `q/demo.js:24` and `:86`): the pages have moved or refuse a script.
+**Second try on December 24, 2026.** Many pages that refuse a script opened for another reader, so most points are settled.
+
+- **Corrected: reboot of a Multi-AZ database** (task `sup-w03`). The good answer said that a reboot with failover shortens the outage. [AWS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RebootInstance.html) doesn't say that. It says that an outage occurs both ways, that a failover stops the database abruptly, and that transactions should be stopped before it. The answer now says that a reboot is a short outage, also on Multi-AZ, and a longer one when the database is busy.
+- **Confirmed: GitLab** and a blocked address. [GitLab](https://docs.gitlab.com/user/group/access_and_permissions/) says that an IP restriction can be the reason when a user sees a 404 error.
+- **Confirmed: the numbers from GitLab's handbook.** Its text files say "at least 3 specific pain points" ([Solutions Architects](https://handbook.gitlab.com/handbook/solutions-architects/)), 30 to 60 minutes for a demonstration ([workshops](https://handbook.gitlab.com/handbook/solutions-architects/sa-practices/workshops/)), follow up "within 24/48 hours" ([objections](https://handbook.gitlab.com/handbook/solutions-architects/sa-practices/effective-objection-handling-practice/)), and that questions and a demo in one call are "suboptimal" ([sales plays](https://handbook.gitlab.com/handbook/solutions-architects/playbooks/sales-plays/)).
+- **Still open: 503 from an HTTP API** when Lambda throttles (`web#lam-conc`, `web#apigw-throttle`, `guide/support-deploy.js`): no AWS page says it. The number comes from a public test.
 
 ### Looks wrong, but is right
 

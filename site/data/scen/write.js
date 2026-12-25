@@ -148,8 +148,9 @@ window.SCEN = (window.SCEN || []).concat([
       "Did you avoid excuses and long explanations of how the mistake happened?",
       "Did you offer to stay available during the reboot?"
     ],
-    "model": "Hello,\n\nI need to correct what I told you yesterday. I said the `max_connections` change needs no reboot. That was wrong for your instance, and I am sorry for the error. The instance shows `pending-reboot`, so the new limit is not active yet.\n\nThe value applies after a reboot. A reboot makes the database unavailable for a short time, usually a few minutes. On a Multi-AZ instance you can reboot with failover to shorten this.\n\nYour launch is tomorrow at 09:00, so I recommend the reboot today in your lowest-traffic period. After it, run `SHOW VARIABLES LIKE 'max_connections';` to confirm the new value.\n\nTell me the time you choose and I will be available during the reboot to check the result with you.\n\nRegards,\n[Your name]",
+    "model": "Hello,\n\nI need to correct what I told you yesterday. I said the `max_connections` change needs no reboot. That was wrong for your instance, and I am sorry for the error. The instance shows `pending-reboot`, so the new limit is not active yet.\n\nThe value applies after a reboot. A reboot makes the database unavailable for a short time, also on a Multi-AZ instance. It takes longer when the database is busy.\n\nYour launch is tomorrow at 09:00, so I recommend the reboot today in your lowest-traffic period. After it, run `SHOW VARIABLES LIKE 'max_connections';` to confirm the new value.\n\nTell me the time you choose and I will be available during the reboot to check the result with you.\n\nRegards,\n[Your name]",
     "basis": "original",
+    "src": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RebootInstance.html",
     "from": [
       "aws-support-prep:w03"
     ]

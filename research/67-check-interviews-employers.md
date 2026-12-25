@@ -410,7 +410,7 @@ I also asked the site's own plan engine. The talk about your own project is in s
 
 ## Not confirmed
 
-None of these is shown to be wrong. The page is blocked, gone, or needs a login.
+None of these is shown to be wrong. The page is blocked, gone, or needs a login. A second try on December 24, 2026 opened two of them. The help centers of CodeSignal, Karat, TestGorilla and Vervoe, Coinbase's blog and Eaton's page refused again.
 
 | What | Where | What I could see |
 |---|---|---|
@@ -419,8 +419,9 @@ None of these is shown to be wrong. The page is blocked, gone, or needs a login.
 | TestGorilla: 0% for code that times out, a picture every 15 seconds, one screen, a skip counts as wrong | `oa#testgorilla`, quiz oat-18 | Help center blocked. Search summaries agree on the first three |
 | Vervoe: 4 days to finish, 180 days before a new try, one try per email address | `oa#vervoe`, quiz oat-37 and oat-38 | Help center blocked. A search summary agrees |
 | Coinbase: 30 minutes of cognitive and culture tests, AI at every stage since March 2026 | `oa#likely`, `ai-rnd` | Its blog blocks readers. Search summaries agree |
-| Arlington County: a person reads every application | `oa#county` | Page blocked. A search summary agrees |
-| Eaton's five steps and six attributes, Navy Federal's STAR and FAQ pages, Appian's page on engineering interviews | `pm-hiring`, `se#stories` | Blocked, empty without scripts, or gone |
+| Arlington County: a person reads every application | `oa#county` | **Confirmed** in a second try: "every application is reviewed by a member of our team, not an algorithm" ([county page](https://www.arlingtonva.us/Government/Careers)) |
+| Eaton's five steps and six attributes, Navy Federal's STAR and FAQ pages | `pm-hiring`, `se#stories` | Blocked, or empty without scripts |
+| Appian's page on interviews | `ai-rnd` | **Confirmed** in a second try: the [page](https://careers.appian.com/blog/talent-acquisition/experienced-hire-interviewing-at-appian-what-to-expect-and-how-to-succeed) opens and says what the site says |
 | Test lengths from prep sites: Honeycomb, Dataiku, the 45 minutes of the Excel 2010 test | `oa#worktask`, `oa#excel` | Not on a page that opens |
 | Candidate reports on Glassdoor, PracHub, Taro and similar sites (Mistral 4, Palantir's 105-minute test 1, Capital One's AI round 1, Hilton's video times 1) | `coding#airound`, `se#assessment`, `one-way-video` | Blocked. The site labels them as candidate reports |
 | 25 of 153 names of company values: Coinbase 10, Schneider Electric 6, Hines 3, Google 2, Navy Federal 2, Cisco 1, Eaton 1 | `behavioral.js` | Page blocked, or the name is no longer on it |

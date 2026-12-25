@@ -24,7 +24,7 @@ This report covers four areas of the study site: `dc`, `buying`, `industry` and 
 - **"Optional":** the lead times of August 2026 stand beside the older ones (`dcc-supply`, the word Long-lead equipment, `industry#con-new`), and quiz `su-01` no longer asks for their order. The drawing, the year with 366 days and the word Webhook are corrected.
 - **The other half of R3:** the topic on supplier risk stands in the plans of buyers and of logistics. Its note for buyers named only export rules. Now it also names the suppliers of your suppliers.
 - **Second reading:** the new texts were compared with their sources once more on the same day. That corrected the safety texts of this report too: who is told about a lockout, when the meter is checked, and that a MOP is not a rule for work on live parts. The lead time of 68 to 113 weeks is for pad-mounted transformers only.
-- **Still open:** the points under "Not confirmed".
+- **Still open:** four points under "Not confirmed". A second try settled the others.
 
 ## Result
 
@@ -261,14 +261,16 @@ How serious an error is in an interview:
 
 ### Not confirmed
 
-None of these is known to be wrong. The page refused scripts, asked for a browser check, or did not open.
+**Second try on December 24, 2026.** Many pages that refuse a script opened for another reader, so most points are settled.
 
-- **Check by hand first, the date is a week away:** Shopify's own automated tax filing ends with sales through December 31, 2026 (`guide/gaps-industries.js:5726`). Also Shopify's tax handling for its Shop channel.
-- **Construction and labor:** injury rates of 2024; electricians' pay of $63,190; CBRE's 2,420.2 MW under construction in Northern Virginia; the Labor Department page for the $2,000 of Davis-Bacon (FAR 2.101 has the same number).
-- **Tax:** the end of Utah's 200-sale test; France's "no penalties for 2026"; details of the FDIC rule on stablecoins.
-- **Companies:** Leidos backlog and Hilton figures; American Tower's 53% margin; Affirm's figures; Deltek's multiplier of 3.11; Exiger's 150 customers; Databento's 2.9% fee.
-- **Technical:** OSHA's letter of December 19, 2006 (`guide/pm.js:5001`); TIA-568.0-D as the newest edition; IBM's rack page; GAO-17-768; INFICON's pages behind the x-factor table; the day on which diesel prices come out.
-- **Still open events:** the petition on the Digital Gateway case at the Supreme Court of Virginia; the result of the state tax subcommittee of December 2026; a supplement on AI to TIA-942-C.
+- **Confirmed: Shopify.** Its own filing ends with [sales through December 31, 2026](https://help.shopify.com/en/manual/taxes/shopify-tax/automated-filing/filing-partners), in New York with the quarter to February 2027. It collects and files the tax of its [Shop channel](https://help.shopify.com/en/manual/online-sales-channels/shop/sales-tax) since January 1, 2025.
+- **Confirmed: construction and labor.** [Injury rates of 2024](https://www.bls.gov/web/osh/table-1-industry-rates-national.htm), [electricians' pay](https://www.bls.gov/ooh/construction-and-extraction/electricians.htm), [CBRE's 2,420.2 MW](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026) and the [$2,000 of Davis-Bacon](https://www.dol.gov/agencies/whd/government-contracts/construction).
+- **Confirmed: tax and banks.** The [FDIC rule](https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-final-rule-implementing-genius-act) takes effect on January 18, 2027. Search results of [Utah's tax office](https://tax.utah.gov/sales/remote-sellers) say that the count of 200 sales ended on July 1, 2025.
+- **Confirmed: companies.** [Leidos](https://www.sec.gov/Archives/edgar/data/1336920/000133692026000290/ldos100226q3pressreleaseex.htm), [American Tower's 53%](https://www.sec.gov/Archives/edgar/data/1053507/000105350726000154/pressreleaseq32026.htm), [Affirm](https://www.sec.gov/Archives/edgar/data/1820953/000162828026071005/affirmfq127shareholderle.htm), Hilton's [9,158 properties, 46 of them its own](https://www.sec.gov/Archives/edgar/data/1585689/000158568926000007/hlt-20251231.htm), Exiger's posting, and [Databento's 2.9%](https://databento.com/docs/portal/live-data).
+- **Confirmed: technical.** [OSHA's letter of 2006](https://www.osha.gov/laws-regs/standardinterpretations/2006-12-19), [GAO-17-768](https://www.gao.gov/products/gao-17-768), [INFICON's formula](https://www.inficon.com/en/news/the-three-fundamental-drivers-of-fab-cycle-time), which gives the numbers for one tool, and [Tuesday](https://www.eia.gov/ask/faq.php?id=2&t=9) as the day of the diesel prices.
+- **Corrected: TIA-568.0-D** in the word Bend radius. Edition E took its place in March 2020. The word names no edition now, and says that the maker's own value counts first.
+- **Still open:** France's "no penalties for 2026"; Hilton's 95% and $2,780 million; Deltek's multiplier of 3.11 (its page shows only the 16.7%); IBM's rack page.
+- **Events without a result yet:** the petition on the Digital Gateway case at the Supreme Court of Virginia; the result of the state tax subcommittee of December 2026; a supplement on AI to TIA-942-C.
 
 ## Part 2: missing topics
 
