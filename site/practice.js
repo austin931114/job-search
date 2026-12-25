@@ -637,19 +637,8 @@
   }
 
   // ------------------------------------------------------------ the kinds of tasks
-  // First the kinds of case.html, which ask.js names (you say these out loud), then the types of data/scen/, those of a live
-  // round first. id: the type or types that it holds.
-  var TYPES = [
-    { id: 'sql', name: 'Write SQL' },
-    { id: 'script', name: 'Write a script or a command' },
-    { id: 'design', name: 'Design it in writing' },
-    { id: 'write', name: 'Write an email or ticket reply' },
-    { id: 'mc,debug', name: 'Read and decide' },
-    { id: 'judge', name: 'Pick the best answer' },
-    { id: 'case', name: 'Business case' },
-    { id: 'calc', name: 'Work out the numbers' },
-    { id: 'rank', name: 'Put the steps in order' }
-  ];
+  // First the kinds of case.html (you say these out loud), then those of data/scen/. ask.js names both, because the plan chooses among them.
+  var TYPES = A().TYPES;
   function typesOf(k) { return k.id.split(','); }
   function typeName(type) { return (TYPES.filter(function (k) { return typesOf(k).indexOf(type) >= 0; })[0] || {}).name || type; }
   function typeHref(k, n) { return P.href('scenarios.html', 'types=' + k.id + '&count=' + arg(n || P.many('task', 5)) + '&start=1'); }
@@ -669,67 +658,16 @@
   }
 
   // ------------------------------------------------------------ the task of a set
-  // setKinds(o, num, items, n): the kinds of tasks for set num of the plan o, as kinds() gives them. turn: true on the one that the plan
-  // opens. data/plans.js says what the interviews for a job test (tasks), each kind as often as its share, and the sets share them out:
-  // each set takes the kind that is furthest behind its share and has a task on the topics of the set that no set before it opened. A task
-  // that practices a question of the set (asks) is half a task ahead of the others, and a hard one waits until no other kind has an easier
-  // one. A kind with a topic (script:code-puzzle) also comes in a set about other things, once the plan has asked about that topic, and
-  // the same kind without a topic stands for its other tasks. The address of a kind names the tasks that come first.
-  // A job without such a list goes through all kinds in turn, set by set.
+  // setKinds(o, num, items, n): the kinds of tasks for set num of the plan o, as kinds() gives them. turn: true on the one that the plan opens.
+  // The plan chose it, and counted its minutes (chooser in ask.js). When data/plans.js says what the interviews for the job test, the address
+  // of a kind names the tasks that come first, so that the page opens the ones that the plan counted.
   function setKinds(o, num, items, n) {
-    var T = (window.PLANS.tasks || {})[o.job] || {}, all = M.split(T[o.kind === 'test' ? 'test' : 'other']), opened = {}, had = [], asked = [], topics = [], set, now, l, rest;
-    var list = uniq(all).map(function (x) { return { kind: x.split(':')[0], topic: x.split(':')[1] || '', share: all.filter(function (y) { return y === x; }).length, n: 0 }; });
-    function fresh(x) { return !opened[x.id]; }
-    // The tasks for an entry of the list, in order: those of its topic, or else of the topics of the set. aloud: those of case.html.
-    function tasks(e, aloud) {
-      var ts = e.topic ? [e.topic] : topics;
-      return aloud ? A().cases({ kind: e.kind, topic: ts }).map(function (r) { return { id: r }; }) : tasksInOrder(items, e.kind, ts, set.refs, asked);
-    }
-    // The ones that no set before this one opened.
-    function free(e, aloud) {
-      var own = e.topic ? [] : flat(list.map(function (y) { return y.topic && y.kind === e.kind ? tasks(y, aloud) : []; })).map(function (x) { return x.id; });
-      return tasks(e, aloud).filter(function (x) { return fresh(x) && own.indexOf(x.id) < 0; });
-    }
-    ((A().plan(o) || {}).sets || []).slice(0, num).forEach(function (s) {
-      now = null; set = s; topics = uniq(s.refs.map(A().topicOf)); had = had.concat(topics); asked = asked.concat(s.refs);
-      if (s.num === num || partOf(s, 'tasks')) list.forEach(function (e) {
-        var aloud = !!(A().KINDS || {})[e.kind], l = [], behind;
-        if (e.topic && had.indexOf(e.topic) < 0) return;
-        if (aloud) l = free(e, true);
-        if (!l.length) { aloud = false; l = free(e, false); }
-        if (!l.length) return;
-        behind = (e.n + (practices(l[0], s.refs) ? 0 : 0.5)) / e.share + (levelOf(l[0]) > 1 ? 1000 : 0);
-        if (!now || behind < now.behind) now = { e: e, aloud: aloud, l: l, behind: behind };
-      });
-      if (now && s.num < num) { now.e.n++; now.l.slice(0, partOf(s, 'tasks').n).forEach(function (x) { opened[x.id] = true; }); }
-    });
-    l = kinds(items, now && now.e.topic ? uniq([now.e.topic].concat(topics)) : topics, false, n);
-    if (all.length) l.forEach(function (k) {
-      var first = k.live ? [] : (now && !now.aloud && k.id === now.e.kind ? now.l : []).concat(tasks({ kind: k.id }));
-      if (first.length) k.href += '&first=' + uniq(first.filter(fresh).concat(first).map(function (x) { return x.id; })).slice(0, 8).join(',');
-    });
-    // None of the list fits: all kinds take turns, but with a list only those with a new task.
-    rest = l.filter(function (k) { return now ? k.id === now.e.kind && !!k.live === now.aloud : all.length && free({ kind: k.id }, k.live).length; });
-    if (!rest.length) rest = l;
-    if (rest.length) rest[now ? 0 : Math.floor(num / 2) % rest.length].turn = true;
+    var s = ((A().plan(o) || {}).sets || [])[num - 1], t = s && s.task, l = kinds(items, t ? t.topics : s ? uniq(s.refs.map(A().topicOf)) : [], false, n), now;
+    if (t) l.forEach(function (k) { var ids = k.live ? [] : t.first(k.id); if (ids.length) k.href += '&first=' + ids.slice(0, 8).join(','); });
+    now = l.filter(function (k) { return t && k.id === t.kind && !!k.live === t.live; })[0] || l[0];
+    if (now) now.turn = true;
     return l;
   }
-  // The tasks of a kind on these topics, in the order in which a set opens them: those that practice a question of the set (refs), then a
-  // question that the plan asked before (asked), then the others. Easier ones come first, and hard ones last.
-  function tasksInOrder(items, kind, topics, refs, asked) {
-    var of = topics.map(function (t) { return M.split(M.picks(t).ex); }), types = kind.split(',');
-    return items.map(function (x, i) {
-      var at = types.indexOf(x.type) < 0 ? -1 : of.map(function (l) { return l.indexOf(x.id) >= 0; }).indexOf(true), level = at < 0 ? 0 : levelOf(x);
-      return at < 0 ? null : { x: x, by: [level > 1 ? 3 : practices(x, refs) ? 0 : practices(x, asked) ? 1 : 2, level, at, P.impRank(x), i] };
-    }).filter(Boolean).sort(function (a, b) {
-      for (var i = 0; i < a.by.length; i++) if (a.by[i] !== b.by[i]) return a.by[i] - b.by[i];
-      return 0;
-    }).map(function (y) { return y.x; });
-  }
-  // Does the task practice one of these questions (its field asks)?
-  function practices(x, refs) { return !!x.asks && M.split(x.asks).some(function (r) { return refs.indexOf(r) >= 0; }); }
-  // How hard a task is: 0 easy, 1 medium or not said, 2 hard.
-  function levelOf(x) { return x.level === 'Easy' ? 0 : /^Hard/.test(x.level) ? 2 : 1; }
 
   // The last result of each task of data/scen/ on every device: { id: { got, max, at } }. log: the answers that Prep.answers gives.
   // state.scen.since: when the results were cleared on scenarios.html. Older answers stay in the log and do not count.

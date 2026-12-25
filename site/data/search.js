@@ -12362,11 +12362,11 @@ sup-s08	174	script	AѥǌÈ aˆȆ
 sup-s09	174	script	Wait˙ÃÕƩ
 sup-s10	174	script	ÖèĘÅΑ˶
 sup-s11	174	script	Ö slowest paths,ÈɃ
-sup-s12	174	script	DoÃ bracketsÑ a configēΏ?
+sup-s12	170	script	DoÃ bracketsÑ a configēΏ?
 sup-s13	174	script	öɰȚÃÕȄ?
 sup-s14	174	script	Whoƞϑˎ?
 sup-s15	67	script	GetȤ pages,ÄԺâÃƄƳÆÒ
-sup-s16	174	script	Įư brokeã?
+sup-s16	170	script	Įư brokeã?
 ana-q01	128	sql	RevenueœԠ,èԝ
 ana-q02	128	sql	ӶƅſԖ
 ana-q03	225	sql	LatestŰÎÝ loan

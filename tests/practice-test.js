@@ -772,6 +772,28 @@ function work(t, how) {
   { const topic = decodeURIComponent(/topic=([^&]*)/.exec(said.now.href)[1]).split(',')[0], t = part(said.num), says = A.cases({ kind: said.now.id, topic: [topic] }).map((r) => text(parse(A['case'](r).title))); check('and a spoken one of the right topic', says.length > 0 && says.some((y) => t.body.textContent.includes(y)) || t.at('h1').length > 0 && A.cases({ kind: said.now.id, topic: [topic] }).some((r) => { const c = t.w.Ask['case'](r); return c && t.body.textContent.includes(text(parse(c.says || '')).slice(0, 40)); }), topic + ' | ' + t.at('h1').slice(0, 80)); }
   const many = sets(x).find((s) => s.l.length > 1), p = open('practice.html?set=' + many.num + '&' + at, { local: {}, session: {} }), chosen = () => p.all('[data-kind]').filter((b) => b.getAttribute('aria-pressed') === 'true').length;
   same('the reader can choose another kind too', [chosen(), (p.click(p.all('[data-kind]').find((b) => b.getAttribute('aria-pressed') !== 'true')), chosen())], [1, 2]);
+
+  // The minutes. The plan chooses the task before its file is loaded, so what it counts has to fit what the page opens.
+  const task = (id) => W.SCEN.find((s) => s.id === id), puzzle = (id) => !!task(id) && task(id).type === 'script' && on(id, 'code-puzzle'), counted = (s) => (s.parts.find((p2) => p2.how === 'tasks') || {}).minutes, lone = (l) => [...new Set(l)];
+  // Every task that a plan opens, for a reader who does the first new one of each set: { num, id, min }. page: from the addresses of the page.
+  const planned = (o2, page) => { const done = {}, items = itemsOf(o2.role); return A.plan(o2).sets.filter(counted).map((s) => { const k = page ? X.setKinds(o2, s.num, items, 1).find((y) => y.turn) : s.task, l = !k || k.live ? [] : page ? firstOf(k) : k.first(k.kind), id = l.find((y) => !done[y]) || l[0] || ''; done[id] = 1; return { num: s.num, id, min: counted(s), later: s.later }; }); };
+  const off = []; let puzzled = 0;
+  Object.keys(LIST).forEach((job) => ['test', 'tech'].forEach((kind) => ['1d', 'all'].forEach((time) => planned(set(job, kind, time), time === '1d').forEach((s) => { const want = puzzle(s.id) ? 25 : 12; if (want === 25) puzzled++; if (s.min !== want) off.push([job, kind, time, s.num, s.id, s.min].join(' ')); }))));
+  none('a puzzle counts 25 minutes, and every other task 12', off); check('... in many sets', puzzled > 40, puzzled);
+  // A job without a list: its address names no task, so the page chooses by itself.
+  const titled = [], shown = (job, kind, num) => { const box = { local: {}, session: {} }, q = 'job=' + job + '&kind=' + kind + '&time=1d&role=' + W.StudyMap.job(job).role; open('practice.html?set=' + num + '&go=1&' + q, box); return open(Object.values(JSON.parse(box.local['prepSite.v1']).flows)[0].steps.find((s) => /^scenarios\.html/.test(s.href)).href, box).body.textContent; };
+  W.PATHS.jobs.filter((j) => !LIST[j.id]).forEach((j) => ['test', 'tech'].forEach((kind) => A.plan(set(j.id, kind)).sets.filter((s) => !s.later && counted(s) && s.task.kind === 'script').forEach((s) => { const says = shown(j.id, kind, s.num), hit = W.SCEN.filter((y) => y.type === 'script' && says.includes(y.title))[0]; titled.push({ at: [j.id, kind, s.num].join(' '), ok: !!hit && puzzle(hit.id) === (counted(s) === 25), p: counted(s) === 25 }); })));
+  check('the same for the jobs without a list', titled.filter((y) => y.p).length >= 3 && titled.some((y) => !y.p) && titled.every((y) => y.ok), titled.map((y) => y.at + ' ' + y.ok + ' ' + y.p).join(', '));
+  // The puzzles: brackets for a stack, and the broken release for binary search (owner, 2026-12-24).
+  const days = planned(set('swe', 'tech', '2d')).filter((s) => !s.later && puzzle(s.id)).map((s) => s.id);
+  none('both are in the plans for software, AI and data engineers', ['swe', 'ai-eng', 'data-eng', 'ml-eng'].filter((job) => { const l = planned(set(job, 'tech', 'all')).map((s) => s.id); return !l.includes('sup-s12') || !l.includes('sup-s16'); }));
+  check('the brackets come within 2 days for a software engineer, and no pattern comes twice there', days.includes('sup-s12') && lone([].concat(...days.map((id) => split(task(id).asks)))).length === [].concat(...days.map((id) => split(task(id).asks))).length, days.join(', '));
+  // The kinds that the reader chose for sets: the plan counts what they open, and gives a new task to each set too.
+  const mine = (...ks) => open('practice.html?set=2&' + at.replace('1d', '2d'), { local: { 'prepSite.v1': JSON.stringify({ v: 1, practice: { setOwn: ['read', 'tasks', 'mock'], setKinds: ks } }) }, session: {} }).w, own = mine('script'), l2 = own.Ask.plan(set('swe', 'tech', '2d')).sets.filter(counted);
+  const used = {}, got = l2.map((s) => { const k = own.Practice.setKinds(set('swe', 'tech', '2d'), s.num, itemsOf('data-ai'), 1).find((y) => y.id === 'script'), id = k ? firstOf(k)[0] : '', old = used[id]; used[id] = 1; return { id, old: !!(id && old), ok: !id || counted(s) === (puzzle(id) ? 25 : 12) }; });
+  check('only scripts, by choice: the right minutes, and a new one each time', got.filter((y) => puzzle(y.id)).length >= 3 && got.every((y) => y.ok && !y.old), got.map((y) => y.id + ' ' + y.ok + ' ' + y.old).join(', '));
+  const two = mine('sql', 'script').Ask.plan(set('swe', 'tech', '2d')).sets.map(counted);
+  check('two kinds by choice are two tasks', two.includes(24) || two.includes(37), two.join(', '));
 }
 
 // ---------------------------------------------------------------- the cheat sheet, the first part of set 1. Its page is tested in tests/sheet-part-test.js.

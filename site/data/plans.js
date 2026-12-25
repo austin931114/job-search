@@ -34,8 +34,8 @@
 // rank    the subjects that interviews ask most, most asked first, for each job family and kind, from research notes 42 to 48
 //         (research/49-short-plans-2026-12-23.md gives the evidence for each). _any is for a family without its own list.
 // tasks   which kinds of tasks the interviews for a job test: in its online test, and in its other rounds. A kind stands there as often
-//         as its share, and the sets of a plan share them out (setKinds in practice.js). At equal shares the first one in the list comes
-//         first. The ids are those of TYPES there and of KINDS in ask.js. sql:sql or script:code-puzzle is a kind with a topic: once the
+//         as its share, and the sets of a plan share them out (chooser in ask.js). At equal shares the first one in the list comes
+//         first. The ids are those of TYPES and KINDS there. sql:sql or script:code-puzzle is a kind with a topic: once the
 //         plan has asked about that topic, it also comes in later sets. The shares follow the interview reports: those of
 //         research/71-plan-review-ai-dev-data.md, part 5, and for analytics-eng, data-sci and most online tests those of the question
 //         bank alone. For dc-tech, dc-capacity, procure and pm: research/72-plan-review-datacenter-program.md, part 4.4. A job without a

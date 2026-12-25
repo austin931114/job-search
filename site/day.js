@@ -96,7 +96,8 @@
       if (inSet[r]) { x.known++; if (!old.length) x.today++; }
       if (!p.test && last > (inSet[r] > 1 ? inSet[r] + MIN : l[0] + HOUR)) came(last);
     });
-    log = A().since(Math.min(from, start)).map(function (e) { var at = ms(e.at); return { kind: e.kind, at: at, from: at - (e.secs || 0) * 1000 }; });
+    // An answer that was read has no seconds: it took the minutes that the plan counts for it.
+    log = A().since(Math.min(from, start)).map(function (e) { var at = ms(e.at); return { kind: e.kind, at: at, from: at - (e.secs * 1000 || (e.kind === 'say' ? A().minutes('read', 1) * MIN : 0)) }; });
     log.forEach(function (e) {
       if (e.kind === 'beh-story' && e.at > start) { x.told.min += c.tell; x.told.at = Math.max(x.told.at, e.at); }
       if (e.kind === 'quiz' && p.test && e.at > done + MIN) { came(e.at); if (e.at >= from) x.back++; }

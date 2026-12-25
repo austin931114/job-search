@@ -153,7 +153,10 @@ function compute(data) {
   const roles = {};
   W.SCEN.forEach((x) => { const k = (x.roles || []).slice().sort().join(' '); (roles[k] = roles[k] || []).push(x.id); });
   Object.keys(roles).forEach((k) => { roles[k] = roles[k].join(' '); });
-  return { picks: out, places, roles };
+  // What a plan has to know about an exercise before its file is loaded, to choose the one for a set and to count its minutes.
+  const about = {};
+  W.SCEN.forEach((x) => { about[x.id] = {}; ['type', 'level', 'imp', 'asks'].forEach((k) => { if (x[k]) about[x.id][k] = x[k]; }); });
+  return { picks: out, places, roles, about };
 }
 
 function draw(res) {
@@ -162,7 +165,9 @@ function draw(res) {
     '// PICKS, for each subject: the ids of its questions (q), exercises (ex) and terms (term), and the data files that hold its texts.\n' +
     '// PLACES, for each topic, pattern, case and section: its title, the subject that shows it (empty: only its own guide), and its tag.\n' +
     '// EX_ROLES, for each group of roles: the ids of the exercises that are for them.\n' +
-    'window.PICKS = {\n' + lines(res.picks) + '\n};\nwindow.PLACES = {\n' + lines(res.places) + '\n};\nwindow.EX_ROLES = {\n' + lines(res.roles) + '\n};\n';
+    '// EX_ABOUT, for each exercise, in the order of the files: its type, and when it has them its level, its tags (imp) and the questions\n' +
+    '// that it practices (asks). A plan chooses the tasks of its sets with them (chooser in ask.js).\n' +
+    'window.PICKS = {\n' + lines(res.picks) + '\n};\nwindow.PLACES = {\n' + lines(res.places) + '\n};\nwindow.EX_ROLES = {\n' + lines(res.roles) + '\n};\nwindow.EX_ABOUT = {\n' + lines(res.about) + '\n};\n';
 }
 
 module.exports = { load, compute, draw, find, findCase, cited, split, OUT };

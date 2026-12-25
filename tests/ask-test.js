@@ -283,6 +283,9 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   // Every minute of the site comes from here. An answer about yourself takes longer.
   const me = refs.filter(about)[0], mins = [A.minutes('read', 5), A.minutes('read', 5, 'deep'), A.minutes('say', 5), A.minutes('quiz', 5), A.minutes('task', 1), A.minutes('say', [me])].join();
   check('minutes for five questions: read, a deep dive, say, quiz. Then one task, and one answer about yourself', mins === '17.5,35,10,7.5,12,2.8', mins);
+  // Which hash map puzzle, which class to build, a stack puzzle, and something that no list knows.
+  const long = ['sef-s01', 'sef-s06', 'sup-s12', 'gone'].map((id) => A.minutes('task', [id])).concat(A.minutes('task', ['sef-s01', 'sef-s06'])).join();
+  check('a puzzle takes longer than another task (owner, 2026-12-24)', long === '25,12,25,12,37', long);
   // The first set of a technical round, for a person with one day: the question that the most reports name is in it, and it has 3 topics or more.
   const start = ['aws-support', 'ai-eng', 'swe', 'support', 'data-analyst', 'data-eng', 'solutions', 'devops'].filter((job) => {
     const s = A.plan({ job, kind: 'tech', time: '1d' }).sets[0].refs, rows = W.ASKED.jobs[job].tech.filter((x) => !about(x[0])).sort((a, b) => b[1] - a[1]);
@@ -439,7 +442,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     log: [{ kind: 'say', id: g[1].replace('#', '#t-'), rate: 'partly', at }, { kind: 'say', id: 'sec:' + s[0], rate: 'got', at }, { kind: 'say', id: 'sec:gone', rate: 'missed', at }, { kind: 'quiz', id: 'net-01', ok: true, at }, null, { kind: 'term', id: 'dns', rate: 'got', at }] };
   state.log.forEach((e, i) => { if (e) e.uid = 'abcdef' + i; });
   const w = open('?job=support&kind=tech&time=2d', { 'prepSite.v1': JSON.stringify(state) }), a = w.Ask, p = a.plan(w.StudyPlan.here());
-  check('progress of the old pages does not break the plan', w.on && p.sets.length > 10 && p.depth === 'deep');
+  check('progress of the old pages does not break the plan', w.on && p.enough > 3 && p.sets.length > p.enough && p.depth === 'deep');
   check('answers said on the old pages count', a.state(g[1]) === 'again' && a.state(s[0]) === 'got', a.state(g[1]) + ' ' + a.state(s[0]));
   check('an answer to a question that is gone does not come back', a.due(Date.now()).every((r) => refs.indexOf(r) >= 0));
   check('no saved progress works too', (function () { const x = open('?job=support&kind=tech&time=2d'); return x.on && x.Ask.plan(x.StudyPlan.here()).setsDone === 0; })());

@@ -546,15 +546,18 @@ window.SCEN = (window.SCEN || []).concat([
   "roles": [
    "support",
    "devops",
-   "solutions"
+   "solutions",
+   "data-ai"
   ],
   "imp": {
-   "solutions": "less"
+   "solutions": "less",
+   "data-ai": "more"
   },
   "topics": [
    "scripts",
    "livecoding"
   ],
+  "asks": "coding#stack",
   "area": "Python",
   "level": "Medium",
   "title": "Do the brackets in a config file match?",
@@ -760,16 +763,19 @@ window.SCEN = (window.SCEN || []).concat([
   "roles": [
    "support",
    "devops",
-   "solutions"
+   "solutions",
+   "data-ai"
   ],
   "imp": {
-   "solutions": "less"
+   "solutions": "less",
+   "data-ai": "more"
   },
   "topics": [
    "scripts",
    "deployops",
    "livecoding"
   ],
+  "asks": "coding#binsearch",
   "area": "Python",
   "level": "Medium",
   "title": "Which release broke it?",
