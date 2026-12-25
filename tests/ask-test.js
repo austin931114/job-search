@@ -228,16 +228,24 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   const order = [], five = [], far = [], twice = [], title = [], enough = [], short = [], many = {}, of = (job, kind) => ((W.ASKED.of || {})[job] || {})[kind] || 0;
   const area = (r) => (W.StudyMap.groupOf(A.topicOf(r)) || {}).id, about = (r) => /^(talk|hire)$/.test(area(r));
   jobs.forEach((job) => KINDS.forEach((kind) => {
-    const o = { job, kind, time: 'all' }, id = job + ' ' + kind, p = A.plan(o), l = A.list(o), row = {}, n = {}, total = {}, place = {}, first = {}, all = {};
-    ((W.ASKED.jobs[job] || {})[kind] || []).forEach((x) => { const r = A.moved(x[0]); n[r] = (n[r] || 0) + x[1]; all[r] = (all[r] || 0) + x[1] + (x[2] || 0) / 50; });
-    l.forEach((x, i) => { place[x.ref] = i; row[x.ref] = x; const t = A.topicOf(x.ref); total[t] = (total[t] || 0) + (all[x.ref] || 0); });
-    l.forEach((x, i) => {
-      const t = A.topicOf(x.ref), before = first[t];
-      // In a topic: most reported first. Between topics: a question never waits for a topic that has fewer reports in all
-      // its questions. 50 reports on other rounds count as one.
-      if (before && (all[x.ref] || 0) > (all[before] || 0) && n[x.ref] > 1) order.push(id + ' ' + before + ' before ' + x.ref);
-      if (!before && !about(x.ref) && n[x.ref]) l.slice(0, i).forEach((y) => { if (!about(y.ref) && total[A.topicOf(y.ref)] < n[x.ref]) order.push(id + ' ' + y.ref + ' before ' + x.ref); });
-      first[t] = x.ref;
+    const o = { job, kind, time: 'all' }, id = job + ' ' + kind, p = A.plan(o), l = A.list(o), place = {}, n = {};
+    l.forEach((x, i) => { place[x.ref] = i; });
+    ((W.ASKED.jobs[job] || {})[kind] || []).forEach((x) => { const r = A.moved(x[0]); n[r] = (n[r] || 0) + x[1]; });
+    // The technical sets of a final loop have the order of the technical round, and the others their own (tests/final-test.js). What a round
+    // begins with (first in data/plans.js) stands in front whatever its number.
+    const begins = ((W.PLANS.first[job] || {})[kind] || '').split(' ').map(A.moved);
+    [[l.filter((x) => !x.tech && !begins.includes(x.ref)), kind, l], [l.filter((x) => x.tech), 'tech', A.list({ job, kind: 'tech' })]].forEach(([l, kind, whole]) => {
+      const n = {}, total = {}, first = {}, all = {};
+      ((W.ASKED.jobs[job] || {})[kind] || []).forEach((x) => { const r = A.moved(x[0]); n[r] = (n[r] || 0) + x[1]; all[r] = (all[r] || 0) + x[1] + (x[2] || 0) / 50; });
+      whole.forEach((x) => { const t = A.topicOf(x.ref); total[t] = (total[t] || 0) + (all[x.ref] || 0); });
+      l.forEach((x, i) => {
+        const t = A.topicOf(x.ref), before = first[t];
+        // In a topic: most reported first. Between topics: a question never waits for a topic that has fewer reports in all
+        // its questions. 50 reports on other rounds count as one.
+        if (before && (all[x.ref] || 0) > (all[before] || 0) && n[x.ref] > 1) order.push(id + ' ' + before + ' before ' + x.ref);
+        if (!before && !about(x.ref) && n[x.ref]) l.slice(0, i).forEach((y) => { if (!about(y.ref) && total[A.topicOf(y.ref)] < n[x.ref]) order.push(id + ' ' + y.ref + ' before ' + x.ref); });
+        first[t] = x.ref;
+      });
     });
     const asked = new Set();
     p.sets.forEach((s, i) => {

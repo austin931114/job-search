@@ -40,6 +40,13 @@
 //         research/71-plan-review-ai-dev-data.md, part 5, and for analytics-eng, data-sci and most online tests those of the question
 //         bank alone. For dc-tech, dc-capacity, procure and pm: research/72-plan-review-datacenter-program.md, part 4.4. A job without a
 //         list goes through all kinds in turn.
+// techSets  the jobs whose final loop also has sets about the work itself (owner, 2026-12-24): 2 is every second set, 3 every third. Their
+//         questions come from the technical round (woven in ask.js), and set 1 is always about you. The last day of these jobs has technical
+//         interviews, but the question banks file a technical question under the technical round, so the list of the final loop had none.
+//         research/81-technical-sets-final-loop-2026-12-24.md has the evidence for each job, and for the jobs without such sets: there the
+//         last interviews are about you and the customer. A job without a line has none.
+// first   the questions that a round of a job begins with, in this order. They stay in set 1 when a report on this round names them. A job
+//         with techSets needs them: it has fewer sets about you, and the two questions that come first in most interviews would fall out.
 // The order of a plan: the card's "Study first" subjects and its More important list (in the card's order), then rank, then
 // the other More important subjects of the rounds.
 window.PLANS = {
@@ -132,6 +139,21 @@ window.PLANS = {
     'dc-capacity': { test: 'excel dash', tech: 'dc-power dc-capacity dc-build dc-supply excel sc-case vendors ind-dc', final: 'stories why dc-power dc-capacity project dc-build questions' },
     'calls': { recruiter: 'recruiter hire-leaving hire-pay hire-auth why hire-agency hire-rtr questions', tech: 'why project stories questions', final: 'hire-offer hire-checks why hire-pay questions stories project' },
     '_any': { recruiter: 'recruiter hire-leaving hire-pay hire-auth why questions hire-agency', final: 'stories why project pm-people hire-leaving questions ai-tools hire-offer hire-checks' }
+  },
+  techSets: { 'aws-support': 2, 'it-gov': 2, devops: 2, 'dc-ops': 3, fde: 2, 'analytics-eng': 3, 'data-analyst': 2, 'data-eng': 2, 'data-sci': 2, 'ml-eng': 2, 'ai-eng': 2, swe: 2 },
+  first: {
+    'aws-support': { final: 'hire#intro hire#manager' },
+    'it-gov': { final: 'hire#intro hire#manager' },
+    'devops': { final: 'hire#intro hire#manager' },
+    'dc-ops': { final: 'hire#intro hire#manager' },
+    'fde': { final: 'hire#intro hire#manager' },
+    'analytics-eng': { final: 'hire#intro hire#manager' },
+    'data-analyst': { final: 'hire#intro hire#manager' },
+    'data-eng': { final: 'hire#intro hire#manager' },
+    'data-sci': { final: 'hire#intro hire#manager' },
+    'ml-eng': { final: 'hire#intro hire#manager' },
+    'ai-eng': { final: 'hire#intro hire#manager' },
+    'swe': { final: 'hire#intro hire#manager' }
   },
   tasks: {
     'analytics-eng': { test: 'sql:sql', other: 'sql:sql sql:sql sql:sql design:model design script' },

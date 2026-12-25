@@ -46,7 +46,7 @@ const checking = new Promise((done) => {
 // the standard plans is changed on purpose, set BEFORE to the commit of that change. The cheat sheet's own script (concepts.js) is the one of
 // today in both, because tests/sheet-test.js says what that has to do. Without git or the commit this says so.
 {
-  const BEFORE = 'e66aea9f9ee0e26873015c376f4287b915e54fc6', PLANS = JOBS.flatMap((job) => KINDS.map((kind) => ({ job, kind })));
+  const BEFORE = '6d48b960c7bdd8ddef9fffa0e5fe0a8091e58556', PLANS = JOBS.flatMap((job) => KINDS.map((kind) => ({ job, kind })));
   const show = (f) => require('child_process').execFileSync('git', ['show', BEFORE + ':site/' + f], { cwd: path.join(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   let old = null;
   try { old = page({}, [], Object.fromEntries(['common.js', 'map.js', 'plan.js', 'learn/review.js', 'ask.js'].map((f) => [f, show(f)]))); } catch (e) { console.log('note  the engine from before is not in this copy of the repository, so it was not compared'); }

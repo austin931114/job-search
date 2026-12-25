@@ -299,7 +299,7 @@ Leave out: the quick quiz, the rest of the 60 min sheet. Full only for one topic
 |---|---|---|---|
 | Recruiter call | "Tell me about yourself", why this job, why this employer, pay, place, start date, two questions to ask | Two short stories, and one sentence for each technical word in the posting (15 min sheet). About 3 hours are enough. The rest of a day belongs to the next round | Tasks, quick quiz, 60 min sheet |
 | Online test | A quick quiz of 10 as the start check, with "Like a real test" under More options, and with your own clock. Then every miss. Then the rules of the test | Quiz and tasks in the form of the test. A second and a third timed try, not more [46] | Stories, employer, speaking. If the test records your answers: "Tell me about yourself" and two stories |
-| Final loop | "Tell me about yourself", "why us", four or five stories out loud | More stories, 8 to 10 for a loop of five talks, and a full mock interview with a listener. For a technical job also technical sets: `research/70-plan-review-support.md` says how to join both rounds today | Quick quiz |
+| Final loop | "Tell me about yourself", "why us", four or five stories out loud | More stories, 8 to 10 for a loop of five talks, and a full mock interview with a listener. For a technical job also technical sets: the plan has them since the evening of 2026-12-24 | Quick quiz |
 
 ## 4. Rules that code can apply to any job
 
@@ -379,12 +379,11 @@ By hand today: Practice, My plan, Mock interview, 5. In a new plan these are its
 
 ## 6. The 10 most valuable changes
 
-**Built on 2026-12-24.** The owner said yes to the three points at the end of this section. Since then the site has 1, 2, 3, 4, 8 and 10, most of 6, and the first half of 7 (commits `6951da3d`, `d08f688a`, `d1a9ca4b` and `48b6b8b3`). The short cheat sheet now begins set 1 and comes once more before the interview, which is a part of 9.
+**Built on 2026-12-24.** The owner said yes to the three points at the end of this section. Since then the site has 1, 2, 3, 4, 8 and 10, most of 6, and the first half of 7 (commits `6951da3d`, `d08f688a`, `d1a9ca4b` and `48b6b8b3`). Later that day the owner also approved the rest of 6: technical sets in the final loop of a technical job (`research/81-technical-sets-final-loop-2026-12-24.md`). The short cheat sheet now begins set 1 and comes once more before the interview, which is a part of 9.
 
 Still open:
 
 - 5: the 5-minute check.
-- 6: technical sets in the final loop of a technical job.
 - 7: a missed quiz question that brings back the spoken question of its topic.
 - 9: a line that says when to read the 60 min and the Full version.
 

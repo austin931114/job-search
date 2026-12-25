@@ -160,7 +160,7 @@ It goes under `specialties`. A tool looks the same and goes under `tools`. Its n
 A job has an entry in three files:
 
 1. `site/data/paths.js`: the job, with the titles that belong to it (`match`), the topics of each round, and the jobs next to it (`near`), whose questions fill a long plan. Its id also goes into one of the `groups`. A few titles from real postings go into `tests/lib/titles.js`, so that the tests check that they open this job.
-2. `site/data/plans.js`: one line under `rounds`, which says what each of its rounds is: a recruiter call, an online test, a technical round or a final loop. When its interviews test some kinds of tasks more than others, a line under `tasks` says how often each comes. Without it, all kinds take turns.
+2. `site/data/plans.js`: one line under `rounds`, which says what each of its rounds is: a recruiter call, an online test, a technical round or a final loop. When its interviews test some kinds of tasks more than others, a line under `tasks` says how often each comes. Without it, all kinds take turns. When its last day has technical interviews too, a line under `techSets` says how often a set of the final loop comes from the technical round, and a line under `first` which questions this loop begins with.
 3. `site/data/focus.js`: the topics that every version of the job needs (`basics`), and its id under `jobs` of the specialties and tools that fit it.
 
 Then run these, and the tests in `tests/`:
@@ -324,6 +324,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/78-machine-learning-engineer-2026-12-24.md` | The plan for machine learning engineers: what 110 interview reports ask, the eight new answers and their sources, and what is open |
 | `research/79-plan-and-practice-layout-2026-12-24.md` | The layout of My plan and Practice on a phone, an iPad and a computer: what was measured, what the sources say, and what was built |
 | `research/80-review-and-stories-layout-2026-12-24.md` | The layout of Review and My stories on a phone, an iPad and a computer: what was measured, what the sources say, and what was built |
+| `research/81-technical-sets-final-loop-2026-12-24.md` | Technical questions in the final loop: which jobs have them and how often, the evidence for each job, what they bring in a test with new reports, and what is open |
 
 ## How reliable the content is
 

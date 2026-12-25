@@ -445,6 +445,27 @@ Object.keys(PL.tasks || {}).forEach((f) => {
     });
   });
 });
+// The jobs whose final loop has technical sets (techSets), and the questions that a round of a job begins with (first). A question that no
+// report on this round names would stay where it is, so a line for it says nothing.
+Object.keys(PL.techSets || {}).forEach((f) => {
+  const w = 'data/plans.js techSets ' + f, n = PL.techSets[f];
+  if (!PT.jobs.some((j) => j.id === f)) bad(w, 'no job family ' + f);
+  if (Math.floor(n) !== n || n < 2) bad(w, 'must be a whole number from 2 on: every how many sets');
+  if (!((PL.first || {})[f] || {}).final) bad(w, 'needs a line under first with final: a plan with fewer sets about you would lose its first questions');
+});
+run('data/asked.js');
+Object.keys(PL.first || {}).forEach((f) => {
+  const w = 'data/plans.js first ' + f;
+  if (!PT.jobs.some((j) => j.id === f)) bad(w, 'no job family ' + f);
+  Object.keys(PL.first[f]).forEach((k) => {
+    if (kindIds.indexOf(k) < 0) bad(w, 'no kind ' + k);
+    if (!SP.split(PL.first[f][k]).length) bad(w + ' ' + k, 'empty');
+    SP.split(PL.first[f][k]).forEach((r) => {
+      if (!picker.find(W, r)) bad(w + ' ' + k, 'no question ' + r);
+      else if (!(((W.ASKED || {}).jobs || {})[f] || {})[k] || !W.ASKED.jobs[f][k].some((x) => x[0] === r && x[1])) bad(w + ' ' + k, 'no report on this round names ' + r);
+    });
+  });
+});
 S.forEach((s) => { if (s.asks != null) { if (!split(s.asks).length) bad('scenario ' + s.id, 'asks is empty'); split(s.asks).forEach((r) => { if (!picker.find(W, r)) bad('scenario ' + s.id, 'asks names no question ' + r); }); } });
 SP.split(PL.otherKinds).forEach((k) => { if (kindIds.indexOf(k) < 0) bad('data/plans.js otherKinds', 'no kind ' + k); });
 SP.split(PL.storyGroups).forEach((g) => { if (!groupIds.has(g)) bad('data/plans.js storyGroups', 'no subject group ' + g); });

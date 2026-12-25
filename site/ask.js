@@ -585,7 +585,8 @@
     while (lists.some(function (l) { return l.length; })) lists = lists.map(function (l) { out = out.concat(l.slice(0, 2)); return l.slice(2); });
     return out;
   }
-  // The part of a list that a job family and a kind of round give. text: the employer card's text, when there is one.
+  // The part of a list that a job family and a kind of round give. text: the employer card's text, when there is one. What the round begins
+  // with (first in data/plans.js) stands in front, when a report on this round names it. fix keeps it in set 1.
   function famList(fam, kind, text) {
     var seen = {}, out = [], r = SP().ranked(fam, kind, text), ids = r.more.concat(r.less), later = false;
     // A list has each question once, also when two answers go with the same words, such as "Tell me about yourself."
@@ -600,6 +601,10 @@
     function core(ids) { twos(ids.map(function (id) { return topic(id).core.filter(function (ref) { return !own(seen, ref); }); })).forEach(function (ref) { add(ref, 0, 0); }); }
     worth(reported(fam, kind), r, kind).forEach(function (x) { add(x[0], x[1] || x[3], x[2], x.v, x[1]); });
     core(r.more); core(r.less);
+    split(at(at(window.PLANS.first, fam), kind)).reverse().forEach(function (ref) {
+      var x = out.filter(function (y) { return y.hit && y.ref === moved(ref); })[0];
+      if (x) { x.fix = true; out.splice(out.indexOf(x), 1); out.unshift(x); }
+    });
     if (out.length >= FULL) return out;
     later = true;
     function round(f, k) {
@@ -611,6 +616,47 @@
     split((M().job(fam) || {}).near).forEach(function (f) { if (out.length < FULL) [kind, 'tech'].forEach(function (k) { round(f, k); }); });
     return out.slice(0, FULL);
   }
+  function aboutYou(ref) { return ABOUT.test(areaIn(topicOf(ref))); }
+  // once(l): the list without what stands in it before, also when two answers go with the same words.
+  function once(l) {
+    var seen = table();
+    return l.filter(function (x) { var says = 'says ' + (asked(x.ref).ask || x.ref); return own(seen, x.ref) || own(seen, says) ? false : (seen[x.ref] = seen[says] = true); });
+  }
+  // The last day of a technical job has technical interviews too, but the question banks file such a question under the technical round. So
+  // some sets of its final loop come from that round (owner, 2026-12-24). techSets in data/plans.js says how often.
+  //   techTurn(r, rounds)       every how many sets in the interview r = { job, kind, text }, or 0: never. rounds: all interviews of the plan.
+  //                             When it has the technical round of the same job too, these questions are there already.
+  //   techOf(r, rounds)         the questions for these sets: what reports on the technical round name, without the ones about you.
+  //   woven(mine, tech, every)  the sets of both lists in turns, as one list. Set 1 is about you. It goes on until mine has no question left
+  //                             that a report names, so there are never more technical sets than others. fix keeps the sets as they are.
+  //   withTech(l, tech, every)  the whole list l of a final loop with these sets.
+  function techTurn(r, rounds) {
+    return r.kind !== 'final' || rounds.some(function (x) { return x.job === r.job && x.kind === 'tech'; }) ? 0 : at(window.PLANS.techSets, r.job) || 0;
+  }
+  function techOf(r, rounds) {
+    return !techTurn(r, rounds) ? [] : famList(r.job, 'tech', r.text).filter(function (x) { x.all = true; return x.hit && !x.later && !aboutYou(x.ref); });
+  }
+  function copy(x) { var y = {}, k; for (k in x) y[k] = x[k]; return y; }
+  function woven(mine, tech, every) {
+    var n = size(), out = [], num = 0, from;
+    function rest(l) { return once(out.concat(l)).slice(out.length); }
+    function find(l, ref) { return l.filter(function (x) { return x.ref === ref; })[0]; }
+    // A copy, because a question can stand in both lists. When reports on the last round name it, n counts those.
+    function take(ref) {
+      var y = copy(find(from, ref)), last = find(mine, ref);
+      if (last && last.hit) { y.n = last.n; y.all = last.all; }
+      if (from === tech) y.tech = true;
+      y.fix = true;
+      return y;
+    }
+    for (;;) {
+      mine = rest(mine); tech = rest(tech);
+      if (!mine.some(function (x) { return x.hit; })) return out;
+      from = ++num % every || tech.length < n ? mine : tech;
+      out = out.concat(cut(from.slice(0, 2 * n))[0].map(take));
+    }
+  }
+  function withTech(l, tech, every) { return tech.length ? once(woven(l.filter(function (x) { return !x.later; }), tech, every).concat(l)) : l; }
   // No job yet: what is asked in this round in all jobs, each job with about the same weight, and less when it has few reports.
   // from: the topics that a pasted posting names, as in ranked.
   function anyJob(kind, from) {
@@ -620,7 +666,8 @@
   }
   function textOf(id) { return id ? SP().cardText(id) : null; }
   // list(o): [{ ref, n, freq, later, v, hit }], the ones worth most first. v: what it is worth in the order, 0 in a mix. hit: a report on
-  // this round names it, or the focus or the owner brings it. all: n counts the reports on every job, because none on this round names it.
+  // this round names it, or the focus or the owner brings it. tech: it is in a technical set of a final loop, and has hit too. all: n counts
+  // other reports, because none on this round names it: those on every job, or for a technical set those on the technical round.
   // o: { job, card or mix, kind }.
   function list(o) {
     var m = choicesOf(o), id = (m ? 'mix:' + JSON.stringify([m, SP().owned(m)]) : key(o)) + ' ' + Object.keys(window.CARD || {}).length + ' ' + size(), L = index().lists;
@@ -631,30 +678,36 @@
     return L[id];
   }
   function makeList(o) {
-    var m = choicesOf(o), c, fam, asks, rows, spec, focus, fronts, L, lists, by = table(), low = [], said = table(), names, from = table(), post, lone;
-    if (!m && !o.mix) { c = o.card && SP().card(o.card); fam = c ? c.job : o.job; return M().job(fam) ? famList(fam, (SP().kind(o.kind) || SP().kind('tech')).id, textOf(c && c.id)) : []; }
+    var m = choicesOf(o), c, fam, r, rounds, asks, techs, rows, spec, focus, fronts, joint, L, lists, by = table(), low = [], names, from = table(), post, lone;
+    if (!m && !o.mix) {
+      c = o.card && SP().card(o.card); r = { job: c ? c.job : o.job, kind: (SP().kind(o.kind) || SP().kind('tech')).id, text: textOf(c && c.id) };
+      return M().job(r.job) ? withTech(famList(r.job, r.kind, r.text), techOf(r, [r]), techTurn(r, [r])) : [];
+    }
     if (!m) return [];
     c = m.card && SP().card(m.card); fam = c ? c.job : m.job;
     // What each interview asks, without the topics and questions that are off. The ones of an extra topic wait in low.
     L = SP().levels(m); names = SP().named(m);
     function level(ref) { return SP().levelOf(L, nameIn(ref), topicOf(ref)); }
     m.post.forEach(function (id) { if (own(names, id)) from[id] = 'card'; });
-    asks = [fam ? famList(fam, m.kind || 'tech', SP().postingOf(m)) : m.kind ? anyJob(m.kind, from) : []].concat(SP().alsoOf(m).map(function (a) { return famList(a.job.id, a.kind.id, a.text); }));
-    lists = asks.map(function (l) {
+    rounds = [{ job: fam, kind: m.kind || 'tech', text: SP().postingOf(m) }].concat(SP().alsoOf(m).map(function (a) { return { job: a.job.id, kind: a.kind.id, text: a.text }; }));
+    asks = rounds.map(function (r) { return r.job ? famList(r.job, r.kind, r.text) : m.kind ? anyJob(m.kind, from) : []; });
+    techs = rounds.map(function (r) { return techOf(r, rounds); });
+    rows = flat(asks.concat(techs));
+    function open(l) {
       return l.filter(function (x) {
         var y = by[x.ref], v = level(x.ref);
         if (v === 'off') return false;
-        if (!y || (y.later && !x.later) || (!y.later === !x.later && (y.freq < x.freq || (y.freq === x.freq && y.n < x.n)))) by[x.ref] = x;
+        if (!y || (!x.all && ((y.later && !x.later) || (!y.later === !x.later && (y.freq < x.freq || (y.freq === x.freq && y.n < x.n)))))) by[x.ref] = x;
         if (v !== 'extra' || x.later) return true;
         low.push(x.ref);
         return false;
-      }).map(function (x) { return x.ref; });
-    });
+      });
+    }
+    lists = asks.map(function (l) { return open(l).map(function (x) { return x.ref; }); }); techs = techs.map(open);
     // What the other parts bring: the focus, and then the owner's own topics. In the focus, the specialties have two turns for each turn of
     // the tools, so a specialty stays the main thing when several tools are chosen. Each question goes where its level says: forward, to the
     // extra ones, or nowhere when it is off. Normal: to its place among those of the job, or after the owner's own when the job has it not.
     // post: a topic of the pasted posting with few reports would come too late for a short plan, so two questions of each take turns here.
-    rows = flat(asks);
     function front(what) { return SP().turns(L.up.filter(function (u) { return u.by.what === what; }).map(function (u) { return raised(u.ids, [], rows); })); }
     function has(want) { return function (r) { return level(r) === want; }; }
     spec = front('spec');
@@ -664,24 +717,36 @@
     // What the owner raised or added, in this plan or in an own specialty, as long as no later part says something else about it.
     function mine(f) { return m[f].concat(flat(SP().owned(m).map(function (s) { return s[f]; })).filter(function (id) { return own(L.of, id) && L.of[id].by.what === 'own'; })); }
     // What is pinned stays, also when the part that brought it is gone.
-    lone = m.pin.filter(function (id) { return !rows.some(function (x) { return !x.later && here(x.ref, id); }) && !focus.some(function (r) { return here(r, id); }); });
+    lone = m.pin.filter(function (id) { return !flat(asks).some(function (x) { return !x.later && here(x.ref, id); }) && !focus.some(function (r) { return here(r, id); }); });
     function here(ref, id) { return topicOf(ref) === id || nameIn(ref) === id; }
     // A question that stays normal in a topic on More is not in front.
     function calm(r) { var x = own(L.of, nameIn(r)) && L.of[nameIn(r)]; return !!x && x.level === 'normal' && level(r) === 'normal' && mine('add').indexOf(nameIn(r)) < 0; }
     fronts = [focus.filter(function (r) { return level(r) === 'more' || post.indexOf(r) >= 0; }), raised(mine('more').concat(mine('add'), lone), mine('more'), rows).filter(function (r) { return level(r) !== 'off' && !calm(r); }).concat(focus.filter(has('normal')).filter(function (r) { return !by[r] || by[r].later; }))];
     flat(fronts).concat(low).forEach(function (r) { if (!by[r] || (by[r].later && low.indexOf(r) < 0)) by[r] = { ref: r, n: asked(r).n, freq: best(r), all: true }; if (low.indexOf(r) < 0) by[r].hit = true; });
-    L.up.forEach(function (u) { u.ids.filter(isOne).map(refOf).forEach(function (r) { if (by[r] && ABOUT.test(areaIn(topicOf(r)))) by[r].one = true; }); });
+    L.up.forEach(function (u) { u.ids.filter(isOne).map(refOf).forEach(function (r) { if (by[r] && aboutYou(r)) by[r].one = true; }); });
+    // The technical sets of a final loop. In a plan for one interview, the focus and the topics added by hand belong to these sets, except for
+    // what is about you, so that the questions about you keep their own sets. With two interviews, each list has its sets.
+    fronts = fronts.filter(function (l) { return l.length; });
+    joint = rounds.length < 2 && techs[0].length && fronts.length;
+    function rowsOf(l) { return l.map(function (r) { return by[r]; }); }
+    function refsOf(l) { return l.map(function (x) { by[x.ref] = x; return x.ref; }); }
+    // side(l, you): the list l in turns with what the focus and the owner bring about you, or about the work. Without any of it, l stays as it is.
+    function side(l, you) {
+      var more = fronts.map(function (f) { return f.filter(function (r) { return aboutYou(r) === you; }); }).filter(function (f) { return f.length; }), row = table();
+      if (!more.length) return l;
+      l.concat(rowsOf(flat(more))).forEach(function (x) { if (!row[x.ref]) { row[x.ref] = copy(x); row[x.ref].v = 0; } });
+      return SP().turns([l.map(function (x) { return x.ref; })].concat(more)).map(function (r) { return row[r]; });
+    }
+    lists = joint ? [refsOf(woven(side(rowsOf(lists[0]).filter(function (x) { return !x.later; }), true), side(techs[0], false), techTurn(rounds[0], rounds)))].concat(lists)
+      : lists.map(function (l, i) { return refsOf(withTech(rowsOf(l), techs[i], techTurn(rounds[i], rounds))); });
     lists = lists.concat(fronts).filter(function (l) { return l.length; });
     // One list alone has no turns to take: it keeps its order and what each question is worth.
     if (lists.length < 2 && !low.length) return flat(lists).map(function (r) { return by[r]; });
     // The lists take turns, so that each interview, the focus and the topics added by hand get their share of a short plan. After them
     // come the extra topics, and then the questions of other rounds.
-    function part(later) { return SP().turns(lists.map(function (l) { return l.filter(function (r) { return !by[r].later === !later; }); })); }
+    function part(later) { return SP().turns(lists.slice(joint ? 1 : 0).map(function (l) { return l.filter(function (r) { return !by[r].later === !later; }); })); }
     low.forEach(function (r) { by[r].later = by[r].low = true; });
-    return uniq(part(false).concat(low, part(true))).map(function (r) { by[r].v = 0; return by[r]; }).filter(function (x) {
-      var says = asked(x.ref).ask || x.ref;
-      return own(said, says) ? false : (said[says] = true);
-    });
+    return once(uniq((joint ? lists[0] : []).concat(part(false), low, part(true))).map(function (r) { by[r].v = 0; return by[r]; }));
   }
   // The name of a single question among the choices of a plan. A question without # has sec: in front, because a topic can have the same id.
   function nameIn(ref) { return ref.indexOf('#') < 0 ? 'sec:' + ref : ref; }
