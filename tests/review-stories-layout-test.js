@@ -72,6 +72,7 @@ async function run(browser, U, name, size, out) {
       await p.evaluate(() => window.scrollTo(0, 900)); await p.waitForTimeout(100); await p.click('[data-pane=would]'); await p.waitForTimeout(100);
       check('another tab begins at its top', (await seen()).join() === 'would' && (await box('[data-of=would]')).y > 40 && (await box('[data-of=would]')).y < 260, await box('[data-of=would]'));
     }
+    await p.selectOption('#emp', ''); await p.waitForSelector('.empty'); check('with no employer chosen, the page says what to do', /Choose an employer/.test(await p.textContent('.empty')));
     await p.selectOption('#emp', 'microsoft'); await p.waitForFunction(() => /microsoft/.test(location.search)); await wide('another employer');
     // ---------------------------------------------------------------- one story
     const ask = await p.evaluate(() => { const S = window.Stories.make(window.BEHAVIORAL); return S.lead(S.first('support')[0].id, 'support'); });
