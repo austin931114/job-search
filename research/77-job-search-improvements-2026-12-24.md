@@ -176,7 +176,7 @@ Do not rely on these:
 
 ## 4. Changes to the system
 
-None of these is made yet. Each says where it goes and what it needs.
+The owner said yes to all six on 2026-12-24. Section 7 says what was built and what still waits.
 
 1. **Show the possible gates.**
    - In `tools/read-posting.mjs`, keep each Greenhouse question's type, whether it is required, and its options. Keep `internal_job_id` too.
@@ -213,6 +213,31 @@ None of these is made yet. Each says where it goes and what it needs.
 1. Build changes 1, 3 and 5 (form questions, repeated jobs and pay)? They change code and the daily routine, not the owner's answers.
 2. Add the rules of changes 2 and 4 to the house rules?
 3. Should silent applications be closed after some number of days, and after how many?
+
+## 7. Done on 2026-12-24
+
+The owner answered questions 1 and 2 with "yes, do all of them". Question 3 is still open.
+
+1. **Form questions.**
+   - `tools/read-posting.mjs` keeps each Greenhouse question that is required and answered from a list, with its choices (`gates`). It also keeps the job number (`jobId`) and marks prospect posts.
+   - `node tools/form-gates.mjs <link>` prints those questions in the terminal and writes no file. On 2026-12-24 it found 6 such questions on a Twilio form and none on Litify's.
+   - One change from the plan above: the list goes into the private draft, not the tracked report. The drafts already keep the form's questions out of git, and a list of questions in a public report next to a skip could show an answer.
+   - Other systems: the tool says to read the questions on the form.
+2. **One line for each required qualification.** A house rule in `career-data/modes/_custom.md`. career-ops' `verify-ats.mjs` read three recent CVs (205 to 207): each scored 89 of 100 and passed. Its two warnings need no change. One is a fallback font at the end of the list, and the other is a style that hides only an empty block.
+3. **One job, one target.**
+   - `tools/prescreen.mjs` gives a job the earlier decision when a person or a model turned down the same job under another link in the last 90 days: same employer, same title and the same place. It names the old link and does not copy the old reason. On 2026-12-24 it could match 525 earlier decisions in `pipeline.md` to an employer, a title and a place.
+   - Greenhouse posts that share a job number count as one job: in a run, against the tracker and against `pipeline.md`. `tools/job-ids.mjs` keeps the numbers in the cache, which is not in git. A first fill read 78 links: 75 gave a number and 3 were closed.
+   - A prospect post is never offered as a job. The board sweep lists those of 117 target boards in `career-data/data/talent-pools.md`: the 83 Greenhouse boards in `portals.yml` and the others in the tracker.
+   - The daily routine in `AGENTS.md`, `README.md` and `_custom.md` now runs `node detect-reposts.mjs --summary` after each scan.
+4. **Ashby and recruiters.** House rules in `_custom.md`.
+5. **Pay when none is shown.**
+   - `node tools/pay-benchmarks.mjs --refresh` wrote `career-data/data/pay-benchmarks.tsv` from the BLS API: 16 occupations, May 2025, Washington metro area. The four figures for buyers, logisticians, project management specialists and management analysts in section 3.7 match the file.
+   - `tools/prescreen.mjs` adds the 25th percentile and the median to a posting without pay, marked as an estimate, when the title plainly fits one occupation. Titles such as data analyst, customer support, customer success and DevOps get no estimate, because they fit several occupations or none.
+   - A Virginia posting without pay gets a note to look again for a pay field.
+   - The visa filings were not looked at.
+6. **Outcomes.** House rules in `_custom.md`: no CV experiments, and `node calibrate.mjs` weekly from 2027-01-06, with its output kept out of tracked files. `close-stale.mjs` was not run. It waits for the owner's number of days (question 3).
+
+`node tests/job-tools-test.mjs` passed 270 checks, 27 of them new.
 
 ## 6. Sources
 

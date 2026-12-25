@@ -4,8 +4,11 @@
 // The postings here are made up. It asks no site for anything, touches no file and does not need career-ops.
 import { LIMITS, checkJob, checkPlace, payHere, specialField, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
 import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromPage, fromPaylocity, fromWorkable, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
-import { bestFirst, foldRepeats, markPipeline, openRecords, readPipeline, readTracker, reason, readLine, recordsOf, report, sameJob } from '../tools/prescreen.mjs';
-import { dueBoards, looksRight, mayAsk, sweep, SYSTEMS, waitUntil } from '../tools/board-sweep.mjs';
+import { bestFirst, decisionOf, decisionsOf, foldRepeats, markPipeline, noPayNotes, openRecords, placeKey, readPipeline, readTracker, reason, readLine, recordsOf, report, sameJob } from '../tools/prescreen.mjs';
+import { dueBoards, greenhouseTargets, looksRight, mayAsk, mergePools, poolsText, readPools, sweep, SYSTEMS, waitUntil } from '../tools/board-sweep.mjs';
+import { gatesText } from '../tools/form-gates.mjs';
+import { addJobIds } from '../tools/job-ids.mjs';
+import { fetchBenchmarks, guessNote, payGuess } from '../tools/pay-benchmarks.mjs';
 
 let pass = 0, fail = 0;
 function check(name, ok, detail) {
@@ -306,6 +309,69 @@ same('Paylocity: boards with jobs come first', SYSTEMS.paylocity.names([{ guid: 
 let calls = 0;
 const stop = await sweep(SYSTEMS.greenhouse, Array.from({ length: 100 }, (_, i) => `b${i}`), {}, { today: '2026-12-23', until: Date.now() + 5000, gapMs: 0, get: async () => { calls++; throw Object.assign(new Error('HTTP 429'), { status: 429 }); } });
 check('a sweep stops when a system refuses', calls <= 11 && stop.count.read === 0, `${calls} requests`);
+
+// ---------------------------------------------------------------- form questions, job numbers, earlier decisions, pay
+// (research/77-job-search-improvements-2026-12-24.md, section 4)
+const ask = (label, required, type, values = []) => ({ label, required, fields: [{ type, values: values.map((v, i) => ({ label: v, value: i })) }] });
+const gated = fromGreenhouse({ title: 'Analyst', internal_job_id: 4567, questions: [ask('Why us?', false, 'textarea'), ask('Can you work on site three days a week?', true, 'multi_value_single_select', ['Yes', 'No']), ask('Which of these tools have you used?', true, 'multi_value_multi_select', ['SQL', 'Python']), ask('Resume', true, 'input_file'), ask('Pick one', false, 'multi_value_single_select', ['A', 'B'])] });
+same('Greenhouse: the required questions answered from a list, and the job number', [gated.gates, gated.jobId, gated.prospect, gated.questions.length], [[{ label: 'Can you work on site three days a week?', many: false, options: ['Yes', 'No'] }, { label: 'Which of these tools have you used?', many: true, options: ['SQL', 'Python'] }], '4567', false, 5]);
+same('Greenhouse: a post without a job number is a prospect post; a copy without the field is not', [fromGreenhouse({ title: 'Join our talent community', internal_job_id: null }).prospect, fromGreenhouse({ title: 'Analyst' }).prospect, fromGreenhouse({ title: 'Analyst' }).jobId], [true, false, null]);
+same('form questions: the lines for the terminal', gatesText('https://x.co/1', { company: 'Acme', title: 'Analyst', gates: gated.gates }), 'Acme, Analyst\n  https://x.co/1\n  - Can you work on site three days a week? [one of: Yes / No]\n  - Which of these tools have you used? [one or more of: SQL / Python]');
+same('form questions: other systems, no closed question, a closed post', [gatesText('https://x.co/2', { title: 'Analyst', text: 'x' }).split('\n').pop(), gatesText('https://x.co/3', { title: 'Analyst', gates: [] }).split('\n').pop(), gatesText('https://x.co/4', { closed: true })], ['  this system does not send its questions: read them on the form', '  no required question is answered from a list', 'https://x.co/4\n  closed']);
+const ids = new Map([['gh:111', 'J1']]);
+same('job numbers: a new post is added, a known one is not counted again', [addJobIds(ids, [{ url: 'https://job-boards.greenhouse.io/acme/jobs/111', jobId: 'J1' }, { url: 'https://boards.greenhouse.io/acme/jobs/222', jobId: 'J1' }, { url: 'https://x.co/3' }]), [...ids]], [1, [['gh:111', 'J1'], ['gh:222', 'J1']]]);
+const posts = [['Acme', 'Support Engineer'], ['Acme Inc', 'Technical Support Engineer (Remote)'], ['Hill', 'Planner']].map(([company, title], i) => ({ company, title, jobId: 'J9', verdict: 'read', score: 4, url: `p${i + 1}` }));
+same('posts of one Greenhouse job count once, whatever their titles; another employer with the same number does not', foldRepeats(posts).map((j) => j.line ?? j.verdict), ['read', 'skip: repeated posting of p1', 'read']);
+const byNumber = recordsOf(readTracker('| 1 | 2026-12-15 | Acme | Support Engineer | 4.0/5 | Applied | - | - | - | https://job-boards.greenhouse.io/acme/jobs/111 |'), readPipeline(`## Pending
+
+- [ ] https://job-boards.greenhouse.io/acme/jobs/333 | Acme | Data Analyst | Remote
+`), '2026-12-24', { jobIds: new Map([['gh:111', 'J1'], ['gh:333', 'J3'], ['gh:555', 'J3']]), decided: [{ url: 'https://x.co/pine-old', company: 'Pine', title: 'Buyer', place: 'Reston, VA · Remote', date: '2026-12-20' }, { url: 'https://x.co/oak-old', company: 'Oak', title: 'Buyer', place: 'Remote', date: '2026-08-01' }] });
+for (const [name, job, want] of [
+  ['another post of a job in the tracker', { url: 'https://job-boards.greenhouse.io/acme/jobs/222', company: 'Acme', title: 'Technical Support Engineer II', jobId: 'J1' }, 'in the tracker as #1, another post of the same job (Applied 2026-12-15)'],
+  ['the same number at another employer', { url: 'https://job-boards.greenhouse.io/hill/jobs/222', company: 'Hill', title: 'Planner', jobId: 'J1' }, null],
+  ['another post of a waiting job, known from the saved numbers', { url: 'https://job-boards.greenhouse.io/acme/jobs/555', company: 'Acme', title: 'Data Analyst II' }, 'waits in pipeline.md as another post of the same job: https://job-boards.greenhouse.io/acme/jobs/333'],
+  ['a waiting post is no double of itself', { url: 'https://job-boards.greenhouse.io/acme/jobs/333', company: 'Acme', title: 'Data Analyst' }, null],
+  ['a job turned down before, with the state written out, is read again', { url: 'https://x.co/pine-new', company: 'Pine', title: 'Buyer', place: 'Remote · Reston, Virginia, United States' }, null],
+  ['a job turned down before, at the same place', { url: 'https://x.co/pine-new', company: 'Pine', title: 'Buyer', place: 'Remote · Reston, VA' }, 'same job as one turned down on 2026-12-20: https://x.co/pine-old'],
+  ['a job turned down before, at another place', { url: 'https://x.co/pine-new', company: 'Pine', title: 'Buyer', place: 'Austin, TX' }, null],
+  ['a job turned down more than 90 days ago', { url: 'https://x.co/oak-new', company: 'Oak', title: 'Buyer', place: 'Remote' }, null],
+]) same(`on record: ${name}`, byNumber.flag(job), want);
+same('one name for a list of places, whatever its order', [placeKey('Reston, VA · Remote'), placeKey('Remote; Reston, VA, USA'), placeKey('')], ['remote / reston va', 'remote / reston va', '']);
+same('earlier decisions: a skip by a person counts; the rules, a closed post, an old pre-screen and an evaluation do not', [
+  '- [x] #-- | https://x.co/1 | skipped (triage 2026-12-22: Acme Analyst: FAIL 2.3, travel 40%; src: sweep 2026-12-22)',
+  '- [x] #-- | https://x.co/2 | skipped (triage FAIL 1.9: posted pay above the ceiling; src: scan 2026-12-16)',
+  '- [x] https://x.co/3 | Acme | Analyst | Remote | posted: 2026-12-16 | yrs: none stated | triage FAIL 2026-12-17: pay above the ceiling',
+  '- [x] #-- | https://x.co/4 | skipped (closed: page returns 404)',
+  '- [x] #-- | https://x.co/5 | skipped (rules 2026-12-23: Acme Analyst: level: Senior; src: board-sweep 2026-12-23)',
+  '- [x] #-- | https://x.co/6 | skipped (pre-screen mismatch: posted pay above the ceiling)',
+  '- [x] #7 | https://x.co/7 | PDF',
+].map(decisionOf), [{ date: '2026-12-22' }, { date: '2026-12-16' }, { date: '2026-12-17' }, null, null, null, null]);
+const history = 'url\tfirst_seen\tportal\ttitle\tcompany\tstatus\tlocation\nhttps://x.co/1\t2026-12-21\tgreenhouse-api\tAnalyst\tAcme\tadded\tRemote\nhttps://x.co/1\t2026-12-22\tgreenhouse-api\tAnalyst\tAcme\tskipped_dup\tRemote\n';
+same('earlier decisions: employer, title and place from the scan log, or else from the line', decisionsOf(readPipeline(`## Processed
+
+- [x] #-- | https://x.co/1 | skipped (triage 2026-12-22: Acme Analyst: FAIL 2.3, travel 40%; src: sweep 2026-12-22)
+- [x] https://x.co/3 | Acme | Buyer | Reston, VA | posted: 2026-12-16 | yrs: none stated | triage FAIL 2026-12-17: pay above the ceiling
+- [x] #-- | https://x.co/8 | skipped (triage 2026-12-22: not in the scan log; src: by hand)
+`), history), [{ url: 'https://x.co/1', date: '2026-12-22', company: 'Acme', title: 'Analyst', place: 'Remote' }, { url: 'https://x.co/3', date: '2026-12-17', company: 'Acme', title: 'Buyer', place: 'Reston, VA' }]);
+const wages = new Map([['13-1081', { soc: '13-1081', occupation: 'Logisticians', p25: 81410, median: 104330, p75: 135260, mean: 112700, year: 'May 2025' }]]);
+same('pay: an estimate only for a title that fits an occupation with figures', [guessNote(payGuess('Supply Chain Analyst', wages)), payGuess('Customer Success Manager', wages), payGuess('Buyer', wages), payGuess('Event Planner', wages)], ['estimate, not from the posting: area pay for logisticians (BLS May 2025, all levels) 25th percentile $81,410, median $104,330', null, null, null]);
+same('pay: notes for a Virginia job without pay, none with pay', [noPayNotes('Supply Chain Analyst', { place: 'Northern Virginia' }, wages), noPayNotes('Supply Chain Analyst', { pay: '$90,000 - $110,000', place: 'Northern Virginia' }, wages), noPayNotes('Customer Success Manager', { place: 'remote' }, wages)], [['look again for pay: Virginia law asks for it in every job posting since 2026-07-01', 'estimate, not from the posting: area pay for logisticians (BLS May 2025, all levels) 25th percentile $81,410, median $104,330'], [], []]);
+const seriesAsked = [];
+const pulled = await fetchBenchmarks({ post: async (url, body) => { seriesAsked.push(...body.seriesid); return { status: 'REQUEST_SUCCEEDED', Results: { series: body.seriesid.filter((id) => id.includes('131081')).map((id) => ({ seriesID: id, data: [{ year: '2025', value: { 12: '81,410', 13: '104330', 14: '135260', '04': '112700' }[id.slice(-2)] }] })) } }; } });
+same('BLS: the series of the Washington metro area, at most 25 in a request, and the figures they give', [seriesAsked.includes('OEUM004790000000013108113'), seriesAsked.length, pulled.find((r) => r.soc === '13-1081'), pulled.find((r) => r.soc === '41-9031').median], [true, pulled.length * 4, { soc: '13-1081', occupation: 'Logisticians', p25: 81410, median: 104330, p75: 135260, mean: 112700, year: 'May 2025', area: 'Washington-Arlington-Alexandria, DC-VA-MD-WV', source: 'BLS OEWS, series OEUM0047900000000' }, null]);
+let refused = null;
+try { await fetchBenchmarks({ post: async () => ({ status: 'REQUEST_NOT_PROCESSED', message: ['daily threshold'] }) }); } catch (err) { refused = err.message; }
+same('BLS: a refusal stops the refresh, so the saved figures stay', refused, 'BLS: REQUEST_NOT_PROCESSED daily threshold');
+same('board sweep: Greenhouse job numbers and prospect posts', SYSTEMS.greenhouse.jobs({ jobs: [{ id: 1, title: 'A', internal_job_id: 10 }, { id: 2, title: 'Join us', internal_job_id: null }, { id: 3, title: 'B' }] }, 'acme').map((j) => [j.jobId, j.prospect]), [['10', false], [null, true], [null, false]]);
+const pooled = await sweep(SYSTEMS.greenhouse, ['a'], {}, { today: '2026-12-23', until: Date.now() + 5000, gapMs: 0, targets: new Set(['a']), get: async () => ({ jobs: [{ id: 1, title: 'Data Analyst', location: { name: 'Remote - US' }, internal_job_id: 11 }, { id: 2, title: 'Data Analyst Talent Community', location: { name: 'Remote - US' }, internal_job_id: null }] }) });
+same('a sweep keeps the prospect posts of a target employer apart, as a talent pool', [pooled.jobs.map((j) => [j.url, j.jobId]), pooled.pools.map((j) => j.url), [...pooled.poolBoards]], [[['https://job-boards.greenhouse.io/a/jobs/1', '11']], ['https://job-boards.greenhouse.io/a/jobs/2'], ['a']]);
+const other = await sweep(SYSTEMS.greenhouse, ['b'], {}, { today: '2026-12-23', until: Date.now() + 5000, gapMs: 0, targets: new Set(['a']), get: async () => ({ jobs: [{ id: 5, title: 'Talent Community', location: { name: 'Remote - US' }, internal_job_id: null }] }) });
+same('the prospect posts of other employers are left out', [other.jobs.length, other.pools.length], [0, 0]);
+same('target employers: the Greenhouse boards of portals.yml and of the tracker', [...greenhouseTargets('careers_url: https://job-boards.greenhouse.io/Acme\n    api: https://boards-api.greenhouse.io/v1/boards/beta/jobs\n', ['https://job-boards.greenhouse.io/gamma/jobs/1', 'https://x.co/1'])], ['acme', 'beta', 'gamma']);
+const oldPools = [{ company: 'Acme', title: 'Talent pool', first: '2026-12-01', url: 'https://job-boards.greenhouse.io/acme/jobs/1' }, { company: 'Acme', title: 'Gone pool', first: '2026-12-01', url: 'https://job-boards.greenhouse.io/acme/jobs/4' }, { company: 'Beta', title: 'Pool', first: '2026-12-02', url: 'https://job-boards.greenhouse.io/beta/jobs/2' }];
+const merged = mergePools(oldPools, [{ company: 'Acme', title: 'Talent pool', url: 'https://job-boards.greenhouse.io/acme/jobs/1' }, { company: 'Acme', title: 'New | pool', url: 'https://job-boards.greenhouse.io/acme/jobs/3' }], new Set(['acme']), '2026-12-24');
+same('talent pools: a board read now gives its posts, the first day stays, other boards keep theirs', merged.map((r) => [r.title, r.first]), [['New / pool', '2026-12-24'], ['Talent pool', '2026-12-01'], ['Pool', '2026-12-02']]);
+same('talent pools: the file reads back as it was written', readPools(poolsText(merged)), merged);
 
 // ---------------------------------------------------------------- the weekly count
 const { ageGroup, familyOf, likely, postedIn, sentRows, sourceOf, tables } = await import('../tools/results.mjs');

@@ -53,7 +53,7 @@ async function main() {
     const pending = records.pipeline.filter((j) => j.section === 'pending').map((j) => j.url);
     const links = [...new Set([...records.tracker.flatMap((r) => r.links), ...pending].filter((u) => parseLink(u)?.system === 'gh'))]
       .filter((u) => !ids.has(postingKey(u)));
-    const reader = openReader();
+    const reader = openReader({ cacheMs: 0 }); // a saved copy from before 2026-12-24 has no job number
     const count = { known: 0, closed: 0, none: 0, failed: 0 };
     for (const url of links) {
       const p = await reader.read(url);
@@ -70,4 +70,5 @@ async function main() {
   console.log(`Known: ${ids.size} posts of ${jobs.size} jobs; ${[...jobs.values()].filter((n) => n > 1).length} jobs have 2 or more posts.`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+// No top-level await: --backfill imports tools/prescreen.mjs, which imports this file.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main().catch((err) => { console.error(err); process.exitCode = 1; });

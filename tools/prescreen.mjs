@@ -26,6 +26,11 @@
 // A job that is in the tracker, or that waits in pipeline.md under a link of another site, is stopped, also
 // when the employer's name is written shorter or longer there. `employer limit?` in a line means that a
 // similar name in the tracker may be the same employer: look there before you apply.
+// A job that a person or a model turned down in the last 90 days under another link, with the same title and
+// place at the same employer, gets that decision again instead of a new read. Greenhouse posts that share the
+// number of their job (tools/job-ids.mjs keeps it) are one job, also when their titles and places differ.
+// A job without pay gets a note with the area pay of its occupation (tools/pay-benchmarks.mjs). A Virginia job
+// without pay also gets a note to look again: Virginia asks for pay in job postings since 2026-07-01.
 // [Square brackets] at the end of a line compare the posting with the CV. They are for the terminal:
 // the tool never saves them, because pipeline.md is public.
 //
@@ -36,6 +41,8 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { checkJob, checkPlace, toolsIn, LIMITS } from './job-rules.mjs';
+import { addJobIds, readJobIds, saveJobIds } from './job-ids.mjs';
+import { guessNote, loadBenchmarks, payGuess } from './pay-benchmarks.mjs';
 import { each, openReader, postingKey } from './read-posting.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -108,20 +115,80 @@ export function readPipeline(text) {
   }
   return jobs;
 }
-export const openRecords = ({ files = FILES, today = isoDay() } = {}) => ({ ...recordsOf(readTracker(readText(files.tracker)), readPipeline(readText(files.pipeline)), today), files });
-export function recordsOf(tracker, pipeline, today = isoDay()) {
+export function openRecords({ files = FILES, today = isoDay(), jobIds = files === FILES ? readJobIds() : new Map() } = {}) {
+  const pipeline = readPipeline(readText(files.pipeline));
+  return { ...recordsOf(readTracker(readText(files.tracker)), pipeline, today, { jobIds, decided: decisionsOf(pipeline, readText(files.history)) }), files };
+}
+
+// ── Decisions made earlier ──────────────────────────────────────────
+
+const REPEAT_DAYS = 90;
+// The day on which a person or a model turned down a job under Processed ({ date }), or null. A stop of the rules or
+// of an older pre-screen is left out, because the rules read the new posting themselves. So is a reason that is not
+// about the job itself. The reason is never copied: the new line names the old link, and the reason stays there.
+const NOT_THE_JOB = /\b(?:closed|expired|no longer|posted \d+ days|too old|older than|employer limit|in the tracker|waits in pipeline|not read|could not|refused|repeated posting|same job|same duty|duplicate|already)\b/i;
+export function decisionOf(line) {
+  const inner = /\| skipped \((.*)\)\s*$/.exec(line)?.[1] ?? /\| (triage FAIL[^|]*)$/.exec(line)?.[1];
+  if (!inner || /^(?:rules|pre-?screen)\b/i.test(inner) || NOT_THE_JOB.test(inner)) return null;
+  const day = (re) => re.exec(inner)?.[1];
+  return { date: day(/^triage (?:FAIL )?(\d{4}-\d\d-\d\d)/) ?? day(/src:[^)]*?(\d{4}-\d\d-\d\d)/) ?? day(/\b(20\d\d-\d\d-\d\d)\b/) ?? '' };
+}
+// The jobs turned down earlier, with the employer, title and place that the scan log gives them, or else the line itself.
+export function decisionsOf(pipeline, historyText) {
+  const wanted = new Map();
+  for (const j of pipeline) {
+    const d = j.section === 'processed' && j.url ? decisionOf(j.line) : null;
+    if (d) wanted.set(postingKey(j.url), { j, d });
+  }
+  const out = [];
+  const take = (key, company, title, place, seen = '') => {
+    const { j, d } = wanted.get(key);
+    wanted.delete(key);
+    out.push({ url: j.url, date: d.date || seen, company, title, place });
+  };
+  if (wanted.size && historyText) {
+    const [head, ...lines] = historyText.split('\n');
+    const col = Object.fromEntries(head.split('\t').map((c, i) => [c.trim(), i]));
+    for (const line of lines) {
+      const c = line.split('\t');
+      const key = c[col.status] === 'added' ? postingKey(c[col.url]) : null;
+      if (key && wanted.has(key)) take(key, c[col.company] ?? '', c[col.title] ?? '', c[col.location] ?? '', c[col.first_seen] ?? '');
+    }
+  }
+  for (const [key, { j }] of [...wanted]) if (j.title && !/^(?:https?:|#)/.test(j.company) && !/^(?:skipped|triage)\b/i.test(j.title)) take(key, j.company, j.title, j.place);
+  return out;
+}
+// One name for a list of places, whatever its order: "Reston, Virginia, United States · Remote" is "remote / reston virginia".
+export const placeKey = (s) => [...new Set(String(s ?? '').toLowerCase().split(/\s*[·;|]\s*/)
+  .map((p) => p.replace(/\bunited states(?: of america)?\b|\busa?\b|[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean))].sort().join(' / ');
+
+// `decided` is what decisionsOf returns. `jobIds` maps a link to the number of its Greenhouse job (tools/job-ids.mjs).
+export function recordsOf(tracker, pipeline, today = isoDay(), { jobIds = new Map(), decided = [] } = {}) {
   const byLink = new Map(tracker.flatMap((r) => r.links.map((u) => [postingKey(u), r])));
   const inTracker = jobIndex([...tracker].reverse()); // the newest row first
   const listed = new Set(pipeline.map((j) => postingKey(j.url)));
-  const waiting = jobIndex(pipeline.filter((j) => j.section === 'pending' && j.line.startsWith('- [ ]')));
+  const pending = pipeline.filter((j) => j.section === 'pending' && j.line.startsWith('- [ ]'));
+  const waiting = jobIndex(pending);
   const sent = tracker.filter((r) => r.sent && daysSince(r.date, today) <= LIMITS.employerDays);
+  const jobOf = (url) => jobIds.get(postingKey(url)) ?? null;
+  const trackerJobs = new Map(), pendingJobs = new Map();
+  for (const r of [...tracker].reverse()) for (const u of r.links) { const id = jobOf(u); if (id && !trackerJobs.has(id)) trackerJobs.set(id, r); }
+  for (const j of pending) { const id = jobOf(j.url); if (id && !pendingJobs.has(id)) pendingJobs.set(id, j); }
+  const earlier = jobIndex(decided);
   // What stands in the way of applying, or null.
   function flag(job) {
     const key = postingKey(job.url), own = byLink.get(key) ?? inTracker.find(job);
     if (own) return `in the tracker as #${own.n}${plain(own.company) === plain(job.company) ? '' : `, ${own.company}`} (${own.status} ${own.date})`;
-    // Two numbers on one site are two openings.
+    const id = job.jobId ?? jobOf(job.url);
+    const post = id ? trackerJobs.get(id) : null;
+    if (post && similarName(post.company, job.company)) return `in the tracker as #${post.n}, another post of the same job (${post.status} ${post.date})`;
+    // Two numbers on one site are two openings, unless Greenhouse says that they are one job.
     const twin = listed.has(key) ? null : waiting.find(job, (j) => site(j.url) !== site(job.url));
     if (twin) return `waits in pipeline.md under another link: ${twin.url}`;
+    const sibling = id ? pendingJobs.get(id) : null;
+    if (sibling && postingKey(sibling.url) !== key && similarName(sibling.company, job.company)) return `waits in pipeline.md as another post of the same job: ${sibling.url}`;
+    const before = placeKey(job.place) && earlier.find(job, (d) => postingKey(d.url) !== key && placeKey(d.place) === placeKey(job.place) && (!d.date || daysSince(d.date, today) <= REPEAT_DAYS));
+    if (before) return `same job as one turned down${before.date ? ` on ${before.date}` : ''}: ${before.url}`;
     const n = sent.filter((r) => plain(r.company) === plain(job.company)).length;
     return n >= LIMITS.employerMax ? `employer limit: ${n} applications in ${LIMITS.employerDays} days` : null;
   }
@@ -144,6 +211,7 @@ export async function screen(list, { records, today = isoDay(), log = () => {}, 
   const maxAge = loadYaml(readText(join(DATA, 'portals.yml')))?.max_posting_age_days ?? Infinity;
   const cv = readText(join(DATA, 'cv.md'));
   const cvTools = cv ? toolsIn(cv) : null;
+  const benchmarks = loadBenchmarks();
   const out = [];
   let done = 0;
   await each(list, workers, async (job) => {
@@ -154,26 +222,41 @@ export async function screen(list, { records, today = isoDay(), log = () => {}, 
     const title = posting.title || job.title;
     const place = [...new Set([posting.location, job.place].filter(Boolean).flatMap((x) => x.split(' · ')))].join(' · ');
     const result = checkJob({ title, company: job.company, location: posting.location || job.place, text: posting.text, pay: posting.pay }, { years: parseYearsRequirement(posting.text), cvTools });
+    const jobId = posting.jobId ?? job.jobId ?? null;
+    // Greenhouse lists prospect posts among its jobs, but no job is behind them.
+    if (posting.prospect && result.verdict !== 'skip') Object.assign(result, { verdict: 'skip', stops: [...result.stops, 'no open job behind it'], line: 'skip: no open job behind it (a talent pool post)' });
     const posted = posting.posted || job.posted;
     const age = /^\d{4}-/.test(posted ?? '') ? Math.max(0, daysSince(posted, today)) : null;
-    const flag = records?.flag({ ...job, title }) ?? (age > maxAge ? `posted ${age} days ago` : null);
+    const flag = records?.flag({ ...job, title, jobId }) ?? (age > maxAge ? `posted ${age} days ago` : null);
     if (flag && result.verdict !== 'skip') { result.verdict = 'skip'; result.stops.push(flag); result.line = `skip: ${flag}`; }
     const doubt = result.verdict === 'skip' ? null : records?.doubt(job);
     if (doubt) result.line += `; ${doubt}`;
+    const more = result.verdict === 'skip' ? [] : noPayNotes(title, result.facts, benchmarks);
+    if (more.length) result.line += `; ${more.join('; ')}`;
     const own = result.verdict !== 'skip' ? addon?.check?.([title, ...posting.text.split(/\n|(?<=[a-z0-9)]{2}[.!?;])\s+(?=[A-Z])/)], posting.questions ?? []) : null;
-    out.push({ ...job, title, place, posted, age, ...result, addon: own?.drop?.length ? own.drop : null, addonNotes: own?.notes ?? [] });
+    out.push({ ...job, title, place, posted, age, jobId, gates: posting.gates?.length ?? 0, ...result, addon: own?.drop?.length ? own.drop : null, addonNotes: own?.notes ?? [] });
   });
   const order = { read: 0, maybe: 1, unread: 2, skip: 3 };
   return foldRepeats(out.sort((a, b) => order[a.verdict] - order[b.verdict] || b.score - a.score || (a.age ?? 99) - (b.age ?? 99) || a.company.localeCompare(b.company)));
 }
 
+// Notes for a job whose posting shows no pay: Virginia law asks for pay in every job posting since 2026-07-01
+// (research/77-job-search-improvements-2026-12-24.md, section 3.6), and the area pay of the occupation is a guide.
+export function noPayNotes(title, facts, benchmarks) {
+  if (facts?.pay) return [];
+  const guess = payGuess(title, benchmarks);
+  return [/virginia/i.test(facts?.place ?? '') ? 'look again for pay: Virginia law asks for it in every job posting since 2026-07-01' : null, guess ? guessNote(guess) : null].filter(Boolean);
+}
+
 // One employer often posts one job several times. The first one of the list stays, the others are repeats of it.
+// Greenhouse posts with the same job number are repeats too, whatever their titles.
 export function foldRepeats(out) {
-  const firsts = jobIndex();
+  const firsts = jobIndex(), byJob = new Map();
   for (const j of out) {
     if (j.verdict !== 'read' && j.verdict !== 'maybe') continue;
-    const first = firsts.find(j);
-    if (!first) { firsts.add(j); continue; }
+    const same = j.jobId ? byJob.get(j.jobId) : null;
+    const first = (same && similarName(same.company, j.company) ? same : null) ?? firsts.find(j);
+    if (!first) { firsts.add(j); if (j.jobId) byJob.set(j.jobId, j); continue; }
     first.copies = (first.copies ?? 1) + 1;
     Object.assign(j, { verdict: 'skip', stops: ['repeated posting'], line: `skip: repeated posting of ${first.url}` });
   }
@@ -195,7 +278,7 @@ export function report(results, { all = false, print = console.log } = {}) {
     const group = shown.filter((j) => j.verdict === verdict);
     if (!group.length || (verdict === 'skip' && !all)) continue;
     print(`\n${head} (${group.length})`);
-    for (const j of group) print(`${verdict === 'read' || verdict === 'maybe' ? `${j.score.toFixed(1)} | ` : ''}${clip(j.company, 28)} | ${clip(j.title, 70)} | ${reason(j)}${j.copies ? ` | posted ${j.copies} times` : ''}${j.age != null ? ` | ${j.age}d` : ''}${j.cvNotes?.length ? ` | [${j.cvNotes.join('; ')}]` : ''} | ${j.url}`);
+    for (const j of group) print(`${verdict === 'read' || verdict === 'maybe' ? `${j.score.toFixed(1)} | ` : ''}${clip(j.company, 28)} | ${clip(j.title, 70)} | ${reason(j)}${j.copies ? ` | posted ${j.copies} times` : ''}${j.age != null ? ` | ${j.age}d` : ''}${j.gates ? ` | ${j.gates} closed question${j.gates === 1 ? '' : 's'} on the form` : ''}${j.cvNotes?.length ? ` | [${j.cvNotes.join('; ')}]` : ''} | ${j.url}`);
   }
   // Local scripts read this block. Keep its first words, the two spaces at the start of a line, and the link at the end.
   const own = results.filter((j) => j.addon && j.verdict !== 'skip');
@@ -323,6 +406,8 @@ async function main() {
   report(results, { all: opts.all });
   if (opts.json) writeFileSync(opts.json, JSON.stringify(results.filter((j) => !j.addon).map(({ pipelineLine, line, addon, addonNotes, cvNotes, ...j }) => ({ ...j, reason: reason({ line }) })), null, 1));
   if (!opts.write) return;
+  const ids = readJobIds();
+  if (addJobIds(ids, results)) saveJobIds(ids);
   const listed = new Set(records.pipeline.map((j) => postingKey(j.url)));
   if (opts.dropped || opts.links.length || opts.file) {
     const fresh = results.filter((j) => !listed.has(postingKey(j.url)));
