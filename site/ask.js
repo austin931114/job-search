@@ -1388,13 +1388,16 @@
   // times in a row, and once 4 hours after a first Got it. Else 10 minutes after Not yet, and 1, 3 and 7 days after Got it. In the last
   // 36 hours before the interview, each question of its plan comes once more (last: how many of the list are here for that).
   // o: only what belongs to this plan (within), and in the order of the plan, the most asked first: a repeat takes only some of them, and on
-  // the last day more wait than there is time for. Without it, all questions.
+  // the last day more wait than there is time for. A question that went wrong short.stuck times in a row comes after all others, so that it
+  // doesn't take the time of those that are nearly known. Without o, all questions.
   function due(now, o) {
     if (!SAID) useLog();
     var l = dueOf(HEARD, clocks(now || Date.now()), o ? within(o).has : Boolean), last = l.last, place = table();
     if (!o) return l;
+    var bad = table(), stuck = window.Learn.SETTINGS.short.stuck;
+    HEARD.forEach(function (e) { if (!e.repeat) bad[e.id] = e.ok ? 0 : (bad[e.id] || 0) + 1; });
     list(o).forEach(function (x, i) { place[x.ref] = i; });
-    l = l.map(function (r, i) { return [state(r) === 'again' ? 0 : 1, r in place ? place[r] : 1e4 + i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+    l = l.map(function (r, i) { return [bad[r] >= stuck ? 2 : state(r) === 'again' ? 0 : 1, r in place ? place[r] : 1e4 + i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
     l.last = last;
     return l;
   }

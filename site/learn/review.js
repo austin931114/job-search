@@ -35,7 +35,7 @@
 
   var SETTINGS = {
     days: { masteryDays: 2, schedule: [1, 3, 7] },
-    short: { windowHours: 48, missSteps: [10, 60, 240], target: 3, recheck: 240, finalHours: 3, lastRoundHours: 36, nightHours: 8, taskAgain: 60 }
+    short: { windowHours: 48, missSteps: [10, 60, 240], target: 3, recheck: 240, finalHours: 3, lastRoundHours: 36, nightHours: 8, taskAgain: 60, stuck: 3 }
   };
   var LABELS = {
     'days.masteryDays': 'Mastered means right, and not by a guess, on this many different days',
@@ -47,7 +47,8 @@
     'short.finalHours': 'Hours before the interview when everything missed in the window comes back once more',
     'short.lastRoundHours': 'Hours before the interview in which each question of its plan is said once more',
     'short.nightHours': 'Hours that lie at least between the last answer and this last round',
-    'short.taskAgain': 'Minutes until a missed task comes back'
+    'short.taskAgain': 'Minutes until a missed task comes back',
+    'short.stuck': 'Misses in a row after which a question comes last in a repeat, so that the others get their turn'
   };
 
   function time(v) { return typeof v === 'number' ? v : new Date(v).getTime(); }

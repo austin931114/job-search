@@ -123,6 +123,18 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   check('the rest of the list stays as it was after 19 of 20 steps', moved <= steps / 20, moved + ' changes in ' + steps + ' steps');
 }
 
+// ---------------------------------------------------------------- the order of a repeat
+{
+  const r = reader({ time: '2d' }), A = r.w.Ask, q = r.plan().sets[0].refs, T = r.now;
+  const order = (hours) => { r.wait(T + hours * HOUR); return A.due(r.now, r.o).map((x) => q.indexOf(x)).filter((i) => i >= 0).join(''); };
+  q.forEach((ref, i) => r.rate(ref, i !== 1 && i !== 3, T + (i + 1) * MIN));
+  same('a repeat takes the missed ones first, then the rest, both in the order of the plan', order(5), '13024');
+  [5.1, 5.5].forEach((h) => r.rate(q[1], false, T + h * HOUR));
+  same('... and one that was missed three times in a row comes last', order(6), '30241');
+  r.rate(q[1], false, T + 6.1 * HOUR, { repeat: true }); r.rate(q[1], true, T + 6.2 * HOUR);
+  same('... until it was right once', order(8), '30124');
+}
+
 // ---------------------------------------------------------------- a day of a technical round
 {
   const r = reader({}), l = r.list(), D = W.PLANS.day.tech['1d'], today = l.filter((s) => !s.day), last = l.filter((s) => s.day);
