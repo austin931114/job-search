@@ -42,7 +42,7 @@ The other rounds and the other jobs have the same plans as before.
 
 **Jobs without technical sets.** Their last interviews are about the person and the customer.
 
-- **Support engineer:** 5 of 28 last-round questions in newer reports are technical (13 reports). **Solutions engineer:** 2 of 30, and 13 are role plays or demos (14 reports). In a trial, technical sets prepared no more of these questions, and 2 to 4 questions about the person fell out.
+- **Support engineer:** 5 of 28 last-round questions in newer reports are technical (13 reports). **Solutions engineer:** 2 of 30, and 13 are role plays or demos (14 reports). In a trial with every second set technical, the 1-day plan prepared fewer last-round questions at least partly: 14 instead of 16 of 28 for support, and 14 instead of 20 of 30 for solutions.
 - **Data center technician, buyer, capacity planner, program manager:** 97, 87, 79 and 67% of the last-round questions are about the person (`research/72-plan-review-datacenter-program.md`).
 - **Implementation:** 60 of 68 last-round questions in the banks are about the person or the customer.
 - **All others:** no report shows a technical part in their last round.

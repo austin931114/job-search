@@ -23,7 +23,7 @@ How well do the plans of this practice site prepare for an interview when time i
 | Solutions, technical, 2 days | 47 / 81 | 4 | 2 | 2 | 3 | 3 | 3 | 2.8 | Ready after fixes |
 | Solutions, final loop, 1 and 2 days | 57 / 93 | 4 | 4 | 2 | 2 | 2 | 3 | 2.8 | Ready after fixes |
 
-Scores go from 1 (poor) to 5 (very good). Section 5 has the rules and the evidence for each score. The final loop has one row, because its plans for 1 day and 2 days are the same. The other four families were measured, not scored.
+Scores go from 1 (poor) to 5 (very good). Section 5 has the rules and the evidence for each score. The final loop has one row, because its plans for 1 day and 2 days are the same. The final loops of cloud support and DevOps were changed on the same evening (change 1), and are not scored again. The other four families were measured, not scored.
 
 **What stands behind the table**
 
@@ -34,7 +34,7 @@ Scores go from 1 (poor) to 5 (very good). Section 5 has the rules and the eviden
 
 **What helps today, before any change (my advice)**
 
-- **Join both rounds for a final loop.** Open the plan for the technical round, then Change, "A second interview", "Pick the interview", the final loop of the same job, and "Add it to my plan". The share of last-round questions that is at least partly covered rises from 62 to 90% for cloud support, and from 45 to 64% for DevOps. Start from the technical round, because in the other order the plan has no tasks.
+- **Join both rounds for a final loop.** Open the plan for the technical round, then Change, "A second interview", "Pick the interview", the final loop of the same job, and "Add it to my plan". The share of last-round questions that is at least partly covered rises from 62 to 90% for cloud support, and from 45 to 64% for DevOps. Start from the technical round, because in the other order the plan has no tasks. (Since the evening of 2026-12-24, the final loops of cloud support and DevOps have technical sets of their own: change 1.)
 - **With one day, do about 40 questions** (8 sets). Use the other hours for repeats, your own stories and one mock interview.
 - **Read the 15-minute cheat sheet** first, and again on the morning of the interview.
 - **Choose the kind of task yourself.** Tap "Choose how" on the next set and add a kind under "Kinds of tasks": "Write a script or a command" for DevOps (from set 1), "Write SQL" for support (set 2), "Answer the customer" for solutions (set 2). The choice stays for every set where it fits.
@@ -43,7 +43,7 @@ Scores go from 1 (poor) to 5 (very good). Section 5 has the rules and the eviden
 
 The order is my judgment of the effect on passing an interview.
 
-**State on 2026-12-24, 19:00** (commit `6e87e69f`). Changes 2 and 9 are built. Change 1 is open and still matters most: the final loop for cloud support with 1 day left has 20 questions, and none of them is technical. Of change 3, six AI, software and data jobs have their own kinds of tasks. The eight jobs of this report don't have them yet. The other changes were not checked again.
+**State on 2026-12-24, 20:00** (commit `d1763b54`). Changes 1, 2 and 9 are built. Change 3 is built for eleven other jobs, but for none of the eight jobs of this report: the 1-day technical plan for DevOps still opens no script, and the one for support no SQL. Change 8 is not built. The other changes were not checked again.
 
 ### 1. Give the final loop its technical part, and use the whole time
 
@@ -52,6 +52,20 @@ The order is my judgment of the effect on passing an interview.
 - **Measured.** In a copy, I filled the free time with technical sets. The share that is at least partly covered rises from 62 to 90% for cloud support. For DevOps it rises from 45 to 64% in one day, and to 74% in two. Support and solutions lose nothing.
 - **My advice.** Take turns: one set about you, one technical set, until the time is full. Add the design round for DevOps.
 - **Files.** `site/ask.js` line 766 (`need` ends the plan after the last question reported for this round) and line 843 (no tasks in a final loop). `tools/build-asked.mjs`, because the banks file a technical question under the technical round, also when it was asked in the last one. `site/concepts.js` (`reports`, `weights`) for the cheat sheet.
+- **Built on 2026-12-24** (commit `03d1292a`). Every second set of the final loop for cloud support and DevOps now comes from the technical round, and set 1 begins with "Tell me about yourself" and "Why do you want to work on this team?". `research/81-technical-sets-final-loop-2026-12-24.md` says which other jobs have such sets, and why.
+  - **Measured.** Last-round questions of the new reports that the plan covers at least partly, with the fully covered ones in brackets:
+
+    | Plan | All questions, before | Now | Technical questions, before | Now |
+    |---|---|---|---|---|
+    | Cloud support, 1 day | 18 (9) of 32 | 23 (8) | 0 of 12 | 6 |
+    | Cloud support, 2 days | 21 (13) of 32 | 30 (9) | 3 of 12 | 11 |
+    | DevOps, 1 day | 13 (11) of 42 | 18 (12) | 0 of 19 | 7 |
+    | DevOps, 2 days | 16 (12) of 42 | 23 (13) | 0 of 19 | 10 |
+
+  - "Before" is not the plan of section 1: all plans had become shorter that evening (`research/73-plan-review-study-method.md`). The 32 questions come from the 12 recent reports and 4 older ones.
+  - **Support and solutions have no technical sets.** In a trial with every second set technical, the 1-day plan covered fewer last-round questions: 14 instead of 16 of 28 for support, and 14 instead of 20 of 30 for solutions.
+  - **The first questions matter as much.** Without the two questions at the start of set 1, the 1-day plan fully covered fewer questions than before: 4 instead of 9 for cloud support, and 6 instead of 11 for DevOps.
+  - **Not changed:** a final loop has no quiz and no task, and its cheat sheet names no technical topics. Both are rules of the owner.
 
 ### 2. Plan the day, not only the sets
 
