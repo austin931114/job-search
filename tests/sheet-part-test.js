@@ -7,6 +7,7 @@
 // tests/practice-test.js.
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path'), net = require('net'), { spawn } = require('child_process');
+const CLOCK = require('./lib/clock.js'); // it is ten in the morning
 const ROOT = path.join(__dirname, '..'), SHOTS = process.argv[2] || '';
 let playwright = null;
 [path.join(ROOT, 'career-ops', 'node_modules', 'playwright'), 'playwright', process.env.PLAYWRIGHT || ''].some((p) => { try { playwright = p && require(p); } catch (e) { playwright = null; } return playwright; });
@@ -23,7 +24,7 @@ async function serve() {
 async function run(browser, U, name, size, out) {
   const c = await browser.newContext({ viewport: size, deviceScaleFactor: 2, hasTouch: true, isMobile: name === 'phone' }), p = await c.newPage(), errors = [];
   const check = (t, ok, d) => { if (ok) pass++; else fail++; out.push((ok ? 'ok    ' : 'FAIL  ') + name + ': ' + t + (ok || d == null ? '' : ' (' + (typeof d === 'string' ? d : JSON.stringify(d)) + ')')); };
-  p.setDefaultTimeout(Number(process.env.WAIT) || 10000);
+  await CLOCK.browser(c); p.setDefaultTimeout(Number(process.env.WAIT) || 10000);
   const wrong = (s) => { if (!/due to access control checks/.test(s)) errors.push(s); };
   p.on('pageerror', (e) => wrong(e.message)); p.on('console', (m) => { if (m.type() === 'error') wrong(m.text()); });
   const text = (s) => p.$eval(s, (e) => e.innerText.replace(/\s+/g, ' ').trim()).catch(() => ''), all = (s) => p.$$eval(s, (l) => l.filter((e) => e.offsetWidth || e.offsetHeight).map((e) => e.innerText.replace(/\s+/g, ' ').trim()));

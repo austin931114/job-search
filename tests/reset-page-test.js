@@ -4,6 +4,7 @@
 // It needs Playwright with WebKit, which career-ops brings along. Without them it says so and passes. Each device gets its own server.
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path'), net = require('net'), { spawn } = require('child_process');
+const CLOCK = require('./lib/clock.js'); // it is ten in the morning
 const ROOT = path.join(__dirname, '..');
 let playwright = null;
 [path.join(ROOT, 'career-ops', 'node_modules', 'playwright'), 'playwright', process.env.PLAYWRIGHT || ''].some((p) => { try { playwright = p && require(p); } catch (e) { playwright = null; } return playwright; });
@@ -20,7 +21,7 @@ async function serve() {
 async function run(browser, U, name, size, out) {
   const c = await browser.newContext({ viewport: size, hasTouch: true }), p = await c.newPage(), errors = [], BUTTON = 'dialog[open] [data-again-set]';
   const check = (t, ok, d) => { if (ok) pass++; else fail++; out.push((ok ? 'ok    ' : 'FAIL  ') + name + ': ' + t + (ok || d == null ? '' : ' (' + d + ')')); };
-  p.setDefaultTimeout(10000);
+  await CLOCK.browser(c); p.setDefaultTimeout(10000);
   p.on('pageerror', (e) => { if (!/due to access control checks/.test(e.message)) errors.push(e.message); });
   // Set 1 begins with the cheat sheet: to its end, then the first question.
   const begin = async () => { await p.goto(U + 'practice.html?set=1&go=1&' + PLAN); await p.waitForSelector('[data-dock] .btn'); while (await p.$('[data-dock] [data-next]')) await p.click('[data-dock] [data-next]'); await p.click('[data-over]'); await p.click('[data-act=open]'); await p.waitForTimeout(450); /* the page ignores a second tap at the same place */ await p.click('[data-rate=got]'); await p.waitForSelector('.track .segs .on, .segs [class*=on]', { state: 'attached' }); };

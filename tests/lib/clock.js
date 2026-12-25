@@ -4,6 +4,7 @@
 //   at(hour, days)  this hour in ms, so many days from today. 9.5 is half past nine.
 //   to(hour, days)  the clock jumps there.
 //   ahead(late)     a Date that is ahead of the clock by late() ms.
+//   browser(c)      the same clock for the pages of a browser context of Playwright: await it before the first page opens.
 'use strict';
 const Real = Date;
 let off = 0;
@@ -19,6 +20,12 @@ function ahead(late) {
     static now() { return Clock.now() + late(); }
   };
 }
+function browser(c) {
+  return c.addInitScript((ms) => {
+    const R = Date;
+    window.Date = class extends R { constructor(...a) { if (a.length) super(...a); else super(R.now() + ms); } static now() { return R.now() + ms; } };
+  }, off);
+}
 to(10);
 global.Date = Clock;
-module.exports = { at, to, ahead };
+module.exports = { at, to, ahead, browser };

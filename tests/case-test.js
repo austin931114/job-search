@@ -6,6 +6,7 @@
 // It touches no file, starts no server and sends nothing.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
+require('./lib/clock.js'); // it is ten in the morning
 const { clean } = require('../serve.js');
 const SITE = path.join(__dirname, '..', 'site');
 let pass = 0, fail = 0;
@@ -129,7 +130,7 @@ class Tab {
       document: { title: '', readyState: 'complete', body, documentElement: new El('html'), createElement: (t) => new El(t), addEventListener: listen(this.onDocument),
         head: { appendChild: (s) => { if (s.tag !== 'script') return; this.files.push(s.src); if (fs.existsSync(path.join(SITE, s.src))) { w.run(s.src); s.onload(); } else s.onerror(); } },
         getElementById: (id) => (id === 'main' ? main : main.querySelector('#' + id)), querySelector: (s) => ({ main, 'body > header': header }[s] || main.querySelector(s)), querySelectorAll: (s) => main.querySelectorAll(s) } };
-    w.window = w;
+    w.window = w; w.Date = Date;
     vm.createContext(w);
     w.run = (f) => code(f).runInContext(w);
     page.tags.forEach(w.run);

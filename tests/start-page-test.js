@@ -5,6 +5,7 @@
 // It needs Playwright with WebKit, which career-ops brings along. Without them it says so and passes. Each device gets its own server.
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path'), net = require('net'), { spawn } = require('child_process');
+const CLOCK = require('./lib/clock.js'); // it is ten in the morning
 const ROOT = path.join(__dirname, '..');
 let playwright = null;
 [path.join(ROOT, 'career-ops', 'node_modules', 'playwright'), 'playwright', process.env.PLAYWRIGHT || ''].some((p) => { try { playwright = p && require(p); } catch (e) { playwright = null; } return playwright; });
@@ -21,7 +22,7 @@ async function serve() {
 async function run(browser, U, name, size, out) {
   const phone = size.width < 736, computer = size.width >= 1056, c = await browser.newContext({ viewport: size, hasTouch: size.width < 1200, isMobile: size.width < 1200 }), p = await c.newPage(), errors = [];
   const check = (t, ok, d) => { if (ok) pass++; else fail++; out.push((ok ? 'ok    ' : 'FAIL  ') + name + ': ' + t + (ok || d == null ? '' : ' (' + JSON.stringify(d) + ')')); };
-  p.setDefaultTimeout(10000);
+  await CLOCK.browser(c); p.setDefaultTimeout(10000);
   p.on('pageerror', (e) => { if (!/due to access control checks/.test(e.message)) errors.push(e.message); });
   const box = (s) => p.$eval(s, (e) => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, r: r.right, b: r.bottom }; });
   // What runs out of the screen, or over its neighbor in a row of Practice.
