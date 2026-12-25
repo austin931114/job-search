@@ -59,6 +59,7 @@ window.SCEN = (window.SCEN || []).concat([
    "topics": [
     "pmtools"
    ],
+   "asks": "pm-planning",
    "title": "The security review grows by 2 days",
    "scenario": "A made-up portal schedule, in working days: Design the API 5, then Build the API 10, then Security review 3. Design the screens 4, then Build the screens 8. Connect the screens 4, after both the screens build and the API build. Test end to end 3, after both connecting and the security review. Then Launch. Launch is on day 22. Now the security team needs 5 days instead of 3. When is launch?",
    "options": [
@@ -100,6 +101,7 @@ window.SCEN = (window.SCEN || []).concat([
    "topics": [
     "intake"
    ],
+   "asks": "gdb-intake",
    "title": "Score four requests with RICE",
    "scenario": "You run product operations at a made-up clinic software company. Score four requests with RICE. Reach is users per quarter, and effort is person-months.\n\n- Text reminders for appointments: reach 6,000, impact 1, confidence 80%, effort 3.\n- Fix for claim export errors: reach 900, impact 2, confidence 100%, effort 1.\n- New referral dashboard: reach 1,500, impact 0.5, confidence 50%, effort 2.\n- Patient portal redesign: reach 10,000, impact 2, confidence 50%, effort 10.\n\nThen a two-week test with customers raises the portal redesign's confidence to 100%.",
    "parts": [
@@ -164,6 +166,7 @@ window.SCEN = (window.SCEN || []).concat([
    "topics": [
     "intake"
    ],
+   "asks": "gdb-intake analytics#ba-push",
    "title": "Two teams, one electrical architect, the same week",
    "scenario": "You run intake for a pooled team of six data center design architects at a made-up cloud company. On Monday, two build teams ask for the only electrical architect who is free next week. Team North needs its one-line diagram (the drawing of the electrical system from the utility feed down to the racks) signed off for a utility filing due in 8 days; a late filing pushes the utility's review back by about a month. Team South wants a design change for a hall that goes live in 6 weeks, and its director says it is the company's top priority. What do you do?",
    "options": [

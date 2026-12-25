@@ -1,4 +1,5 @@
-// Scenario items of type case. Original practice items; basis original marks an item written without a source.
+// Scenario items of type case: a business problem in steps, and a good answer as you would say it. Original practice items; basis original
+// marks an item written without a source. A case with a table of its own has it in exhibit, one line a row with | between the columns.
 window.SCEN = (window.SCEN || []).concat([
   {
     "id": "ana-c01",
@@ -233,6 +234,215 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "imp": {
       "analyst": "less"
+    }
+  },
+  {
+    "id": "dcc-k01",
+    "type": "case",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "level": "Medium",
+    "asks": "dcc-negotiate",
+    "title": "What should this rack shelf cost?",
+    "scenario": "A supplier asks **$33.00** for a steel shelf that goes into a server rack. You buy 5,000 a year. Before you talk about the price, work out from the bottom up what the shelf should cost. All numbers are made up.",
+    "exhibit": "What you know | Number\nWeight of the finished shelf | 3.2 kg\nSteel, for each kg | $1.10\nPart of each sheet that is cut away | 20%\nCutting, bending and welding | 12 minutes\nWorker and machine, for each hour | $60\nOverhead of the factory, on work and machine | 25%\nPowder coating, done by another shop | $2.60\nPacking and freight | $2.00\nFair profit, on all costs | 10%",
+    "steps": [
+      {
+        "q": "What does the steel for one shelf cost?",
+        "pre": "$",
+        "a": 4.4,
+        "tol": 0.01,
+        "how": "The shelf is 80% of its sheet, so the sheet weighs 3.2 ÷ 0.8 = 4.0 kg. 4.0 × $1.10 = $4.40. If you forget the steel that is cut away, you get only $3.52."
+      },
+      {
+        "q": "What do the work and the machine cost for one shelf?",
+        "pre": "$",
+        "a": 12,
+        "tol": 0.01,
+        "how": "12 minutes are a fifth of an hour. $60 ÷ 5 = $12.00."
+      },
+      {
+        "q": "What are all costs of one shelf, before profit?",
+        "pre": "$",
+        "a": 24,
+        "tol": 0.01,
+        "how": "Steel $4.40, work and machine $12.00, overhead 25% of $12.00 = $3.00, coating $2.60, packing and freight $2.00. Together $24.00."
+      },
+      {
+        "q": "What should one shelf cost, with a fair profit?",
+        "pre": "$",
+        "a": 26.4,
+        "tol": 0.01,
+        "how": "10% of $24.00 is $2.40. $24.00 + $2.40 = $26.40."
+      },
+      {
+        "q": "What is the gap to the supplier's price worth in a year?",
+        "pre": "$",
+        "a": 33000,
+        "how": "$33.00 − $26.40 = $6.60 for one shelf, a fifth of the price. $6.60 × 5,000 = $33,000."
+      },
+      {
+        "q": "What do you say to the supplier first?",
+        "options": [
+          "\"Your price is 25% too high. Take $6.60 off, or we leave.\"",
+          "\"I get to about $26. Where is your cost higher than I think: the time, the steel or the overhead?\"",
+          "\"Show me your profit margin.\""
+        ],
+        "a": 1,
+        "how": "An open question about the parts brings facts, and your own number may be wrong. Half of all costs are the 12 minutes: each minute more adds $1.25. A threat that you can't keep ends the talk, and few suppliers show their margin."
+      }
+    ],
+    "model": "By my estimate this shelf should cost about $26.40, and the supplier asks $33.00. On our volume the gap is $33,000 a year.\n\nI went from the bottom up: steel about $4, the work and the machine $12, then overhead, coating, packing, freight and a fair profit of 10%. Half of the cost is the 12 minutes of work. So I would look there first, and not at the steel.\n\nMy least certain numbers are the 12 minutes and the overhead. If the work really takes 15 minutes, the shelf should cost about $30.50, and we are much closer.\n\nSo I would not open with a demand. I would ask the supplier to go through the steps with me, and I would get a second quote.",
+    "rubric": [
+      "Did you name all parts before you calculated: material with what is cut away, work and machine, overhead, outside work, packing and freight, profit?",
+      "Did you say which of the numbers are your own guess?",
+      "Did you end with a question to the supplier, and not with a threat?"
+    ],
+    "src": "https://artofprocurement.com/blog/should-cost-analysis-my-guide-for-procurement",
+    "from": [
+      "plan-review-2026-12-24:dcc-k01"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    }
+  },
+  {
+    "id": "dcc-k02",
+    "type": "case",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "level": "Medium",
+    "asks": "dcc-case",
+    "title": "Find $1.2 million in a year of spend",
+    "scenario": "A company pays its suppliers **$24 million** a year. The head of finance wants to spend **$1.2 million a year less**, and nobody may notice it in quality or delivery. You have this table and 20 minutes. \"Contract\" is the part that is bought at prices agreed in a contract. All numbers are made up.",
+    "exhibit": "What they buy | $ million | Suppliers | Contract\nCables and connectors | 6.0 | 9 | 40%\nRacks | 5.0 | 2 | 100%\nMaintenance | 4.0 | 6 | 70%\nFreight | 3.6 | 14 | 25%\nServer parts | 3.0 | 1 | 100%\nSmall items | 2.4 | 160 | 0%",
+    "steps": [
+      {
+        "q": "How much of the spend has no contract? Type it like this: 5.5 million",
+        "pre": "$",
+        "a": 9900000,
+        "how": "Cables 60% of $6.0 million = $3.6 million. Maintenance 30% of $4.0 million = $1.2 million. Freight 75% of $3.6 million = $2.7 million. Small items, all $2.4 million. Together $9.9 million, about 41% of everything. Start there, because nobody has agreed a price for it."
+      },
+      {
+        "q": "Cables: 9 suppliers become 3, all of it goes under contract, and the bids are 8% lower. What does that save in a year?",
+        "pre": "$",
+        "a": 480000,
+        "how": "8% of $6.0 million = $480,000."
+      },
+      {
+        "q": "Freight: bids for the main routes save 10%. Maintenance: fewer visits that nobody needs save 6%. What do these two save together?",
+        "pre": "$",
+        "a": 600000,
+        "how": "10% of $3.6 million = $360,000, and 6% of $4.0 million = $240,000. Together $600,000."
+      },
+      {
+        "q": "How much is still missing to reach $1.2 million?",
+        "pre": "$",
+        "a": 120000,
+        "how": "$480,000 + $600,000 = $1,080,000, so $120,000 is missing. That is 5% of the small items, for example with one catalog and agreed prices."
+      },
+      {
+        "q": "All of it starts on April 1. How much do you save in this calendar year?",
+        "pre": "$",
+        "a": 900000,
+        "how": "9 of 12 months: $1,200,000 × 0.75 = $900,000. Say so yourself, before finance finds out."
+      },
+      {
+        "q": "Which of these does not lower what the company pays?",
+        "options": [
+          "Cables cost $92 instead of $100, and you buy as many as before",
+          "A carrier asked for 6% more, and you agreed on 2% more",
+          "You cancel maintenance visits that nobody needs"
+        ],
+        "a": 1,
+        "how": "You avoided an increase. That is worth telling, but the company still pays 2% more than last year. Report it apart from the savings, or finance stops believing the rest."
+      }
+    ],
+    "model": "I see a way to $1.2 million a year, and $900,000 of it this year, because the new contracts start in April.\n\nIt comes from where nobody has agreed a price today: $9.9 million, about 41% of the spend. Cables save $480,000 with three suppliers instead of nine. Freight saves $360,000 with bids for the main routes. Maintenance saves $240,000 with fewer visits. One catalog for the small items brings $120,000.\n\nI leave the server parts alone for now. There is one supplier, and a stop would cost more than we could save. The racks come up when their contract ends.\n\nThe risk is in the cables: with three suppliers instead of nine, one late delivery hurts more. So I keep two suppliers for each critical type, and I check the first deliveries. The first step is to clean the data and to agree last year's prices with finance, so that we count from the same start.",
+    "rubric": [
+      "Did you say the result before the steps?",
+      "Did you say how much of it arrives this year, and not only in a full year?",
+      "Did you name one risk for quality or delivery, and what you do about it?"
+    ],
+    "basis": "original",
+    "from": [
+      "plan-review-2026-12-24:dcc-k02"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    }
+  },
+  {
+    "id": "pm-k01",
+    "type": "case",
+    "roles": [
+      "pm"
+    ],
+    "topics": [],
+    "level": "Medium",
+    "asks": "pm-sense analytics#c-breakeven",
+    "title": "When does the new app pay for itself?",
+    "scenario": "A company checks its equipment on paper, at 12 sites. It wants an app instead. You have 20 minutes: find the month in which the program has paid for itself. Then sketch a timeline, and name the numbers that you would watch. All numbers are made up.",
+    "exhibit": "What you know | Number\nBuilding the app, once, in months 1 to 4 | $180,000\nRollout, once for each site | $10,000\nSites that go live, from month 5 on | 2 a month\nRunning costs, from month 5 on | $15,000 a month\nWhat a site saves, from the month in which it goes live | $7,500 a month",
+    "steps": [
+      {
+        "q": "What do the building and the rollout cost together, once?",
+        "pre": "$",
+        "a": 300000,
+        "how": "$180,000 + 12 × $10,000 = $300,000."
+      },
+      {
+        "q": "All 12 sites are live. What is left each month, after the running costs?",
+        "pre": "$",
+        "a": 75000,
+        "how": "12 × $7,500 = $90,000. $90,000 − $15,000 = $75,000."
+      },
+      {
+        "q": "How many months at that rate pay back the $300,000?",
+        "unit": "months",
+        "a": 4,
+        "tol": 0,
+        "how": "$300,000 ÷ $75,000 = 4. This is the quick answer, and it is too good: at the start no site is live."
+      },
+      {
+        "q": "At the end of which month has the program really paid for itself, counted from its first day? Go month by month.",
+        "a": 11,
+        "tol": 0,
+        "how": "After month 4: −$180,000. Then two more sites go live each month until month 10, and these months bring −$20,000, −$5,000, $10,000, $25,000, $40,000 and $55,000. That leaves −$75,000. Month 11 brings $75,000, so it is paid back at the end of month 11."
+      },
+      {
+        "q": "The rollout starts one month late, and nothing else changes. How much less has the program brought at the end of year two?",
+        "pre": "$",
+        "a": 75000,
+        "how": "Every month looks the same as before, only one month later. What is lost is one full month at the end, with all 12 sites live: $75,000."
+      },
+      {
+        "q": "Which number tells you first that the savings will not come?",
+        "options": [
+          "How many sites are live",
+          "Which share of the checks is done in the app, at the sites that are live",
+          "How much of the budget is spent"
+        ],
+        "a": 1,
+        "how": "A site that is live but still checks on paper saves nothing. The other two numbers say how the work goes, and not whether anybody uses the app."
+      }
+    ],
+    "model": "The program costs $300,000 once, and it has paid for itself at the end of month 11. After that it brings $75,000 a month.\n\nThe quick sum says 4 months. But that counts from the day on which all 12 sites are live, and the savings grow with the rollout.\n\nMy timeline: months 1 to 4 for the app, with two sites that help to test it. Then two sites a month, the most willing ones first. At the end of month 6 four sites are live, and the sponsor decides with real numbers: go on, change something, or stop.\n\nI watch three numbers: sites live against the plan, the share of checks done in the app, and the money that each site really saves. The second one warns me first.\n\nThe largest risk is a late start of the rollout, because each month costs $75,000. I guessed that each site saves the same. So I would check that at the first two sites.",
+    "rubric": [
+      "Did you say the month first, and then the way to it?",
+      "Did you say that the savings grow with the rollout?",
+      "Did you name a point where somebody decides to go on, change something or stop?"
+    ],
+    "basis": "original",
+    "from": [
+      "plan-review-2026-12-24:pm-k01"
+    ],
+    "imp": {
+      "pm": "more"
     }
   }
 ]);

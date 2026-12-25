@@ -211,6 +211,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-stakeholders",
     "title": "Write a weekly status for directors",
     "scenario": "Write this week's status for two directors. Aim for 120 to 220 words.\n\nFacts: the colocation build for site Reston-2 was green last week. Today the switchgear vendor confirmed an 11-day delay (delivery now 14 March). Switchgear is on the critical path, so energization moves from 1 April to about 12 April. Two recovery options: pay $18,000 for weekend install crews to win back 5 days, or re-sequence cabling ahead of energization to win back 3 days at no cost. You need a decision on the weekend crews by Wednesday.",
     "checks": [
@@ -266,6 +267,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-stakeholders analytics#ba-push",
     "title": "Reply to a stakeholder who wants it sooner",
     "scenario": "A sales director emails you: \"I promised the customer their AI pilot environment by 15 May. Your plan says 30 May. Make it 15 May.\" The 30 May date comes from a hardware lead time you cannot shorten and two weeks of acceptance testing. Write your reply. Aim for 90 to 180 words.",
     "checks": [
@@ -316,6 +318,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-risk",
     "title": "Write a risk entry and response",
     "scenario": "Write one entry for the program risk register, then a short response plan. Aim for 70 to 150 words.\n\nSituation: the only qualified supplier of a coolant distribution unit for your liquid-cooled racks has a 20-week lead time. Your install date is in 22 weeks. The supplier missed two delivery dates on another program last year.",
     "checks": [
@@ -374,6 +377,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "se#manager se#present",
     "title": "Explain a program in two minutes",
     "scenario": "An interviewer says: \"Pick one project you led and walk me through it in about two minutes.\" Write what you would say, from your own work. Use your real project, not an invented one. Aim for 180 to 300 words.",
     "checks": [
@@ -750,6 +754,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-interview dcc-mrp",
     "title": "Email a supplier about a late shipment",
     "scenario": "Write an email to the account manager of your switchgear supplier. Aim for 100 to 180 words.\n\nFacts: PO 7730, 4 switchgear line-ups. Contract ship date was week 40. Their message today says factory testing found a defect and shipment moves to week 46. Your commissioning starts week 44. The contract has liquidated damages for late delivery. You need a recovery plan.",
     "checks": [
@@ -804,6 +809,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-capacity",
     "title": "Tell the general manager about a capacity shortfall",
     "scenario": "Write a short message to the site general manager. Aim for 80 to 150 words. The GM is not an engineer.\n\nFacts: Hall 2 cooling is 93% committed and grows about 1 point a month, so it is full in about 7 months. 280 kW of power in Hall 2 cannot be sold until cooling is added. Engineering quotes 9 months to add two CRAH units, at about $1.1 million. You recommend approval this month.",
     "checks": [
@@ -858,6 +864,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-proc",
     "title": "Recommend a supplier to your manager",
     "scenario": "Write a recommendation to your manager on the transformer bids in the item \"Choose a supplier from a weighted scorecard\". Aim for 90 to 160 words. Your manager will forward it to the project director.",
     "checks": [
@@ -965,6 +972,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "it-tickets",
     "title": "Close a ticket with a clear work log",
     "scenario": "Write the closing work log entry for this ticket. Aim for 50 to 130 words.\n\nFacts: Ticket 51077: host reports uncorrectable memory errors on DIMM B2, rack 3 U31. The owner drained the host at 09:10. You shut it down, replaced the DIMM B2 (old serial ending 44KD, new serial ending 7AA1), powered on at 09:42, POST passed, and the event log shows no new memory errors after 15 minutes under the owner's test. The host was returned to the owner at 10:05.",
     "checks": [

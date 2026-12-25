@@ -400,7 +400,7 @@
   }
 
   // ------------------------------------------------------------ tasks: the cases of the guides, by their ref ("network#nsc-17")
-  var KINDS = { fault: 'Find the cause', role: 'Answer the customer', design: 'Design a solution', write: 'Write it yourself' };
+  var KINDS = { fault: 'Find the cause', role: 'Role play', design: 'Design a solution', write: 'Write it yourself' };
   function kindOf(ref) { var g = ref.split('#'); return g[0] === 'incident' || g[0] === 'se' || g[1] === 's-live-role' ? 'role' : g[0] === 'design' ? 'design' : g[0] === 'devops' && /^(wr|sc)-/.test(g[1]) ? 'write' : 'fault'; }
   function command(c) {
     c = String(c);

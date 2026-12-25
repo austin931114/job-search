@@ -7,6 +7,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-power",
     "title": "How many servers fit on one rack circuit",
     "scenario": "A customer wants to fill a cabinet with servers that each draw 0.75 kW at peak. The cabinet has one 208 V three-phase circuit on a 30 A breaker, and the servers run at a power factor of 0.95. The load is continuous. Use the 80% rule.",
     "parts": [
@@ -46,6 +47,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-capacity dcc-power",
     "title": "Sellable power in a 2N hall",
     "scenario": "A hall has two UPS systems of 1,200 kW each in a 2N design. Customers have contracted 950 kW. Your company keeps a safety margin of 10% of usable capacity. How much power can sales still offer?",
     "parts": [
@@ -84,6 +86,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-capacity",
     "title": "When does the hall run out, and when must you act",
     "scenario": "A hall has 1,000 kW of usable power. Contracts total 760 kW today. Over the last 12 months, net new contracts averaged 30 kW per month, and sales expects the same pace. Adding the next block of capacity takes 6 months from approval to ready for customers.",
     "parts": [
@@ -116,6 +119,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-cooling",
     "title": "What PUE costs in dollars",
     "scenario": "A site runs an average IT load of 1,000 kW all year (8,760 hours) at a PUE of 1.4. Power costs $0.08 per kWh.",
     "parts": [
@@ -161,6 +165,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-supply",
     "title": "Reorder point and order size for rack PDUs",
     "scenario": "Your team installs about 20 rack PDUs a week, 1,040 a year. The supplier's lead time is 6 weeks. You hold 30 units of safety stock. Placing an order costs $200 in admin and freight setup, and holding one PDU in stock for a year costs $25.",
     "parts": [
@@ -192,6 +197,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-proc",
     "title": "Ten-year cost of two UPS bids",
     "scenario": "Two bids for a UPS that will carry an 800 kW IT load around the clock for 10 years. Power costs $0.08 per kWh. Ignore the cost of cooling the losses and ignore discounting.\n\nBid A: price $400,000, efficiency 94.0%, maintenance $18,000 a year.\nBid B: price $460,000, efficiency 96.5%, maintenance $12,000 a year.\n\nLoss = input − output = 800 ÷ efficiency − 800.",
     "parts": [
@@ -237,6 +243,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-freight",
     "title": "Density of an LTL shipment",
     "scenario": "You ship one pallet of spare parts by LTL. The pallet is 48 × 40 × 60 inches and weighs 450 lb. The carrier quoted $640. Freight class in the NMFC depends partly on density, in pounds per cubic foot.",
     "parts": [
@@ -275,6 +282,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-supply",
     "title": "Back-schedule a switchgear order",
     "scenario": "A new hall needs its main switchgear on site in week 52 of the project. The supplier quotes: 6 weeks for submittal drawings and your approval, 40 weeks of manufacturing, 2 weeks of factory witness testing, and 3 weeks of freight.",
     "parts": [
@@ -438,6 +446,7 @@ window.SCEN = (window.SCEN || []).concat([
     "topics": [
       "cost"
     ],
+    "asks": "pm-cost pm-forecast",
     "title": "Build a three-line cost sheet",
     "scenario": "Build the monthly cost sheet for three cost codes. Concrete: revised budget $800,000, actual cost to date $520,000, open commitments $200,000, uncommitted work left $60,000. Electrical: revised budget $1,500,000, actual $900,000, open commitments $450,000, uncommitted work left $250,000. General conditions: revised budget $600,000, actual $420,000, and 5 months left at $40,000 a month. The project also holds $150,000 of contingency outside these codes. Cost to complete is open commitments plus uncommitted work, and EAC is actual cost plus cost to complete.",
     "parts": [
@@ -491,6 +500,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-supply",
     "title": "Safety stock when the lead time varies too",
     "scenario": "A distribution center uses an average of 50 units a day of one part, with a standard deviation of 10 units a day. The supplier's lead time averages 16 days, with a standard deviation of 3 days. You want a 95% cycle service level, so z = 1.65.",
     "parts": [
@@ -529,6 +539,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-ie",
     "title": "Balance a line to takt",
     "scenario": "An assembly line has 420 minutes of working time a day and must make 280 units a day. The tasks for one unit add up to 330 seconds of work. After balancing, the line has the minimum number of stations and its slowest station takes exactly the takt time.",
     "parts": [
@@ -567,6 +578,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-demand",
     "title": "Score a demand forecast",
     "scenario": "Four weeks of actual demand were 100, 120, 90 and 130. The forecasts for those weeks were 110, 105, 95 and 115. Take the error as actual minus forecast.",
     "parts": [
@@ -604,5 +616,61 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "supply-gaps-2026-12-23:dcc-c11"
     ]
+  },
+  {
+    "id": "dcc-c12",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "level": "Easy",
+    "title": "Percentages out loud",
+    "scenario": "A buyer had to solve a small puzzle with percentages out loud, and was then asked: \"Are you sure?\" Do these without a calculator. Say how you get there, and how you check it.\n\n**A.** A price of $200 goes up by 10%, and then down by 10%.\n**B.** A supplier takes 5% off, and then another 5% off the new price.\n**C.** $540 is the price with a fee of 8% on top.\n**D.** A part cost $80 last year, and costs $92 now.\n**E.** A price falls by 20%, and later goes back to where it was.",
+    "parts": [
+      {
+        "label": "A. The price at the end",
+        "unit": "$",
+        "answer": 198,
+        "show": "$198",
+        "tol": 0
+      },
+      {
+        "label": "B. Both discounts together",
+        "unit": "%",
+        "answer": 9.75,
+        "show": "9.75",
+        "tol": 0.01
+      },
+      {
+        "label": "C. The price without the fee",
+        "unit": "$",
+        "answer": 500,
+        "show": "$500",
+        "tol": 0
+      },
+      {
+        "label": "D. The increase",
+        "unit": "%",
+        "answer": 15,
+        "show": "15",
+        "tol": 0
+      },
+      {
+        "label": "E. The increase that brings it back",
+        "unit": "%",
+        "answer": 25,
+        "show": "25",
+        "tol": 0
+      }
+    ],
+    "work": "**A.** 10% of $200 is $20, so $220. Then 10% of $220 is $22, so $198. The second 10% is taken from a larger price.\n\n**B.** Start with $100: $95.00, then 5% of $95 is $4.75, so $90.25. Together that is 9.75%, and not 10%.\n\n**C.** $540 is 108% of the price. $540 ÷ 1.08 = $500. The check: 8% of $500 is $40. If you take 8% off $540, you get $496.80, which is wrong.\n\n**D.** The difference is $12. $12 ÷ $80 = 15%. Always divide by the old price.\n\n**E.** Start with $100: it falls to $80. To get back it needs $20, and $20 is 25% of $80.\n\n**\"Are you sure?\"** Say yes, and show the check: go backwards, or try it with $100.",
+    "basis": "original",
+    "from": [
+      "plan-review-2026-12-24:dcc-c12"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    }
   }
 ]);

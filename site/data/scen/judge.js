@@ -483,6 +483,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-vendors pm-delay",
     "title": "A vendor will miss a critical-path date",
     "scenario": "You run the fit-out of a colocation cage. The electrical contractor tells you on Tuesday that the busway for your cage will arrive 3 weeks late. The busway install is on the critical path, and the cage hand-over date was promised to the network team, who have booked their own install crew for that week.",
     "options": [
@@ -517,6 +518,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "analytics#ba-push",
     "title": "Two teams want the same engineers",
     "scenario": "Two projects in your program each need the same two network engineers in March. Project A has a contract date with a customer. Project B is an internal tooling upgrade that its sponsor calls \"urgent\". Both leads ask you to decide by Friday.",
     "options": [
@@ -551,6 +553,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-stakeholders",
     "title": "The status is red and the review is tomorrow",
     "scenario": "Your weekly status to directors is due tomorrow. A dependency on another team slipped 2 weeks this morning, which moves your launch milestone by about 10 days. Last week the program was green. Your manager suggests showing it as yellow \"to avoid a fire drill\".",
     "options": [
@@ -585,6 +588,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-delivery analytics#ba-scrum",
     "title": "A request arrives in the middle of a sprint",
     "scenario": "A sales leader messages a developer on your program directly and asks for a small report change \"by Thursday\" for a customer demo. The team is halfway through a two-week sprint with a sprint goal that does not include this.",
     "options": [
@@ -653,6 +657,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "hire#conflict",
     "title": "An engineer disagrees in a planning meeting",
     "scenario": "In a planning meeting a senior engineer says your estimate of 6 weeks for a migration is \"fantasy\" and that it will take at least 12. The discussion is getting heated, and 8 people are waiting.",
     "options": [
@@ -1224,6 +1229,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-capacity",
     "title": "Sales wants to promise more than you have",
     "scenario": "A sales lead asks you to confirm 400 kW for a prospect in Hall 3 by Friday so they can close the deal this quarter. Your model shows 150 kW sellable in Hall 3, with 300 kW more expected when a new UPS block is commissioned in 5 months.",
     "options": [
@@ -1258,6 +1264,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-negotiate",
     "title": "A cheaper price if you drop a clause",
     "scenario": "A generator supplier offers 4% off if you remove the liquidated damages clause for late delivery. The generators are on the critical path to a customer move-in date that has its own penalties.",
     "options": [
@@ -1292,6 +1299,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-capacity",
     "title": "The data has a gap and the report is due",
     "scenario": "The monthly capacity report for leadership is due in two hours. You see that 14 racks in Hall 2 have had no power readings for 9 days. A colleague says to use last month's numbers for them.",
     "options": [
@@ -1326,6 +1334,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-safe dct-stor",
     "title": "The serial number does not match",
     "scenario": "The ticket says replace the drive in rack 14, U22, bay 5, serial ending 7Q2K. At the server, bay 5 holds a drive with a serial ending 9M4T and its fault LED is off. Bay 6 has an amber fault LED.",
     "options": [
@@ -1360,6 +1369,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-safe",
     "title": "Asked to work inside a PDU",
     "scenario": "A rack PDU breaker keeps tripping. The customer's on-site manager asks you to open the PDU and look at the wiring because the electrician is busy.",
     "options": [
@@ -1394,6 +1404,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-safe",
     "title": "Lifting a heavy GPU server",
     "scenario": "You must rack a GPU server that weighs about 35 kg (77 lb). Your partner is on break for 20 minutes. The ticket is due in 30 minutes.",
     "options": [
@@ -1428,6 +1439,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-safe",
     "title": "No wrist strap at the bench",
     "scenario": "You need to replace a DIMM. The ESD wrist strap at the bench is missing, and the tester at the door shows your own strap failed this morning.",
     "options": [
@@ -1462,6 +1474,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-safe dct-rack",
     "title": "You pulled the wrong cable",
     "scenario": "While removing an old patch cable, you notice you unplugged a cable from the wrong port. The port light next to it went dark 10 seconds ago.",
     "options": [

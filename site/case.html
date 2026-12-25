@@ -383,7 +383,7 @@ code.long span { white-space: nowrap; }
   }
 
   // ------------------------------------------------------------ no task named: the kinds and the topics
-  var LINES = { fault: 'Something is broken. What do you check first?', role: 'An upset customer, a first call, a test that stalls', design: 'Say or draw how you would build it', write: 'A Dockerfile, a workflow or a small script' };
+  var LINES = { fault: 'Something is broken. What do you check first?', role: 'An upset customer, a first call, a supplier who wants more money', design: 'Say or draw how you would build it', write: 'A Dockerfile, a workflow or a small script' };
   function count(refs) { var got = refs.filter(function (r) { return A.state(r) === 'got'; }).length; return got ? got + ' of ' + refs.length + ' done' : X.many(refs.length, 'task'); }
   function line(href, name, small, m) { return '<li>' + link(href, '<span class="t"><b>' + esc(name) + '</b>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</span><span class="m">' + m + '</span>') + '</li>'; }
   function topicLine(id) { return line(A.href['case']({ topic: id }), A.topic(id).name, '', count(A.topic(id).cases)); }

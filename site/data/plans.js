@@ -38,7 +38,8 @@
 //         first. The ids are those of TYPES there and of KINDS in ask.js. sql:sql or script:code-puzzle is a kind with a topic: once the
 //         plan has asked about that topic, it also comes in later sets. The shares follow the interview reports: those of
 //         research/71-plan-review-ai-dev-data.md, part 5, and for analytics-eng, data-sci and most online tests those of the question
-//         bank alone. A job without a list goes through all kinds in turn.
+//         bank alone. For dc-tech, dc-capacity, procure and pm: research/72-plan-review-datacenter-program.md, part 4.4. A job without a
+//         list goes through all kinds in turn.
 // The order of a plan: the card's "Study first" subjects and its More important list (in the card's order), then rank, then
 // the other More important subjects of the rounds.
 window.PLANS = {
@@ -139,6 +140,10 @@ window.PLANS = {
     'data-sci': { test: 'sql:sql script', other: 'calc calc calc calc case case script script sql:sql' },
     'ml-eng': { test: 'script:code-puzzle script:code-puzzle script', other: 'script:code-puzzle script:code-puzzle script:code-puzzle script design design design' },
     'ai-eng': { test: 'script:code-puzzle script:code-puzzle script:code-build script', other: 'script script script design design design script:code-puzzle script:code-puzzle' },
-    'swe': { test: 'script:code-puzzle script:code-puzzle script:code-build', other: 'script:code-puzzle script:code-puzzle script:code-puzzle script:code-build design:design-blocks design:design-blocks script' }
+    'swe': { test: 'script:code-puzzle script:code-puzzle script:code-build', other: 'script:code-puzzle script:code-puzzle script:code-puzzle script:code-build design:design-blocks design:design-blocks script' },
+    'dc-tech': { test: 'mc,debug judge', other: 'mc,debug:hw mc,debug:hw fault rank:hw' },
+    'dc-capacity': { test: 'calc', other: 'calc:dc-power calc:dc-capacity mc,debug:dc-capacity case' },
+    procure: { test: 'calc', other: 'role case calc mc,debug' },
+    pm: { test: 'judge', other: 'case mc,debug calc judge' }
   }
 };

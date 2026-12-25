@@ -274,6 +274,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-planning",
     "title": "Read the schedule",
     "scenario": "This is the task list for a cage build. Durations are in working days. Which path is critical, and how long is the project?",
     "exhibit": "Task  Duration  Depends on\nA     3         -\nB     5         A\nC     2         A\nD     4         C\nE     3         B, D\nF     1         E",
@@ -308,6 +309,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-cost",
     "title": "Read the earned value",
     "scenario": "At the end of month 4 of a fixed-scope tooling project, finance gives you these numbers. What do they say?",
     "exhibit": "Budget at completion (BAC)   $800,000\nPlanned value (PV)           $400,000\nEarned value (EV)            $320,000\nActual cost (AC)             $360,000",
@@ -342,6 +344,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "dcc-capacity",
     "title": "Which limit binds this hall",
     "scenario": "A team asks how many more racks of a new design fit in hall 2. Each new rack draws 12 kW. Read the hall data. How many new racks can the hall take?",
     "exhibit": "Hall 2 capacity report\nOpen rack positions          40\nUsable IT power left         300 kW\nCooling capacity left        360 kW\nNew rack draw                12 kW each",
@@ -376,6 +379,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-risk",
     "title": "Read the risk register",
     "scenario": "You have time to work on one risk this week. Probability and impact are scored 1 to 5. Which one should you work first, and why?",
     "exhibit": "ID  Risk                                     P  I  Owner     Response\nR1  Generator delivery slips past test date  4  5  Vendor PM  none yet\nR2  Badge access delays for new staff        5  2  Security   tracked\nR3  Fiber route damage during civil work     2  5  Carrier    mitigated\nR4  Cooling unit firmware bug at commission  3  3  OEM        none yet",
@@ -410,6 +414,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "dcc-power",
     "title": "Choose the redundancy",
     "scenario": "A hall has a design IT load that needs 4 UPS modules (N = 4). The owner wants the hall to keep full load if any one UPS module fails or is taken down for maintenance, at the lowest module count. How many modules?",
     "options": [
@@ -443,6 +448,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "dcc-cooling",
     "title": "A metric that went the wrong way",
     "scenario": "After a virtualization project, the IT load in a data center fell from 1,000 kW to 700 kW. Total facility power fell from 1,600 kW to 1,260 kW. A director asks why the efficiency report got worse. What is the best answer?",
     "options": [
@@ -1053,6 +1059,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-proc",
     "title": "Choose a supplier from a weighted scorecard",
     "scenario": "You are comparing three bids for 24 medium-voltage transformers. Before the bids opened, the team agreed these weights: total cost 40%, lead time 30%, quality and warranty 20%, supplier risk 10%. Scores are 1 to 5, higher is better. The project needs the transformers on site in 60 weeks.",
     "exhibit": "Criterion (weight)          Bid X     Bid Y     Bid Z\nTotal cost, 10 yr (40%)       5         4         3\nLead time (30%)               2         4         5\n  quoted weeks               72        56        48\nQuality, warranty (20%)       4         4         3\nSupplier risk (10%)           3         4         2\n  note                  one plant  two plants  new to US\nWeighted score              3.7       4.0       3.7",
@@ -1088,6 +1095,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-mrp dcc-supply",
     "title": "The switchgear will ship late",
     "scenario": "The supplier of the main switchgear for a new hall writes that factory testing found a defect and shipment moves from week 40 to week 46. Commissioning starts in week 44, and the first customer is contracted to move in on week 52. What do you do first?",
     "options": [
@@ -1122,6 +1130,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-capacity",
     "title": "Which room needs capacity first",
     "scenario": "You are asked which data hall will run out first. Each row shows how much of the hall's usable capacity is committed today, and its growth per month.",
     "exhibit": "Hall   Power used   Cooling used   Space used   Growth per month\nH1        78%           71%          88%       1% of each\nH2        84%           93%          70%       1% of each\nH3        90%           82%          65%       1% of each",
@@ -1156,6 +1165,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-proc",
     "title": "An invoice is on hold",
     "scenario": "A supplier writes that its invoice has not been paid after 45 days, on net 30 terms. Accounts payable shows the invoice on hold. You pull the three records.",
     "exhibit": "Purchase order   PO-4471   40 rack PDUs   $1,200 each   $48,000\nGoods receipt    GR-9012   36 rack PDUs received\nInvoice          INV-338   40 rack PDUs   $1,200 each   $48,000",
@@ -1190,6 +1200,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-supply",
     "title": "Who bears the loss at sea",
     "scenario": "You bought a large transformer from an overseas maker on FOB, named port of loading, Incoterms 2020. The transformer was damaged by a storm during the ocean voyage. Under the Incoterms rule alone, who bears the risk of that loss?",
     "options": [
@@ -1223,6 +1234,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-diag",
     "title": "Read the BMC event log",
     "scenario": "Ticket: \"Host rebooted twice overnight.\" You pull the BMC event log with `ipmitool sel elist`. What is the most likely cause, and what do you do first?",
     "exhibit": "Composed example log\n 1a | 12/14/2026 | 23:02:11 | Memory #0x87 | Correctable ECC | Asserted | DIMM A3\n 1b | 12/14/2026 | 23:40:56 | Memory #0x87 | Correctable ECC | Asserted | DIMM A3\n 1c | 12/15/2026 | 01:13:20 | Memory #0x87 | Correctable ECC | Asserted | DIMM A3\n 1d | 12/15/2026 | 02:05:47 | Memory #0x87 | Uncorrectable ECC | Asserted | DIMM A3\n 1e | 12/15/2026 | 02:05:49 | System Event | OEM System Boot Event | Asserted\n 1f | 12/15/2026 | 04:31:02 | Memory #0x87 | Uncorrectable ECC | Asserted | DIMM A3\n 20 | 12/15/2026 | 04:31:04 | System Event | OEM System Boot Event | Asserted",
@@ -1257,6 +1269,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-rack dct-diag",
     "title": "Read the power supply LEDs",
     "scenario": "A Lenovo SR650 V3 shows a yellow system error LED. At the rear you see the LEDs below. The server is still running. What do you conclude?",
     "exhibit": "PSU 1: input LED green, output LED green, error LED off\nPSU 2: input LED off,   output LED off,   error LED off",
@@ -1291,6 +1304,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-stor",
     "title": "A degraded software RAID array",
     "scenario": "A Linux host alerts on its software RAID. You run `cat /proc/mdstat`. What is the state, and what is the safe next step?",
     "exhibit": "Composed example output\nPersonalities : [raid1]\nmd0 : active raid1 sdb1[1](F) sda1[0]\n      976630464 blocks super 1.2 [2/1] [U_]\n\nunused devices: <none>",
@@ -1325,6 +1339,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-fiber",
     "title": "Link down after a cable move",
     "scenario": "After a recabling job, one server port shows no link. The switch side shows the readings below for the 25G SR optic on that port. What is the most likely cause?",
     "exhibit": "Composed example DOM readings\nPort   Temp(C)  Tx(dBm)  Rx(dBm)  Rx Low Alarm  Rx Low Warn\nEth1/7  38.2    -1.1     -40.0     -13.9         -9.9",
@@ -1359,6 +1374,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-stor",
     "title": "A drive that is about to fail",
     "scenario": "A hard drive in a RAID 6 array logged read errors. You run `smartctl -a /dev/sdd`. What does the evidence say?",
     "exhibit": "Composed example output (abridged)\nSMART overall-health self-assessment test result: PASSED\nID# ATTRIBUTE_NAME          VALUE WORST THRESH RAW_VALUE\n  5 Reallocated_Sector_Ct   088   088   010    312\n197 Current_Pending_Sector  100   100   000    48\n198 Offline_Uncorrectable   100   100   000    48",
@@ -1393,6 +1409,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-diag",
     "title": "Server does not power on",
     "scenario": "A server was just installed. You press the power button and nothing happens. The front power LED is blinking fast, about four times a second. Both power supplies show input LED green. What should you do?",
     "options": [
@@ -1907,6 +1924,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-proc",
     "title": "Check a PO before it goes out",
     "scenario": "A requisition asks for 200 rack PDUs for a new hall, delivered to site by 14 March. You drafted the PO from the supplier's quote. Before you release it, you compare the three.",
     "exhibit": "Requisition   REQ-2218   200 rack PDUs, model RP-30   need on site 14 Mar   ship to: Hall 3, Site B\nQuote         Q-5580     model RP-30   $410 each   lead time 6 weeks   FCA supplier dock\nDraft PO      PO-7730    200 x model RP-30   $410 each   deliver 14 Mar   ship to: Hall 3, Site A   FCA supplier dock",

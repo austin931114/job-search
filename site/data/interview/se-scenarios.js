@@ -1,5 +1,7 @@
 // Solutions and forward deployed interview guide, part 5: customer situations. All customers, products and numbers are made up.
 // The discovery ones are role-plays (sim: true): every step stays closed, so you say your line first and then read a good line and the reply.
+// The group buy is for buyers (research/72, change 4): the one role play of the site with a supplier. It stands here, because the cases of this
+// guide are the ones that a customer or a supplier speaks in.
 (function () {
   var G = window.INTERVIEW.se;
   G.scenarioGroups = [
@@ -8,7 +10,8 @@
     { id: "pilot", title: "The pilot" },
     { id: "after", title: "After the sale" },
     { id: "build", title: "Building with a customer" },
-    { id: "inside", title: "Inside your own company" }
+    { id: "inside", title: "Inside your own company" },
+    { id: "buy", title: "Buying: a supplier on the other side" }
   ];
   G.scenarios = [
     {
@@ -553,6 +556,27 @@
       fix: "Another order can be right, with B before C for example. They listen for a rule, for the reason behind each choice, and for what you do with the ones that have to wait. Everybody on the list hears from you.",
       tell: "I'd call C and E today. C, because we owe them an answer, and they decide in two months. E, because they pay the most, and the person who ran it has left. B gets my first call tomorrow, and D and F get a message with a date before I start.",
       s: "mongo_cs posthog"
+    },
+    {
+      id: "ss-31",
+      group: "buy",
+      imp: "more",
+      sim: true,
+      title: "Your supplier wants 9 percent more",
+      says: "Our costs went up. From January, the racks cost 9 percent more.",
+      ex: { label: "Your brief", code: "You are the buyer: 2,000 racks a year at $1,000, all from this supplier.\nThe contract ends on December 31.\nYour target: 3 percent. Your walk-away point: 6 percent.\nYour alternative: a second maker, 4 percent more, but its racks need 10 weeks of tests.\nWhat you can give: two years instead of one, payment in 30 days instead of 60." },
+      steps: [
+        { do: "\"Thank you for telling me early. What went up, and by how much?\"", tells: "\"Steel, mostly. And wages.\" You said neither yes nor no. First you want to know what the 9 percent are made of." },
+        { do: "\"How much of a rack's price is steel? And how much did it go up?\"", tells: "\"About 40 percent. And steel is up 10 percent.\" Do the sum out loud: 10 percent of 40 percent is 4 percent." },
+        { do: "\"Then steel explains 4 of the 9 percent. What about the wages?\"", tells: "\"They're a quarter of the price, and they went up 4 percent.\" That is 1 percent. So 5 of the 9 have a reason, and the supplier has just heard that the other 4 have none." },
+        { do: "\"So I can follow you to 5 percent, but I can't pay that for nothing. What would help you most: a longer contract, or your money earlier?\"", tells: "\"The money. Waiting 60 days is hard for us.\" You asked before you offered. Now you know what is worth most to them." },
+        { do: "\"If you hold it at 2 percent, we pay in 30 days and sign for two years. Would that work?\"", tells: "\"Two is too low. I could do 4.\" You gave two things only for something in return, and you asked for less than your target. That leaves room to meet." },
+        { do: "\"Let's say 3, and tie the second year to the price of steel. If steel falls, the rack gets cheaper.\"", tells: "\"And if it goes up?\" A fair question. Such a clause works in both directions." },
+        { do: "\"Then the rack goes up too, but by 3 percent at most.\"", tells: "\"I have to ask my manager. But I think we can do that.\" Don't push now. Ask by when you will hear." },
+        { do: "Read back what you agreed, what is still open, and who does what by when.", tells: "\"That's right. You'll hear from me on Thursday.\" Send it in writing the same day." }
+      ],
+      fix: "You end at 3 percent, your target: $60,000 a year more instead of $180,000. What you gave costs you little. Paying 30 days earlier on $2 million a year is worth about $10,000 at 6 percent interest. You never had to name the second maker. Keep it for the moment when the talk is stuck, and never claim an offer that you don't have.",
+      tell: "Let me read back what we have. 3 percent from January, for two years. In year two the price follows steel, up or down, by 3 percent at most. We pay in 30 days. You ask your manager, and you tell me by Thursday. I'll send you this in writing today. Did I get anything wrong?"
     }
   ];
 })();

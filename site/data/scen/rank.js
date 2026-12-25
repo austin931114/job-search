@@ -108,6 +108,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-hiring",
     "title": "Start a program you just inherited",
     "scenario": "You take over a program whose manager left last week. Put your first steps in order.",
     "items": [
@@ -145,6 +146,7 @@ window.SCEN = (window.SCEN || []).concat([
       "pm"
     ],
     "topics": [],
+    "asks": "pm-risk pm-changes",
     "title": "Handle a change request",
     "scenario": "A customer asks to add a second cage to a colocation build already under way. Put the steps in order.",
     "items": [
@@ -549,6 +551,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-proc",
     "title": "Order the steps of a sourcing event",
     "scenario": "You must buy 30 CRAH units for a new building. Put the steps in order, first to last.",
     "items": [
@@ -594,6 +597,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-capacity"
     ],
     "topics": [],
+    "asks": "dcc-mrp",
     "title": "Order your response to a late delivery",
     "scenario": "A supplier says 12 UPS modules will arrive 3 weeks late. Put your actions in order, first to last.",
     "items": [
@@ -631,6 +635,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-hw",
     "title": "Replace a failed DIMM",
     "scenario": "A ticket asks you to replace a failed DIMM in a server that the owner has drained. Put the steps in order, first to last.",
     "items": [
@@ -672,6 +677,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-stor",
     "title": "Hot-swap a failed drive in a RAID array",
     "scenario": "A drive in a RAID 5 array has failed. The server keeps running. Put the steps in order, first to last.",
     "items": [
@@ -713,6 +719,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-hw dct-rack",
     "title": "Replace both power supplies one at a time",
     "scenario": "Both power supplies in a running server must be replaced. Put the steps in order, first to last.",
     "items": [
@@ -754,6 +761,7 @@ window.SCEN = (window.SCEN || []).concat([
       "dc-tech"
     ],
     "topics": [],
+    "asks": "dct-fiber",
     "title": "Clean and connect a fiber patch",
     "scenario": "You are about to plug a duplex fiber patch cord into a server optic. Put the steps in order.",
     "items": [

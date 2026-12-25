@@ -754,6 +754,13 @@ function work(t, how) {
   check('its online test: only puzzles and classes', puzzles('swe', 'test') === 6, names('swe', 'test').join(', '));
   check('puzzles for software and AI engineers, at most one for a data engineer, none for an analyst', puzzles('swe', 'tech') >= 3 && puzzles('ai-eng', 'tech') >= 1 && puzzles('data-eng', 'tech') <= 1 && !puzzles('data-analyst', 'tech'), ['swe', 'ai-eng', 'data-eng', 'data-analyst'].map((j) => puzzles(j, 'tech')).join(', '));
   none('SQL first for data engineers, analysts and analytics engineers, and it comes back', ['data-eng', 'data-analyst', 'analytics-eng'].filter((j) => names(j, 'tech')[0] !== 'sql' || names(j, 'tech').lastIndexOf('sql') < 3).map((j) => j + ': ' + names(j, 'tech').join(', ')));
+  // Data centers, buying and programs: what each of these interviews tests (research/72, part 4.4).
+  const opens = (job) => six(job, 'tech').map((s) => (s.now ? (s.now.live ? 'aloud ' : '') + s.now.id : 'none') + ' ' + ((s.now && firstOf(s.now)[0]) || '')), about = (job, topic) => six(job, 'tech').filter((s) => s.now && on(firstOf(s.now)[0], topic)).length;
+  check('a buyer plays a negotiation first, and then works on a case with costs', opens('procure')[0] === 'aloud role ' && /^case dcc-k/.test(opens('procure')[1]), opens('procure').join(', '));
+  check('it is the talk with a supplier', A.cases({ kind: 'role', topic: ['vendors'] }).join() === 'se#ss-31');
+  check('a program manager works on a case first, with its break-even point', opens('pm')[0] === 'case pm-k01', opens('pm').join(', '));
+  check('a technician gets server tasks, also in sets about other topics', about('dc-tech', 'hw') >= 3 && opens('dc-tech').some((x) => /^rank/.test(x)), opens('dc-tech').join(', '));
+  check('a capacity planner works out power and space', about('dc-capacity', 'dc-power') >= 1 && about('dc-capacity', 'dc-capacity') >= 1, opens('dc-capacity').join(', '));
   // A reader who does the first task of each set gets a new one each time, as long as there is one.
   const again = [], left = (k, x, done) => itemsOf(x.role).some((y) => !done[y.id] && k.id.split(',').includes(y.type) && /subjects=([^&]*)/.exec(k.href)[1].split(',').some((t) => on(y.id, t)));
   Object.keys(LIST).forEach((job) => ['tech', 'test'].forEach((kind) => { const x = set(job, kind, '2d'), done = {}; sets(x).forEach((s) => { if (!s.now || s.now.live) return; const id = firstOf(s.now).find((y) => !done[y]); if (!id && left(s.now, x, done)) again.push(job + ' ' + kind + ' set ' + s.num); if (id) done[id] = 1; }); }));
