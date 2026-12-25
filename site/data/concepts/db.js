@@ -133,7 +133,7 @@ window.CONCEPTS.add('db', {
     'union-all': { what: '1', how: '1-2', ex: '1', vs: '1-2', not: 'a join' },
     'conditional-aggregation': { name: 'Conditional aggregation (CASE, FILTER)', what: '1', how: '1-2', ex: '1', vs: '1', not: 'WHERE', texts: 'coding#speed' },
     'sql-lag-lead': { what: '1', how: '1', ex: '1', vs: '1', not: 'FIRST_VALUE and LAST_VALUE', texts: 'coding#history' },
-    'db-debug': { name: 'Debugging a wrong query', what: 'coding#debug.what:1-2', how: 'coding#debug.breaks:2/2', ex: 'coding#debug.points:3/2', vs: '-', texts: 'coding#debug' },
+    'db-debug': { name: 'Debugging a wrong query', what: 'coding#debug.what:1-2', how: 'coding#debug.breaks:1/2', ex: 'coding#debug.points:3/2', vs: '-', texts: 'coding#debug' },
     'sql-recursive-cte': { what: '1', how: '1-2', ex: '1', vs: '1', not: 'a plain CTE', texts: 'coding#state' },
     'gaps-and-islands': { what: '1', how: '1', ex: '1', vs: '-', texts: 'coding#islands' },
     'db-strings': { name: 'Strings in SQL', what: 'coding#strings.what:1', how: 'coding#strings.more:4/4', ex: 'coding#strings.points:2/2', vs: '-', texts: 'coding#strings' },

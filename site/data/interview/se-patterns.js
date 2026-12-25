@@ -7,7 +7,7 @@
       id: "story",
       name: "A story from your past",
       ask: "\"Tell me about a time...\", or \"Give me an example of...\". They want one real case. Your job is to pick it fast and to keep it short.",
-      short: "Halfway through [the project], [what changed], and we still delivered [what you delivered] on [the date]. The [user] and the [goal] stayed the same, so I kept [part of the work] and listed what had to go. I asked [who decides], \"If we can keep only one of these two, which one hurts more to lose?\" They chose [which], and I told the people who were waiting for the other one myself. Now I test the riskiest assumption in the first week.",
+      short: "Halfway through [the project], [what changed]. We still delivered [what you delivered] on [the date]. The user and the goal stayed the same, so I kept [part of the work] and listed what had to go. I asked [who decides]: \"If we can keep only one of these two, which one hurts more to lose?\" They chose [which], and I told the others myself. Now I test the riskiest assumption in the first week.",
       frame: [
         "**The result first.** One sentence that says what changed. It also tells them which story this is.",
         "**The problem.** Who had it, and what it cost them. Two sentences.",

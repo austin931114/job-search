@@ -286,7 +286,7 @@
     joins: {
       next: [
         { q: "How do you fix a sum that got too high?", a: "Sum first, then join. Or use `exists` if I only need to know that a payment is there." },
-        { q: "What kinds of join are there?", a: "Inner keeps only matching pairs. Left keeps every row of the left table, with nulls where nothing matches, and right is the mirror. Full outer keeps the matching pairs plus the unmatched rows of both sides. Cross pairs every row with every row. A self join joins a table to itself, like employees to their managers. For \"has at least one\" or \"has none\", `exists` and `not exists` don't multiply rows. [[pg_sel]]" }
+        { q: "What do a cross join and a self join do?", a: "A cross join pairs every row with every row. A self join joins a table to itself, like employees to their managers. For \"has at least one\" or \"has none\", `exists` and `not exists` don't multiply rows. [[pg_sel]]" }
       ] },
     grouping: {
       next: [

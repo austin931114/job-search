@@ -146,7 +146,7 @@ window.CONCEPTS.add('dc', {
     pdu: { how: '1', ex: '1', vs: '1', not: 'a rack PDU' },
     'n-plus-1': { how: '1-2', ex: '1', vs: '1', not: '2N', also: 'n distributed-redundant' },
     'two-n': { how: '1', ex: '1', vs: '1', also: 'dual-corded' },
-    tier: { what: 'dcc-power.trap:1/2', how: 'dcc-power.deep:1/2-4', ex: '1', vs: '1', not: 'an availability guarantee', also: 'concurrently-maintainable fault-tolerant' },
+    tier: { what: 'dcc-power.trap:2/2', how: 'dcc-power.deep:1/2-4', ex: '1', vs: '1', not: 'an availability guarantee', also: 'concurrently-maintainable fault-tolerant' },
     pue: { how: 'dcc-cooling.points:2-3', ex: '1', vs: '1', not: 'DCiE', texts: 'dcc-cooling', also: 'wue cue' },
     'hot-aisle': { how: '1', ex: '1', vs: '-', also: 'containment ashrae-range' },
     crac: { how: '2', ex: '1', vs: '1', not: 'a CRAH', also: 'crah chiller chilled-water cooling-tower economizer' },

@@ -47,6 +47,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         h: "Trap",
+        trap: "Calling any big file big data. If a database on one server handles it well, it isn't.",
+        tier: "less",
+        part: "trap"
+      },
+      {
+        h: "Trap",
         trap: "Adding reducers when one key has most of the records. All records of a key go to the same reducer, so that one stays slow.",
         tier: "less",
         part: "trap"
@@ -329,6 +335,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         ],
         tier: "more",
         part: "followups"
+      },
+      {
+        h: "Trap",
+        trap: "Running the yearly sales report on the app's own database. It reads millions of rows, and the small orders wait.",
+        tier: "more",
+        part: "trap"
       },
       {
         h: "Trap",

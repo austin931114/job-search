@@ -43,6 +43,7 @@
         "**The question that comes back most.** Why forward deployed work, and not a regular software engineer job, is asked in 8 Palantir reports in our question bank, from October 2024 to March 2026, sometimes with a check that you know how the two differ. [[qb1_tally qb1_pal_fde1]] One London report from February 2026 adds why the job suits you, and which skills you bring to it. [[qb1_pal_fde2]] So prepare a contrast with a product engineer, not only with a solutions engineer. What they ask next, in this topic, starts with that contrast."
       ],
       breaks: [
+        "Reasons that fit any engineering job, such as \"hard problems\". Name what only this job has: one customer at a time, and work inside their systems.",
         "They practice puzzles and forget the customer. One person with a Databricks offer called the vague problem the most important round. The people, the scope and the number to move came before any architecture. [[c_dbx]]",
         "They practice the customer talk and forget the code. In 4 of the 16 rejections where the writer says what went badly, it was the code or the time for it. [[tally]]",
         "They bring one company's rules on AI tools to the next company."
@@ -53,17 +54,23 @@
         "Read the posting for the words production, ambiguous, travel and prototype. They hint at the rounds to come."
       ],
       next: [
-        { q: "\"Why forward deployed, and not a software engineer job on a product team?\"", a: "Contrast the two. A product engineer builds one product for many users, from a roadmap, deep in one codebase. A forward deployed engineer solves one customer's problem inside their data and systems, in short cycles, with unclear requests and often travel, and is judged by use. Then say which you want, and why." },
-        { q: "And \"What will you miss?\"", a: "Be honest: a codebase that you own for years, and long stretches of quiet focus. Then say why the trade is worth it, with one moment when the customer side gave you more than the code did." },
+        { q: "\"What will you miss?\"", a: "Be honest: a codebase that you own for years, and long stretches of quiet focus. Then say why the trade is worth it, with one moment when the customer side gave you more than the code did." },
         { q: "And \"Which of your skills will make you good at it?\"", a: "Two skills, each with proof in one sentence. One technical, such as a pipeline that you shipped and that runs every night. One with people, such as turning a vague request into a plan that the customer signed off." },
+        { q: "What is the difference between a solutions engineer and a forward deployed engineer, and which one are you?", a: "The difference is when they join and what they leave behind. A solutions engineer works before the sale and wins the technical yes, so they leave a decision and are measured by deals won. A forward deployed engineer works mostly after the sale, inside the customer's systems, and leaves working software, measured by use and results. I'm closer to [one of the two], because [what you enjoy most]." },
         { q: "How many rounds will there be?", a: "Ask for the full list, because it changes fast. In May 2026 a newsletter for engineers heard that Google had gone from four to six interviews over several weeks to as few as two in two days. [[pragmatic]]" },
         { q: "Is it like a software engineer loop?", a: "At some companies, nearly. Scale AI's rounds had a hard coding test and debugging in a very large code base, and one person there felt that the bar was the same. [[c_scale]] At Cognition the hard part was the questions about why, not the code. [[c_cog]]" },
         { q: "Is it like a solutions engineer loop?", a: "The customer part is. The rest has fewer demos and more code. Demos are named in 59% of solutions engineer postings and in 20% of forward deployed ones. [[tally]]" }
       ],
-      q: "What is the difference between a solutions engineer and a forward deployed engineer, and which one are you?",
-      a: "Both are technical, and both work with customers. The difference is when they join and what they leave behind. A solutions engineer works before the sale. They learn the problem, show that the product solves it, and win the technical yes. What they leave behind is a decision. A forward deployed engineer works mostly after the sale, inside the customer's systems. They write code that runs there, and they bring back what the product is missing. What they leave behind is working software. So the first is measured by deals won, and the second by use and results. I'm closer to [one of the two], because [what you enjoy most: many customers and short cycles, or one customer and something that runs on Monday]. My proof is [one project in a sentence]. Titles are not always reliable, though. So I'd like to ask you: who owns the code when the project ends, and what would you measure me on after six months?",
-      short: "The difference is when they join and what they leave behind. A solutions engineer works before the sale and wins the technical yes, so they leave a decision and are measured by deals won. A forward deployed engineer works mostly after the sale, inside the customer's systems, and leaves working software, measured by use and results. I'm closer to [one of the two], because [what you enjoy most].",
-      points: ["**When and what.** The difference is when each one joins and what they leave behind.", "**Solutions engineer.** Before the sale: wins the technical yes, leaves a decision, measured by deals won.", "**Forward deployed.** Mostly after the sale: code inside the customer's systems, leaves working software, measured by use and results.", "**Your side.** Which one you are closer to, why, and one project as proof.", "**Ask back.** Who owns the code at the end, and what would you measure me on after six months?"],
+      q: "Why the forward deployed job, and not software engineering on a product team?",
+      a: "The two jobs differ in who you build for. A product engineer builds one product for many users, from a roadmap, deep in one codebase. A forward deployed engineer solves one customer's problem inside their data and systems, in short cycles, with unclear requests and often travel, and is judged by use. I want the second, because [what you enjoy most, such as seeing somebody use it on Monday]. At [employer] I [a case where you worked next to the user]: we had [the problem], I [what you did], and [the result]. I know what I'd miss: [one true thing, such as a codebase that you own for years]. The trade is worth it, because [one moment when the customer side gave you more than the code did]. May I ask you something, too? What would you measure me on after six months?",
+      short: "A product engineer builds one product for many users, from a roadmap, deep in one codebase. A forward deployed engineer solves one customer's problem inside their data and systems, in short cycles, with unclear requests and often travel. I want the second, because [what you enjoy most]. At [employer] I [a case where you worked next to the user], and [the result]. What I'd miss is [one true thing].",
+      points: [
+        "**Product team.** One product for many users, from a roadmap, deep in one codebase.",
+        "**Forward deployed.** One customer's problem, in their data and systems, in short cycles, judged by use.",
+        "**Your reason.** What you enjoy most about it.",
+        "**One proof.** A case where you worked next to the user, with its result.",
+        "**The price.** One true thing that you'd miss, and why the trade is worth it."
+      ],
       basis: "frame",
       own: "Fill the blanks before the first call. If the job is the other kind, change the third blank, not the truth.",
       s: "firstround cresta tally ramp",
@@ -202,6 +209,7 @@
         { q: "What was your part in it?", a: "One decision that was yours, and who did the rest." },
         { q: "What would you do differently?", a: "One real change. Then say where you have already done it that way." },
         { q: "What did the customer say?", a: "One sentence that they really said, good or bad." },
+        { q: "\"Tell me about a time you had to tell a customer something they did not want to hear.\"", a: "Say in the first sentence what they will not get. Show the proof: the real problem, with its number. Offer two choices: a smaller part on time, or everything later. If they ask for both, don't promise it." },
         { q: "\"Which weakness could get in your way in this job?\"", a: "One real weakness that matters here, not a strength in disguise. Say the moment it would show, such as giving a date on a customer call too fast, and the habit that catches it now." },
         { q: "And \"When did it last show, and who noticed?\"", a: "A recent case with a cost, such as a teammate who had to redo work, or a customer who waited. Then what you changed, and how you know that it helps." },
         { q: "And \"Why do you think you do that?\"", a: "Go one level down, to the cause, such as wanting to please the customer in the moment. Name the cause and the rule that you follow now: \"I never give a date on the call. I give it by the end of the day.\"" },
@@ -212,10 +220,16 @@
         { q: "No story fits the question.", a: "Say so, and ask for another one. The person with the 26 stories did that once, and got the offer. [[c_nde]]" },
         { q: "Tell me about a time you found an error in data that other people relied on.", a: "An example of the shape: \"Our monthly report showed a 15% jump in new accounts, and leadership was about to present it. I owned that report. I compared the count with the source system, and found that a changed join counted every account with two addresses twice. The real rise was 4%. I told my manager the same day, sent the corrected number, and added a row count check that now runs before every report. It has caught two more problems since then.\"" }
       ],
-      q: "Tell me about a time you had to tell a customer something they did not want to hear.",
+      q: "Tell me about a difficult situation at work, and how you handled it.",
       a: "A customer wanted ten years of history loaded before their launch, and I told them that it wouldn't be ready. It was a small retailer, and the launch was four weeks away. My first tests showed two date formats in the old records, and about one record in twelve was wrong. I could have said, \"We'll try.\" I called their operations lead the same day. I showed three bad records and what they would do to the first report. Then I gave two choices: launch with two clean years, or move the date by three weeks. They weren't happy. They asked for both, and I said that I couldn't promise that. They took the two years. We launched on time, and the rest was loaded five weeks later. What I learned is to test the oldest data first. Now I ask for a sample of the worst records before I name any date.",
-      short: "[A customer, by type] wanted [what they asked for] by [their date], and I had to tell them it wouldn't be ready. I'd found [the problem, with its number], so I called [the person] the same day and showed them [the proof]. I offered two choices: [a smaller part] on time, or all of it by [a later date]. They took [their choice], and [the result]. Now I [what I do differently].",
-      points: ["**Bad news first.** The first sentence says what they would not get.", "**Proof.** Show the real problem, with its number.", "**Two choices.** A smaller part on time, or everything later.", "**Hold the line.** If they ask for both, don't promise it.", "**What changed.** One thing you do differently since then."],
+      short: "[A customer, a user or my boss] wanted [what they asked for] by [their date], and I had to tell them it wouldn't be ready. I'd found [the problem, with its number], so I called [the person] the same day and showed them [the proof]. I offered two choices: [a smaller part] on time, or all of it by [a later date]. They took [their choice], and [the result]. Now I [what I do differently].",
+      points: [
+        "**The situation.** One sentence: who wanted what, and what stood in the way.",
+        "**Your part.** What you did the same day, said with \"I\".",
+        "**Proof and choices.** The real problem with its number, and two ways out of it.",
+        "**The result.** How it ended, with a number.",
+        "**What changed.** One thing that you do differently since then."
+      ],
       basis: "sample",
       own: "This story is made up. Use the shape: the bad news in the first sentence, the proof, two choices, what they chose, what you changed afterwards.",
       s: "aws_hire cresta",

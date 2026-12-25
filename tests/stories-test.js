@@ -314,9 +314,9 @@ check('both parts open', (open('workstyles.html', '?part=pairs', {}).html().matc
   check('every question of the topic "stories" has its kind, or stands in NO_STORY', !open1.length, open1);
   // The kinds stand in their order: the story of the closest one counts, then that of the next one, and then one that fits too.
   const tale = (s) => ({ s, t: 'b', a: 'c', r: 'd', at: '2026-12-24' }), at = (stories, ref) => L.forRef({ stories }, ref), name = (f) => [f.kind.id, f.pid, f.x && f.x.s, f.may && f.may.s];
-  same2('the closest kind first', name(at({ 'pm-s02': tale('A late date'), p06: tale('A no') }, 'se#stories')), ['bad-news', 'pm-s02', 'A late date', null]);
-  same2('then the next one', name(at({ p06: tale('A no') }, 'se#stories')), ['say-no', 'p06', 'A no', null]);
-  same2('without one, the first kind, and the story that can answer it too', name(at({ 'pm-s09': tale('A mistake') }, 'se#stories')), ['bad-news', 'pm-s02', null, 'A mistake']);
+  same2('the closest kind first', name(at({ 'pm-s02': tale('A late date'), p05: tale('An upset customer') }, 'se#stories')), ['difficult-customer', 'p05', 'An upset customer', null]);
+  same2('then the next one', name(at({ 'pm-s02': tale('A late date') }, 'se#stories')), ['bad-news', 'pm-s02', 'A late date', null]);
+  same2('without one, the first kind, and the story that can answer it too', name(at({ 'all-b06': tale('A project') }, 'hire#datachoice')), ['decision', 'pm-s05', null, 'A project']);
   check('a question about the work has no story', at({ 'pm-s02': tale('A late date') }, 'network#dns') === null);
   // The link of a practice page opens the story that the page shows, for every question and also when a kind has two stories.
   const many = {}; L.kinds.forEach((k) => k.ids.forEach((id, i) => { many[id] = Object.assign(tale(k.id + ' ' + i), { at: '2026-12-' + (10 + i) }); }));

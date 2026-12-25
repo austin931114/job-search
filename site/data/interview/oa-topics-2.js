@@ -262,9 +262,9 @@
         "**Set the depth from AWS's own lists.** For support profiles, the Cloud Support Associate skills map. For data profiles, the four domains of the Data Engineer Associate exam, weighted 34, 26, 22 and 18 percent. [[aws_skills dea_guide]]"
       ],
       breaks: [
-        "Answering the survey to look ideal instead of consistent.",
-        "Choosing broad profiles that you can't go deep in.",
         "Acting on the first message in the simulation before reading the rest.",
+        "Choosing broad profiles that you can't go deep in.",
+        "Answering the survey to look ideal instead of consistent.",
         "Assuming the software engineer test's AI rule carries over."
       ],
       checks: [

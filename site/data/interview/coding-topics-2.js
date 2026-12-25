@@ -184,8 +184,8 @@
         ]
       ],
       breaks: [
-        "**\"Columns match by name.\"** They match by position. When the types agree, a swap runs with no error: SQLite put 30 in `store_id` and 1 in `qty` (tested).",
         "**Fixing everything at once.** Fix one fault, rerun, compare.",
+        "**\"Columns match by name.\"** They match by position. When the types agree, a swap runs with no error: SQLite put 30 in `store_id` and 1 in `qty` (tested).",
         "**Using a `SELECT` alias in `WHERE`.** `WHERE` runs before `SELECT`, so PostgreSQL 16 rejected it (tested), and so does MySQL. [[pg-select]] [[mysql-alias]] SQLite 3.54 and DuckDB 2.0.1 accepted it (tested), so a query that ran on your laptop can fail in the round.",
         "**Filtering a partitioned table on the event time only, or wrapping the partition column in a function.** The query is right but reads every partition. Filter on the partition column itself."
       ],

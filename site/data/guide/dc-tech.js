@@ -423,8 +423,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "blocks": [
       {
         "h": "Short answer",
-        "ask": "A fiber link is down. What do you check?",
-        "p": "First: does light arrive? I read the receive power of the optic, the plug-in part that turns electrical signals into light. Near minus 40 dBm (the unit for light power) means no light at all, and a weak reading points at dirt or a bad patch cord. Then I check the path, one change at a time: both ends seated, the right fiber for the optic, transmit going to receive. I inspect and clean the connectors. If it is still down, I swap the patch cord, then the optic, and note each step.",
+        "ask": "What do you know about fiber, and what do you check when a link is down?",
+        "p": "Multimode fiber is for short runs in a building, single-mode for long ones, and the optics at both ends must fit the type. When a link is down, I read how much light the optic receives: near minus 40 dBm means none, and a weak value points at dirt or a bad patch cord. I check that both ends are seated and that transmit goes to receive. Then I clean the connectors, swap the patch cord, then the optic, and note each step.",
         "tier": "more",
         "part": "short"
       },
@@ -1793,6 +1793,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Follow-up questions",
         "ul": [
+          "**What are Active Directory, organizational units and Group Policy?** Active Directory is Microsoft's directory of a company's users, computers and groups, and its domain controllers check each sign-in. An organizational unit (OU) is a folder in it, so each department can have its own rules and admins. Group Policy is the set of settings, such as a screen lock or a mapped drive, that the domain or an OU sends to its users and computers. The OU closest to the user usually wins.",
           "**The account keeps locking again. Why?** A phone or a saved password probably still sends the old one. I find that device and update it.",
           "**The account is disabled. Do you turn it on?** Not yet. I find out who disabled it and why, because it may be on purpose, for example when someone left.",
           "**Security group or distribution group?** A security group gives permissions to folders, printers and applications. A distribution group only delivers email.",

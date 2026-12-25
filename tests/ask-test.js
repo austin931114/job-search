@@ -242,9 +242,10 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
       l.forEach((x, i) => {
         const t = A.topicOf(x.ref), before = first[t];
         // In a topic: most reported first. Between topics: a question never waits for a topic that has fewer reports in all
-        // its questions. 50 reports on other rounds count as one.
+        // its questions. 50 reports on other rounds count as one. The technical sets of a final loop are cut already, and there a question
+        // may come one set earlier when it is worth nearly as much (near in ask.js).
         if (before && (all[x.ref] || 0) > (all[before] || 0) && n[x.ref] > 1) order.push(id + ' ' + before + ' before ' + x.ref);
-        if (!before && !about(x.ref) && n[x.ref]) l.slice(0, i).forEach((y) => { if (!about(y.ref) && total[A.topicOf(y.ref)] < n[x.ref]) order.push(id + ' ' + y.ref + ' before ' + x.ref); });
+        if (!before && !about(x.ref) && n[x.ref]) l.slice(0, i).forEach((y, k) => { if (!about(y.ref) && total[A.topicOf(y.ref)] * (x.tech && i - k <= 5 ? 1.25 : 1) < n[x.ref]) order.push(id + ' ' + y.ref + ' before ' + x.ref); });
         first[t] = x.ref;
       });
     });

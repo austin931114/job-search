@@ -429,20 +429,21 @@
         "If the firewall blocks the normal test, use TCP: `sudo traceroute -T -p 443 host`."
       ],
       next: [
+        { q: "A customer sends you an mtr report with 60 percent loss at line 4 and no loss at the last line. What do you say?", a: "The path is fine. If line 4 really lost 60 percent, every line after it would show loss too, and the last line shows none. The router at line 4 answers only some test messages: rate limiting. I explain that kindly and go back to what the customer sees. Loss that starts at one line and stays to the end would be different: then I find who owns that line." },
         { q: "What does traceroute send, and what comes back?", a: "On Linux it sends UDP packets to high, unlikely ports, starting at 33434, with a TTL of 1, then 2, and so on. Each router that drops a packet because its TTL reached zero sends back ICMP Time Exceeded, and that is one line. The target itself answers Port Unreachable, which ends the trace. `-I` uses ICMP echo instead, and `-T` a TCP SYN. [[man-traceroute rfc-792]]" },
         { q: "And on Windows?", a: "`tracert` sends ICMP echo requests with a growing TTL, up to 30 steps by default. The target answers with an echo reply. A star means that a router sent no Time Exceeded in time. `pathping` sends many probes and shows the loss at each router. [[man-tracert]]" },
         { q: "What is ICMP for, and why should you not block all of it?", a: "ICMP carries messages about delivery: echo for ping, Time Exceeded for traceroute, and Destination Unreachable when a packet cannot be delivered. It reports problems; it does not make IP reliable. One kind of Destination Unreachable tells a sender that its packets are too big for the path. Block it, and large packets vanish while small ones work. [[rfc-792 rfc-1191]]" }
       ],
-      q: "A customer sends you an mtr report with 60 percent loss at line 4 and no loss at the last line. What do you say?",
-      a: "I say that the path is fine. If line 4 really lost 60 percent of the packets, every line after it would show loss as well. The last line shows none, so the packets get through. The router at line 4 answers only some of these test messages, because it has more important work. This is called rate limiting. I would explain it kindly, because the report looks alarming. Then I go back to what the customer sees: which app, which time, which users. If the loss started at one line and stayed until the end, it would be different. Then I would ask who owns that line, the customer's provider or AWS, and I would ask for the same test in the other direction. The way back can be different. I have not read such reports at work yet. The rule that I keep is: the last line decides.",
+      q: "How do ping and traceroute work, and how do you read the result?",
+      a: "ping sends an ICMP echo request and waits for the reply. traceroute sends packets with a TTL of 1, then 2, and so on. Every router lowers the TTL by one, and the one that reaches zero drops the packet and reports back, so each line is one router on the way. Say a customer sends me an mtr report with 60 percent loss at line 4 and no loss at the last line. I say that the path is fine. If line 4 really lost 60 percent of the packets, every line after it would show loss as well. The last line shows none, so the packets get through. The router at line 4 answers only some of these test messages, because it has more important work. This is called rate limiting. I would explain it kindly, because the report looks alarming. Then I go back to what the customer sees: which app, which time, which users. If the loss started at one line and stayed until the end, it would be different. Then I would ask who owns that line, the customer's provider or AWS, and I would ask for the same test in the other direction. The way back can be different. I have not read such reports at work yet. The rule that I keep is: the last line decides.",
       basis: "know",
-      short: "The path is fine. If line 4 really lost 60 percent, every line after it would show loss too, and the last line shows none. The router at line 4 answers only some test messages: rate limiting. I explain that kindly and go back to what the customer sees. Loss that starts at one line and stays to the end would be different: then I find who owns that line.",
+      short: "`ping` sends an ICMP echo request and waits for the reply, so I see whether the target answers and how fast. `traceroute` sends packets with a TTL of 1, then 2, and so on. Every router lowers the TTL by one, and the one that reaches zero drops the packet and reports back. So I see each router on the way. I read the last line first: loss only in the middle is normal.",
       points: [
+        "ping: does the target answer, and how fast?",
+        "traceroute sends packets with a TTL of 1, then 2, then 3.",
+        "The router where the TTL reaches zero drops the packet and reports back.",
         "Read the last line first; it decides.",
-        "Loss in a middle line only is rate limiting, not real loss.",
-        "Real loss starts at one line and stays until the end.",
-        "Stars mean a router did not answer; later lines may still work.",
-        "Ask for the test in the other direction; the way back can differ."
+        "Real loss starts at one line and stays until the end."
       ],
       s: "man-traceroute man-mtr rfc-791 rfc-792 vpc-path-mtu-discovery"
     },

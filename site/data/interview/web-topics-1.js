@@ -803,12 +803,12 @@
         "Against SQL injection, also give the app's database user only the rights that it needs. Then a mistake does less damage."
       ],
       breaks: [
-        "**\"I can see another customer's orders.\"** Treat it as urgent. The owner check is missing, or a cache mixes people up.",
+        "**\"I would block the address.\"** With thousands of addresses that does not help, and one address can stand for a whole office.",
         "**\"Traffic is ten times normal, and the site is slow.\"** It's a flood, or a sale that went well. Look before you block.",
         "**\"AWS wrote to us about a key.\"** When a key shows up in public, AWS can limit it with a quarantine policy. Follow the steps in the message, and don't remove the policy. [[iam_quar]]",
         "**\"Our form stopped working.\"** The firewall took normal text for an attack. See AWS WAF.",
         "**\"Lock the account after three failed sign-ins.\"** Then an attacker can lock out real users on purpose. Slow the tries down, or ask for a second step.",
-        "**\"I would block the address.\"** With thousands of addresses that does not help, and one address can stand for a whole office.",
+        "**\"I can see another customer's orders.\"** Treat it as urgent. The owner check is missing, or a cache mixes people up.",
         "**\"Just add servers.\"** That helps for a while, and it costs money. Set an upper limit, and an alarm on the bill."
       ],
       checks: [

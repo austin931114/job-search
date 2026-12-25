@@ -408,16 +408,16 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "part": "short", "h": "Short answer", "tier": "more",
         "ask": "What do the settings of a circuit breaker mean, such as long time and instantaneous?",
-        "p": "Each setting of a large breaker says at which current it opens, which cuts the power, and how long it waits. Long time is for an overload: the higher the current, the sooner it opens. Short time is for a short circuit: it waits a moment, so that a breaker closer to the fault can open first. Instantaneous is for a very large fault, and it opens at once. Ground fault is for current that flows to ground. An engineer chooses the settings in a coordination study, so that a fault in one rack does not open the main breaker. I never change a setting on my own."
+        "p": "Each setting says at which current the breaker opens and how long it waits. Long time is for an overload: the higher the current, the sooner it opens. Short time is for a short circuit, and waits a moment so that a breaker closer to the fault opens first. Instantaneous is for a very large fault and opens at once. Ground fault is for current that flows to ground. An engineer chooses the settings, never me."
       },
       {
         "part": "points", "h": "Key points", "tier": "more",
         "ul": [
-          "Large breakers have up to four settings, called LSIG: long time, short time, instantaneous and ground fault. Each has a pickup, the current at which it reacts. All but instantaneous also have a delay.",
-          "Long time is for an overload. Its delay gets shorter as the current grows, so a small, short peak does not open the breaker.",
-          "Short time and instantaneous are for short circuits. The short delay leaves a breaker closer to the fault the time to open first.",
-          "With good coordination, only the breaker closest to the fault opens, and everything else keeps its power.",
-          "After a trip, the cause comes first. Nobody switches the breaker on again before the circuit and its equipment are known to be safe."
+          "An engineer chooses the settings, in a coordination study.",
+          "Long time is for an overload. The higher the current, the shorter the wait.",
+          "Short time and instantaneous are for short circuits. The short delay lets the breaker closer to the fault open first.",
+          "Ground fault is for current that flows to ground.",
+          "Only the breaker closest to the fault should open."
         ]
       },
       {
@@ -433,7 +433,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "part": "trap", "h": "Trap", "tier": "more",
-        "trap": "**Raising a setting, because the breaker keeps opening.** The setting protects the cables and the equipment behind the breaker. If it is higher, they can overheat, and a breaker further up may open first. Look for the cause. Only an engineer changes a setting."
+        "trap": "**Raising a setting, because the breaker keeps opening.** It protects the cables behind the breaker. Look for the cause."
       },
       {
         "part": "trap", "h": "Trap", "tier": "more",

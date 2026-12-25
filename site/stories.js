@@ -82,11 +82,11 @@
   // there are more kinds, the closest one comes first: its story counts, and else that of the next one. tests/stories-test.js finds a question
   // of the topic "stories" that is missing here. NO_STORY: those where a story of the reader is no answer.
   var ASKED = {
-    'hire#intro': 'intro', 'hire#manager': 'why', 'dct-hire': 'why', 'hire#switch': 'why leaving', 'se#leader': 'why strengths', 'hire#strengths': 'strengths', 'support#g-fail': 'weakness', 'hire#gap': 'leaving', 'dct-shift': 'shifts',
+    'hire#intro': 'intro', 'hire#manager': 'why', 'dct-hire': 'why', 'hire#switch': 'why leaving', 'se#leader': 'why strengths', 'hire#strengths': 'strengths weakness', 'support#g-fail': 'weakness', 'hire#gap': 'leaving', 'dct-shift': 'shifts',
     'incident#ai-work': 'ai-use', 'psk-aicode': 'ai-use', 'bi#ai': 'ai-use', 'support#g-how': 'learn-fast',
     'se#manager': 'proudest', 'se#present': 'proudest', 'devops#p-why': 'proudest', 'support#y-resume': 'proudest hard', 'aieng#ps-project': 'built-used proudest', 'revops#gtmloop': 'simplify built-used', 'oa#hirevue': 'built-used simplify',
     'hire#conflict': 'conflict', 'hire#disagree': 'persuade', 'hire#teammate': 'feedback conflict', 'hire#nopower': 'influence', 'hire#lead': 'lead-team', 'hire#lowperf': 'teaching lead-team', 'it-hire': 'difficult-customer', 'dcc-interview': 'vendor',
-    'support#y-reflect': 'mistake forecast-wrong', 'hire#aiscreen': 'hard', 'sup-dep-lp': 'hard outage', 'devops#post': 'outage hard mistake', 'se#stories': 'bad-news say-no difficult-customer', 'hire#honest': 'ethics mistake', 'revops#ownership': 'safety raise-bar',
+    'support#y-reflect': 'mistake forecast-wrong', 'hire#aiscreen': 'hard', 'sup-dep-lp': 'hard outage', 'devops#post': 'outage hard mistake', 'se#stories': 'difficult-customer hard bad-news', 'hire#honest': 'ethics mistake', 'revops#ownership': 'safety raise-bar',
     'se#p-story': 'ambiguity', 'hire#notmyjob': 'not-my-job', 'hire#faster': 'simplify', 'hire#datachoice': 'decision', 'hire#standard': 'raise-bar', 'hire#fastgood': 'fast-quality', 'incident#adv-trade': 'decision facts', 'analytics#ba-push': 'urgent'
   };
   var NO_STORY = 'sol-values network#stories'.split(' ');

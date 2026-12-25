@@ -221,8 +221,8 @@
           note: "A rule with only `and`, such as `amount >= 1000`, came out as the same `all` list the rules above use, so `evaluate` works on it unchanged. `a > 1 or b > 2 and c > 3` came out as an `any` node holding `a > 1` and an `all` node holding `b > 2` and `c > 3`, because `and` binds tighter than `or`; `holds` walks that tree. A missing bracket, an unknown character, an unknown operator and two conditions with nothing between them each raised a `ValueError` that says where. On 500 random rules with brackets, `holds` agreed with Python's own `and` and `or` on every record (tested). Each grammar rule is one small function that calls the next, which is called recursive descent. [[c-stripe-swe]]" }
       ],
       breaks: [
-        "**`eval` on the rule text.** It runs any code in the string. [[py-functions]]",
         "**Changing state before checking.** A failed transfer must leave both balances as they were.",
+        "**`eval` on the rule text.** It runs any code in the string. [[py-functions]]",
         "**A class for everything.** A dict and a few functions are fine when they read clearly. Say why you chose either.",
         "**An unknown operator that silently never matches.** Check the rules when they are loaded."
       ],

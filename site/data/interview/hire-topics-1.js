@@ -168,11 +168,11 @@
         "**A product map, with Databricks as the example (December 2026).** Data sits in open table formats, Delta Lake and Apache Iceberg, so other tools can read the same files. Unity Catalog decides who may see what, and records where data came from. Then come a SQL warehouse, Lakeflow for loading data and running pipelines, Agent Bricks for AI agents, Lakebase, a managed Postgres database for apps, and Genie, which answers business questions in plain words. [[qb1_dbx_plat]] Its guide says that the hiring manager may ask what you know of its products. [[dbx_pdf]] Write five such lines for each employer, from its own pages."
       ],
       breaks: [
-        "A project story that says \"we\" all the way through, so the manager can't find your part.",
+        "Praise that fits any company. If a competitor's name fits just as well, start again.",
         "Appearing unprepared for basic questions: a top mistake for 38% of hiring managers in a 2024 LinkedIn survey reported by CNBC. [[li_mistakes]]",
         "Appearing uninterested: 51% in the same survey, the third most named mistake. [[li_mistakes]]",
         "Talking only about the company, and not about this team's work.",
-        "Praise that fits any company. If a competitor's name fits just as well, start again."
+        "A project story that says \"we\" all the way through, so the manager can't find your part."
       ],
       checks: [
         "Pick one project for this job family. Practice it in 3 to 5 minutes: the problem, your part, two decisions, the result, and what you would change.",
@@ -184,9 +184,6 @@
         "For a public company, read the risk factors in the last annual report and a summary of the last earnings call. Note two challenges, and what you would do about one of them in this job. [[qb1_sfops]]"
       ],
       next: [
-        { q: "\"What was the hardest part?\"", a: "One real difficulty, what you tried first, and what worked in the end." },
-        { q: "\"What would you do differently?\"", a: "One honest change, and the reason for it." },
-        { q: "\"Why did you leave your last job?\"", a: "See the topic \"Why did you leave, and what have you done since?\"" },
         { q: "\"Tell me what you know about us.\"", a: "In under a minute: what they sell and to whom, one customer story with its result, and one thing that you tried yourself." },
         { q: "\"How did we start, and what makes us different?\"", a: "Two sentences of the founding story, from their own About page or the founder's posts. Then one difference that you can explain and check, such as how they price or how they deploy. \"Better technology\" is not one." },
         { q: "\"Why us, and not one of the others?\"", a: "Three reasons. The product: \"I tried it, and [one concrete thing that you liked or that surprised you].\" How they work: \"I read [a page, a post or a talk], and you [one specific thing, such as letting support engineers fix small bugs].\" Their customers: \"They are [who], and I know their problems, because [your link to them].\" You can add: \"You aren't the only company I'm talking to. But for most of the others I couldn't say these three sentences.\" End with one open question that you can't answer from outside." },

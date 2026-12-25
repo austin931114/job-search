@@ -28,7 +28,6 @@ const DIR = process.argv[2] || path.join(ROOT, 'research_notes', 'Asked question
 const OWN = {
   'sol-values': 'Which of our values fits you best? Give me an example.',
   'sol-obs': 'How do logs get from a customer\'s servers into Sumo Logic?',
-  'sol-devsecops': 'What is GitLab, and what does it do for a team?',
   'sol-dsml': 'How does a project in Dataiku work?',
   'sol-code': 'Build a small API in Python with these endpoints.',
   'sup-dep-map': 'Which topics come up in a support interview?',
@@ -36,6 +35,8 @@ const OWN = {
   'sup-web-cases': 'It works in one place and fails in another. Where do you look first?',
   'ae-how': 'How do people prepare for a data interview?',
   'bi#star': 'How do you design a data model, such as a star schema?',
+  'dct-fiber': 'What do you know about fiber, and what do you check when a link is down?',
+  'it-tickets': 'How do you set the priority of a ticket?',
   'bi#incremental': 'What is an incremental model, and when would you use one?',
   'bi#case': 'Charging sessions fell 15% last week. How would you find out why?',
   'industry#fin-pay': 'What do you know about the payments and card industry?',
@@ -83,6 +84,8 @@ const refs = topics.flatMap((id) => { const t = Ask.topic(id); return t.core.con
 const banks = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).sort().map((f) => Object.assign({ name: f.slice(0, -5) }, JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')))).filter((b) => (b.rows || []).length) : [];
 if (!banks.length) { console.error('No question bank with rows in ' + DIR + '. Nothing was written.'); process.exit(1); }
 const before = fs.existsSync(OUT) ? Number((/ in (\d+) question banks/.exec(fs.readFileSync(OUT, 'utf8').slice(0, 200)) || [])[1]) || 0 : 0;
+// These reports only say that there was an online test. They count for the round, but for no question.
+const NO_QUESTION = /^(Take an online coding test before the interviews|Online test: only the format and the topic were noted)\.$/;
 const rows = [], every = [], said = {}, same = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 // The report behind a row: its page without the parts of the address that vary, or its label when it has no address.
 const pageOf = (r) => { const s = r.src || []; return (/^https?:/.test(s[1] || '') ? s[1].replace(/^https?:\/\/(www\.)?/, '').replace(/#.*$|[?&]utm_[^&]*/g, '').replace(/^(leetcode\.com\/discuss\/post\/\d+).*/, '$1').replace(/\/$/, '') : s[0] || '') + ' ' + (r.year || ''); };
@@ -100,7 +103,7 @@ banks.forEach((b) => {
     jobs.filter((j) => j !== '*' && families.indexOf(j) < 0).forEach((j) => problems.push(id + ': no job family ' + j));
     const x = { ref, fams, kind: r.kind, year: Number(r.year) || 0, label: String((r.src || [])[0] || ''), url: String((r.src || [])[1] || ''), page: pageOf(r) };
     every.push(x);
-    if (!ref) return; // the site has no answer to it yet
+    if (!ref || (/^(coding#tests|se#assessment)$/.test(ref) && NO_QUESTION.test(r.words))) return; // the site has no answer to it yet, or the report names no question
     if (!Ask.topicOf(ref) || Ask.case(ref)) { problems.push(id + ': no question ' + r.ref); return; }
     mine[ref] = (mine[ref] || 0) + 1; rows.push(x);
   });

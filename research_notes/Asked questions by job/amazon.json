@@ -1515,7 +1515,7 @@
   },
   {
    "id": "B083",
-   "ref": "web#code-python",
+   "ref": "coding#pyquick",
    "jobs": [
     "aws-support"
    ],
@@ -1529,7 +1529,7 @@
   },
   {
    "id": "B083-2",
-   "ref": "web#code-python",
+   "ref": "coding#pyquick",
    "jobs": [
     "aws-support"
    ],

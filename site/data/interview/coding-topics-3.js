@@ -163,8 +163,8 @@
           note: "Cost: O(n) time, O(1) extra memory. On unsorted data for a pair sum, sort first (O(n log n)) or use a dict." }
       ],
       breaks: [
-        "**Two pointers for a pair sum on unsorted data.** The moves only make sense when the list is sorted.",
         "**Moving the taller line.** The width shrinks and the height is still capped by the shorter line, so it can never help.",
+        "**Two pointers for a pair sum on unsorted data.** The moves only make sense when the list is sorted.",
         "**`while i <= j`.** With i equal to j there is only one item, not a pair."
       ],
       checks: [
@@ -614,9 +614,9 @@
           note: "On a 7-node made-up tree (1 has children 2 and 3, 2 has 4 and 5, 3 has 6, and 5 has 7), depth gave 4 and the levels were 1; 2, 3; 4, 5, 6; 7. A chain of 5,000 nodes made the recursive `depth` raise `RecursionError`, and the queue version handled it (tested). Cost: O(n), each node once." }
       ],
       breaks: [
-        "**Checking a search tree against the children only.** A 6 placed under the 3 in the left half of a 5 passes that check but breaks the tree; passing the low and high bounds catches it (tested).",
+        "**Forgetting the empty tree.** Depth 0, and no levels.",
         "**Recursion on a very deep tree.** It hits Python's recursion limit. Use a queue or your own stack.",
-        "**Forgetting the empty tree.** Depth 0, and no levels."
+        "**Checking a search tree against the children only.** A 6 placed under the 3 in the left half of a 5 passes that check but breaks the tree; passing the low and high bounds catches it (tested)."
       ],
       checks: [
         "**Binary tree:** each node has at most two children, left and right.",

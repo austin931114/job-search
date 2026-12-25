@@ -178,10 +178,10 @@
       },
       why: "A setup problem costs more than a hard question: the clock runs on, a second monitor can end a proctored test, and an attempt may be gone.",
       breaks: [
-        "A second monitor still plugged in, or a phone on the desk that the test didn't ask for.",
+        "Starting a new attempt after a dropped connection, on a platform that limits attempts.",
         "Mail, chat or an AI app open in the background, which can look like a second window.",
         "A VPN or a browser extension that blocks the camera or the test page.",
-        "Starting a new attempt after a dropped connection, on a platform that limits attempts."
+        "A second monitor still plugged in, or a phone on the desk that the test didn't ask for."
       ],
       checks: [
         "Unplug the second monitor. Use wired Ethernet or strong Wi-Fi of at least 15 Mbps, the speed that Karat recommends.",

@@ -238,9 +238,9 @@
         "**The panel itself.** \"County IT jobs: the panel and the checks\" covers the panel questions and the checks after it."
       ],
       breaks: [
-        "Preparing only interview stories when the posting lists tools.",
+        "Rushing into an exercise without stating your assumptions.",
         "Explaining a result in jargon that a panel can't follow.",
-        "Rushing into an exercise without stating your assumptions."
+        "Preparing only interview stories when the posting lists tools."
       ],
       checks: [
         "List every tool and skill in the posting and its class specification.",

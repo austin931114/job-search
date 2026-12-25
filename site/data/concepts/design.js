@@ -125,7 +125,7 @@ window.CONCEPTS.add('design', {
     // defend
     'ds-why': { name: 'Defending a choice', what: 'design#p-why.frame:2-3', how: 'design#p-why.frame:1/1 design#p-why.frame:4', ex: 'design#pushback.points:2-4', vs: '-', texts: 'design#pushback design#p-why' },
     'ds-change': { name: 'A change of requirements', what: 'design#p-change.frame:3-4', how: 'design#p-change.frame:2 design#p-change.frame:5', ex: 'design#p-change.short:2-3', vs: '-', texts: 'design#p-change' },
-    'ds-breaks': { name: 'Behavior when a part fails', what: 'design#structure.points:4', how: 'design#p-breaks.frame:1-4', ex: 'design#ratelimits.breaks:2', vs: '-', texts: 'design#p-breaks' },
+    'ds-breaks': { name: 'Behavior when a part fails', what: 'design#structure.points:4', how: 'design#p-breaks.frame:1-4', ex: 'design#ratelimits.breaks:3', vs: '-', texts: 'design#p-breaks' },
     'graceful-degradation': { how: 'coding#micro.points:5', ex: 'design#cache.points:4', vs: '-' },
     'ds-verify': { name: 'Four checks that a build works', what: 'design#verify.what:2', how: 'design#verify.what:3 design#verify.points:2', ex: 'design#verify.points:1 design#verify.points:4', vs: '-', texts: 'design#verify', also: 'happy-path' },
     'ds-present': { name: 'Presenting a design', what: 'design#defense.what:2', how: 'design#defense.breaks:3', ex: 'design#defense.breaks:1', vs: '-' },

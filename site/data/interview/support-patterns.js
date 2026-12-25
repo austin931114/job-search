@@ -5,7 +5,7 @@
   G.patterns = [
     { id: "why", name: "Why you, and why this?",
       ask: "They want to know who you are, whether you mean it, and whether you'll stay. There's no right answer, only a true one that's short. Everything in [brackets] is yours to fill in.",
-      short: "I'd like to be the person whom others here ask about [part of the product]. In the first year I'd learn the product, get fast with the common cases, and need help less often. After that I'd take the hard ones, which touch several parts at once. And I'd like to make some of them disappear, with a small tool, or by working on the cause with your engineers. What are the people doing now who started in this role three years ago?",
+      short: "I'd like to be the person whom others here ask about [part of the product]. In the first year I'd learn the product and need help less often. After that I'd take the hard cases, and make some of them disappear, with a small tool or with your engineers. What are the people doing now who started in this role three years ago?",
       frame: [
         "Answer the question in your first sentence.",
         "One real example, with a person in it.",

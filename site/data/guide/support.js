@@ -334,9 +334,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Supervised: the examples have labels. It predicts a group or a number.",
           "Unsupervised: no labels. It finds groups, or turns many columns into a few.",
-          "Overfitting: a high training score and a much lower validation score.",
-          "Accuracy misleads on imbalanced data, so I look at precision and recall.",
-          "I tune on the validation set and keep the test set for one final check."
+          "The check: on examples that the model hasn't seen.",
+          "Unsupervised is harder to check: nobody knows the right groups."
         ],
         "tier": "more",
         "part": "points"
@@ -354,6 +353,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         ],
         "tier": "more",
         "part": "followups"
+      },
+      {
+        "h": "Trap",
+        "trap": "Thinking that supervised means that a person watches. It means that each example comes with the right answer.",
+        "tier": "more",
+        "part": "trap"
       },
       {
         "h": "Trap",

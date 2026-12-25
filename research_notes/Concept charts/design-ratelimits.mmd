@@ -1,11 +1,8 @@
 flowchart TD
-  accTitle: 100 requests in 10 seconds: one shared counter
-  accDescr: All workers send their batches through one counter. If the budget has room, the call goes to the API. If not, it waits. After a 429 it waits as long as the API says and goes through the counter again.
-  a([Ten workers,<br/>in batches]) --> c[One shared counter]:::key
-  c --> q{{Room in<br/>the budget?}}
-  q -->|yes| p[Call their API]
-  q -->|no| w[Wait, then<br/>ask again]
-  w --> c
-  p --> r{{429?}}
-  r -->|no| ok[Done]:::good
-  r -->|"yes, wait<br/>as told"| w
+  accTitle: A rate limiter: one bucket for each customer
+  accDescr: Each call asks for a token from the customer's bucket, which lies in a store that all servers share. With a token left, the call goes through. An empty bucket gives a 429 with a wait time. The bucket refills at a steady rate.
+  a([A call comes in]) --> c[Customer's bucket,<br/>shared store]:::key
+  t([Refills at a<br/>steady rate]) --> c
+  c --> q{{A token left?}}
+  q -->|yes| ok[Take it,<br/>do the work]:::good
+  q -->|no| w[429 with a<br/>wait time]:::bad

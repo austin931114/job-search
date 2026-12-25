@@ -53,7 +53,7 @@
         "Say the mistake early and plainly, in the first two sentences. Spend most of the time on what you did about it.",
         "For Microsoft, read the other traits on the same page: customer obsession, One Microsoft, diverse and inclusive. [[e_mstips]] Match one story to each."
       ],
-      q: "Tell me about a time you were sure you were right, convinced others, and then found out you were wrong.",
+      q: "Tell me about a mistake or a failure at work, and what you learned from it.",
       a: "In [role], we had to choose [the decision]. I was sure that [your view], because [your reason], and I convinced [who] to go with it. Two weeks later, [what showed that you were wrong: a number, a failure, a user]. My task then was to say so quickly, before more work was built on it. I told [who] the same day: \"I was wrong about [point]. Here's what the data shows, and here's what I suggest now.\" We [what you changed], and it cost us [time or money]. In the end, [the result, with a number]. Looking back, my reason wasn't the problem. I hadn't tested it on [what you skipped] before I argued for it. Since then, before I push for a decision, I [the habit, such as running a small test or asking who would disagree]. The last time I did that was [later example], and it caught [what it caught].",
       next: [
         { q: "What did you learn from it?", a: "One habit, not a feeling, and a later time when you used it. \"Since then I test the idea on one real case before I argue for it. Last month that showed me I was wrong before anyone else had to.\"" },

@@ -308,9 +308,9 @@
         { title: "Users who logged in three days in a row (tested)", code: "with days as (select distinct user_id, date(logged_at) as day from login),\ngrp as (\n  select user_id, day,\n         julianday(day) - row_number() over (partition by user_id order by day) as island\n  from days\n)\nselect user_id, min(day) as first_day, count(*) as days_in_row\nfrom grp group by user_id, island\nhaving count(*) >= 3;", note: "User a logged in twice on November 1, then on the 2nd and 3rd: one run of 3. User c had a run of 4. User b logged in on the 1st, 3rd and 4th, and is left out." }
       ],
       breaks: [
-        "Filtering the right-hand table of a left join in WHERE, which drops the unmatched rows.",
+        "Writing the query before saying the grain of the table you query.",
         "No second sort column, so top N changes between runs.",
-        "Writing the query before saying the grain of the table you query."
+        "Filtering the right-hand table of a left join in WHERE, which drops the unmatched rows."
       ],
       checks: [
         "**LEAD**: the next row's value in the same partition.",

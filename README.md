@@ -51,7 +51,7 @@ Open `site/index.html` in a browser (or `index.html` at the top, which opens it)
 
 Behind it is one shared knowledge base: a question, term, scenario or guide section is stored once and tagged with every role it serves. The search at the top of every page finds a question, a topic, an employer or a word.
 
-**The order comes from real interviews.** `research_notes/Asked questions by job/` holds the questions of 2,774 reports by candidates, each with its source. `tools/build-asked.mjs` counts them per job and round, and a question says how often it was asked.
+**The order comes from real interviews.** `research_notes/Asked questions by job/` holds the questions of 2,783 reports by candidates, each with its source. `tools/build-asked.mjs` counts them per job and round, and a question says how often it was asked.
 
 **The plan fits the time you have,** from 1 hour to 2 days, or no limit. It ends with the questions that did not fit. A job you applied to brings its own employer card. A second interview, or topics that you add, can join the same plan.
 

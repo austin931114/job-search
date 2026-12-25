@@ -85,13 +85,13 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "\"Tier III means 99.982% uptime, and Tier IV means 99.995%.\" An Uptime Tier describes the design, not a percentage. The standard dropped downtime figures in 2009, and the uptime promise is in the contract's service level agreement.",
+        "trap": "\"A 30 amp circuit carries 30 amps of servers.\" IT load runs 3 hours or more, so it counts as continuous. A standard 30 A breaker may carry only 24 A, which is 80%.",
         "tier": "more",
         "part": "trap"
       },
       {
         "h": "Trap",
-        "trap": "\"A 30 amp circuit carries 30 amps of servers.\" IT load runs 3 hours or more, so it counts as continuous. A standard 30 A breaker may carry only 24 A, which is 80%.",
+        "trap": "\"Tier III means 99.982% uptime, and Tier IV means 99.995%.\" An Uptime Tier describes the design, not a percentage. The standard dropped downtime figures in 2009, and the uptime promise is in the contract's service level agreement.",
         "tier": "more",
         "part": "trap"
       },
@@ -192,13 +192,13 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Buying more cooling units to fix hot spots when the units are not full. Hot spots are usually an airflow problem, so contain the aisles and close the gaps with blanking panels first.",
+        "trap": "Quoting a PUE from one night or one good month. That flatters the number. Ask what period it covers and where the meters are.",
         "tier": "more",
         "part": "trap"
       },
       {
         "h": "Trap",
-        "trap": "Quoting a PUE from one night or one good month. That flatters the number. Ask what period it covers and where the meters are.",
+        "trap": "Buying more cooling units to fix hot spots when the units are not full. Hot spots are usually an airflow problem, so contain the aisles and close the gaps with blanking panels first.",
         "tier": "more",
         "part": "trap"
       },
@@ -867,7 +867,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "short",
         "h": "Short answer",
         "ask": "How would you build a category strategy?",
-        "p": "A category is everything we buy from the same market, such as switchgear. First I find out three things: what we spend and with whom, what the engineers really need, and who can make it. Then I ask two questions: how much money is in it, and how hard is it to get? If many suppliers can deliver, I let them compete. If only a few can, as with transformers, I work closely with two or three, sign longer agreements and reserve capacity early. The result is a plan for one to three years, with owners, dates and numbers. I check the important ones once a year.",
+        "p": "First I find out what we spend and with whom, what the engineers really need, and who can make it. Then I ask two questions: how much money is in it, and how hard is it to get? If many can deliver, I let them compete. If only a few can, as with transformers, I sign longer agreements and reserve capacity early. The result is a plan for one to three years, with owners, dates and numbers.",
         "tier": "more"
       },
       {
@@ -1017,7 +1017,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "short",
         "h": "Short answer",
         "ask": "How do you measure savings?",
-        "p": "I keep two numbers apart. A saving is money that we no longer spend: the same item cost $100 last year and costs $92 now. Cost avoidance is a cost that did not happen: the supplier asked for 8% more, and we agreed on 3%. Both are worth something, but I never add them together, because finance can find only the saving in the accounts. Before I negotiate, I agree with finance on the baseline, the price that I compare with. And a saving counts only when it shows in the invoices: the difference in price, times the quantity that we really bought.",
+        "p": "I keep two numbers apart. A saving is money that we no longer spend: the same item cost $100 last year and costs $92 now. Cost avoidance is a cost that did not happen: the supplier asked for 8% more, and we agreed on 3%. I never add them, because finance finds only the saving in the accounts. Finance agrees to the baseline before I negotiate, and a saving counts when it shows in the invoices.",
         "tier": "more"
       },
       {
@@ -1048,7 +1048,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "part": "trap",
         "h": "Trap",
-        "trap": "**Counting the gap between the first offer and the final price.** A first offer can be high on purpose, so this gap proves nothing. Compare with a price that was paid, an approved budget, or other bids. It is different when a supplier announces a higher price for something that you already buy. Keep the letter, and check it against a market index.",
+        "trap": "**Counting the gap between the first offer and the final price.** A first offer can be high on purpose. Compare with a price that was paid, an approved budget, or other bids.",
         "tier": "more"
       },
       {
@@ -1471,18 +1471,18 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Short answer",
         "ask": "How does MRP work?",
-        "p": "MRP, material requirements planning, turns the build plan into orders for parts: what to order, how many and when. It multiplies the plan through the bill of materials to get the gross need for each part. It subtracts stock on hand and orders already placed and due, which leaves the net need. Then it plans the order one lead time before the need date.",
+        "p": "MRP turns the build plan into orders for parts. It multiplies the plan by the bill of materials, subtracts stock and open orders, and plans each order one lead time before the need date. If a part runs short, I check the real stock first and get the supplier's date in writing. Then I look for a partial shipment, faster freight or an approved alternate part, and give planning the options early.",
         "tier": "more",
         "part": "short"
       },
       {
         "h": "Key points",
         "ul": [
-          "The build plan times the quantity per unit in the bill of materials gives the gross requirement.",
-          "The net requirement is the gross requirement minus projected stock on hand minus scheduled receipts, which are orders already placed and due.",
-          "The order is released one lead time before the need date, so a part needed in week 6 with a 2-week lead time is ordered in week 4.",
-          "The buyer turns planned orders into purchase orders, checks price and quantity, and gets the supplier to confirm a date.",
-          "If the confirmed date is later than the need date, there is a shortage, and I work it before it stops the line."
+          "Gross need: build plan times quantity in the bill of materials.",
+          "Net need: minus stock, minus orders already placed.",
+          "Order date: one lead time before the need date.",
+          "Short: check the real stock, get the supplier's date in writing.",
+          "Options to planning early: partial shipment, faster freight, approved alternate."
         ],
         "tier": "more",
         "part": "points"
@@ -1874,7 +1874,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "\"Work is slow, so start more lots.\" More work in process at the same output only adds waiting. By Little's Law, average cycle time is work in process divided by throughput.",
+        "trap": "\"The group has six tools, so every recipe can use six.\" A tool counts for a recipe only if it is qualified to run it.",
         "tier": "more",
         "part": "trap"
       },
@@ -1886,7 +1886,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "\"The group has six tools, so every recipe can use six.\" A tool counts for a recipe only if it is qualified to run it.",
+        "trap": "\"Work is slow, so start more lots.\" More work in process at the same output only adds waiting. By Little's Law, average cycle time is work in process divided by throughput.",
         "tier": "more",
         "part": "trap"
       }

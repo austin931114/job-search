@@ -138,8 +138,8 @@
   function myStory(ref) { return window.Stories.card(ref) || window.Stories.start(ref); }
   function answer(y, a) {
     var log = A.saidNow(P.load().log || [])[A.keyOf(a.ref)] || [], last = log[log.length - 1], n = a.points.length;
-    // One of the questions that they ask next, another one each time.
-    var next = a.next.filter(function (z) { return z.a; }), then = next.length ? next[log.length % next.length] : a.next[0], box = document.createElement('div');
+    // One of the questions that they ask next, another one each time. A card of practice cases (#p-) has only other cases there.
+    var more = /#p-/.test(a.ref) ? [] : a.next, next = more.filter(function (z) { return z.a; }), then = next.length ? next[log.length % next.length] : more[0], box = document.createElement('div');
     box.className = 'answer';
     var quick = y.secs < SHORT, short = (KIND[a.shortKind] ? '<p class="kind">' + KIND[a.shortKind] + '</p>' : '') + '<p class="lead">' + a.short + '</p>';
     // The points to tick, and beside them (on a phone: under them) the answer in full and the question that comes next.

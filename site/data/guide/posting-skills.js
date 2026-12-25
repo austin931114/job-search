@@ -1192,7 +1192,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
       "h": "Trap",
-      "trap": "Calling a snapshot a backup. A snapshot depends on the original disk, so it is lost with that disk. Its file also keeps growing, which can fill the storage and slow the VM.",
+      "trap": "Calling Hyper-V on a Windows 11 laptop type 2 because Windows is already there. Microsoft describes Hyper-V as a type 1 hypervisor that runs directly on the hardware.",
       "tier": "more",
       "part": "trap"
     },
@@ -1204,7 +1204,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     },
     {
       "h": "Trap",
-      "trap": "Calling Hyper-V on a Windows 11 laptop type 2 because Windows is already there. Microsoft describes Hyper-V as a type 1 hypervisor that runs directly on the hardware.",
+      "trap": "Calling a snapshot a backup. A snapshot depends on the original disk, so it is lost with that disk. Its file also keeps growing, which can fill the storage and slow the VM.",
       "tier": "more",
       "part": "trap"
     },

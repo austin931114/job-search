@@ -9259,11 +9259,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Key points",
         "tier": "more",
         "ul": [
-          "Procore's prime contract side has 1, 2 or 3 tiers: with 1 tier you create the PCCO directly; with 2 tiers, the default, potential change orders (PCOs) are grouped into a PCCO; with 3 tiers PCOs go into a COR, and approved CORs are grouped into a PCCO.",
-          "The subcontract side mirrors it: 1 tier, the default for commitments, is the commitment change order alone; 2 and 3 tiers add commitment potential change orders (CPCOs) and CORs before it.",
-          "The tier setting is chosen before the first change order and cannot be changed later, except that commitments may go from 2 to 3 tiers; going down means deleting every change order.",
-          "Holder's cost manager posting sets a rhythm: verify subcontractor change item logs and ticket work weekly, roll them into SCOs monthly, submit CORs in sequence, and issue SCOs and PCCOs on time for billing.",
-          "Holder keeps its own app, HELIX, in sync with Procore and its cost dashboards; it is not Procore Helix, an earlier name for Procore's AI, now called Procore AI."
+          "PCO: a price for a possible change.",
+          "COR: bundles PCOs and asks the owner for approval.",
+          "PCCO: signed, changes what the owner owes.",
+          "SCO: signed, changes what a subcontractor is owed.",
+          "Only the PCCO and the SCO change a contract sum."
         ]
       },
       {

@@ -1,9 +1,8 @@
 flowchart TD
-  accTitle: Only 200 MB free: is that a problem?
-  accDescr: Low free memory is normal. Read available. If it is near zero, a server with swap moves memory to disk and gets very slow. Without swap, or when swap is full, the OOM killer ends a process.
-  a([Little free memory]) --> q{{available<br/>near zero?}}:::key
-  q -->|no| ok[Normal: file cache]:::good
-  q -->|yes| s{{Has swap?}}
-  s -->|yes| w[Swaps, very slow]
-  s -->|no| k[OOM killer ends<br/>a process]:::bad
-  w -->|swap full| k
+  accTitle: Virtual memory: each process sees only its own
+  accDescr: Two processes each have their own address space. The kernel maps both to real memory, page by page. When RAM is short, it moves pages to swap on the disk, which is slow, and brings them back when they are needed.
+  a[Process A:<br/>own addresses] --> k[Kernel: map of<br/>the pages]:::key
+  b[Process B:<br/>own addresses] --> k
+  k --> r[RAM: real, fast]:::good
+  r -->|RAM is short| s[Swap: disk, slow]
+  s -->|needed again| r

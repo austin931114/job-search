@@ -4912,11 +4912,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Key points",
      "ul": [
-      "Discovery comes first: for each client, list the features, settings, custom fields, reports, files, integrations, letters and volumes it uses on the old platform, and give each a status on the new one: same, different, workaround or gap.",
-      "The field map is the contract between the teams: for every target field, the source field, the rule, the value to use when the source is empty, the code map, an owner and any question still unanswered.",
-      "Reconcile at three levels: row counts, sums of every money field by key or month, and 20 to 50 records that someone who knows the old system checks by hand, because counts can match while rows are wrong.",
-      "When the target cannot undo an import, as with DrChrono's, rehearse the whole load on a test copy, load from a staging area with keys that make a rerun safe, and agree the point of no return in advance.",
-      "Match patients with exact rules or a score over name, date of birth, sex, address, phone and old identifiers, and send the uncertain middle to a person: a false match writes one patient's data into another's chart."
+      "Inventory: every field, report and integration of the old system, with a status.",
+      "The field map is the contract: source, rule, default and owner for every field.",
+      "Reconcile: row counts, money sums, and a sample checked by hand.",
+      "Rehearse the load on a test copy, and agree the point of no return.",
+      "Unsure patient matches go to a person."
      ],
      "tier": "more",
      "part": "points"
@@ -9535,18 +9535,17 @@ window.GUIDE = (window.GUIDE || []).concat([
     {
      "h": "Short answer",
      "ask": "How do a decision tree, a random forest and gradient boosting, such as XGBoost, differ?",
-     "p": "A decision tree splits rows with yes or no questions, and grown deep it memorizes its training rows. A random forest averages hundreds of deep trees, each grown on a bootstrap sample and choosing from a random subset of inputs at each split, to cut variance. Gradient boosting, as in XGBoost, adds small trees one at a time, each fitted to the errors so far; a small learning rate and early stopping prevent overfitting.",
+     "p": "Both combine many decision trees. Bagging, as in a random forest, grows deep trees independently on random samples of the rows and averages them, so the result changes less when the data changes. Boosting, as in XGBoost, adds small trees one after the other, and each one corrects the errors so far. It can overfit, so I use a small learning rate and stop early.",
      "tier": "more",
      "part": "short"
     },
     {
      "h": "Key points",
      "ul": [
-      "One deep tree fits its training rows almost perfectly but changes a lot when the data changes (high variance), so limit its depth or, better, use many trees.",
-      "Bagging and random forests grow deep trees independently and average them to cut variance; adding trees does not make a forest overfit, and the out-of-bag rows give a free error estimate.",
-      "Boosting grows shallow trees in sequence, each fitted to the current misses, so it can overfit: XGBoost answers with a small eta, early stopping, depth limits and leaf penalties, and it learns at each split where rows with a missing value go.",
-      "Built-in importance comes from training splits and favors inputs with many distinct values, so check permutation importance on held-out rows, and use SHAP values to explain one score.",
-      "On rare fraud or default, class weights and scale_pos_weight help the ranking but distort the probabilities, so choose the threshold from the cost of each error on validation rows."
+      "Bagging: deep trees, grown independently, then averaged.",
+      "Its gain: less variance.",
+      "Boosting: small trees in a row, each on the errors so far.",
+      "Its risk: overfitting, so small steps and early stopping."
      ],
      "tier": "more",
      "part": "points"

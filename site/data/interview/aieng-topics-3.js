@@ -581,8 +581,8 @@
         "**The loss for distillation.** The large model gives a chance for every class. An animal may be 90% dog, 9% wolf and almost 0% car, and that says more than the label dog. A temperature T makes the chances softer, so that the small ones count too. The small model learns from two parts. The first is the cross-entropy with these soft chances, at the same T and times T squared, because the gradients get smaller by that factor. The second is the normal cross-entropy with the true labels, at temperature 1 and with a much lower weight [[p_distill]]."
       ],
       breaks: [
-        "Spending study time on this math before the agent, RAG and eval topics.",
-        "Bluffing. Say \"I know the idea, not the derivation\", and give the one sentence."
+        "Bluffing. Say \"I know the idea, not the derivation\", and give the one sentence.",
+        "Spending study time on this math before the agent, RAG and eval topics."
       ],
       checks: [
         "Say each one in one sentence out loud, then say where it fits: training, adapting, the architecture or serving."

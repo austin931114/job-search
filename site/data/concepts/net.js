@@ -254,7 +254,7 @@ window.CONCEPTS.add('net', {
     ospf: { name: 'OSPF', full: 'Open Shortest Path First', what: 'network#ospf.what:1', how: 'network#ospf.what:2-3', ex: 'network#ospf.points:4', vs: 'network#ospf.points:1/2', not: 'BGP', texts: 'network#ospf' },
 
     // cdn
-    cdn: { full: 'Content delivery network', how: 'web#cf-basics.deep:1/2 +web#cf-basics.points:1 +web#cf-basics.deep:3/2', ex: 'cloudfront-invalidation.ex:1-2', vs: 'cloudfront.vs:1 +cloudfront.vs:2', not: 'a load balancer', texts: 'web#cf-basics' },
+    cdn: { full: 'Content delivery network', how: 'web#cf-basics.deep:1/2 +web#cf-basics.points:4 +web#cf-basics.deep:3/2', ex: 'cloudfront-invalidation.ex:1-2', vs: 'cloudfront.vs:1 +cloudfront.vs:2', not: 'a load balancer', texts: 'web#cf-basics' },
     cloudfront: { how: '1-2', vs: 'network#ga.points:2', not: 'Global Accelerator', texts: 'web#cf-basics chg-cdn' },
     'cloudfront-origin': { name: 'CloudFront origin', how: '1', vs: '1-2' },
     'cloudfront-behavior': { how: 'web#cf-basics.deep:2/2', ex: 'web#cf-basics.breaks:1/3', vs: 'cache-key.short:1', not: 'the cache key', texts: 'web#cf-basics', also: 'cache-key' },
@@ -350,7 +350,7 @@ window.CONCEPTS.add('net', {
     ],
     pairs: [
       ['15', 'tcp', 'TCP and UDP', 'network#tcpudp.points:1'],
-      ['15', 'connection-refused', 'Refused and timeout', 'network#handshake.points:2-3'],
+      ['15', 'connection-refused', 'Refused and timeout', 'network#handshake.points:3-4'],
       ['15', 'security-group', 'Security group and network ACL', 'network#sgnacl.points:1-2'],
       ['15', 'http-504', '502 and 504', 'network#http.points:3-4'],
       ['15', 'alb', 'ALB and NLB', 'network#elb.points:1-2'],
@@ -358,7 +358,7 @@ window.CONCEPTS.add('net', {
       ['60', 'nat-gateway', 'Internet gateway and NAT gateway', 'nat-gateway.vs:1 internet-gateway.vs:1'],
       ['60', 'ip-address', 'IP address and MAC address', 'mac-address.vs:1-2'],
       ['60', 'nxdomain', '`NXDOMAIN` and `SERVFAIL`', 'network#dig.points:1 network#dig.points:3'],
-      ['60', 'cname', 'CNAME and alias record', 'network#records.points:1-2'],
+      ['60', 'cname', 'CNAME and alias record', 'network#records.points:4-5'],
       ['60', 'proxy', 'Forward and reverse proxy', 'network#proxy.points:1'],
       ['60', 'ttl', 'TTL in DNS and in packets', 'ttl.short'],
       ['60', 'certificate', 'Certificate and private key', 'certificate.vs:1-2'],

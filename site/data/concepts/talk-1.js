@@ -142,7 +142,7 @@ window.CONCEPTS.add('talk', {
     'tk-ai-interview': { name: 'First interview with an AI', what: 'hire#aiscreen.what:1', how: 'hire#aiscreen.checks:2 hire#aiscreen.points:5', ex: 'hire#aiscreen.checks:1', vs: 'one-way-video-interview.vs:1-2', not: 'a one-way video', texts: 'hire#aiscreen' },
 
     // why
-    'tk-job-reasons': { name: 'Reasons for this company and team', what: 'hire#manager.more:6/2-3', how: 'hire#manager.points:1-2 hire#manager.more:6/4', ex: 'hire#manager.next:6/2', vs: '-', texts: 'hire#manager support#p-why' },
+    'tk-job-reasons': { name: 'Reasons for this company and team', what: 'hire#manager.more:6/2-3', how: 'hire#manager.points:1-2 hire#manager.more:6/4', ex: 'hire#manager.next:3/2', vs: '-', texts: 'hire#manager support#p-why' },
     'tk-homework': { name: 'Product homework', what: 'support#y-product.checks:1', how: 'support#y-product.checks:2/1-2', ex: 'support#y-product.deep:2', vs: '-', texts: 'support#y-product' },
     'tk-strengths': { name: 'Strengths with proof', what: 'hire#strengths.what:2-3', how: 'hire#strengths.what:4 hire#strengths.points:3', ex: 'hire#strengths.more:2/4', vs: '-', texts: 'hire#strengths' },
     'tk-career-switch': { name: 'Reason for a career change', what: 'hire#switch.what:2', how: 'hire#switch.points:1-4', ex: 'hire#switch.more:4/2-3', vs: '-', texts: 'hire#switch' },
@@ -163,14 +163,14 @@ window.CONCEPTS.add('talk', {
     'tk-story-set': { name: 'A set of work stories', what: 'se#stories.checks:1', how: 'se#stories.checks:2', ex: 'se#stories.more:6/1', vs: '-', texts: 'se#stories' },
     'tk-mistake-story': { name: 'Mistake story', what: 'support#y-reflect.what:1', how: 'support#y-reflect.checks:3', ex: 'support#y-reflect.next:1', vs: '-', texts: 'support#y-reflect' },
     'tk-conflict-story': { name: 'Conflict story', what: 'hire#conflict.points:1 hire#conflict.points:5', how: 'hire#conflict.points:2 hire#conflict.points:4', ex: 'hire#conflict.more:4', vs: '-', texts: 'hire#conflict' },
-    'tk-bad-news': { name: 'Bad news to a customer', what: 'se#stories.points:1', how: 'se#stories.points:2-4', ex: 'se#stories.more:5/1-2', vs: '-' },
+    'tk-bad-news': { name: 'Bad news to a customer', what: 'se#stories.next:4/1', how: 'se#stories.next:4/2-4', ex: 'se#stories.more:5/1-2', vs: '-' },
     'tk-disagreement': { name: 'Disagreement with your manager', what: 'hire#disagree.what:1-3', how: 'hire#disagree.points:1', ex: 'hire#disagree.more:4', vs: '-', texts: 'hire#disagree' },
     'tk-own-initiative': { name: 'Work that nobody owned', what: 'hire#notmyjob.points:1 hire#notmyjob.points:5', how: 'hire#notmyjob.points:2 hire#notmyjob.points:4', ex: 'hire#notmyjob.more:3/2-6', vs: '-', texts: 'hire#notmyjob' },
     'tk-process-story': { name: 'Process improvement story', what: 'hire#faster.what:1', how: 'hire#faster.what:2', ex: 'hire#faster.more:4', vs: '-', texts: 'hire#faster hire#standard' },
     'tk-data-story': { name: 'Decision made with data', what: 'hire#datachoice.points:1', how: 'hire#datachoice.what:3', ex: 'hire#datachoice.more:4', vs: '-', texts: 'hire#datachoice' },
     'tk-fast-quality': { name: 'Speed without lost quality', what: 'hire#fastgood.points:2-3', how: 'hire#fastgood.points:4', ex: 'hire#fastgood.more:4', vs: '-', texts: 'hire#fastgood' },
     'tk-made-up-case': { name: 'Made-up case: a customer finds a mistake', what: 'hire#honest.points:1-2', how: 'hire#honest.points:3-5', ex: 'hire#honest.checks:1', vs: '-', texts: 'hire#honest' },
-    'tk-value-story': { name: 'Story for a company value', what: 'sol-values.points:2', how: 'sol-values.points:3 sol-values.points:5', ex: 'se#stories.next:10/1-2', vs: '-', texts: 'sol-values' },
+    'tk-value-story': { name: 'Story for a company value', what: 'sol-values.points:2', how: 'sol-values.points:3 sol-values.points:5', ex: 'se#stories.next:11/1-2', vs: '-', texts: 'sol-values' },
 
     // people-lead
     'tk-leadership-style': { name: 'Leadership style', what: 'hire#lead.what:2', how: 'hire#lead.what:1 hire#lead.points:5', ex: 'hire#lead.more:4', vs: '-', texts: 'hire#lead' },

@@ -54,13 +54,13 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "\"We delivered the project on time.\" Amazon asks for \"I\", not \"we\", and for metrics. A scoring rubric rewards specific actions, decisions and results, so a vague answer scores low.",
+        "trap": "\"Here is exactly what I will change in my first 90 days.\" A plan written before you start is a set of guesses. Say what you would learn first and how you would check the plan with your manager.",
         "tier": "more",
         "part": "trap"
       },
       {
         "h": "Trap",
-        "trap": "\"Here is exactly what I will change in my first 90 days.\" A plan written before you start is a set of guesses. Say what you would learn first and how you would check the plan with your manager.",
+        "trap": "\"We delivered the project on time.\" Amazon asks for \"I\", not \"we\", and for metrics. A scoring rubric rewards specific actions, decisions and results, so a vague answer scores low.",
         "tier": "more",
         "part": "trap"
       },
@@ -364,18 +364,18 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Short answer",
         "ask": "How do you manage a vendor from the first request to final acceptance?",
-        "p": "I define the work precisely, choose a contract that fits the risk, control every change in writing, and check the result before I sign. I start with market research, then ask for bids and score them only on the factors I published. The contract includes a statement of work with measurable deliverables and acceptance criteria. After award I track progress, and I report any possible delay early, in writing, with a recommendation.",
+        "p": "I put the work in writing: results that can be measured, acceptance criteria, and a contract that fits the risk. During the work I track progress, and every change needs a written change order first. If a delivery will be late, I report it early and in writing, with its effect on my schedule, the options and my recommendation. If there is only one supplier, I have those options ready before anything slips.",
         "tier": "more",
         "part": "short"
       },
       {
         "h": "Key points",
         "ul": [
-          "I match the document to the stage: a request for information to learn the market, a request for proposal to compare full solutions, and a request for quotation to price a fixed item.",
+          "The statement of work: measurable results and acceptance criteria.",
           "The contract type decides who has the cost risk: the vendor under firm fixed price, and the buyer under cost reimbursable or time and materials.",
-          "I write the statement of work as results that can be measured, with clear acceptance criteria.",
-          "Every scope change goes through a written change order with its cost and schedule impact before the work starts.",
-          "I rate the vendor on fixed factors with evidence, and I let the vendor respond."
+          "Every change: a written change order before the work starts.",
+          "Late: report early, with the effect, options and a recommendation.",
+          "One supplier only: options ready before anything slips."
         ],
         "tier": "more",
         "part": "points"
@@ -2666,6 +2666,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
+        "trap": "Choosing the method that the team likes best. The scope decides: fixed and proven, or still unknown.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
         "trap": "Ranking teams by velocity, the work a team finishes per Sprint. Each team sizes points its own way, so 62 versus 31 points compares two different units.",
         "tier": "more",
         "part": "trap"
@@ -4395,13 +4401,13 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
-        "trap": "Waiting for the invoice to record a cost. If work is done in June and invoiced in July, June's actual cost looks too low. Accrue it, which means recording the cost when the work is done.",
+        "trap": "Calling a repair capex because the equipment is an asset. A repair that only keeps an asset working is an operating expense. Work that extends the asset's life is capital.",
         "tier": "more",
         "part": "trap"
       },
       {
         "h": "Trap",
-        "trap": "Calling a repair capex because the equipment is an asset. A repair that only keeps an asset working is an operating expense. Work that extends the asset's life is capital.",
+        "trap": "Waiting for the invoice to record a cost. If work is done in June and invoiced in July, June's actual cost looks too low. Accrue it, which means recording the cost when the work is done.",
         "tier": "more",
         "part": "trap"
       },

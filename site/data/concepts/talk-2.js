@@ -96,9 +96,9 @@ window.CONCEPTS.add('talk', {
     // forward deployed
     'forward-deployed-engineer': { how: '1-2', ex: '1', vs: '1-2', not: 'a solutions engineer' },
     'rd-fde-order': { name: 'Forward deployed rounds', what: 'se#loopfde.what:2-3', how: 'se#loopfde.more:2', ex: 'se#loopfde.next:4/2', vs: '-', texts: 'se#loopfde' },
-    'rd-fde-motive': { name: 'Product engineer', what: 'se#loopfde.next:1/2', how: 'se#loopfde.more:4/2', ex: '-', vs: 'se#loopfde.next:1/3', not: 'a forward deployed engineer' },
+    'rd-fde-motive': { name: 'Product engineer', what: 'se#loopfde.short:1', how: 'se#loopfde.more:4/2', ex: '-', vs: 'se#loopfde.short:2', not: 'a forward deployed engineer' },
     'deployment-strategist': { how: '1-2', ex: '1', vs: '1-2', not: 'a forward deployed engineer' },
-    'rd-fde-balance': { name: 'Weekly practice for forward deployed rounds', what: 'se#loopfde.checks:1', how: 'se#loopfde.breaks:1/2-3 se#loopfde.breaks:2/2', ex: 'se#loopfde.deep:3', vs: '-' },
+    'rd-fde-balance': { name: 'Weekly practice for forward deployed rounds', what: 'se#loopfde.checks:1', how: 'se#loopfde.breaks:2/2-3 se#loopfde.breaks:3/2', ex: 'se#loopfde.deep:3', vs: '-' },
     'rd-fde-pilot': { name: 'Pilot result story (strategist)', what: 'se#strategist.checks:1', how: 'se#strategist.points:1-2', ex: 'se#strategist.points:3', vs: '-', texts: 'se#strategist' },
 
     // related jobs
@@ -120,10 +120,10 @@ window.CONCEPTS.add('talk', {
     'rd-data-prep': { name: 'Preparation order for data rounds', what: 'ae-how.points:1', how: 'ae-how.points:2-3 ae-how.deep:5', ex: '-', vs: '-', texts: 'ae-how' },
 
     // program manager
-    'rd-pm-structured': { name: 'Scoring rubric', what: 'pm-hiring.deep:18 pm-hiring.deep:17', how: 'pm-hiring.trap:1/3', ex: 'pm-hiring.deep:19 pm-hiring.deep:20', vs: '-', texts: 'pm-hiring' },
+    'rd-pm-structured': { name: 'Scoring rubric', what: 'pm-hiring.deep:18 pm-hiring.deep:17', how: 'pm-hiring.trap:2/3', ex: 'pm-hiring.deep:19 pm-hiring.deep:20', vs: '-', texts: 'pm-hiring' },
     'rd-pm-amazon': { name: 'Amazon program manager loop', what: 'pm-hiring.deep:12/1', how: 'pm-hiring.deep:12/2', ex: 'pm-hiring.deep:13/1', vs: '-' },
     'rd-pm-case': { name: 'Case answer order (program manager)', what: 'pm-hiring.deep:4', how: 'pm-hiring.deep:2', ex: 'pm-hiring.deep:5/1', vs: '-' },
-    'rd-pm-plan': { name: '30, 60 and 90 day plan (program manager)', what: 'pm-hiring.next:1', how: 'pm-hiring.trap:2/2-3', ex: '-', vs: '-' },
+    'rd-pm-plan': { name: '30, 60 and 90 day plan (program manager)', what: 'pm-hiring.next:1', how: 'pm-hiring.trap:1/2-3', ex: '-', vs: '-' },
 
     // analyst
     'rd-an-stages': { name: 'Details to get about an analyst round', what: 'ana-hiring.points:1', how: 'ana-hiring.points:2-4', ex: '-', vs: '-', texts: 'ana-hiring' },
@@ -198,7 +198,7 @@ window.CONCEPTS.add('talk', {
       ['60', 'deployment-strategist', 'Forward deployed engineer and strategist', 'deployment-strategist.vs:1-2'],
       ['60', 'take-home-debrief', 'Take-home and debrief', 'take-home-debrief.vs:1-2'],
       ['60', 'rd-rev-analysis', 'Analysis and build take-home', 'Analysis: a file of deals or accounts and a business question. Build: a small working system on a fictional company.', 'revops#kinds.what:1-2'],
-      ['60', 'rd-fde-motive', 'Product engineer and forward deployed engineer', 'A product engineer builds one product for many users. A forward deployed engineer solves one customer\'s problem inside their data and systems.', 'se#loopfde.next:1/2-3'],
+      ['60', 'rd-fde-motive', 'Product engineer and forward deployed engineer', 'A product engineer builds one product for many users. A forward deployed engineer solves one customer\'s problem inside their data and systems.', 'se#loopfde.short:1-2'],
       ['full', 'stakeholder-round', 'Case round and stakeholder round', 'stakeholder-round.vs:1-2'],
       ['full', 'partner-solutions-architect', 'Solutions engineer and partner architect', 'partner-solutions-architect.vs:1-2']
     ]

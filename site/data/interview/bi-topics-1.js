@@ -408,8 +408,8 @@
           note: "The project also had a daily time table, called a time spine, and a semantic model on `dim_stations` with `city` as a dimension." }
       ],
       breaks: [
-        "**\"Average the city rates.\"** Sum the top and bottom first.",
         "**\"Buy a semantic layer and the numbers will match.\"** People still have to agree.",
+        "**\"Average the city rates.\"** Sum the top and bottom first.",
         "**\"Each dashboard can have its own calculation.\"** That is how you get three answers.",
         "**\"Store the ratio as a column in the mart and sum it.\"** Ratios do not add up."
       ],

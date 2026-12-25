@@ -261,8 +261,8 @@
         "**Each test in more depth.** The guide Online tests and screens takes the platforms one at a time. Start with The five tests most likely to reach you. For timed code, read HackerRank: credit per hidden test case, and CodeSignal: the general coding test and the data tests. For a speed test, read Criteria CCAT and its shorter forms. For AWS, read Amazon's work style survey and work simulation. For a task with an AI assistant and no code, read A test of how you work with AI, for jobs without code. And for work situations, read Situational judgment tests: what would you do?"
       ],
       breaks: [
-        "Starting it in the evening, tired, because it looked short.",
         "Answering as you think they want. The questions repeat in other words, and the answers then do not fit together.",
+        "Starting it in the evening, tired, because it looked short.",
         "Reading the chart before the question."
       ],
       checks: [

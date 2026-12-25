@@ -17,18 +17,19 @@
         "Call the origin directly and through CloudFront, and compare the replies.",
         "The standard log has a field called `x-edge-result-type`: Hit, Miss or Error. [[f_logs]]"
       ],
-      q: "Search on the site works when you call the server directly. Through CloudFront, every search returns the same results. Why?",
-      a: "That sounds like the CDN is treating every search as the same page. A cache decides what's \"the same\" by its cache key, and that's often just the address without the query string. So the first search gets stored, and the next person gets that copy, whatever they typed. By default CloudFront also doesn't pass query strings on to the server. I'd test two searches through CloudFront and look at the headers to see if the second is a hit from cache. Then I'd make the same two calls to the server directly. The fix is to add the query string to the cache key for that path. CloudFront then sends it on to the server as well. I'd use a separate rule, so images and scripts stay cached. Just turning the cache off isn't enough, because the query string still wouldn't reach the server.",
+      q: "How does a CDN such as CloudFront work?",
+      a: "A CDN keeps copies of a site's files at many places near the users. A request goes to a nearby place, an edge location. If it has a fresh copy, it answers at once. If not, it fetches the file from the origin, passes it on and keeps a copy. A typical fault: search works on the server directly, but through CloudFront every search returns the same results. That sounds like the CDN is treating every search as the same page. A cache decides what's \"the same\" by its cache key, and that's often just the address without the query string. So the first search gets stored, and the next person gets that copy, whatever they typed. By default CloudFront also doesn't pass query strings on to the server. I'd test two searches through CloudFront and look at the headers to see if the second is a hit from cache. Then I'd make the same two calls to the server directly. The fix is to add the query string to the cache key for that path. CloudFront then sends it on to the server as well. I'd use a separate rule, so images and scripts stay cached. Just turning the cache off isn't enough, because the query string still wouldn't reach the server.",
       basis: "know",
-      short: "The cache probably treats every search as the same page. If the query string isn't in the cache key, the first result is stored and everyone gets that copy. By default the server doesn't receive it either. I'd run two searches through CloudFront, read `x-cache`, and compare with the server directly. The fix is to add the query string to the cache key for that path, which also sends it to the server.",
+      short: "A CDN keeps copies of a site's files at many places near the users. A request goes to a nearby place, an edge location. If it has a fresh copy, it answers at once: a hit. If not, it fetches the file from the origin, such as an S3 bucket or a load balancer, passes it on and keeps a copy. The cache key decides which requests share a copy, and the TTL says how long it stays fresh.",
       points: [
+        "Copies of the files lie at edge locations near the users.",
+        "A fresh copy is there: a hit, and the answer comes at once.",
+        "No copy: a miss. CloudFront fetches the file from the origin and keeps it.",
         "The cache key decides which requests share one stored copy.",
-        "Without the query string in the key, every search looks the same.",
-        "By default CloudFront doesn't send query strings to the origin.",
-        "Compare two searches through CloudFront and on the server directly.",
-        "Add the query string to the cache key for that path only."
+        "The TTL says how long a copy stays fresh."
       ],
       next: [
+        { q: "Search on the site works when you call the server directly. Through CloudFront, every search returns the same results. Why?", a: "The cache probably treats every search as the same page. If the query string isn't in the cache key, the first result is stored and everyone gets that copy. By default the server doesn't receive it either. I'd run two searches through CloudFront, read `x-cache`, and compare with the server directly. The fix is to add the query string to the cache key for that path, which also sends it to the server." },
         { q: "A request misses the cache. What does CloudFront do?",
           a: "It forwards the request to the origin that the behavior names, and starts sending the reply to the user as soon as the first byte arrives. It also stores the object for the next request. [[f_how]]" },
         { q: "How do you send `/api/*` to a load balancer and everything else to S3?",

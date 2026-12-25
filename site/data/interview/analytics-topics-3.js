@@ -97,10 +97,10 @@
         "**Two more tests.** Fisher's exact test when a cell of the table expects fewer than 5. A paired t-test when the same users are measured twice."
       ],
       breaks: [
-        "**A t-test on a yes or no outcome per user with tiny groups.** Check the counts first.",
+        "**A one-sided test chosen after seeing the data.** Decide the direction before.",
         "**Running every pair of three groups at 5%.** Use ANOVA first, then a method for the pairs.",
         "**Chi-square with expected counts of 2 or 3.** It becomes unreliable. [[psu-chisq]]",
-        "**A one-sided test chosen after seeing the data.** Decide the direction before."
+        "**A t-test on a yes or no outcome per user with tiny groups.** Check the counts first."
       ],
       checks: [
         "Learn the table above until you can say the test from the question.",

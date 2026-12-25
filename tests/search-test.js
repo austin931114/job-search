@@ -129,7 +129,7 @@ check('the index has at most 700 KB', Buffer.byteLength(disk) <= 700000, Math.ro
   const me = S.find('tell me about yourself', {}).groups[0];
   check('"tell me about yourself" finds this question, and not everything with "tell me about"', me.kind === 'questions' && me.total < 4, me.kind + ' ' + me.total);
   const also = (t) => one(t).also || '';
-  check('the other wording of a question shows only when it explains the result', !also('tell me about yourself') && /weakness/.test(also('weakness')) && /GIL/.test(also('python gil')) && /complexity/.test(also('big o')), [also('tell me about yourself'), also('weakness'), also('python gil'), also('big o')].join(' | '));
+  check('the other wording of a question shows only when it explains the result', !also('tell me about yourself') && !also('weakness') && /weakness/.test(one('weakness').title) && /GIL/.test(also('python gil')) && /complexity/.test(also('big o')), [also('tell me about yourself'), also('weakness'), also('python gil'), also('big o')].join(' | '));
 }
 SAME.forEach(([x, y]) => {
   const a = S.find(x, {}), c = S.find(y, {}), first = (r) => (r.groups[0] || { kind: '', list: [] }).list.slice(0, 3).map((z) => z.id);

@@ -211,7 +211,7 @@ window.CONCEPTS.add('pm', {
     'schedule-variance': { vs: '1', not: 'a slip in days' },
     cpi: { vs: '1-2', not: 'SPI' },
     'pj-contingency-reserve': { name: 'Contingency reserve', what: 'pm-cost.deep:28', how: 'pm-forecast.deep:24/1', ex: 'pm-forecast.deep:23/1-2', vs: 'management-reserve.vs:1', not: 'management reserve', also: 'management-reserve pmb' },
-    'pj-accrual': { name: 'Accrual', what: 'pm-capex.deep:18', how: 'pm-capex.deep:5', ex: 'pm-capex.trap:1/2', vs: '-' },
+    'pj-accrual': { name: 'Accrual', what: 'pm-capex.deep:18', how: 'pm-capex.deep:5', ex: 'pm-capex.trap:2/2', vs: '-' },
     capex: { texts: 'pm-capex' },
 
     // agile
@@ -362,7 +362,7 @@ window.CONCEPTS.add('pm', {
     CPLI: ['Critical Path Length Index', 'https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html'],
     BEI: ['Baseline Execution Index', 'https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html']
   },
-  drop: 'hypercare.test:1 parallel-run.test:1 stacking-plan.test:1 mep.test:1 pm-sysdesign.table:1-38 pm-sysdesign.table:45-49 pm-p6.deep:27 pm-p6.deep:80 pm-sense.deep:19 pm-planning.trap:4 pm-delay.trap:3 pm-changes.trap:3 pm-changes.trap:4 pm-capex.trap:3 pm-delivery.trap:2 pm-risk.trap:4 pm-stakeholders.trap:4 pm-stakeholders.trap:5 pm-p6.trap:3 mep.ex:1 move-management.ex:1 pm-sense.deep:1',
+  drop: 'hypercare.test:1 parallel-run.test:1 stacking-plan.test:1 mep.test:1 pm-sysdesign.table:1-38 pm-sysdesign.table:45-49 pm-p6.deep:27 pm-p6.deep:80 pm-sense.deep:19 pm-planning.trap:4 pm-delay.trap:3 pm-changes.trap:3 pm-changes.trap:4 pm-capex.trap:3 pm-delivery.trap:3 pm-risk.trap:4 pm-stakeholders.trap:4 pm-stakeholders.trap:5 pm-p6.trap:3 mep.ex:1 move-management.ex:1 pm-sense.deep:1',
   heads: {
     'Why eight weeks?': 'The reason for eight weeks'
   },

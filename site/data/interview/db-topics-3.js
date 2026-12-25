@@ -158,8 +158,14 @@
       terms: ["left-join", "inner-join", "sql-null", "count-star", "group-by", "join-fan-out"],
       why: "More important: SQL is the most reported database topic, named in 36 of the 116 candidate reports behind this guide. [[r22]] Join types came up in a Google phone screen in 2025, and joins and grouping in an AWS one in January 2026.",
       what: "An inner join keeps only pairs. A left join keeps every row of the first table. [[pg_join]]",
-      short: "I start from `customers` and left join `orders`, with `o.status = 'paid'` inside the `ON` clause, then group by customer and use `count(o.id)`. In `WHERE`, that condition would remove the customers without orders, because their order columns are NULL. `count(*)` would give them one instead of zero. I'd test it on a customer with two paid orders, one with only a failed order, and one with none: two, zero and zero.",
-      points: ["Start from the customers with a left join, because every one of them has to appear.", "Put the condition \"paid\" into `ON`, because in `WHERE` it filters out the customers without orders.", "Group by customer.", "Count the order's ID, not the star, because `count(*)` gives one for a customer with no orders.", "Test it with two paid orders, only a failed order, and no order: two, zero and zero."],
+      short: "An inner join keeps only matching pairs, a left join every row of the left table, a right join is the mirror, and a full join keeps every row of both. Here I start from `customers` and left join `orders`, with `o.status = 'paid'` inside the `ON` clause, because in `WHERE` it would remove the customers without orders. Then I group by customer and use `count(o.id)`, because `count(*)` would give them one instead of zero.",
+      points: [
+        "Inner: only matching pairs. Left: every row of the left table. Full: every row of both.",
+        "Start from the customers with a left join, because every one of them has to appear.",
+        "Put the condition \"paid\" into `ON`, because in `WHERE` it filters out the customers without orders.",
+        "Group by customer and count the order's ID, because `count(*)` gives one for a customer with no orders.",
+        "Test it with two paid orders, only a failed order, and no order: two, zero and zero."
+      ],
       ex: { label: "Find customers with no orders (tested on PostgreSQL 16)",
         code: "select c.name\nfrom customers c\nleft join orders o on o.customer_id = c.id\nwhere o.id is null;\n\n-- the same with NOT EXISTS, which is safe with NULLs\nselect name from customers c\nwhere not exists (select 1 from orders o\n                  where o.customer_id = c.id);" },
       breaks: [
@@ -171,8 +177,8 @@
         "Count the rows before and after each join. If the number grows, one side has several matches.",
         "Test your query on five rows that you can check in your head. Include a NULL and a customer without orders."
       ],
-      q: "Write a query that shows every customer and the number of paid orders, including customers with none.",
-      a: "I start from the customers, because every one of them has to appear. Then I left join the orders, and here's the trap: the condition \"paid\" has to go into the join, not into the where. If I put it into the where, customers without orders have NULL there, so they get filtered out, and my left join has become an inner join. Then I group by customer and count the order's ID, not the star. Count star would give one for a customer with no orders, because the row still exists. Before I hand it over, I'd test it with a few rows: a customer with two paid orders, one with only a failed order, and one with none. I should see two, zero and zero. I say all this while I write, because the interviewer wants to hear how I check it.",
+      q: "Which joins do you know? Then write a query that shows every customer and the number of paid orders, including customers with none.",
+      a: "An inner join keeps only matching pairs, a left join keeps every row of the left table, a right join is the mirror, and a full join keeps every row of both. Here I start from the customers, because every one of them has to appear. Then I left join the orders, and here's the trap: the condition \"paid\" has to go into the join, not into the where. If I put it into the where, customers without orders have NULL there, so they get filtered out, and my left join has become an inner join. Then I group by customer and count the order's ID, not the star. Count star would give one for a customer with no orders, because the row still exists. Before I hand it over, I'd test it with a few rows: a customer with two paid orders, one with only a failed order, and one with none. I should see two, zero and zero. I say all this while I write, because the interviewer wants to hear how I check it.",
       basis: "know", s: "pg_join",
       c: ["select c.id, c.name, count(o.id) as paid_orders from customers c left join orders o on o.customer_id = c.id and o.status = 'paid' group by c.id, c.name order by paid_orders desc;"] },
 
@@ -186,10 +192,10 @@
         code: "-- values that appear more than once\nselect email, count(*)\nfrom customers\ngroup by email\nhaving count(*) > 1;\n\n-- share of failed orders per customer\nselect customer_id,\n  round(100.0 * count(*) filter (where status = 'failed')\n        / count(*), 1) as pct_failed\nfrom orders\ngroup by customer_id;\n\n-- delete the copies, keep the newest\ndelete from people p\nusing (select id, row_number() over\n         (partition by email order by id desc) as rn\n       from people where email is not null) d\nwhere p.id = d.id and d.rn > 1;",
         note: "`filter` and `delete ... using` are PostgreSQL. In MySQL or SQL Server, write `sum(case when status = 'failed' then 1 else 0 end)` and `delete p from people p join (...) d on ...`." },
       breaks: [
-        "`count(*)` counts rows. `count(column)` skips NULLs. The two numbers can differ.",
+        "A delete without checking. First run the inner select, look at the rows, then delete inside a transaction.",
         "`100 * 1 / 3` is 33 in many databases, because whole numbers stay whole. Write `100.0`.",
         "`partition by` and `group by` put all empty values (NULL) into one group. Without `where email is not null`, the delete keeps only one of all the people without an email. I tried it.",
-        "A delete without checking. First run the inner select, look at the rows, then delete inside a transaction.",
+        "`count(*)` counts rows. `count(column)` skips NULLs. The two numbers can differ.",
         "Selecting a column that is neither in `group by` nor inside an aggregate. PostgreSQL stops with `must appear in the GROUP BY clause or be used in an aggregate function`. [[pg_agg]]"
       ],
       checks: [

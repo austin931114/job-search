@@ -163,7 +163,7 @@ window.CONCEPTS.add('linux', {
     // process
     process: { what: '1', how: 'short:2 more:1', ex: '1 +2', vs: '1', not: 'a program', also: 'pid ps orphan-process' },
     signal: { what: '1', how: 'short:2 more:1', ex: '1 +2', vs: 'interrupt.vs:1-2', not: 'an interrupt', texts: 'linux#process', also: 'kill exit-status background-job' },
-    'ln-stop': { name: 'SIGTERM and SIGKILL', what: 'linux#process.what:2', how: 'linux#process.points:3-4 +linux#process.points:5', ex: 'sigkill.ex:1', vs: '-', also: 'sigterm sigkill' },
+    'ln-stop': { name: 'SIGTERM and SIGKILL', what: 'linux#process.what:2', how: 'linux#process.deep:1/2-3 +linux#process.deep:1/4', ex: 'sigkill.ex:1', vs: '-', also: 'sigterm sigkill' },
     'file-permissions': { how: 'linux#perms.what:2', ex: 'linux#perms.points:4', vs: '1-2', not: 'IAM permissions', texts: 'linux#perms', also: 'chmod suid sticky-bit immutable-file' },
     'linux-group': { how: 'linux#users.points:1', ex: '1-2', vs: '1-2' },
     sudo: { how: '1-2', ex: '1-2', vs: '1-2', not: '`su`', texts: 'linux#users', also: 'etc-passwd' },
@@ -491,8 +491,8 @@ window.CONCEPTS.add('linux', {
     ],
     pairs: [
       ['15', 'ln-enabled', 'Running and enabled', 'linux#systemd.points:1-2'],
-      ['15', 'ln-stop', '`kill` and `kill -9`', 'linux#process.points:1-2'],
-      ['15', 'df', '`df` and `du`', 'linux#full.points:1'],
+      ['15', 'ln-stop', '`kill` and `kill -9`', 'linux#process.points:4-5'],
+      ['15', 'df', '`df` and `du`', 'linux#full.next:1/1'],
       ['15', 'ln-links', 'Hard link and symbolic link', 'linux#links.points:3'],
       ['15', 'thread', 'Process and thread', 'linux#process.next:2/1-3'],
       ['15', 'ssh-permission-denied', 'Timeout and refused', 'linux#ways.points:1/1 linux#ways.points:2'],

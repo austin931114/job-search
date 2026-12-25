@@ -28,10 +28,6 @@ header.top { position: sticky; }
 .mode button { min-height: 44px; padding: 0 0.6rem; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 0.88rem; }
 .mode button[aria-pressed="true"] { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 .q h1.long { font-size: clamp(1.15rem, 1rem + 0.8vw, 1.4rem); line-height: 1.35; text-wrap: pretty; }
-.ways { margin: 0.75rem 0 -0.5rem; }
-.ways h2 { margin: 0; font-size: 0.94rem; font-weight: 500; color: var(--muted); }
-.ways ul { margin: 0 0 0.75rem; padding-left: 1.2rem; }
-.ways li { margin: 0.35rem 0; }
 
 /* Its answer */
 .answer .trap b { color: inherit; margin-right: 0; }
@@ -568,7 +564,6 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
   function reported(q) {
     return (q.n ? '<p>' + plural(q.n, 'report') + '.' + (q.src.length ? ' For example:' : '') + '</p>' : '') + '<ul class="links">' + q.src.map(function (s) { return '<li><a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>'; }).join('') + '</ul>';
   }
-  function ways(q) { return '<ul>' + q.also.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
   // How many key points the quick review shows: as many as fit with the rest of the answer into 1.5 screens of an iPad, at least 2.
   // The others are under More detail. Counted in lines: a closed part takes 2, a line of the question 1.35.
   function few(q, trap, folds) {
@@ -599,7 +594,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       return '<section class="deep" data-at="' + i + '"' + (i ? ' hidden' : '') + '>' + (p.name ? '<h2 tabindex="-1">' + p.name + '</h2>' : '') + p.html + (p.more || '') + (parts[i + 1] ? '<p class="on"><button type="button" class="btn" data-to="' + (i + 1) + '">Next: ' + parts[i + 1].name + '</button></p>' : '') + '</section>';
     }).join('');
     fill.look = code;
-    fill.sources = (q.src.length ? '<h2>Where this was asked</h2>' + reported(q) : '') + (q.media || '') + (q.sources ? '<h2>Sources</h2>' + q.sources : '');
+    fill.sources = (q.src.length ? '<h2>Where this was asked</h2>' + reported(q) : '') + (q.also.length ? '<h2>Other ways they asked it</h2><ul>' + q.also.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + (q.media || '') + (q.sources ? '<h2>Sources</h2>' + q.sources : '');
     var html = '<div class="main">' + mine + (KIND[q.shortKind] ? '<p class="kind">' + KIND[q.shortKind] + '</p>' : '') + (full ? full.replace(/<p>/g, '<p class="lead">') : '<p class="lead">' + q.short + '</p>') + (deep ? chart : '') + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', pts.slice(0, some)) + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
       (begin || (story && !mine ? '<p class="links">' + link(P.href('behavioral.html'), 'My stories') + '</p>' : '')) +
       (deep ? '<div class="again-say"><h2>' + (test ? 'Now answer it from memory' : 'Now say it') + '</h2><p>' + esc(q.ask) + '</p></div>' : '') + '</div>' +
@@ -615,7 +610,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
       '<div class="mode" role="group" aria-label="How to read">' + [['quick', 'Quick review'], ['deep', 'Deep dive']].map(function (m) { return '<button type="button" data-depth="' + m[0] + '" aria-pressed="' + (r.depth === m[0]) + '">' + m[1] + '</button>'; }).join('') + '</div></div>' +
       '<h1 tabindex="-1"' + (ask.length > 130 ? ' class="long"' : '') + '>' + esc(ask) + '</h1>' + (shown ? '' : '<div class="look iv"></div>') +
       (shown ? K.tools(q.ref) + '<div class="answer iv' + (q.ref.indexOf('#') < 0 ? ' text' : '') + '" tabindex="-1" aria-label="Answer"><p class="muted" role="status">Loading.</p></div>'
-        : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : written(r) ? 'Think of your answer first.' : 'Say your answer out loud first.') + '</p>' + (q.also.length ? '<div class="ways"><h2>Other ways they ask it</h2>' + ways(q) + '</div>' : '')) +
+        : '<p class="hint">' + (again ? 'You said Not yet. Try it once more, from memory.' : written(r) ? 'Think of your answer first.' : 'Say your answer out loud first.') + '</p>') +
       '</article>' + (from ? '<div class="dock"><button type="button" class="btn primary" data-act="leave">' + from + '</button></div>' : shown ? '<div class="dock"><button type="button" class="btn" data-rate="again">Not yet</button><button type="button" class="btn primary" data-rate="got">Got it</button></div>' : '<div class="dock"><button type="button" class="btn primary" data-act="open">Show the answer</button></div>');
   }
 

@@ -425,7 +425,7 @@
     { id: "g-fail", group: "ready", imp: "more", title: "Why people weren't hired", terms: ["bar-raiser", "work-sample", "star-method"],
       why: "More important: it shows you what to practice first. The question itself is a form of the weakness question, which candidates reported from Microsoft (2024) and NASA (2025). [[r_qtsec r_qdev]]",
       what: "Companies rarely say why. These are the reasons that candidates and interviewers give themselves. Two things come back: a gap in the basics, and a weak round about the person. [[c_nx21 c_l4 c_csa21]]",
-      short: "Probably [one true gap], so let me say it before you have to: I've [what I've done with it], but I haven't [what's missing]. Since I applied, I've [one concrete thing], and in the first month I'd [one concrete thing]. I've closed a gap like this before: in [role] I started without [another skill], and after [time] I [what I could do]. Please weigh it against [my strongest point], because that takes longer to learn.",
+      short: "[One true gap]. In this job it would show when [situation]. I've [what I've done with it], but I haven't [what's missing]. Since I applied, I've [one concrete thing], and in the first month I'd [one concrete thing]. I've closed a gap like this before: in [role] I started without [another skill], and after [time] I [what I could do]. Please weigh it against [my strongest point].",
       points: ["I name one true gap myself, and what I've done with it so far.", "I say when it would show in this job.", "I say what I've done about it since I applied, and what I'd do in the first month.", "I give proof that I close gaps: a skill I started without before, and how long it took.", "I ask them to weigh it against my strongest point for this job."],
       table: { head: ["What happened", "What to take from it"],
         rows: [
@@ -439,6 +439,7 @@
           ["AWS phone interviews, in an interviewer's public advice: too thin in several answers, long or unclear answers, or a resume that promises more than the person can show.", "One weak answer isn't the end. Answer the question that was asked, and keep it short."]
         ] },
       breaks: [
+        "Calling a strength a weakness, such as \"I work too hard\". Name a true gap.",
         "One answer goes badly, and you think about it during the next three.",
         "You write nothing down afterwards, so the same question catches you again."
       ],
@@ -448,9 +449,10 @@
         "Ask the recruiter for one thing to work on. You may not get an answer. Ask anyway.",
         "Ask if another team could be a better fit."
       ],
-      q: "If we decide against you, what will the reason be?",
-      a: "Probably [one true gap], so let me say it before you have to. I've [what you've done with it], but I haven't [what's missing]. In this job it would show when [situation]. Since I applied, I've [one concrete thing, with a number], and in the first month I'd [one concrete thing]. What makes me think that it can be closed: in [role] I started without [another skill], and after [time] I [what you could do]. I'm not asking you to ignore it. I'm asking you to weigh it against [your strongest point for this job], because that one takes much longer to learn. Is there anything else you've seen today that worries you? If there is, I'd rather talk about it now than read about it in an email.",
+      q: "What is your greatest weakness, and what do you do about it?",
+      a: "For this job it's [one true gap]. I've [what you've done with it], but I haven't [what's missing]. It would show when [situation]. Since I applied, I've [one concrete thing, with a number], and in the first month I'd [one concrete thing]. What makes me think that it can be closed: in [role] I started without [another skill], and after [time] I [what you could do]. I'm not asking you to ignore it. I'm asking you to weigh it against [your strongest point for this job], because that one takes much longer to learn.",
       next: [
+        { q: "If we decide against you, what will the reason be?", a: "Probably [one true gap], so let me say it before you have to: I've [what I've done with it], but I haven't [what's missing]. Since I applied, I've [one concrete thing], and in the first month I'd [one concrete thing]. I've closed a gap like this before: in [role] I started without [another skill], and after [time] I [what I could do]. Please weigh it against [my strongest point], because that takes longer to learn." },
         { q: "What was your weakest answer today?", a: "\"The one about [topic]. Now I'd say: [two sentences].\" It shows that you learn during the conversation." },
         { q: "And if we say no?", a: "\"Then I'd ask you for one thing to work on, and when I may apply again.\"" }
       ],

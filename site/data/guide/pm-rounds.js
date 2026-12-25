@@ -924,6 +924,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Trap",
+        "trap": "Dividing the cost so far by 70 percent, and stopping there. Open commitments, pending changes and risks are missing.",
+        "tier": "more",
+        "part": "trap"
+      },
+      {
+        "h": "Trap",
         "trap": "\"Being underbilled is safe, because we have not overcharged.\" Underbilling is a warning. Billing is behind, or a cost overrun is not yet in the estimate.",
         "tier": "more",
         "part": "trap"
