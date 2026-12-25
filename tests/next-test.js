@@ -150,6 +150,30 @@ function reader(o, left, t, mix) {
   check('when all is done, there is free time and the full mock interview', n.kind === 'done' && /^Free until \d+:\d\d [AP]M\. You can also do a full mock interview\.$/.test(n.line) && /Start the mock interview/.test(plain(plan)) && plain(start).includes(p.enough + ' sets are done'), JSON.stringify(n) + ' ' + plain(plan));
 }
 {
+  // What can follow the sets that are enough: an extra set, or the other round of the same job.
+  const done = (o, hours, all, mix) => {
+    const r = reader(o, hours, at(0, 9), mix), p = r.plan(), rest = () => { for (let i = 0; i < 12 && r.next().id; i++) r.over(); };
+    p.sets.forEach((s) => { if (all || s.num <= p.enough) { rest(); r.set(s.num, 20, 0); } });
+    rest();
+    return r;
+  }, extra = (r) => (r.next().extra || []).join(' '), tech = { job: 'dc-tech', kind: 'tech', time: 'all', role: 'dc-tech' };
+  const call = done({ job: 'dc-tech', kind: 'recruiter', time: '1d' }, 29);
+  same('after a recruiter plan the technical round comes before its rare questions', extra(call), 'Extra: the technical round practice.html?set=1&go=1&job=dc-tech&kind=tech&time=all&role=dc-tech');
+  check('... as a quiet link on My plan, beside the full mock interview', hrefs(call.cards()[0]).includes(call.next().extra[1]) && /Start the mock interview .*Extra: the technical round$/.test(plain(call.cards()[0])), plain(call.cards()[0]));
+  call.w.Ask.mark(tech, 1, 'mocked');
+  check('... and later it goes on with the next set there', /^Extra: the technical round, set 2 practice\.html\?set=2&/.test(extra(call)), extra(call));
+  check('that round has no interview time yet, so its days are not counted', !call.w.StudyPlan.interviewAt(tech) && call.w.StudyPlan.interviewAt(call.o) > call.now);
+  const round = done({ job: 'procure', kind: 'tech', time: '1d' }, 29), left = round.plan();
+  same('in a technical plan the extra sets come first', extra(round).split(' practice')[0], 'Extra: set ' + (left.enough + 1));
+  same('... and the final loop when none is left', extra(done({ job: 'procure', kind: 'tech', time: '1d' }, 29, true)).split('&role')[0], 'Extra: the final loop practice.html?set=1&go=1&job=procure&kind=final&time=all');
+  // Less than an hour free: no time for another round.
+  const near = done({ job: 'dc-tech', kind: 'recruiter', time: '4h' }, 4), seen = [];
+  for (let h = 10; h < 13; h += 1 / 12) { near.to(at(0, h)); const n = near.next(), m = /^Free until (\d+):(\d\d)/.exec(n.line); if (n.kind === 'done' && m) seen.push([(Number(m[1]) + Number(m[2]) / 60 - h) * 60 > 59, / the technical round/.test((n.extra || [''])[0])]); }
+  check('with less than an hour free it is the extra set', seen.some((x) => x[0]) && seen.some((x) => !x[0]) && seen.every((x) => x[0] === x[1]), JSON.stringify(seen));
+  const both = done({ mix: 'Both', time: '1d' }, 29, true, { job: 'dc-tech', kind: 'recruiter', also: [{ job: 'dc-tech', kind: 'tech' }] });
+  check('a plan that has both rounds offers neither again', both.next().kind === 'done' && !/ round| loop/.test(extra(both)), extra(both));
+}
+{
   // The sets were done on the day before, and nothing waits. In the daytime there is always something to do.
   const r = reader({ job: 'aws-support', kind: 'recruiter', time: '1d' }, 29, at(0, 9)), p = r.plan();
   p.sets.forEach((s) => { if (s.num <= p.enough) r.w.Ask.mark(r.o, s.num, 'mocked'); });

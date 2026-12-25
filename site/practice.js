@@ -46,6 +46,7 @@
   //   set, what           the number of the set, and the first way that is open. segs: how far it is. count: the reader can choose how many
   //   id                  a step that no answer shows: "Mark as done" ticks it (Day.mark). over: the main button does, on its way
   //   other               [[text, href]], what can be done instead
+  //   extra               [text, href] when the sets that are enough are done: an extra set, or the other round of the same job
   function next(o, now, p) {
     p = p || (o && A().plan(o)); now = now || Date.now();
     if (!p || !p.sets.length) return null;
@@ -74,8 +75,24 @@
   // pages that say more than this one.
   function doneStep(o, p, d) {
     var free = d ? 'Free until ' + clock(d.at + d.min * 60000) + '. You can also ' : '', lead = d ? free + 'do ' : 'Now ';
-    if (!p.next) return { kind: 'done', set: 0, what: 'again', title: 'You finished your plan', lead: lead, line: (d ? free + 'say ' : 'Say ') + P.manyWords('mock', 5, { max: p.count }) + ' of it once more, mixed.', href: mockHref(o), label: 'Start the mock interview', count: { kind: 'mock', d: 5, max: p.count } };
-    return { kind: 'done', set: 0, what: 'plan', title: p.doneName, lead: lead, line: lead + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan' };
+    if (!p.next) return { kind: 'done', set: 0, what: 'again', title: 'You finished your plan', lead: lead, line: (d ? free + 'say ' : 'Say ') + P.manyWords('mock', 5, { max: p.count }) + ' of it once more, mixed.', href: mockHref(o), label: 'Start the mock interview', count: { kind: 'mock', d: 5, max: p.count }, extra: extraOf(o, p, d) };
+    return { kind: 'done', set: 0, what: 'plan', title: p.doneName, lead: lead, line: lead + (p.test ? 'one quick quiz on all of it' : 'a full mock interview') + '.', href: A().href.plan(o), label: 'Back to my plan', extra: extraOf(o, p, d) };
+  }
+  // The other round of the same job needs an hour of free time, or a plan without an interview time. It comes when no extra set is left. After a
+  // recruiter plan it comes before the extra sets: few reports on a recruiter call name their questions, and the technical round is what comes
+  // next (owner, 2026-12-24, research/72-plan-review-datacenter-program.md, change 5).
+  function extraOf(o, p, d) {
+    var s = p.next && p.sets[p.next.set - 1], set = s ? ['Extra: set ' + s.num, setHref(o, s.num, true)] : null, round = !p.at || (d && d.min >= 60) ? otherRound(o, p.kind) : null;
+    return p.kind === 'recruiter' ? round || set : set || round;
+  }
+  // Its first open set, without a time limit: nobody knows yet when that interview is. So My plan stays the plan of this interview. null: this
+  // plan has that round already, or all of its sets are done.
+  var ROUND = { recruiter: 'tech', test: 'tech', tech: 'final', final: 'tech' };
+  function otherRound(o, kind) {
+    var m = o.mix ? SP.mixOf(o.mix) : null, x = m || o, job = x.card && SP.card(x.card) ? SP.card(x.card).job : x.job, y = { card: x.card || undefined, job: job, kind: ROUND[kind], time: 'all', role: roleOf(o) }, p;
+    if (!job || (m && SP.alsoOf(m).some(function (a) { return a.job.id === job && a.kind.id === y.kind; }))) return null;
+    p = A().plan(y);
+    return p && p.next ? ['Extra: the ' + p.kindName.toLowerCase() + (p.next.set > 1 ? ', set ' + p.next.set : ''), setHref(y, p.next.set, true)] : null;
   }
   function daytime(t) { var h = new Date(t).getHours(); return h >= 4 && h < window.PLANS.clock.to; }
   function clock(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }

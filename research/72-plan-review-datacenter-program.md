@@ -2,7 +2,7 @@
 
 Reviewed: commit `32adeb03` (2026-12-24, 16:36). Nothing on the site was changed. Reviewed is the plan as My plan shows it with the standard settings. Numbers in this report were counted by a script or seen in a browser. The scores follow from them by rules that I chose (part 5). Parts 2 and 3 are my opinion, built on these numbers. The reader I had in mind comes from another field and has little time.
 
-**Since then (2026-12-24):** the technician plan has a new order, from 39 interview reports, and data center operations has a plan of its own. [Note 74](74-data-center-operations-plan.md) says how, and tests the new order with the reports of Appendix A. All numbers for the technician below are from before that. Changes 1 and 2 are built too: part 2 says how, and what they brought. And since [note 73](73-plan-review-study-method.md) a plan has fewer sets with more minutes for each question, so the lengths and minutes below are the old ones.
+**Since then (2026-12-24):** the technician plan has a new order, from 39 interview reports, and data center operations has a plan of its own. [Note 74](74-data-center-operations-plan.md) says how, and tests the new order with the reports of Appendix A. All numbers for the technician below are from before that. All ten changes of part 2 are built too, some of them by other sessions. Part 2 says how, where it is less than I proposed, and what all of it brought. And since [note 73](73-plan-review-study-method.md) a plan has fewer sets with more minutes for each question, so the lengths and minutes below are the old ones.
 
 ## 1. Verdict
 
@@ -159,16 +159,26 @@ So the first hour gets better for all four jobs, and no plan got much shorter. T
 
 - **Measured:** the 1-day technical plans ask for 11 to 26 own answers, the final loops for 27 to 32. The site shows a frame ("Fill it with your own facts") and counts 0 minutes for writing. The page My stories says that five stories answer about 8 in 10 of these questions. But the plan leads there only on the morning of the interview.
 - **Change:** in sets of stories, the quiz gives way to a part "Write": pick a story, write five key words, tell it in two minutes. The first of these parts gets 45 minutes for three stories. Later ones ask "Which of your stories fits?". Picking the right option doesn't train telling. Files: `site/ask.js` (`balance`), `site/practice.html`, `site/learn.html` (line 599: the link should open the question that was just read).
+- **Built on 2026-12-24:**
+  - **Your own story stands with the answer,** on the question page and in a mock interview. Without one there is a link to write it, or the name of another story of yours that can answer this too. `site/stories.js` says for 43 questions which kind of story they ask for.
+  - **The plan gives time to write what is missing,** right after the first set: 45 minutes for three stories, or 25 minutes for the two short answers before a recruiter call. Paper is as good as the form. Who has them already never sees this step.
+  - **A set that is mostly about you has no quick quiz any more.** That is true for 56 sets in the plans of all jobs. No question moved, and four plans have one more set for it.
+  - **Different from the proposal:** the writing is a step of the plan between two sets, and not a part of a set.
 
 ### 4. Practice what has to be spoken: a case, a price negotiation, a calculation
 
 - **Measured:** 12 of 47 buyer reports and 22 of 73 program manager reports have a case or a calculation. The buyer's plan has texts about cases, but none to work through. Five calculations on its topics exist, such as "Ten-year cost of two UPS bids". A price negotiation as a role play doesn't exist on the site.
 - **Change:** each topic names the kind of task that fits it best (`site/data/subjects.js`). The plan takes that kind first (`balance` in `site/ask.js`, `kindsNow` in `site/practice.html`). Write three spoken cases and one price negotiation (`site/data/scen/`). Since 16:36 the mock interview compares what you said with the key points (`check-answer.js`). A spoken case could use the same check.
+- **Built on 2026-12-24:** the four jobs have a list of the tasks that their interviews test (`tasks` in `site/data/plans.js`). A buyer begins with a price negotiation and then has a case, a program manager begins with a case. New are a role play with a supplier who wants 9 percent more, three cases to work out aloud (what a rack shelf should cost, where to save in a year of spend, when an app pays for itself), and percentages out loud. All numbers in them are made up.
+  - **Not built:** the check of a spoken case. The site no longer reads or hears answers since the same evening, because practice should need no typing and no microphone (note 84).
 
 ### 5. Use the time that is left
 
 - **Measured:** with 2 days left, the buyer gets 150 minutes and the final loops get 140 to 200, of 660. The page says "That's enough". More questions would bring little: 30 questions cover 61% for the buyer, 70 cover 69%, and all 220 cover 71%. So the free time should go into stories, a case, a second mock interview and repeats.
 - **Change:** when time is left, more sets follow in place of "That's enough": the other round of the same job, a case, a second mock interview, and the questions you rated Not yet. Files: `site/ask.js` (line 758 `PROOF`, line 766 `need`, line 870 `enough`), `site/plan.html`.
+- **Built on 2026-12-24, mostly by other sessions** (notes 70 and 73): a plan has a timetable until the interview, with stories, repeats and breaks. When its sets are done, it offers a full mock interview and the questions rated Not yet.
+  - **New from this report:** with an hour or more left, it also offers the other round of the same job. After a recruiter plan that comes first. Its own 10 extra questions are named 10 to 16 times in the reports on recruiter calls. The first 10 questions of the technical round are named 25 to 331 times in the technical reports (7 jobs).
+  - **Offered, but not planned:** the extra sets. For the technician they take 2 hours and lift the covered questions from 62 to 74%, for the buyer 2 h 35 min and from 65 to 75%. The plan doesn't count them, because fewer new questions, repeated more often, is the standard since note 73. A 1-day plan leaves 4 to 5 hours free in the afternoon, so a reader who is not tired should use them.
 - **Until then:** join two rounds yourself (part 1). It covers about as much as choosing more questions, and it prepares you for the other round too (part 4.9).
 
 ### 6. Show technicians the server tasks that exist
@@ -176,26 +186,50 @@ So the first hour gets better for all four jobs, and no plan got much shorter. T
 - **Measured:** the 1-day plan promises 5 tasks and has 2. The 4-hour plan promises 2 and has none. 13 tasks on server parts exist, such as "Server does not power on" and "Replace a failed DIMM". No set of the 1-day plan uses one.
 - **Cause:** `balance` counts the tasks of all jobs (`site/ask.js`, line 838), but the task page shows only those for this job (`P.forRole` in `site/scenarios.html`). And a task comes only in every second set, which leaves out the sets with server hardware (2, 7 and 9).
 - **Change:** count only tasks for this job (`Prep.forRole`), and give a task first to the sets that have one for this job.
+- **Built on 2026-12-24,** together with change 4. The technician's plan for 4 hours has a task on server parts, such as "Read the BMC event log". The one for 1 day also has a network fault to find, and the one for 2 days steps to put in order, such as "Replace a failed DIMM". They come in sets about other topics too.
 
 ### 7. Write what buyers are asked and the site lacks
 
 - **Measured:** no question on the site teaches these: what a product should cost (should-cost), how savings are measured, a strategy for a category of goods, spend analysis, and excess stock. Should-cost has one line in the answer on negotiation. The buyer's cheat sheet has no line on any of them. Costs and savings come up in 10 of 48 new reports. Category management is in 17 of 21 postings, reverse auctions in 9.
 - **Change:** five new questions in `site/data/guide/dc-capacity.js`, their topics in `site/data/subjects.js`, their lines in `site/data/concepts/buying.js`. Free sources are in part 7.
+- **Built on 2026-12-24:** all five. Spend analysis, should-cost and excess stock come from this report, category strategy and savings from [note 82](82-buyer-and-technician-questions-2026-12-24.md). With them came 13 quiz questions and two words. 12 questions from the new reports have an answer of their own now.
+  - **What it brought:** the 1-day plan covers as much as before (65%), because the new questions take the place of others. Reverse auctions got no question of their own.
 
 ### 8. Write what technicians are asked and the site lacks
 
 - **Measured:** no question teaches VLANs (only one quiz question has them), the console port of a switch, spine and leaf switches, dark fiber, or kinds of memory. New reports ask for all of these. Postings also ask for shifts or on call (19 of 22), certificates (11), stock and shipping (8), and installing an operating system (5). The site has nothing on installing an operating system, and nothing on stock and shipping for this job.
 - **Change:** `site/data/guide/dc-tech.js`, `site/data/subjects.js`, `site/data/concepts/dc.js`. Sources are in part 7.
+- **Built on 2026-12-24:** VLANs, the console port of a switch, installing a system over the network, spare parts, taking a rack out of service, and shifts. The answers on switches and cables got more too. In the test below, the whole 1-day plan went from 57 to 61% with them.
 
 ### 9. Ask "Why this job?" and "Why the change?" early
 
 - **Measured:** "Why move into this kind of role?" is in no 1-hour plan for the recruiter call. With 1 day it comes in set 5 to 7. In the technical plans it stands only in the extra sets, and for program managers with 1 day not at all. "Why do you want to work in a data center?" is missing in the technician's 1-day technical plan.
 - **Change:** one entry "Career change" in `site/data/focus.js` that brings `hire#switch` and `dct-hire` forward. No page needs a special rule for it.
+- **Built on 2026-12-24:** the focus "Career change" exists for every job. For these four it brings "Why the change?" into set 1 of the recruiter, technical and final plans, whatever the time left. Only for program managers in the technical round it is in set 2, and with 1 hour in the extra set. Without any focus, "Why do you want to work in a data center?" is now in set 1 of the technician's technical round, and "Why this job?" in set 1 of the buyer's.
 
 ### 10. Count honest minutes, with breaks and repeats
 
 - **Measured:** I went through four full sets. They need 33 to 56 minutes, and the plan says 20 to 30. Whole technical plans need about 1.6 times their minutes, final loops about 2.1 times. Breaks, repeats and own stories count 0 minutes.
 - **Change:** `site/ask.js`, line 731: `SAY` from 1 to 2.5, `LEARN.quick` from 2 to 3.5, and 1.5 for a quiz question (in `balance`). A break after each 90 minutes, and the last 20 minutes for repeats. A day then holds about 40 to 45 questions, not 60.
+- **Built on 2026-12-24 by two other sessions** (notes 70 and 73): 3.5 minutes to read an answer, 2 to say it, 1.5 for a quiz question, 12 for a task, a break after about 50 minutes, and repeats in the evening and before the interview.
+  - **Measured again** with the word counts of part 4.3: a newcomer needs 0.96 to 1.07 times the minutes that the sets show. It was 1.6 to 2.1 times. This is from the 8 of 16 plans whose words I had counted in full.
+
+### What all ten changes brought together
+
+The 1-day technical plan of my review and the one of today, after the same real minutes. I built today's plan 16 times, each time without a random third of the job's new reports, and tested both on that third:
+
+| Covered after | 1 hour | 2 hours | 3 hours | The whole plan |
+|---|---|---|---|---|
+| Technician, at my review | 22% | 34% | 38% | 69% after 8 hours |
+| **Technician, now** | **52%** | **59%** | **62%** | 62% after 3 hours |
+| Buyer, at my review | 33% | 55% | 59% | 63% after 4 h 20 min |
+| **Buyer, now** | **49%** | **59%** | **65%** | 65% after 3 h 20 min |
+
+- **The time is what a newcomer needs for the sets,** without breaks, repeats and stories. The old plan showed fewer minutes than it needed, so I multiplied them by 1.7 (part 4.3).
+- **The technician's plan covers less at its end,** because it has 20 questions now and had 60. With the extra sets it is 74% after 5 hours.
+- **Not all of it comes from this report.** The new order for technicians is from note 74, and the honest minutes are from notes 70 and 73.
+- **The real gain is probably a little smaller.** I wrote the new answers of changes 7 and 8 after reading these reports. Without credit for them, the whole buyer plan stays 3 points lower. Differences of 3 points or less say little.
+- I didn't repeat this for the capacity planner and the program manager. Their order changed mostly with change 1, which has its numbers above.
 
 **Smaller points**
 

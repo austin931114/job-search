@@ -250,11 +250,11 @@ main.one > .segs { margin: 0 0 1.1rem; }
   }
   function next(p, now) {
     if (!p.sets.length) return card('Add a topic or an interview', 'Then your questions show up here.', A.href.edit(p.o), 'Add a topic', null, { more: '<button type="button" class="linkish"' + data('go', startHref(p, 'also')) + '>Add an interview</button>' });
-    var X = window.Practice, n = X.next(p.o, now, p), s = p.next && p.sets[p.next.set - 1], y = own(p), again, on, all = { kind: 'mock', d: 10, max: p.count }, twenty = { kind: 'quiz', d: 20 };
+    var X = window.Practice, n = X.next(p.o, now, p), y = own(p), again, on, all = { kind: 'mock', d: 10, max: p.count }, twenty = { kind: 'quiz', d: 20 };
     // The sets that are enough are done, and no extra one is begun: the full mock interview comes before more sets.
     if (n.kind === 'done') {
       again = notYet(p);
-      on = { more: (again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, P.many('mock', 10)))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '') + (s ? '<a class="quiet" href="' + esc(X.setHref(p.o, s.num, true)) + '">Extra: set ' + s.num + '</a>' : '') };
+      on = { more: (again.length ? '<a class="quiet" href="' + esc(mockHref(p, again.slice(0, P.many('mock', 10)))) + '">' + plural(again.length, 'question') + ' rated Not yet</a>' : '') + (n.extra ? '<a class="quiet" href="' + esc(n.extra[1]) + '">' + esc(n.extra[0]) + '</a>' : '') };
       return p.test ? card(p.doneName, n.lead + 'one quick quiz on all of it: ' + P.manyWords('quiz', 20) + '.', quizHref(p, flat(y.sets.map(function (z) { return z.refs; })), P.many('quiz', 20)), 'Start the quick quiz', twenty, on)
         : card(p.doneName, n.lead + 'a full mock interview: ' + P.manyWords('mock', 10, all) + ' from all of them, out loud.', mockHref(p), 'Start the mock interview', all, on);
     }

@@ -179,7 +179,7 @@ check('when these sets are done, your stories and why this job come first', /My 
 p = plan(call); h = X.next(p);
 const over = 'Your ' + y.sets.length + ' sets are done';
 check('... and then a full mock interview', h.includes(over) && /mock\.html\?job=aws-support&kind=recruiter&time=1d&n=10/.test(hrefs(h)[0]), hrefs(h)[0]);
-check('and the next set is one tap away', hrefs(h).some((x) => x.indexOf('practice.html?set=' + y.more[0].num + '&go=1&') === 0) && visible(list(p)).includes('id="set-' + y.more[0].num + '"'), hrefs(h).join(' '));
+check('the technical round is one tap away, and the next extra set stands in the list', hrefs(h).some((x) => /^practice\.html\?set=\d+&go=1&job=aws-support&kind=tech&time=all&/.test(x)) && visible(list(p)).includes('id="set-' + y.more[0].num + '"'), hrefs(h).join(' '));
 check('the start page says the same', H.next(p, 0).includes(over) && /^plan\.html\?/.test(H.step(p)), H.step(p));
 A.mark(call, y.more[0].num, 'learned'); p = plan(call);
 check('once such a set is begun, it is the next step', p.next.set === y.more[0].num && !(X.next(p) + H.next(p, 0)).includes(over) && X.top(p, NOW).includes(over + '.'));
