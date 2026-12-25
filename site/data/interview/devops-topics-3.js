@@ -141,7 +141,7 @@
       basis: "work", s: "g-syntax g-conc g-env g-oidc" },
 
     { id: "cisecret", group: "cicd", imp: "more", title: "Secrets in a pipeline, and OIDC",
-      terms: ["github-oidc", "trust-policy", "iam-role", "sts", "secrets-manager"],
+      terms: ["github-oidc", "trust-policy", "iam-role", "aws-sts", "secrets-manager"],
       why: "More important: a junior DevOps interview (2025) asked how you handle secrets in CI/CD, and a 2026 interview guide for Fannie Mae asks how you build security into it. 18% of DevOps postings name secrets management (20% in Northern Virginia).",
       what: "The safest secret is the one you don't store. With OIDC (OpenID Connect), the job shows a signed token that says which repository and branch it comes from. The cloud checks it and gives access that runs out by itself. On AWS, that's a role that trusts your repository. [[g-oidc g-oidcaws]] What's left goes in the tool's secret store, for one environment only. [[g-env]]",
       short: "I'd replace the key with short-lived access, because a key that old may have been copied anywhere, and it works until somebody turns it off. I'd have AWS trust tokens from GitHub, and make a role with only the rights the deployment needs, tied to our repository and the production environment. I'd run both ways for one release, then turn the old key off, and delete it a few days later.",

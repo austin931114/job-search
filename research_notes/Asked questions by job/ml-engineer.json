@@ -1731,7 +1731,7 @@
     "ml-eng"
    ],
    "kind": "tech",
-   "words": "This logistic regression has bugs. Repair the derivative and the gradients.",
+   "words": "This logistic regression was written from scratch and has bugs. Find them and repair them.",
    "src": [
     "PracHub, Machine Learning Engineer, 2026",
     "https://prachub.com/interview-experiences/linkedin-senior-machine-learning-engineer-interview-experience-debugging-logistic-regression-then-job-click-prediction-design"
@@ -3845,7 +3845,7 @@
     "ml-eng"
    ],
    "kind": "tech",
-   "words": "Users click, share and hide. Which labels and which losses do you choose?",
+   "words": "People react in several ways. Which labels and which losses do you choose?",
    "src": [
     "PracHub, Machine Learning Engineer, 2026",
     "https://prachub.com/interview-experiences/snapchat-machine-learning-engineer-interview-experience-model-deep-dives-and-organization-chart-coding"

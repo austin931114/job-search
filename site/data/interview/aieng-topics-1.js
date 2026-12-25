@@ -17,7 +17,7 @@
       title: "What an agent is, and when fixed steps are better",
       why: "It opens most of the 27 agent questions in our count [[bank]]. Cisco, Morgan Stanley and Autodesk asked for a definition [[cisco morgan autodesk]], and all 7 AI engineer postings we read ask for agents [[depth]].",
       what: "An agent is a model that decides its own next step: it calls a tool, reads the result, and repeats until the task is done or a limit stops it. A workflow runs fixed steps that your code decides, and the model does one part of each step.",
-      terms: ["agent", "agentic-loop", "workflow-or-agent", "tool-use", "step-limit"],
+      terms: ["ai-agent", "agentic-loop", "workflow-or-agent", "tool-use", "step-limit"],
       see: "aieng#t-a-design",
       table: { head: ["", "Workflow (fixed steps)", "Agent (the model picks the steps)"], rows: [
         ["Who decides the next step", "Your code", "The model"],

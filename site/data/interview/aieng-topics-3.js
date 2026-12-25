@@ -300,7 +300,7 @@
         "No plan for new products and new users."
       ],
       checks: [
-        "Recall at k for the candidates and NDCG at k for the ranking, on the week after the training data.",
+        "Recall at k for the candidates and NDCG at k for the ranking, on the week after the training data. Today's order decided what people saw, so correct for the place.",
         "A p95 latency budget for each stage, measured under load.",
         "An A/B test with guardrails, such as returns and complaints."
       ],

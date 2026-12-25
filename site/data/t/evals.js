@@ -127,7 +127,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "test": "For every agent that you describe, say how you would check the outcome.",
     "see": [
       "eval-set",
-      "agent"
+      "ai-agent"
     ],
     "topics": [
       "evals"

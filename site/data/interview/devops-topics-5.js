@@ -117,7 +117,7 @@
 
     { id: "sre-bigdata", group: "rounds-sre", imp: "more", title: "Too big for one machine",
       why: "More important: Google's reported follow-ups ask for this after a file task and after a wildcard task, and the session count from a log has the same follow-up.",
-      terms: ["sessionization", "generator", "kafka-partition", "unix-time"],
+      terms: ["sessionization", "py-generator", "kafka-partition", "unix-time"],
       what: "After a working script, interviewers in these reports ask what changes when the input doesn't fit in memory, and then when it doesn't fit on one machine. [[r-pf-goog r-goog-dub]] The answer has three steps. Stream instead of loading. Sort or group outside memory. Split the work by a key, so that everything about one user ends up in one place.",
       short: "I'd agree on the rule first: a gap of more than 30 minutes starts a new session. I read line by line and keep a list of times per user, because lines from several servers aren't in order. Then I sort each user's times and count the gaps longer than 30 minutes, plus one. If the file doesn't fit in memory, I sort it on disk by user and time, then walk through it once.",
       points: ["Agree on the rule with an example: a gap of more than 30 minutes starts a new session.", "Ask if the lines are in time order, because lines from several servers aren't.", "Sort each user's times, count the gaps longer than 30 minutes, and add one.", "If the file is too big for memory, sort it on disk by user and time, then walk through it once.", "On many machines, send all lines of one user to the same machine, chosen by a hash of the user."],
@@ -148,7 +148,7 @@
 
     { id: "sre-wildcard", group: "rounds-sre", imp: "less", title: "A puzzle that becomes design: wildcards",
       why: "Less important: one report, from a Google SRE loop in 2026, with four steps. It is the clearest example of a puzzle that ends with many machines.",
-      terms: ["big-o", "generator"],
+      terms: ["big-o", "py-generator"],
       what: "One Google SRE candidate got a chain of four questions: does a word fit a pattern in which `?` stands for one character; list every word that the pattern can make; what happens with 50 wildcards; and can the work be spread over many machines. [[r-goog-dub]] The first step is easy. The point is the jump in size, and knowing when to stop listing and start counting.",
       short: "It never finishes: 26 letters and 50 wildcards make 26 to the power 50 words, about 5.6 times ten to the 70. So the function should compute the count first, and above a limit refuse or warn. Then I'd ask what the caller really needs: a match for one word, a count, a sample or every word. For a smaller case, a generator yields one word at a time, so memory stays small.",
       points: ["It never finishes, because there are 26 to the power 50 words, about 5.6 times ten to the 70.", "Compute the count before listing anything, and above a limit refuse or warn.", "Ask what the caller really needs: a match, a count, a sample or every word.", "If they need every word of a smaller case, a generator yields one at a time, so memory stays small.", "To spread it over machines, number the words and give each machine a range of numbers."],

@@ -360,7 +360,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "An optimizer that gives each weight its own step size, from two running averages: of the gradient, and of its square.",
     "more": "The step is the first average divided by the root of the second. Both averages start at 0, so a correction repairs the first steps. In AdamW, weight decay shrinks the weights directly and isn't part of the gradient.",
     "ex": "One weight always gets a gradient of 100, another 0.01. With SGD, their steps differ by a factor of 10,000. With Adam, they are about equal.",
-    "vs": "SGD has one step size for all weights. For pictures, SGD with momentum has often given better results on new data.",
+    "vs": "SGD has one step size for all weights. For pictures, SGD with momentum often beat plain Adam on new data, but AdamW can keep up.",
     "test": "Adam keeps two more numbers for each weight. For a large model, that's much memory.",
     "see": [
       "sgd",

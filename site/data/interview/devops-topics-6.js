@@ -181,7 +181,7 @@
           a: "Set `DeletionPolicy` to `Retain` or `Snapshot` on that resource, and turn on termination protection for the stack. Then a wrong click doesn't take the data away. [[a-del x6-protect]]" }
       ] },
     { id: "kubectl", group: "k8s", imp: "more", title: "kubectl can't reach the cluster: read the message",
-      terms: ["eks", "sts", "iam-role", "k8s-control-plane"],
+      terms: ["eks", "aws-sts", "iam-role", "k8s-control-plane"],
       what: "`kubectl` is only a program on your computer. It reads a file, the kubeconfig, which says where the cluster is and who you are. So the message tells you which part is missing: the file, the way to the cluster, or the right to come in. [[x6-kcfile]]",
       why: "More important: Kubernetes comes up in cloud support reports, and this is the first problem that a new user has. Two of these messages have 138,000 and 179,000 views on Stack Overflow. They're customer questions, not interview reports. [[x6-so-8080 x6-so-login]]",
       table: { head: ["Message", "What it means", "What to do"],

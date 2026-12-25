@@ -349,7 +349,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "In the sample, clicks are about 100 times more common than in real life. For sorting, that hardly matters. If the number itself counts, as in an ad auction, correct it with a formula, or give each kept row a weight of 100.",
+    "e": "In the sample, clicks are about 100 times more common than in real life. For sorting, that hardly matters. If the number itself counts, as in an ad auction, correct it with a formula, or give each kept row without a click a weight of 100.",
     "w": [
       "The pattern is, but the share of clicks isn't, and the model learns that too.",
       "Only rows without a click are missing, so clicks look more common, not rarer.",

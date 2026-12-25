@@ -104,11 +104,34 @@ All pages were opened on December 24, 2026. Each answer on the site shows its ow
 - All code in the answers and the tasks was run, with Python 3.12, NumPy 2.5, pandas 3.1, scikit-learn 1.10 and PyTorch 2.16. The results on the site are the printed ones.
 - Nothing was run on several GPUs. What the site says about DDP and FSDP comes from the documentation of PyTorch and from the papers.
 - The numbers from papers were compared with the text of the paper. The Booking.com paper was read from a copy.
-- **No second person has read the new answers yet.** One reader wrote and checked them.
+- **A second reader**, an AI agent that hadn't written them, went through the eight answers on the same day: all 839 sentences, all 67 sources, and all eight code examples. The next part says what was wrong.
+
+## What the second reader found
+
+No answer was wrong at its core, and `aieng#d-towers` had nothing to correct. There were 28 points: 2 serious ones, 9 medium ones and 17 small ones. Each was checked again before the text was changed. These are the first 11:
+
+| Question | What was wrong | What it says now |
+|---|---|---|
+| `aieng#b-debug` | PyTorch's anomaly detection as the way to find a NaN. If the NaN starts on the way forward, it only names the loss | Check the output of each layer. Anomaly detection helps when only the gradients turn NaN |
+| `aieng#d-rank` | A place that is seen 0.3 times as often got the weight 0.3 | A click there counts 1 / 0.3 = 3.3 times |
+| `aieng#d-rank`, `aieng#e-nolift` | A test on the raw clicks of a later week. They favor the ranking that was live then | The clicks are corrected for the place, and all lists are added up before dividing |
+| `aieng#d-rank` | A purchase was the yes, but the model predicted a click | The model predicts the purchase |
+| `aieng#c-model` | Two models were compared on the test rows | They are compared on the training rows, and the test rows come once |
+| `aieng#c-model` | Shuffled labels as a check for leaks, but only in the training rows. In the example, the AUC then lands anywhere from 0.29 to 0.73 | All labels are shuffled before the split |
+| `aieng#b-debug` | 20 examples by heart as a check for mixed-up labels. A model learns wrong labels by heart too | Also read some inputs next to their labels |
+| `aieng#b-gpus` | Mixed precision and small batches against the 16 bytes for each weight | They save only the values between the layers |
+| `aieng#b-gpus` | ZeRO counts 16 bytes "the same way" | The same total, but with mixed precision: 2 + 2 + 12 |
+| `aieng#d-serve` | 0 as the default for a missing number of purchases, although 0 is a real value | -1, and each source has its own threads, so a slow one doesn't hold up the others |
+| `aieng#e-nolift` | A flat A/B test says what doesn't matter | Only if the interval is narrow |
+
+- **One repair is not the one that the second reader proposed.** Corrected clicks alone don't make the test on old data fair. If NDCG is worked out list by list, the correction cancels out in every list with one click. With made-up data, the worse ranking still won in 5 of 5 runs. With all lists added up first, the better one won in 5 of 5.
+- **The same points were corrected elsewhere:** in the tasks `mle-s03` and `mle-d01`, a quiz question, the word "Adam optimizer", the older answers `aieng#b-nn` and `aieng#d-recsys`, two rows of the question bank, and report 65.
+- **Not read a second time:** the 6 tasks, the 16 quiz questions and the 17 words. They were only searched for these points.
+- **Found when looking at the pages:** under "Key terms", nine answers showed a word from another field. In `aieng#b-gpus`, a transformer was electrical equipment. The same happened in `aieng#b-nn` and `aieng#b-enc`, with the AWS service STS (`web#iam-role`, `devops#cisecret`, `devops#kubectl`), with the Python generator (`devops#sre-bigdata`, `devops#sre-wildcard`), and with the AI agent (`aieng#a-define`). All nine are corrected.
 
 ## Still open
 
-- **Care with the evidence:** 102 of the 110 reports come from two websites, and many are retold by them. The names of employers are theirs.
+- **Care with the evidence:** 102 of the 110 reports come from two websites, and many are retold by them. The names of employers are theirs. On PracHub, some questions stand only in the list "Practice the questions from this interview" and not in the report itself, for example labels and losses at Snap. The counts include them.
 - **Specialties:** the job has tools, but no specialties in Focus yet, such as recommendations and ads, language models, or MLOps. The titles of the reports hardly name any.
 - **Pictures and video, time series, and reinforcement learning** have no answers of their own. Report 65 says why.
 - **Two more small points** of its list "Useful" belong to this job: mixture of experts, and where to normalize in a transformer.

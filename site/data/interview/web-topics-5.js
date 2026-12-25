@@ -131,7 +131,7 @@
           a: "S3 Files can show a bucket as a shared file system on EC2, ECS, EKS and Lambda. The other way is a small job that copies the files to the server first. [[x_s3files]]" }
       ] },
     { id: "iam-role", group: "access", imp: "more", title: "What an IAM role is, and why not an access key",
-      terms: ["iam-role", "trust-policy", "iam-policy", "sts", "instance-profile", "task-role"],
+      terms: ["iam-role", "trust-policy", "iam-policy", "aws-sts", "instance-profile", "task-role"],
       what: "An IAM role is a set of permissions without a password or a fixed key. Whoever may use it **assumes** it, and gets credentials that expire by themselves. Two policies belong to it. The **trust policy** says who may assume the role. The **permissions policy** says what the role may do. [[x_role]]",
       why: "More important: one cloud engineer candidate had to explain IAM roles (June 2025), another had to secure access with IAM (February 2026), and customers ask for the difference too: 77,000 views on Stack Overflow. [[x_r38471 x_r17849 x_sorole]]",
       table: { head: ["Who needs access", "Use", "Where the credentials come from"],

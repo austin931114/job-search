@@ -145,7 +145,7 @@
       title: "BERT, GPT and word vectors",
       why: "Grid Dynamics asked how decoder models work [[n_grid]], the Gates Archive about BERT and its limits [[n_gates]], ByteDance for masked against causal language models [[n_byte_rag]]. Raiffeisenbank wanted TF-IDF in code, then word2vec and GloVe [[n_raiff]]. 6 reports of our second count ask this [[bank2]].",
       what: "Text has to become numbers. TF-IDF counts words. word2vec gives each word one fixed vector. BERT and GPT give a vector that depends on the sentence: BERT reads all of it at once, GPT only what came before.",
-      terms: ["transformer", "embedding", "llm-token", "foundation-model"],
+      terms: ["embedding", "llm-token", "foundation-model"],
       see: "design#t-llmwork",
       table: { head: ["", "How it reads", "How it learns", "Used for"], rows: [
         ["TF-IDF", "Counts words, and rare words count more", "Nothing to train, only counts", "Keyword search, a quick first classifier"],
@@ -196,13 +196,13 @@
       title: "How a neural network learns: loss, backpropagation, gradients",
       why: "10 reports of our second count name deep learning basics [[bank2]]. Capgemini asked for the math of backpropagation, for vanishing gradients, and for CNN against RNN [[n_capgrad]]. Accenture went from the layers to gradient descent [[n_accnn]], Chubb asked how training works [[n_chubb]].",
       what: "The network guesses. The loss says how wrong it was. Backpropagation works out how much each weight added to the error, and the optimizer moves each weight a little. Then the next batch comes, many thousand times.",
-      terms: ["ml-loss", "ml-batch-size", "ml-epoch", "regularization", "transformer"],
+      terms: ["ml-loss", "ml-batch-size", "ml-epoch", "regularization"],
       see: "design#t-mlsystem",
       table: { head: ["Problem", "What you see", "What helps"], rows: [
         ["Vanishing gradients", "The first layers hardly learn", "ReLU, shortcuts around layers, normalization"],
         ["Exploding gradients", "The loss jumps, or is no number any more", "Clip the gradients, use a smaller learning rate"],
         ["Overfitting", "Training gets better, new data gets worse", "More data, dropout, smaller weights, stop early"],
-        ["It doesn't learn at all", "The loss stays flat", "Let it learn 20 examples by heart. If it can't, there is a bug [[k_cscheck]]"]
+        ["It doesn't learn at all", "The loss stays flat", "Let it learn 20 examples by heart. If it can't, the code or the learning rate is wrong [[k_cscheck]]"]
       ] },
       more: [
         { title: "Three kinds of networks", head: ["Network", "The idea", "Good for"], rows: [
