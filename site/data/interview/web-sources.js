@@ -186,6 +186,7 @@ window.INTERVIEW.web = { id: "web", roles: ["support"], topic: "web", name: "Web
     k_region: { t: "AWS SDKs: Region setting", u: "https://docs.aws.amazon.com/sdkref/latest/guide/feature-region.html" },
     k_cli: { t: "AWS CLI: troubleshooting", u: "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-troubleshooting.html" },
     i_denied: { t: "IAM: access denied messages", u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html" },
+    i_authid: { t: "IAM: access denied messages with an authorization ID", u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied-authorization-id.html" },
     i_sig: { t: "IAM: signature errors", u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-troubleshooting.html" },
     i_whoami: { t: "STS: GetCallerIdentity", u: "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html" },
     v_nat: { t: "VPC: NAT gateway problems", u: "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-troubleshooting.html" },

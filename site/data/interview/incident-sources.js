@@ -58,6 +58,7 @@ window.INTERVIEW.incident = { id: "incident", roles: ["support", "devops"], topi
     wa_rto: { t: "Well-Architected REL13-BP01: RTO and RPO", u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html" },
     wa_dr: { t: "Well-Architected REL13-BP02: recovery strategies", u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html" },
     wa_drtest: { t: "Well-Architected REL13-BP03: test the recovery", u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp03.html" },
+    wa_bcp: { t: "AWS: the business continuity plan", u: "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/business-continuity-plan-bcp.html" },
     wa_quota: { t: "Well-Architected REL01-BP01: know your quotas", u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel01-bp01.html" },
     wa_quotagap: { t: "Well-Architected REL01-BP06: quotas and failover", u: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel01-bp06.html" },
     ddb_pitr: { t: "DynamoDB: point-in-time recovery", u: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html" },

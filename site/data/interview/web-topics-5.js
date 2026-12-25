@@ -51,6 +51,7 @@
     x_preserve: { t: "Amazon EC2: what happens to volumes at termination", u: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/preserving-volumes-on-termination.html" },
     x_role: { t: "IAM: roles", u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html" },
     x_iambest: { t: "IAM: security best practices", u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html" },
+    x_aagen: { t: "IAM Access Analyzer: a policy from what was used", u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html" },
     x_roleec2: { t: "IAM: a role for applications on EC2", u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html" },
     x_rolepass: { t: "IAM: permission to pass a role", u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html" },
     x_roletr: { t: "IAM: troubleshooting roles", u: "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_roles.html" },
@@ -59,6 +60,9 @@
     x_taskrole: { t: "Amazon ECS: the task role", u: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html" },
     x_execrole: { t: "Amazon ECS: the task execution role", u: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html" },
     x_compguide: { t: "AWS decision guide: compute", u: "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/choosing-aws-compute-service.html" },
+    x_farlam: { t: "AWS decision guide: Fargate or Lambda, with prices", u: "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html" },
+    x_lamprice: { t: "Lambda: prices", u: "https://aws.amazon.com/lambda/pricing/" },
+    x_farprice: { t: "Fargate: prices", u: "https://aws.amazon.com/fargate/pricing/" },
     x_ebwhat: { t: "Elastic Beanstalk: what it is", u: "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html" },
     x_fargate: { t: "Amazon ECS: Fargate", u: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html" },
     x_express: { t: "Amazon ECS: Express Mode", u: "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html" },
@@ -171,7 +175,9 @@
         { q: "How does someone in account A get access to account B?",
           a: "Account B has a role whose trust policy names account A. In account A, the person is allowed to call `sts:AssumeRole` on that role. Both sides have to agree. [[x_role x_roletr]]" },
         { q: "An access key was pushed to a public repository. What comes first?",
-          a: "Deactivate the key, so that nobody can use it any more. Then look in CloudTrail for what it was used for, give the app a role or a new key, and delete the old one. Taking it out of the code isn't enough, because it stays in the Git history. [[iam_keyupd]]" }
+          a: "Deactivate the key, so that nobody can use it any more. Then look in CloudTrail for what it was used for, give the app a role or a new key, and delete the old one. Taking it out of the code isn't enough, because it stays in the Git history. [[iam_keyupd]]" },
+        { q: "How do you design a role with as few rights as possible?",
+          a: "One role for each app, so no app gets the rights of another. The role allows only the actions that the app calls, on the resources it uses, with a condition where one fits. If nobody knows the list, IAM Access Analyzer can write a draft policy from the calls in CloudTrail. Later I check which rights were never used, and remove them. [[x_taskrole x_iambest x_aagen]]" }
       ] },
     { id: "compute", group: "hosting", imp: "more", title: "EC2, Elastic Beanstalk, ECS or Lambda: where to run an app",
       terms: ["ec2", "beanstalk", "ecs", "fargate", "lambda", "eks"],
@@ -217,7 +223,9 @@
         { q: "What are the steps to put an app on AWS?",
           a: "Package it, choose where it runs, and give it a network, a role and a place for its data and secrets. Then a domain and a certificate, a pipeline that deploys it, and alarms. At the end I test the way back, before customers arrive." },
         { q: "The app runs on one EC2 server. How do you make it survive a failure?",
-          a: "Move everything that can't be lost off the server first. Then run at least two behind a load balancer, in two Availability Zones, in an Auto Scaling group that replaces a broken one." }
+          a: "Move everything that can't be lost off the server first. Then run at least two behind a load balancer, in two Availability Zones, in an Auto Scaling group that replaces a broken one." },
+        { q: "Which way to host this app costs the least?",
+          a: "That depends on the traffic. Few calls, or short bursts: Lambda, because you pay for each call and its running time, and nothing while nobody calls. Steady traffic all day: Fargate or EC2. There you pay for what you reserve, busy or not, but an hour of full use costs less than on Lambda. Before I promise a price, I'd put the customer's numbers into the AWS Pricing Calculator, and add the hours that somebody spends on the servers. [[x_farlam x_lamprice x_farprice]]" }
       ] },
     { id: "web-servers", group: "web", imp: "more", title: "Web server and application server, and what Nginx errors tell you",
       terms: ["http-status-code", "process", "selinux"],

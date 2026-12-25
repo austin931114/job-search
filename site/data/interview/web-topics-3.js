@@ -891,7 +891,8 @@
       ],
       checks: [
         "Copy the four facts from the message: who, which action, which resource, which policy type. If it says only \"Access Denied\", the resource may be in an account outside your organization. [[i_denied s_403]]",
-        "CloudTrail's event history shows who changed what in the last 90 days. [[o_trail]]"
+        "CloudTrail's event history shows who changed what in the last 90 days. [[o_trail]]",
+        "Since November 2026, the message of some services also has an authorization ID and a link. They lead to the Access Troubleshooter: every policy that AWS checked for this request, and why it was refused. AWS keeps this for at least 24 hours. In December 2026, this works for EC2, KMS and SQS, for example, but not for S3. [[i_authid]]"
       ],
       q: "An app gets AccessDenied, but the role \"has S3 full access\". What else can block it?",
       a: "Full access on the role is only one of the policies in play. I'd read the end of the error, because AWS says which kind of policy refused it. If it says \"explicit deny\", a rule somewhere forbids it, and no extra allow will help. It could be the bucket's policy or a rule for the whole organization. If the bucket is in another account, that account must allow us as well. If the files are encrypted with a customer key, the role also needs the right to use that key. That one surprises people, because the error shows up on the file and the cause is the key. And I'd check that the app really runs as that role. I'd give the smallest right that fixes it, and test that nobody else gained access.",

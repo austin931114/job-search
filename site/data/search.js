@@ -3873,7 +3873,7 @@ aof i&
 aot l0
 ap2 o*
 apach iE
-apart !]dD-26E@R&APc4!(I%<0_<5*?ScN[*E#,H
+apart !]dD-2%2E@R&APc4!(I%<0_<5*?ScN[*E#,H
 apc n=
 apex e*k(
 api c4ch!.BFc!-!(#+%'&!#")&/9."-!"&%&FcO!#>R5#(&!!3.HE1<%!3)cC"%+3c-!!
@@ -4408,7 +4408,7 @@ checksum gX^]
 chef h6
 chi j("
 child eqdqeEI"d^U
-children eoh,ei
+children em"h,ei
 china mi
 chip g0hvcc
 choic !*&(@!G52:'!bcWJ#L@PTD-c!<'3c/Z>:#c&R
@@ -4607,7 +4607,7 @@ confus eUfi
 congestion e(
 connect TIcX213ROO#Lc-c*+c!c4cDc50Q('/@c<!:3"
 connectedcallback mr
-connection ^1^#P8!!2+#(#!,)##%"2(-5#"&&PR>6"5;#<+!""."&cs@54cE/*%#"+dX(
+connection ^1^#P8!!2+#(#!,(!##%"2(-5#"&&PR>6"5;#<+!""."&cs@54cE/*%#"+dX(
 connectivity lLe'
 connector ib3eyd)
 consensus nz
@@ -4911,7 +4911,7 @@ describ T/68d<d5L&@cxRc&eRJ+,5
 describeendpoint k2
 description Mc4i0+#f%^
 descriptor f##
-design c52:eFc*cwd<a>,TKcF!"!8-G
+design c52:eFU5cwd<a>,TKcF!"!8-G
 designer m>d8,
 desir gw
 desk c'!e}d^hO
@@ -4953,7 +4953,7 @@ died dYQdf=
 diem nB
 dif I)
 differ c9D8.;="c=2K0F:J@/Q+7*!!0cUdD;+%!C%J8%!(-8(/(,!
-differenc 6d,('C2)+(*(:'"+(#/!.4""+*!2:-'-!&D(!&%(+@#)&!>#a'#&9/#D3c(0"P*&!-("!5',&)'(+16*K!!!."-
+differenc 6d,('C2)+(*&":'"+(#/!.4""+*!2:-'-!&D(!&%(+@#)&!>#a'#&9/#D3c(0"P*&!-("!5',&)'(+16*K!!!."-
 different #HB(8_)-:!/6(6S3Ac*((%%?'&"9(;)0#)/%25&(50+8!'/!""')%+!,)/"F."3,/9K%#/+#3(%!,&(!%'!"#Y+"2
 differently #("#!"*c",#eccrc|6e'c6*#
 difficulty W
@@ -5096,7 +5096,7 @@ dying gg
 dynamic d|egccgZ
 dynamo eJd%c@%J+
 dynamodb eJd%c@%J+
-e hVc_6dCc;4c(8>74!&
+e eMeFc_6dCc;4c(8>74!&
 e1 nL
 each o&
 ead n1
@@ -5115,6 +5115,7 @@ easy _22Ic!,gl(M.!cK"
 easygo cw
 eat ck
 eb gQ
+ebgp eM
 ebitda o2
 ebs ew
 ec2 d[c%B#I!c,AT"
@@ -5190,7 +5191,7 @@ enablednssupport e-
 encapsulat kx
 encrypt e3"?!'cd?Mg8
 encryption h5hU0
-end &&"'(&!,&!'.&-%)!!#"#+!%('+&#+&1!%&%"%!"*!*(B:6--+4*)!8<)**((C"++*.%0&.))22.-%'+'!'!.M=2,!+-"&!!,"!"#"%#'('-("%5""!*)1)(.2)()%+G.!1#2"""!%&!)%##-"
+end &&"'(&!,&!'.&-%)!!#"#+!%('+&#+&1!%&%"%!"*!*(B:6)%-+4*)!8<)**((C"++*.%0&.))22.-%'+'!'!.M=2,!+-"&!!,"!"#"%#'('-("%5""!*)1)(.2)()%+G.!1#2"""!%&!)%##-"
 endless iQ
 endors it
 endpoint dY"B39cf<5312!%d|D!d{
@@ -5425,7 +5426,7 @@ feet cMl,cR
 fell c@h8.Z4&evZ&V#0
 fenc lY
 fetch e]c**1cj%fOd.c0
-few 38%705#<43<()M:,96?*+(c!O2%1/(64K*!'"959""!0""**!)#")(%"*(46D(2!#:+,b=&!!%#c4+
+few 38%705#<43<()M:,96?*+(c!#L2%1/(64K*!'"959""!0""**!)#")(%"*(46D(2!#:+,b=&!!%#c4+
 fewer ckcGc^Ad6H6/?*'O'8cL)<(OOc"S,*!+:
 fewest eQ
 fhcm oD
@@ -5556,7 +5557,7 @@ friction n7>
 friday c8(!c,<,:gdeB
 friend 'd5h'e%
 friendly (bcRH
-front 4<8!d!I"Ac,%D**c%c?e41c35'Gcz
+front 4<8!d!I"#>c,%D**c%c?e41c35'Gcz
 frozen dHe&crdVc>
 fsa nC
 fstab eg%.
@@ -5858,6 +5859,7 @@ hyperloglog iS
 i1 nL
 iab nj
 iam f3#HS24G:
+ibgp eM
 ibm h9
 icc j%
 ice o4/
@@ -6225,7 +6227,7 @@ layer Mc]d%&":?!V"c8cH,*"#&AI4E"5c7GWd;,
 layout ]i+ae%c!
 lazy fUeB
 ldap ll
-lead #+!2#ac=&"%=1cF;d=c*+#c]cSY4<:!!!!+"("O!!#!*)/"!!+4H,
+lead #+!2#ac=&"%=1PV;d=c*+#c]cSY4<:!!!!+"("O!!#!*)/"!!+4H,
 leader .c&0&cYf^f>?U)#:c6
 leadership c0cdjl
 leaf k,
@@ -6402,7 +6404,7 @@ mantl k(
 manual h%Cg%>H+Hc,
 manually m2
 manufacturer n>
-many !*&-"9"/#-*-@2#'"&!4!*(*'/+""!%&0''"#60)*34&>-""%-!1#48!"2+/>#5)!/:&'"%!#!"!&(%*)"'2@'%-%#!""!#%6!/'/!&'/-&0*+"#,A&!#+!!(.&!)0!#!#%+!!('#68!%%%*4
+many !*&-"9"/#-*-@2#'"&!4!*(*'/+""!%&,%''"#60)*34&>-""%-!1#48!"2+/>#5)!/:&'"%!#!"!&(%*)"'2@'%-%#!""!#%6!/'/!&'/-&0*+"#,A&!#+!!(.&!)0!#!#%+!!('#68!%%%*4
 map c9dUS]#cP2'cc#5cz,:6!>!*4!ZE%"S#R("/
 mape ma
 mapreduc iY
@@ -6956,7 +6958,7 @@ passrol gC
 password d/ba5#OL'"Oc!:Ic@drI'
 past '=*c/43ebcn@//M%E'.@3%%!,"+cNc,(!")!),"!',!(,%
 patch egc)M.[ZcHdhdn
-path R;(/c(c*'##"(&#"!"''#&'#(0%2(+<*".""!%U*#<!*#;dM'-c"(%&/G#42&.1'+"%'"#2+5c2/3)1
+path R;(/c(c*'##"(&#"!"''#"#'#(0%2(+<*".""!%U*#<!*#;dM'-c"(%&/G#42&.1'+"%'"#2+5c2/3)1
 pathway o5"
 patient iWepcH+:
 pattern cx&8Dc*c>c/c1cccDecZL
@@ -7103,7 +7105,7 @@ pos k,
 position cWdlefdJ,c'%c.]cC""#"!!&"%
 positiv frcyeCdx"5
 possibility nG
-possibl =/C6cbJc5dYcFc=cad%cn
+possibl =/C6cbJc5cRcDcFc=cad%cn
 post !"!%!cD!,!!!JcFFc+=c3cncsdl"3'Lc?"&.#(#
 postgr cpf2c*93!#f!
 postgresql cpf|93!#
@@ -7495,7 +7497,7 @@ repartition i(R
 repay n2
 repeat 4:<3c+>4cqDd7%!G!,*"-0*0c(%#1)#)-7',&""!@>'#(%&##c@['I6!
 repeatabl gScMdY4
-replac E)acJdgc"*)9%#*RF+#*H_!_&="c('&c"Bc"###%!J(2
+replac E)acJcJcXc"*)9%#*RF+#*H_!_&="c('&c"Bc"###%!J(2
 replaceunhealthy gO
 replay e6c_Ldme0)
 repli fY
@@ -7602,7 +7604,7 @@ rida o-
 ride iXa
 rider j/
 ridership o:
-right !+,#**&&!F#561(**!!")2!#1"%%E3@'3#!')!J>B-&"(!!8%".2+%3(%-++5"3."-9-!!"!"!!%!#"(%!#"#%"#.*-%!+4%#")%72"""""4>%%8c'cG#1"
+right !+,#**&&!F#561(**!!")2!#1"%%E3@'3#!')!J>;(-&"(!!8%".2+%3(%-++5"3."-9-!!"!"!!%!#"(%!#"#%"#.*-%!+4%#")%72"""""4>%%8c'cG#1"
 righthand o?
 ring f=dme)c<
 rippl fn
@@ -7823,7 +7825,7 @@ setup a=8!^/'AdIeGdFcnco
 sev dc
 seven dVcbdWc<Rdpc?16cm
 sever dK
-several >cic<7D;9#.c_3N":AVA!A,0"@&I,81#*@.>)+ce"8%:
+several >cic<705;9#.c_3N":AVA!A,0"@&I,81#*@.>)+ce"8%:
 severanc cf
 severity d7dxhXcT
 sewp nv
@@ -8070,7 +8072,7 @@ stakeholder m!
 stal jUd|Y
 stall ccfXgv
 stamp nJ
-stand ck#D#.8Vfxe5X!+c#8#2R
+stand ck#D#.8V&fse5X!+c#8#2R
 standalon ir
 standard Bc!c!LdW+;!dta%'e'OO)%0)*6-(%
 standby dl'dycZ!f=
@@ -8782,7 +8784,7 @@ weaker mn1
 weakest c+cid<h)"
 weakness 0k^du
 weather m9
-web c-_(1cKHc*Y+czdE'@:T!@&0d>):
+web c-_(1cK'Bc*Y+czdE'@:T!@&0d>):
 webassembly o(
 webcam cl
 webhook c9eW6gs)#!cUc[
@@ -8854,7 +8856,7 @@ workday fni~
 worker c;e"<3(8F#:d:"!#c5)c;K9*"#'!1#cuUE
 workflow TDcueYcec:d8c&]""ce
 workforc o:
-workload gU!hb
+workload eFdL!hb
 workplac m<
 workshop dH&
 workspac h/&
@@ -9691,7 +9693,7 @@ emr ia
 encoder li
 encrypt e7
 encryption eS!-c}ge
-end 4%c!#!"SOC)D!Q%4#c7Cd+4%U7)B*"+:58(12:>%;"&4)-K/7(c2!
+end 4%c!#!"SOC)D!Q8#c7Cd+4%U7)B*"+:58(12:>%;"&4)-K/7(c2!
 endpoint eD2
 enforc i+
 engag dO
@@ -11149,7 +11151,7 @@ weak cAlM
 weaker n%
 weapon o;
 weather mb
-web e:@cS,c)afN
+web eYcS,c)afN
 webhook g4
 webinar mv/
 websit e:BcV
