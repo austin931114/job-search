@@ -112,7 +112,7 @@ window.CONCEPTS.add('design', {
   cards: {
     'trade-off': { how: '1-2', ex: '1-2', vs: '1-2', not: 'a disadvantage' },
     // how to answer
-    'non-functional-requirement': { how: '2', ex: '1', vs: '1', not: 'a functional requirement' },
+    'non-functional-requirement': { how: '2', ex: '1', vs: '1', not: 'a functional requirement', texts: 'analytics#ba-reqs' },
     'ds-steps': { name: 'Steps of a design answer', what: 'design#structure.what:1', how: 'design#structure.points:2 design#structure.points:5', ex: 'design#structure.more:2/1-5', vs: '-', texts: 'design#structure' },
     'ds-clarify': { name: 'Questions that change the design', what: 'design#clarify.what:1-2', how: 'design#clarify.deep:1 design#clarify.points:2 design#clarify.points:4', ex: 'design#clarify.deep:3', vs: '-', texts: 'design#clarify', also: 'clarifying-question problem-statement' },
     'ds-trace': { name: 'Tracing one record', what: 'design#structure.points:3', how: 'design#structure.deep:6', ex: 'design#reconcile.points:1', vs: '-' },
@@ -200,7 +200,7 @@ window.CONCEPTS.add('design', {
     'ds-private': { name: 'Private access for a customer', what: 'design#network.what:1', how: 'design#network.points:2-4', ex: 'design#network.deep:2/1-3', vs: '-', texts: 'design#network', also: 'privatelink external-id customer-cloud' },
 
     // cloud
-    'ds-standard': { name: 'Standard web app in the cloud', what: 'design#app.what:1', how: 'design#app.points:4', ex: 'design#app.breaks:1', vs: '-', texts: 'design#app' },
+    'ds-standard': { name: 'Standard web app in the cloud', what: 'design#app.what:1', how: 'design#app.points:4', ex: 'design#app.breaks:1', vs: '-', texts: 'design#app', also: 'reference-architecture' },
     'stateless-app': { how: '1-2', ex: '1', vs: '1-2', not: 'a database' },
     'ds-ha': { name: 'High availability and uptime', what: 'disaster-recovery.vs:1', how: 'design#app.points:1 design#app.deep:2', ex: 'design#numbers.deep:3/2', vs: 'disaster-recovery.more:2 disaster-recovery.vs:2', not: 'disaster recovery' },
     'ds-migrate': { name: 'Replacing an old system', what: 'design#migrate.what:2', how: 'design#migrate.points:3-4', ex: 'design#migrate.breaks:2', vs: '-', texts: 'design#migrate', also: 'cutover parallel-run strangler-fig' },

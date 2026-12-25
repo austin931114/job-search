@@ -25,7 +25,8 @@
       next: [
         { q: "Does Redis or DynamoDB have transactions?", a: "DynamoDB does, across several items. If two of them conflict, one fails and the app has to retry. Redis runs a group of commands together with `MULTI` and `EXEC`, but it doesn't undo them if one fails. [[dd_tx rd_tx]]" },
         { q: "What happens to an open transaction if the app crashes?", a: "The server notices the lost connection and undoes it. Until it notices, the locks stay." },
-        { q: "You run an UPDATE without `BEGIN`. Can you still take it back?", a: "No. Without `BEGIN`, PostgreSQL commits each statement on its own, so the change is final at once. Inside a transaction, `ROLLBACK` undoes everything since `BEGIN`. [[postgresql-tutorial-transactions]]" }
+        { q: "You run an UPDATE without `BEGIN`. Can you still take it back?", a: "No. Without `BEGIN`, PostgreSQL commits each statement on its own, so the change is final at once. Inside a transaction, `ROLLBACK` undoes everything since `BEGIN`. [[postgresql-tutorial-transactions]]" },
+        { q: "Can a stored procedure commit? Can a trigger?", a: "In PostgreSQL, a procedure that you start with `CALL` can commit and roll back inside, as long as the `CALL` isn't part of an open transaction. A trigger can't. It's code that runs by itself when rows change, and it belongs to the transaction of that change: if the trigger fails, the change is undone too. (Tested in PostgreSQL 16.) [[pg_proc pg_trig]]" }
       ] },
     keys: {
       next: [
@@ -71,7 +72,8 @@
     indexes: {
       next: [
         { q: "How do you know that an index is safe to drop?", a: "Nothing has used it for a whole month, including the month-end jobs, on the replicas either. And it doesn't enforce uniqueness. I keep its definition so I can build it again." },
-        { q: "What does a covering index do?", a: "It holds every column that the query needs, so the database doesn't have to read the table. In PostgreSQL that works well only if vacuum keeps up. [[pg_idxonly]]" }
+        { q: "What does a covering index do?", a: "It holds every column that the query needs, so the database doesn't have to read the table. In PostgreSQL that works well only if vacuum keeps up. [[pg_idxonly]]" },
+        { q: "How does a view differ from an index?", a: "An index helps the database find rows faster, and makes writes a little slower, because most of them have to keep it up to date. A view is a saved query with a name. It stores no rows, so it makes nothing faster. A materialized view stores the result too, so it's quick to read and can have an index of its own. In PostgreSQL it's as old as its last refresh. [[pg_matview]]" }
       ],
       deep: [
         "In PostgreSQL, a `CREATE INDEX CONCURRENTLY` that fails leaves an invalid index behind. Queries ignore it, writes still pay for it. Drop it and try again. [[pg_create]]",
@@ -259,7 +261,8 @@
       next: [
         { q: "Which new column rewrites the whole table?", a: "In PostgreSQL, one whose value is different for each row. A constant default is fine. [[pg_alter]]" },
         { q: "How do you fill the new column for the old rows?", a: "In small batches, because one huge update holds its locks to the end and makes the replicas fall behind." },
-        { q: "The migration failed halfway. Can you undo it?", a: "In PostgreSQL yes, if it ran inside a transaction. In MySQL no, because `ALTER TABLE` commits everything before it. [[my_implicit]]" }
+        { q: "The migration failed halfway. Can you undo it?", a: "In PostgreSQL yes, if it ran inside a transaction. In MySQL no, because `ALTER TABLE` commits everything before it. [[my_implicit]]" },
+        { q: "How do you keep a copy of a table before you change it?", a: "`create table orders_backup as select * from orders;` copies the rows. In SQL Server it's `select * into orders_backup from orders;`. Neither copies the primary key, the indexes or the checks, so it's a safety copy and not a second working table. In PostgreSQL, `create table orders_copy (like orders including all);` also copies the primary key, the indexes and the checks, but no foreign keys and no triggers. Then you insert the rows, with `overriding system value` if the ID is `generated always as identity`. None of them takes the place of a backup, because the copy sits in the same database. [[pg_ctas ms_into pg_ctab]]" }
       ] },
     disk: {
       next: [

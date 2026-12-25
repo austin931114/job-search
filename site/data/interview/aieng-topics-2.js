@@ -334,7 +334,7 @@
     {
       id: "e-halluc", group: "evals", imp: "more",
       title: "Hallucination: why models make things up, and how to reduce it",
-      why: "6 questions in our count, one of them tagged xAI [[ph_halluc]]. Humana asked how to check whether a model's information is correct [[humana]], and Infosys about output that contradicts the documents [[infosys_agent]]. BJAK's postings name the risk, too [[depth]].",
+      why: "6 of the 119 questions in our first count [[bank]], one of them tagged xAI [[ph_halluc]]. Humana asked how to check whether a model's information is correct [[humana]], and Infosys about output that contradicts the documents [[infosys_agent]]. BJAK's postings name the risk, too [[depth]].",
       what: "A hallucination is a fluent answer that is false or not supported by the sources. Models make them partly because training and scoring reward a confident guess over \"I don't know\". Faithfulness is the share of an answer's claims that the given sources support.",
       terms: ["hallucination", "grounding", "groundedness-evaluator"],
       see: "design#t-guardrails",
@@ -368,7 +368,8 @@
       next: [
         { q: "Does a lower temperature stop hallucinations?", a: "No. It makes answers more repeatable, not more true, so a model can give the same wrong answer every time. And on current Claude models you cannot lower it: the newest API version takes no temperature at all, and the older one takes only the default of 1 [[c_sampling]]." },
         { q: "How is faithfulness different from correctness?", a: "Faithfulness asks whether the sources support the answer. Correctness asks whether it is true. A faithful answer from an out-of-date document is still wrong." },
-        { q: "How would you prevent hallucinations in a high-risk setting such as healthcare?", a: "Narrow the scope to what the sources cover and refuse outside it, cite every claim, check the claims in code, and keep a clinician in the loop before anything reaches a patient." }
+        { q: "How would you prevent hallucinations in a high-risk setting such as healthcare?", a: "Narrow the scope to what the sources cover and refuse outside it, cite every claim, check the claims in code, and keep a clinician in the loop before anything reaches a patient." },
+        { q: "Can you trust the model when it says how sure it is?", a: "Not without a test. A classifier gives a score for each class, and that score needs a test too. An LLM gives a chance for each next word, which isn't the chance that the answer is true, and \"I'm 95% sure\" is only more text. GPT-4's chances fitted well before its last training steps, and worse after them [[gpt4_report]]. So I take questions with known answers, group them by the model's confidence, and count how many are right in each group. Below the limit that I find there, a person checks." }
       ],
       s: "why_halluc owasp09 c_halluc ragas"
     }

@@ -135,7 +135,8 @@
       basis: "know",
       next: [
         { q: "What is the difference between a checkpointer and a store in LangGraph?", a: "A checkpointer saves one thread's state at each step, for resuming and for a person's approval. A store keeps data across threads, such as a user's preferences [[lg_persist]]." },
-        { q: "Which checkpointer would you run in production?", a: "Not the in-memory one, which is lost on a restart. LangGraph's docs name a Postgres saver for production and SQLite for local development [[lg_persist]]." }
+        { q: "Which checkpointer would you run in production?", a: "Not the in-memory one, which is lost on a restart. LangGraph's docs name a Postgres saver for production and SQLite for local development [[lg_persist]]." },
+        { q: "Would you let the provider run the agent?", a: "Anthropic and OpenAI both offer it, in beta as of December 2026: Claude Managed Agents and the Agents API. They run the loop, keep the session and give the tools a sandbox. I send a task and read the events [[cma oai_agentsapi]]. That saves work when runs are long. The price: I see and control less, and when the provider hosts it, neither can be used with zero data retention. For a short flow or very sensitive data, I keep my own loop." }
       ],
       s: "a_agents lg_overview lg_persist llamaindex mcp_arch point72 infosys_agent"
     },

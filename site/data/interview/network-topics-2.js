@@ -322,7 +322,7 @@
         "Phase 1 works and phase 2 fails: other encryption settings or other address ranges. The log says \"No proposal chosen\" or \"TS_UNACCEPTABLE\".",
         "Both phases work, but a firewall blocks the encrypted packets. Then the tunnel is up and carries nothing.",
         "The tunnel goes down when it is quiet. A regular ping keeps it up.",
-        "AWS allows one pair of address ranges (traffic selectors) for each tunnel. If the tunnel is up and a second office network does not work, check that the one pair covers both networks."
+        "AWS allows one pair of address ranges (traffic selectors) for each tunnel. If the tunnel is up and a second office network does not work, check that the one pair covers both networks. This is the usual trap with a **policy-based VPN**: the customer's device makes a pair for each of its rules. AWS is **route-based**: one pair, and the routes decide what enters the tunnel. [[vpn-cg-requirements]]"
       ],
       checks: [
         "Turn on the tunnel log. It goes to CloudWatch Logs and shows the state of phase 1 and phase 2.",
@@ -344,7 +344,7 @@
         "The phase that fails tells you which settings to compare.",
         "Up but no traffic: check the encrypted packets, then routes."
       ],
-      s: "rfc-7296 vpn-firewallrules vpn-tunnel-configure vpn-initiate-vpn-tunnels vpn-monitoring-logs vpn-generic-troubleshooting"
+      s: "rfc-7296 vpn-firewallrules vpn-cg-requirements vpn-tunnel-configure vpn-initiate-vpn-tunnels vpn-monitoring-logs vpn-generic-troubleshooting"
     },
     {
       id: "bgp",

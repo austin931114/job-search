@@ -2190,6 +2190,202 @@
     "https://www.1point3acres.com/interview/thread/1103042"
    ],
    "year": 2025
+  },
+  {
+   "id": "DEV-94",
+   "ref": "linux#ebs",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A disk is full. How do you make the volume bigger?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-95",
+   "ref": "network#sgnacl",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a network ACL and a security group?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-96",
+   "ref": "network#tls",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you set up HTTPS from end to end?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-97",
+   "ref": "devops#mlt",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you build a Grafana dashboard, and how do you write PromQL?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-98",
+   "ref": "devops#signals",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Have you set up monitoring in production?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-99",
+   "ref": "devops#alert",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you create an alert?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-100",
+   "ref": "devops#scale",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How does a Kubernetes cluster get its metrics, and what triggers the HPA?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-101",
+   "ref": "network#phz",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "Two hosted zones point to target groups. How do you check that DNS answers correctly?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-102",
+   "ref": "devops#svc",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How does traffic flow inside Kubernetes?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-103",
+   "ref": "network#nat",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a NAT gateway and an instance that is open to the internet?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-104",
+   "ref": "linux#load",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A server is at full CPU or memory. How do you find out why?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-105",
+   "ref": "web#api-slow",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "A backend has become slow. How do you debug it?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-106",
+   "ref": "devops#sre-logpipe",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How would you set up Kibana with Fluentd, and how long do you keep the logs?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DEV-107",
+   "ref": "network#s2s",
+   "jobs": [
+    "devops"
+   ],
+   "kind": "tech",
+   "words": "How do you connect an Azure network to a VPC in AWS?",
+   "src": [
+    "PracHub, DevOps engineer at Meesho, 2026",
+    "https://prachub.com/interview-experiences/meesho-devops-engineer-interview-with-prometheus-kubernetes-metrics-and-network-traffic-38189"
+   ],
+   "year": 2026
   }
  ],
  "refs": {

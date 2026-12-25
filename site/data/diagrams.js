@@ -698,7 +698,7 @@
       s += box(x0, 192, 600 * sc, 44, 'purple', ['*Drawn: 600 kW', 'metered peak'], 6);
       s += path('M' + (x0 + 1000 * sc) + ' 116 V176', 'dash');
       s += txt(x0 + 1000 * sc + 14, 88, '*Reserve: 1,000 kW') + txt(x0 + 1000 * sc + 14, 104, 'not for sale. It is the redundancy.');
-      s += txt(x0 + 1000 * sc + 14, 150, '*Available to sell: 150 kW') + txt(x0 + 1000 * sc + 14, 166, 'usable minus contracted');
+      s += txt(x0 + 1000 * sc + 14, 150, '*Available to sell: 150 kW') + txt(x0 + 1000 * sc + 14, 166, 'usable minus contracted,') + txt(x0 + 1000 * sc + 14, 182, 'before any safety margin');
       s += txt(x0 + 600 * sc + 14, 210, '*Contracted but not drawn: 250 kW') + txt(x0 + 600 * sc + 14, 226, 'the customers may still ramp into it');
       s += txt(x0, 254, 'Utilization against usable capacity: contracted 85%, drawn 60%.');
       return s;

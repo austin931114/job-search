@@ -107,7 +107,7 @@
         note: "The summarizer is faked so the logic can be tested without a model. In real use it is a model call told to keep ids, amounts and decisions. The summary goes into the system prompt, labeled, so the model does not think the user wrote it."
       },
       more: [
-        "Claude's compaction feature (in beta) replaces older turns with a summary written on the server, at a token threshold or on demand. You can also write your own summarizer, which lets you keep the most recent turns word for word [[c_compact]].",
+        "Claude's compaction feature (in beta) replaces older turns with a summary written on the server, at a token threshold or on demand. You can also write your own summarizer. Both can keep the most recent turns word for word [[c_compact]].",
         "Anthropic's context guide: the art is choosing what to keep, because a detail that looked unimportant can matter later. Clearing old tool results is the lightest kind of compaction [[a_ctx]].",
         "Everything counts against the context window: the system prompt, the messages, the tool definitions and results, and the output [[c_ctx]]."
       ],
@@ -439,7 +439,7 @@
     {
       id: "b-transformer", group: "basics", imp: "more",
       title: "Transformers and self-attention, and how they differ from RNNs and LSTMs",
-      why: "10 questions in our count. Databricks asked \"what is a transformer?\" [[databricks]], Techolution how it differs from LSTMs and RNNs [[techolution]], and Infosys to code self-attention [[infosys_rag]].",
+      why: "10 of the 119 questions in our first count [[bank]]. Databricks asked \"what is a transformer?\" [[databricks]], Techolution how it differs from LSTMs and RNNs [[techolution]], and Infosys to code self-attention [[infosys_rag]].",
       what: "A transformer reads all the tokens of its input at once. In each layer, self-attention lets every token look at the other tokens and mix in what is relevant to it. An RNN or an LSTM reads one token at a time and carries a running memory, which is slow to train and fades over long distances.",
       terms: ["foundation-model", "llm-token"],
       table: { head: ["", "RNN and LSTM", "Transformer"], rows: [
@@ -476,7 +476,8 @@
       next: [
         { q: "Why divide by the square root of the key size?", a: "With long vectors the dot products get big, which pushes softmax toward one winner and gives tiny gradients. Dividing by sqrt(d_k) keeps them in a useful range [[attention]]." },
         { q: "What is multi-head attention?", a: "Several attention calculations side by side, each with its own learned projections, so each head can focus on a different kind of relation. Their outputs are joined and projected back [[attention]]." },
-        { q: "How would you make attention cheaper for long inputs?", a: "Share keys and values across query heads, as grouped-query attention does [[gqa]], or let each token attend only within a window. At inference, a KV cache avoids recomputing past tokens: see the topic The KV cache, and why generation is slow." }
+        { q: "How would you make attention cheaper for long inputs?", a: "Share keys and values across query heads, as grouped-query attention does [[gqa]], or let each token attend only within a window. At inference, a KV cache avoids recomputing past tokens: see the topic The KV cache, and why generation is slow." },
+        { q: "Why layer normalization, and why before the attention and not after it?", a: "Layer normalization uses only the values of the one example, so the size of the batch doesn't matter. Batch normalization mixes in the others [[p_ln p_bn]]. The first transformer normalized after the attention and after the feed-forward layer (post-LN). That needs a warm-up, a slow start with a small learning rate, or the training gets unstable. With the normalization before each of the two (pre-LN), the gradients behave well from the start [[p_preln]]." }
       ],
       s: "attention gqa databricks techolution"
     },
@@ -520,7 +521,7 @@
     {
       id: "b-choose", group: "basics", imp: "more",
       title: "Fine-tuning, RAG or prompting: which one, and when",
-      why: "6 questions in our count, such as RAG against fine-tuning against prompting, or fine-tuning inside a project deep dive at Point72 [[bank aced_pm point72]]. Only 1 of the 7 AI engineer postings asks for fine-tuning [[depth]].",
+      why: "6 of the 119 questions in our first count, such as RAG against fine-tuning against prompting, or fine-tuning inside a project deep dive at Point72 [[bank aced_pm point72]]. Only 1 of the 7 AI engineer postings asks for fine-tuning [[depth]].",
       what: "Prompting changes the instructions. RAG gives the model facts at question time. Fine-tuning changes the model's weights with examples. Start with prompting, add RAG for facts that change or must be cited, and fine-tune only for a behavior that prompts cannot get, with a test set to prove it.",
       terms: ["fine-tuning", "rag", "foundation-model"],
       see: "design#t-rag",
@@ -571,7 +572,8 @@
         ["LoRA", "Freeze the weights and train a small low-rank change for each layer [[lora]]", "Adapting"],
         ["RoPE", "Encode each token's position by rotating its query and key vectors, so attention sees the relative distance [[rope]]", "The architecture"],
         ["Quantization", "Store weights in fewer bits, such as 8 or 4 instead of 16, so the model needs less memory, at some cost in accuracy [[hf_quant]]", "Serving"],
-        ["Speculative decoding", "A small model drafts tokens and the big model checks them in one pass, without changing the output distribution [[specdec]]", "Serving"]
+        ["Speculative decoding", "A small model drafts tokens and the big model checks them in one pass, without changing the output distribution [[specdec]]", "Serving"],
+        ["Mixture of experts (MoE)", "Each layer has several expert blocks, and a router picks a few of them for each token. Mixtral picks 2 of 8: one token uses 13 of its 47 billion weights, but all 47 have to be in memory [[p_moe]]", "The architecture"]
       ] },
       more: [
         "Quantization in numbers, from the Hugging Face docs: an 8-billion-parameter model needs about 16 GB for its weights at 16 bits, about 8 GB at 8 bits, and about 4 to 5 GB at 4 bits, and fewer bits cost some accuracy [[hf_quant]].",
@@ -592,7 +594,8 @@
       basis: "know",
       next: [
         { q: "Explain LoRA from first principles.", a: "A weight matrix W0 of size d by k is frozen. The change is learned as B times A, with B of size d by r and A of size r by k, and r small. You train about r(d + k) numbers instead of d times k [[lora]]." },
-        { q: "Why does quantization make inference cheaper?", a: "Fewer bits per weight means less memory, so the model fits on fewer or smaller GPUs: about 8 GB instead of 16 GB for an 8-billion-parameter model at 8 bits [[hf_quant]]. The cost is some loss of accuracy, which you measure on your own test set." }
+        { q: "Why does quantization make inference cheaper?", a: "Fewer bits per weight means less memory, so the model fits on fewer or smaller GPUs: about 8 GB instead of 16 GB for an 8-billion-parameter model at 8 bits [[hf_quant]]. The cost is some loss of accuracy, which you measure on your own test set." },
+        { q: "The reward rises in training, but people like the answers less. What happened?", a: "That's called reward hacking. The reward model is only an estimate of what people like. If the training pushes too hard against it, the model finds answers that score well and aren't better. In one study, a much larger reward model stood in for the people: from some point on, the training score still rose while its score fell. The usual brake, a penalty for moving far from the starting model (KL penalty), worked there like stopping early [[p_overopt]]. So I'd stop earlier, let people rank the new answers and train the reward model again, and judge each version by people and not by the score." }
       ],
       s: "instructgpt dpo grpo lora rope specdec capone amazon"
     }

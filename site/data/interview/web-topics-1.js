@@ -484,14 +484,15 @@
         { q: "What is the difference between an SDK and an API?",
           a: "The API is the set of requests that a service accepts. An SDK is a library in your language that builds those requests. On AWS it also signs each one, finds the credentials, and retries some errors with growing waits. So when a call works in the SDK and fails with curl, suspect the signature or the credentials first. To see the raw request behind a failing command, run the AWS CLI again with `--debug`. [[sigv4 k_creds k_retry k_cli]]" }
       ] },
-    { id: "web-styles", group: "web", imp: "less", title: "GraphQL and WebSocket next to REST",
-      what: "REST gives each thing its own address and uses HTTP methods on it. GraphQL has one address where the app asks for exactly the fields it needs, and WebSocket keeps one connection open so both sides can send at any time. [[w_rest y_what w_ws]]",
+    { id: "web-styles", group: "web", imp: "less", title: "GraphQL, WebSocket and gRPC next to REST",
+      what: "REST gives each thing its own address and uses HTTP methods on it. GraphQL has one address where the app asks for exactly the fields it needs, and WebSocket keeps one connection open so both sides can send at any time. With gRPC, a program calls a method on another server as if it were its own. [[w_rest y_what w_ws grpc-intro]]",
       why: "When a customer asks for live updates or uses AppSync, you need to know how GraphQL and WebSocket fail. Both hide failures where a REST habit doesn't look: in the body, or in a closed connection.",
       table: { head: ["Style", "Good for", "What failure looks like"],
         rows: [
           ["REST", "Most APIs", "A status code"],
           ["GraphQL", "Screens that need data from several places", "An `errors` list in the body, with empty fields [[y_trouble]]"],
-          ["WebSocket", "Chat, live prices, alerts", "The connection closes, and messages are missed until the app reconnects"]
+          ["WebSocket", "Chat, live prices, alerts", "The connection closes, and messages are missed until the app reconnects"],
+          ["gRPC", "Calls between your own services", "A status of its own, such as `DEADLINE_EXCEEDED` or `UNAVAILABLE` [[grpc-status]]"]
         ] },
       breaks: [
         "**Trusting the status in GraphQL.** GraphQL reports a failure as an `errors` list in the body, with empty fields. Read the body, not only the status. [[y_trouble]]",
@@ -521,7 +522,8 @@
         { q: "How does an app recover after a WebSocket drops?",
           a: "It reconnects, then asks the API for everything since the last message it saw. Without that second step, messages sent while it was away are lost." },
         { q: "When would GraphQL fit better than REST?",
-          a: "When one screen needs data from several places. The app asks one address for exactly the fields it needs, where REST may need several calls. [[y_what]]" }
+          a: "When one screen needs data from several places. The app asks one address for exactly the fields it needs, where REST may need several calls. [[y_what]]" },
+        { q: "When would you choose gRPC?", a: "For calls between our own services. The service and its messages stand in a `.proto` file, and a tool writes the client and server code from it, for many languages. By default the messages are Protocol Buffers, which are smaller and faster than JSON, and both sides can send a stream. The price: you can't fully read a message without the `.proto` file, and a browser can't speak gRPC directly. It needs gRPC-Web, with a proxy in between. So for a public API I'd stay with REST. [[grpc-core grpc-intro protobuf-over grpc-web]]" }
       ] },
     { id: "web-render", group: "web", imp: "more", title: "Single-page apps and server rendering",
       terms: ["spa", "ssr", "url-rewrite", "http-404", "amplify", "cloudfront"],

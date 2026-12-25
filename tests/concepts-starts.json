@@ -10963,7 +10963,7 @@
 "webhook-signature.vs:2": "a signature also proves",
 "webhook.ex:1": "gitlab posts a push",
 "webhook.more:1": "the service sends a",
-"webhook.more:2": "receivers should reply fast",
+"webhook.more:2": "receivers should save or",
 "webhook.more:3": "gitlab disables a webhook",
 "webhook.vs:1": "polling asks the api",
 "weighted-pipeline.ex:1": "100k at 75 50k",

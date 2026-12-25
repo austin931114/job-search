@@ -1700,6 +1700,118 @@
     "https://www.shopify.com/careers/partner-solutions-architect_f02c8627-ec22-4151-bc8c-6edb6b886539"
    ],
    "year": 2026
+  },
+  {
+   "id": "SE-70",
+   "ref": "hire#manager",
+   "jobs": [
+    "solutions"
+   ],
+   "kind": "recruiter",
+   "words": "Why do you want this role?",
+   "src": [
+    "PracHub, solutions engineer at Palo Alto Networks, 2026",
+    "https://prachub.com/interview-experiences/palo-alto-networks-solutions-engineer-interview-with-a-partner-go-to-market-case-and-a-ciso-panel-38067"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SE-71",
+   "ref": "hire#expect",
+   "jobs": [
+    "solutions"
+   ],
+   "kind": "recruiter",
+   "words": "What are your salary expectations?",
+   "src": [
+    "PracHub, solutions engineer at Palo Alto Networks, 2026",
+    "https://prachub.com/interview-experiences/palo-alto-networks-solutions-engineer-interview-with-a-partner-go-to-market-case-and-a-ciso-panel-38067"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SE-72",
+   "ref": "se#partner",
+   "jobs": [
+    "solutions"
+   ],
+   "kind": "tech",
+   "words": "We have a new product. How would you sell it through partners?",
+   "src": [
+    "PracHub, solutions engineer at Palo Alto Networks, 2026",
+    "https://prachub.com/interview-experiences/palo-alto-networks-solutions-engineer-interview-with-a-partner-go-to-market-case-and-a-ciso-panel-38067"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SE-73",
+   "ref": "se#value",
+   "jobs": [
+    "solutions"
+   ],
+   "kind": "tech",
+   "words": "Present a customer case, and sell the value of the platform instead of its features.",
+   "src": [
+    "PracHub, solutions engineer at Palo Alto Networks, 2026",
+    "https://prachub.com/interview-experiences/palo-alto-networks-solutions-engineer-interview-with-a-partner-go-to-market-case-and-a-ciso-panel-38067"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SE-74",
+   "ref": "se#objections",
+   "jobs": [
+    "solutions"
+   ],
+   "kind": "tech",
+   "words": "A security chief prefers specialized vendors and fears lock-in. What do you say?",
+   "src": [
+    "PracHub, solutions engineer at Palo Alto Networks, 2026",
+    "https://prachub.com/interview-experiences/palo-alto-networks-solutions-engineer-interview-with-a-partner-go-to-market-case-and-a-ciso-panel-38067"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SE-75",
+   "ref": "se#manager",
+   "jobs": [
+    "solutions"
+   ],
+   "kind": "tech",
+   "words": "Which projects like ours have you closed?",
+   "src": [
+    "PracHub, solutions engineer at Fortinet, 2026",
+    "https://prachub.com/interview-experiences/fortinet-solutions-engineer-interview-with-ciso-and-cfo-pitches-and-a-second-loop-38530"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SE-76",
+   "ref": "se#value",
+   "jobs": [
+    "solutions"
+   ],
+   "kind": "tech",
+   "words": "Present the same value to a security chief, and then to a finance chief.",
+   "src": [
+    "PracHub, solutions engineer at Fortinet, 2026",
+    "https://prachub.com/interview-experiences/fortinet-solutions-engineer-interview-with-ciso-and-cfo-pitches-and-a-second-loop-38530"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "SE-77",
+   "ref": "se#sales",
+   "jobs": [
+    "solutions"
+   ],
+   "kind": "tech",
+   "words": "The customer needs SaaS, but you are pitching IaaS, and they do not see the difference. What do you do?",
+   "src": [
+    "PracHub, solutions engineer at Fortinet, 2026",
+    "https://prachub.com/interview-experiences/fortinet-solutions-engineer-interview-with-ciso-and-cfo-pitches-and-a-second-loop-38530"
+   ],
+   "year": 2026
   }
  ],
  "refs": {

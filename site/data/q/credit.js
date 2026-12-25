@@ -45,7 +45,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
-    "q": "The same borrower also takes a $38,000 second mortgage at closing. What changes?",
+    "q": "A borrower takes a $342,000 first mortgage on a home valued at $380,000, and also a $38,000 second mortgage at closing. What does the second mortgage change?",
     "o": [
       "The CLTV is 100%, while the LTV of the first mortgage stays 90%",
       "The LTV rises to 100%",

@@ -6219,7 +6219,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "h": "Deep dive: how it works, step by step",
     "ol": [
      "Step 1, scope: confirm the CDE, the data flows, every place card data sits (backups included), connected systems and third parties. Requirement 12.5.2 asks the client to confirm its scope at least once every 12 months and after a significant change; a service provider does it every six months (12.5.2.1).",
-     "Step 2, choose the path: confirm the client's level and report type (a ROC by a QSA, or which SAQ) with its acquirer.",
+     "Step 2, choose the path: confirm the client's level and report type (a ROC, usually by a QSA, or which SAQ) with its acquirer.",
      "Step 3, send the evidence request list: policies, configuration exports, the four quarterly ASV scan reports, internal scans, the yearly penetration and segmentation test reports, access review records, log retention settings, the yearly incident response plan test (12.10.2), and each provider's AOC.",
      "Step 4, fieldwork: the assessor examines documents and settings, observes processes and interviews staff.",
      "Step 5, gaps: the client fixes them. A compensating control goes on its worksheet; a customized approach needs a controls matrix and a targeted risk analysis.",
@@ -6259,7 +6259,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        "National retailer",
        "7.2 million, all channels",
        "Merchant Level 1 (over 6 million)",
-       "ROC by a QSA, quarterly ASV scans, AOC"
+       "ROC (usually by a QSA), quarterly ASV scans, AOC"
       ],
       [
        "Payment gateway",

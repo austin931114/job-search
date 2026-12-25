@@ -149,6 +149,50 @@
       terms: ["traceability-matrix", "as-is-to-be"],
       s: "jira-levels jira-types jira-wf wiki-elicit meet-agile meet-ba" },
 
+    { id: "ba-reqs", group: "ba", imp: "more", title: "Functional and non-functional requirements",
+      why: "Three business analysts were asked about it in 2026. Coforge wanted the difference, Epsilon examples of both for an app, and Booz Allen Hamilton what a requirement means. [[pc-coforge pc-epsilon pc-booz]] In our own count, at least 68% of 288 analyst postings ask for work on requirements.",
+      what: "A requirement is a need, written down so that people can build it and check it. A functional requirement says what the system does. A non-functional requirement says how well it does it, or under which limits: speed, users at once, security, downtime. [[ms-freq ms-nfreq]]",
+      table: { head: ["Kind of requirement", "What it says", "Example"], rows: [
+        ["Business", "Why the change is made", "Fewer customers leave because of slow refunds"],
+        ["Functional", "What the system does", "A sales manager can approve a discount on a quote [[ms-freq]]"],
+        ["Non-functional", "How well, or under which limits", "95% of searches answer in under 2 seconds"],
+        ["Transition", "What is needed only for the change itself", "Move the old data, train the staff"]
+      ] },
+      more: [
+        "**The four kinds of IIBA**, the institute of business analysts: business requirements say why. Stakeholder requirements say what each group needs. Solution requirements are the functional and the non-functional ones. Transition requirements are no longer needed once the change is done. [[iiba-req]]",
+        { title: "The same wish, vague and testable", head: ["Vague", "Testable"], rows: [
+          ["All screens load as fast as possible", "For staff at a desk, a screen loads in under 3 seconds on average [[ms-nfreq]]"],
+          ["The portal handles peak traffic", "100 people can submit a case at the same time [[ms-nfreq]]"],
+          ["The system can be recovered", "After a failure it runs again within 4 hours, and at most 15 minutes of data are lost"]
+        ] },
+        "**The usual kinds** of non-functional requirements: availability, rules and laws, how long and where data is kept, performance, privacy, recovery time, security, and room to grow. [[ms-nfreq]]",
+        "**The names of the documents.** A business requirements document (BRD) usually says what the business needs and why. A functional specification (also FRS or FRD) says what the system must do. Companies use these names differently, so ask what each one holds."
+      ],
+      breaks: [
+        "**Words that nobody can test.** NASA's checklist warns of fast, easy, flexible and user-friendly. Give a number or a clear yes or no. [[nasa-req]]",
+        "**Writing down only what users say.** They may not think of speed, access rights or downtime, so ask. [[ms-nfreq]]",
+        "**A solution in the place of a need.** \"Add a button\" says how. Ask what it is for. [[nasa-req]]",
+        "**Promising more than the parts can do.** An app isn't up 99.999% of the time when the system below it offers 99.9%. [[ms-nfreq]]"
+      ],
+      checks: [
+        "Say one functional and two non-functional requirements for an app you know.",
+        "Turn \"it must be fast\" into a sentence that a tester can mark pass or fail.",
+        "Know the word for requirements that end with the change: transition."
+      ],
+      q: "What is the difference between functional and non-functional requirements?",
+      a: "A functional requirement says what the system does. For example, a sales manager can approve a discount. A non-functional requirement says how well it does it, or under which limits: how fast, for how many people, how safe, how long it may be down. I write both so that somebody can test them. \"The app must be fast\" can't be tested. \"95% of searches answer in under 2 seconds\" can. Users tell me the first kind by themselves. They rarely bring up the second, so I ask them and the IT team. How many people work in it at the busiest hour? What happens if it's down for an hour? Who may see which data? Then I check with the technical team what is possible within the budget. Above both stands the business requirement, which says why we do it at all. And some requirements are needed only for the change itself, such as moving the old data or training people. Those are called transition requirements.",
+      short: "A functional requirement says what the system does: a sales manager can approve a discount. A non-functional requirement says how well, or under which limits: speed, users at once, security, downtime. \"The app must be fast\" can't be tested. \"95% of searches answer in under 2 seconds\" can. Users rarely bring up the second kind, so I ask: how many people work at the busiest hour, what happens if it's down for an hour, and who may see which data? Above both stands the business requirement, which says why.",
+      points: ["**Functional.** What the system does: a sales manager can approve a discount.", "**Non-functional.** How well, or under which limits: speed, users at once, security, downtime.", "**Testable.** \"95% of searches answer in under 2 seconds\" can be tested, \"fast\" can't.", "**Ask for the second kind.** The busiest hour, an hour of downtime, and who may see which data.", "**Why, and only for now.** The business requirement says why. A transition requirement ends with the change."],
+      basis: "know",
+      next: [
+        { q: "What would both kinds look like for a shopping app?", a: "Functional: a customer can search, pay by card and see where the order is. Non-functional: a search answers in under 2 seconds, 5,000 people can shop at the same time, only the people who ship an order see its address, and the shop is down for at most 4 hours a year." },
+        { q: "What does a requirement mean to you?", a: "A need of the business, written so that the team can build it and a tester can check it. It says what is needed and why, and it leaves the how to the team. If nobody can say how we would test it, it isn't finished. [[nasa-req]]" },
+        { q: "What goes into a BRD, and what into a functional specification?", a: "The BRD says what the business needs and why: the goal, the scope, the rules. The functional specification says what the system must do for that. Companies use the names differently, so I ask what each document holds here." },
+        { q: "The business asks for 99.999% uptime. What do you do?", a: "I ask what an hour of downtime costs them, and what the systems below ours promise. If those offer 99.9%, five nines on top aren't realistic. Then I show what the next step would cost, and the sponsor decides. [[ms-nfreq]]" }
+      ],
+      terms: ["non-functional-requirement", "acceptance-criteria", "traceability-matrix"],
+      s: "ms-freq ms-nfreq iiba-req nasa-req pc-coforge pc-epsilon pc-booz" },
+
     { id: "ba-scrum", group: "ba", imp: "less", title: "The business analyst in Scrum and SAFe",
       why: "Three reported questions, all from one prep vendor: what a business analyst does in SAFe, their part in each Scrum event, and a change request in the middle of a sprint. The topic Agile basics and writing a user story has agile against waterfall. [[meet-ba meet-agile]]",
       what: "Scrum names three accountabilities, the Product Owner, the Scrum Master and the Developers, and no business analyst. An analyst usually works with the Product Owner on the backlog. SAFe runs many teams as one Agile Release Train that plans together at PI Planning. A PI, a Planning Interval, is the 8 to 12 weeks being planned; older material calls it a Program Increment. [[scrum safe-pi safe-int]]",
@@ -161,7 +205,7 @@
           ["Retrospective", "Improving how the team works", "Improve how requirements are handed over"]
         ] },
         "Sprints are one month or less. The Product Owner is one person, not a committee, and orders the Product Backlog. During the Sprint, no changes are made that would endanger the Sprint Goal. [[scrum]]",
-        "**SAFe.** PI Planning is typically a 2-day event for the whole Agile Release Train, held every 8 to 12 weeks. [[safe-pi]] Before it, the analyst helps prepare the features: what each is for, its acceptance criteria, and the dependencies between teams."
+        "**SAFe.** PI Planning is typically a 2-day event for the whole Agile Release Train, held every 8 to 12 weeks. [[safe-pi]] Before it, the analyst helps prepare the features: what each is for, its acceptance criteria, and the dependencies between teams. At the end everyone, also the Business Owners and the leaders of the train, votes with one to five fingers on how sure they are. If the vote is below three, planning goes on until they can commit. [[safe-guide]]"
       ],
       breaks: [
         "**Saying the analyst owns the backlog.** The Product Owner orders it.",
@@ -364,7 +408,7 @@
       s: "meet-ba meet-pbi" },
 
     { id: "ba-process", group: "ba", imp: "less", title: "Finding where a process loses time",
-      why: "One reported question, from a prep vendor: how do you find what slows a process down? The follow-up is to test a change and compare the results. [[meet-ba]]",
+      why: "One reported question, from a prep vendor: how do you find what slows a process down? The follow-up is to test a change and compare the results. [[meet-ba]] And Morgan Stanley asked a business analyst in December 2025 whether they had done a gap analysis. [[pc-ms-ba]]",
       what: "Map the steps as they happen today, time the work in each step and the wait between steps, and count the handoffs and rework. Most of the time is usually waiting. Change one thing at the biggest wait, and measure before and after. Value stream mapping is a Lean method that draws the current state of a process and designs a future one. [[wiki-vsm]]",
       more: [
         { title: "Paying a supplier invoice (made up, tested in python3)", head: ["Step", "Work", "Wait before the next step"], rows: [
@@ -397,7 +441,8 @@
       next: [
         { q: "How do you know the change worked?", a: "Compare the same measure, such as the median days to pay, before and after in the pilot group, and against a group without the change over the same weeks. That removes changes that hit everyone, such as a holiday month." },
         { q: "The team says the process is fine.", a: "Show them their own timestamps: the share of time a case spends waiting. Ask which wait bothers them most, and start there." },
-        { q: "The biggest wait is in another team.", a: "Bring that team the numbers and ask what slows them, because the wait often has a reason, such as a missing field. Agree on one change with their manager, and measure it together." }
+        { q: "The biggest wait is in another team.", a: "Bring that team the numbers and ask what slows them, because the wait often has a reason, such as a missing field. Agree on one change with their manager, and measure it together." },
+        { q: "How do you do a gap analysis?", a: "I compare how the work runs today with how it should run, and list what's missing. In a software project I put each requirement into one of three groups: the standard product does it, a setting does it, or somebody has to build it. I start with the standard, because everything built for one company also has to be tested, documented and kept working. For each gap I write down what it costs, and what happens if we leave it. [[ms-fitgap]]" }
       ],
       terms: ["lead-time", "bottleneck", "as-is-to-be"],
       see: "analytics#t-ab-did",

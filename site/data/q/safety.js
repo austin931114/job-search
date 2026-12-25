@@ -24,7 +24,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "ESDA says many devices are damaged below 100 V, and many disk drive parts below 10 V. People usually feel a discharge only at a few thousand volts (secondary sources give about 3,000 V). So a discharge you never felt can still kill or weaken a part.",
+    "e": "ESDA says many devices are damaged below 100 V, and many disk drive parts below 10 V. In a study with 11 people in 2025, most felt a discharge at 2,000 V. So a discharge you never felt can still kill or weaken a part.",
     "w": [
       "Boards, DIMMs, CPUs and drives are all sensitive.",
       "",

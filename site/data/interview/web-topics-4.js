@@ -91,10 +91,11 @@
           a: "It remembers something: a global variable, a default list, or a cache. In Lambda, that memory survives from one call to the next in the same environment. [[l_env]]" },
         { q: "`==` or `is`?", a: "`==` compares values. `is` asks if it's the very same object." },
         { q: "How do you make a slow job faster?",
-          a: "Find out if it waits or computes. If it waits, do many at once with threads or async. If it computes, use more processes, or a better method." }
+          a: "Find out if it waits or computes. If it waits, do many at once with threads or async. If it computes, use more processes, or a better method." },
+        { q: "How does Python free memory?", a: "It counts the references to each object. The count drops when a name is deleted, gets a new value, or its function ends, and at zero the object is freed at once. Two objects that point to each other never reach zero. A second collector looks for such circles from time to time. That's how CPython works, the usual Python. [[py-refcount python-gc]]" }
       ],
       deep: [
-        "**When can a leak happen?** Python frees an object when nothing refers to it any more. So a leak means that something still holds it: a global list, a cache without a limit, a list as a default value. Objects that point to each other are freed later, by the cyclic garbage collector. [[python-gc]]",
+        "**When can a leak happen?** When something still holds an object that nobody needs: a global list, a cache without a limit, a list as a default value. Python frees only what the program can no longer reach. [[python-gc]]",
         "**`else` after a loop** runs only when the loop ended without `break`, for example when no try worked."
       ] },
     { id: "code-js", group: "code", imp: "less", title: "JavaScript basics: one thread, promises and fetch",

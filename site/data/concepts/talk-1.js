@@ -57,7 +57,7 @@ window.CONCEPTS.add('talk', {
     'tk-no-authority': 'Learn what they care about, small request, their boss last',
     'tk-handover': 'What matters most, what waits, who fits, one owner each',
     'tk-principles': '16, such as Customer Obsession, Ownership, Dive Deep and Earn Trust',
-    'interview-loop': 'Amazon\'s final round of four to six interviews',
+    'interview-loop': 'Amazon\'s final round: often four to six interviews, two to seven people',
     'bar-raiser': 'Amazon interviewer from another team, looks at the long term',
     'tk-principle-stories': 'One true story for each; at Amazon, none told twice',
     'tk-backbone': 'Challenge a decision respectfully; once it is made, commit fully',
@@ -311,7 +311,7 @@ window.CONCEPTS.add('talk', {
         ['60', 'tk-presentation', 'Project presentation', '20 to 45 minutes', 'se#present.what:1'],
         ['60', 'take-home', 'Published take-homes', '90 minutes to four hours', 'take-home.more:1'],
         ['60', 'tk-follow-timing', 'Follow-up with no date', '5 business days, one short follow-up', 'hire#follow.table:2'],
-        ['60', 'interview-loop', 'Amazon\'s loop', 'four to six interviews of 45 to 60 minutes', 'interview-loop.short:1']
+        ['60', 'interview-loop', 'Amazon\'s loop', 'often four to six interviews of 45 to 60 minutes, two to seven people', 'interview-loop.short:1']
       ],
       numbers: [
         ['15', 'tk-intro-length', 'One minute out loud', 'about 150 words', 'hire#intro.checks:2'],

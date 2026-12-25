@@ -3903,6 +3903,230 @@
     "https://www.aced.io/experiences/prosper-data-analyst-interview-40279d"
    ],
    "year": 2026
+  },
+  {
+   "id": "BI-161",
+   "ref": "analytics#ba-reqs",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between functional and non-functional requirements?",
+   "src": [
+    "PracHub, business analyst at Coforge, 2026",
+    "https://prachub.com/interview-experiences/business-analyst-rounds-on-sql-apis-and-stakeholder-management-36503"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-162",
+   "ref": "db#joins",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "Explain joins and functions in SQL.",
+   "src": [
+    "PracHub, business analyst at Coforge, 2026",
+    "https://prachub.com/interview-experiences/business-analyst-rounds-on-sql-apis-and-stakeholder-management-36503"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-163",
+   "ref": "pm-stakeholders",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "What is stakeholder management, and why does it matter?",
+   "src": [
+    "PracHub, business analyst at Coforge, 2026",
+    "https://prachub.com/interview-experiences/business-analyst-rounds-on-sql-apis-and-stakeholder-management-36503"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-164",
+   "ref": "analytics#ba-scrum",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "What are the tasks and responsibilities of a business analyst?",
+   "src": [
+    "PracHub, business analyst at Coforge, 2026",
+    "https://prachub.com/interview-experiences/business-analyst-rounds-on-sql-apis-and-stakeholder-management-36503"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-165",
+   "ref": "support#p-why",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "final",
+   "words": "What are your professional goals for the next five years?",
+   "src": [
+    "PracHub, business analyst at Coforge, 2026",
+    "https://prachub.com/interview-experiences/business-analyst-rounds-on-sql-apis-and-stakeholder-management-36503"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-166",
+   "ref": "analytics#ba-jira",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "What are the parts of a BRD for an online shop like Amazon?",
+   "src": [
+    "PracHub, business systems analyst at Epsilon, 2026",
+    "https://prachub.com/interview-experiences/epsilon-business-systems-analyst-interview-with-functional-and-business-rounds-2631"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-167",
+   "ref": "analytics#ba-reqs",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "What would the functional and non-functional requirements of an app look like?",
+   "src": [
+    "PracHub, business systems analyst at Epsilon, 2026",
+    "https://prachub.com/interview-experiences/epsilon-business-systems-analyst-interview-with-functional-and-business-rounds-2631"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-168",
+   "ref": "db#ddl",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "How do you create a backup table from an existing table in SQL?",
+   "src": [
+    "PracHub, business systems analyst at Epsilon, 2026",
+    "https://prachub.com/interview-experiences/epsilon-business-systems-analyst-interview-with-functional-and-business-rounds-2631"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-169",
+   "ref": "db#grouping",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "How does COUNT work in SQL?",
+   "src": [
+    "PracHub, business systems analyst at Epsilon, 2026",
+    "https://prachub.com/interview-experiences/epsilon-business-systems-analyst-interview-with-functional-and-business-rounds-2631"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-170",
+   "ref": "hire#gap",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "final",
+   "words": "Why did you resign, and might you leave again within three years for the same reason?",
+   "src": [
+    "PracHub, business systems analyst at Epsilon, 2026",
+    "https://prachub.com/interview-experiences/epsilon-business-systems-analyst-interview-with-functional-and-business-rounds-2631"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-171",
+   "ref": "hire#manager",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "recruiter",
+   "words": "Why our company, this location and this role?",
+   "src": [
+    "PracHub, business analyst at Booz Allen Hamilton, 2026",
+    "https://prachub.com/interview-experiences/booz-allen-hamilton-business-analyst-panel-on-conflict-and-requirements-14957"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-172",
+   "ref": "hire#conflict",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "How have you handled a conflict in a team?",
+   "src": [
+    "PracHub, business analyst at Booz Allen Hamilton, 2026",
+    "https://prachub.com/interview-experiences/booz-allen-hamilton-business-analyst-panel-on-conflict-and-requirements-14957"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-173",
+   "ref": "analytics#ba-reqs",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "What does a requirement mean to you in a business?",
+   "src": [
+    "PracHub, business analyst at Booz Allen Hamilton, 2026",
+    "https://prachub.com/interview-experiences/booz-allen-hamilton-business-analyst-panel-on-conflict-and-requirements-14957"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "BI-174",
+   "ref": "hire#intro",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "recruiter",
+   "words": "Tell me about yourself.",
+   "src": [
+    "PracHub, business analyst at Morgan Stanley, 2025",
+    "https://prachub.com/interview-experiences/morgan-stanley-business-analyst-three-round-interview-and-gap-analysis-9016"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "BI-175",
+   "ref": "analytics#ba-process",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "Have you done a gap analysis?",
+   "src": [
+    "PracHub, business analyst at Morgan Stanley, 2025",
+    "https://prachub.com/interview-experiences/morgan-stanley-business-analyst-three-round-interview-and-gap-analysis-9016"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "BI-176",
+   "ref": "analytics#ba-scrum",
+   "jobs": [
+    "bizops"
+   ],
+   "kind": "tech",
+   "words": "How do you work with developers?",
+   "src": [
+    "PracHub, business analyst at Morgan Stanley, 2025",
+    "https://prachub.com/interview-experiences/morgan-stanley-business-analyst-three-round-interview-and-gap-analysis-9016"
+   ],
+   "year": 2025
   }
  ],
  "refs": {
@@ -4491,6 +4715,13 @@
    "ask": "When would you use ARIMA, and when a model such as a random forest?",
    "also": [
     "What is an ARIMA model, and when would you use one?"
+   ]
+  },
+  "analytics#ba-reqs": {
+   "ask": "What is the difference between functional and non-functional requirements?",
+   "also": [
+    "What does a requirement mean to you in a business?",
+    "What would the functional and non-functional requirements of an app look like?"
    ]
   }
  },

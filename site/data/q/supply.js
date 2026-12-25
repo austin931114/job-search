@@ -14,24 +14,24 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "dc-capacity": "less"
     },
-    "q": "A 2026 industry primer lists typical lead times for data center equipment. Which order, longest first, matches it?",
+    "q": "Your hall needs a transformer. A primer of early 2026 lists lead times of 70 to 100 weeks, and a guide of August 2026 says 68 to 113 for pad-mounted ones. What goes into your plan?",
     "o": [
-      "Generators (70 to 100 weeks), switchgear (52 to 70), transformers (40 to 52)",
-      "Transformers (70 to 100 weeks), switchgear (52 to 70), generators (40 to 52)",
-      "All three in under 12 weeks, so long-lead planning is not needed",
-      "Switchgear (70 to 100 weeks), generators (52 to 70), transformers (40 to 52)"
+      "113 weeks, the longest published number, so that nothing can go wrong",
+      "The date that the factory confirms for this unit, plus a buffer, checked again every week",
+      "About 88 weeks, the middle of the two ranges",
+      "68 weeks, because the supplier will hurry for a good customer"
     ],
     "a": [
       1
     ],
-    "e": "The CRE Finance Council data center primer lists transformers at 70 to 100 weeks, switchgear at 52 to 70 weeks, generators at 40 to 52 weeks, and advanced cooling at 35 to 40 weeks. The primer gives no source for these ranges, and lead times change with the market, so quote them with their date.",
+    "e": "Published ranges move with the market, and they don't know your unit. They tell you one thing: ask early. With 113 weeks for delivery, 10 for installation and 6 for commissioning, the order goes out two and a half years before the hall must run. Then get the date in writing, add a buffer for approvals and shipping, and check it every week. The two ranges are from the CRE Finance Council, whose primer gives no source for its range, and from Cushman & Wakefield, as CRE Daily reported on August 27, 2026.",
     "w": [
-      "Generators are the shortest of the three in the primer, and transformers the longest.",
+      "The longest published number is no promise. Your unit can still take longer.",
       "",
-      "All three take most of a year or more.",
-      "Transformers are listed as the longest."
+      "The middle of two published ranges says nothing about your unit.",
+      "Nobody has promised to hurry. A plan needs a date that the factory has confirmed."
     ],
-    "s": "https://www.crefc.org/common/Uploaded%20files/Learn/DataCenters-Eprimer_Final.pdf",
+    "s": "https://www.credaily.com/briefs/data-center-construction-costs-jump-21-since-2024/",
     "from": [
       "datacenter-ops-prep:su-01"
     ]

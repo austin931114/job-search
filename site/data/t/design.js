@@ -709,14 +709,45 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     }
   },
   {
-    "id": "non-functional-requirement",
-    "term": "Non-functional requirement",
+    "id": "reference-architecture",
+    "term": "Reference architecture",
     "topic": "design",
     "topics": [
       "design"
     ],
     "roles": [
       "solutions"
+    ],
+    "match": [
+      "reference architecture",
+      "reference architectures"
+    ],
+    "short": "A ready design for a common case, from a cloud provider or a vendor, that you adapt to one customer.",
+    "more": "It shows the parts and what to think about for each one. It's rarely exactly your case, so it's a place to start: you say what you change for this customer, and why. Microsoft's Architecture Center has a catalog, and some of its designs come with code to deploy.",
+    "ex": "\"I start from the provider's design for a web app in two regions. This customer has 300 users in one city and can wait a day after a disaster, so I leave out the second one.\"",
+    "vs": "A design pattern solves one problem inside a system, such as a retry. A reference architecture shows a whole system.",
+    "test": "Almost no customer needs every part of it. What you leave out, and why, shows that you understood the case.",
+    "see": [
+      "well-architected"
+    ],
+    "from": [
+      "fact-check-2026-12-24:reference-architecture"
+    ],
+    "imp": {
+      "solutions": "less"
+    }
+  },
+  {
+    "id": "non-functional-requirement",
+    "term": "Non-functional requirement",
+    "topic": "design",
+    "topics": [
+      "design",
+      "ba"
+    ],
+    "roles": [
+      "solutions",
+      "analyst"
     ],
     "match": [
       "non-functional requirement",
@@ -736,7 +767,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions-design:term-non-functional-requirement"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "analyst": "more"
     }
   },
   {

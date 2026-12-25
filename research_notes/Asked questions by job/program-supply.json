@@ -8089,7 +8089,7 @@
   },
   {
    "id": "SUP-U4",
-   "ref": "",
+   "ref": "dcc-negotiate",
    "jobs": [
     "procure"
    ],
@@ -9710,16 +9710,6 @@
     "data-analyst"
    ],
    "why": "No part explains a cap rate, which is yearly income divided by price, or why it differs between kinds of buildings. One report without a date."
-  },
-  {
-   "ask": "You buy from another country. How do you lower the exchange rate risk?",
-   "rows": [
-    "SUP-U4"
-   ],
-   "jobs": [
-    "procure"
-   ],
-   "why": "No part covers it: the currency of the contract, a fixed rate for some months, a clause that shares the risk, and a forward contract with a bank."
   }
  ],
  "dupes": [

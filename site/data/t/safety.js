@@ -13,7 +13,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "static"
     ],
     "short": "A sudden flow of static charge that can damage chips.",
-    "more": "ESDA: many parts are damaged below 100 V. People feel a discharge only from about 2,000 V. Damage is catastrophic (dead) or latent (weakened, fails later).",
+    "more": "ESDA: many parts are damaged below 100 V. In a study with 11 people, most felt a discharge at 2,000 V. Damage is catastrophic (dead) or latent (weakened, fails later).",
     "ex": "Ground yourself with a tested wrist strap and keep parts in their bags until needed.",
     "vs": "Electrical shock is a hazard to you; ESD is mainly a hazard to the part.",
     "test": "\"I felt nothing\" does not mean no damage.",
@@ -185,7 +185,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "SOP",
       "standard operating procedure"
     ],
-    "short": "Step-by-step written instructions for one specific job, usually on live systems.",
+    "short": "Step-by-step written instructions for one planned job on critical equipment.",
     "more": "An SOP covers routine work in normal operation; an EOP covers emergencies. Uptime's data shows failure to follow procedures is the top human-error cause of outages.",
     "ex": "A MOP for a PDU swap lists checks, steps, rollback and who to call.",
     "vs": "A ticket says what to do; a MOP says exactly how.",

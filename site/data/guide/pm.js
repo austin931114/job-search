@@ -2263,7 +2263,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What makes a good escalation?** It says why it matters to that leader, the relevant details, what I tried and what I need. The people involved hear it from me first.",
           "**Several priorities are due at once. How do you rank them?** By impact, urgency and the critical path. Work that moves the finish date or blocks other teams goes first. I share the ranking so everyone uses the same order.",
           "**A teammate you do not manage keeps missing dates. When do you bring in their manager?** When a small step we agreed is missed and the plan is at risk. I tell the person first, then give the manager the facts and the effect on dates.",
-          "**A stakeholder asks for extra scope. What do you say?** I don't say yes or no on the spot. I log it, estimate the impact and offer trade-offs: move the date, swap other scope, or defer it."
+          "**A stakeholder asks for extra scope. What do you say?** I don't say yes or no on the spot. I log it, estimate the impact and offer trade-offs: move the date, swap other scope, or defer it.",
+          "**What goes into a report for a steering group?** Three answers: are we on track, what are the main risks, and what do we need from you? For each decision I bring the options and the one that I recommend."
         ],
         "tier": "more",
         "part": "followups"
@@ -2549,6 +2550,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "Contributors versus beneficiaries, cadence and channels"
       },
       {
+        "title": "Microsoft: project governance, steering groups and status reports",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/project-governance-classic-structures",
+        "why": "The three questions that a report for a steering group answers"
+      },
+      {
         "title": "Atlassian: Project status report",
         "url": "https://www.atlassian.com/agile/project-management/status-report",
         "why": "Elements of a status report"
@@ -2650,7 +2656,10 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**How do you run the Scrum events?** Planning sets the Sprint Goal, the Daily Scrum adjusts the plan in 15 minutes, the Review shows finished work to stakeholders, and the Retrospective picks improvements.",
           "**What is the difference between a program and a project?** A project is temporary work with a unique result. A program manages related projects together, for benefits they would not give one by one.",
           "**What does a Kanban work in progress (WIP) limit do?** It caps how many items can be in one status. When a column is full, free people help finish existing work instead of starting more.",
-          "**How do you close a project?** Get written acceptance, hand over to a ready team, settle contracts and cost codes, release people and equipment, then hold the lessons-learned session and archive the records."
+          "**How do you close a project?** Get written acceptance, hand over to a ready team, settle contracts and cost codes, release people and equipment, then hold the lessons-learned session and archive the records.",
+          "**What happens at PI Planning in SAFe?** All teams of one Agile Release Train plan the next 8 to 12 weeks together, usually in two days. Each open risk ends up as resolved, owned, accepted or mitigated (ROAM). Then everyone shows one to five fingers for their confidence. If the vote is below three, planning goes on until the teams can commit.",
+          "**What is an ART Sync?** The regular meeting that keeps the teams of the train together between two PI Plannings. It has a part for the Product Owners and one for the Scrum Masters, usually in one meeting.",
+          "**A Sprint is slipping. What do velocity and the burndown chart tell you?** The burndown chart shows how much work is left, day by day, next to an ideal line down to zero. Above that line, the team is behind, or work was added. A flat stretch often means that something is blocked, and a step up often means new work. Velocity, the average of the last Sprints, says whether the plan was realistic from the start. I ask the team what blocks it, and agree early with the Product Owner on what can move to a later Sprint."
         ],
         "tier": "more",
         "part": "followups"
@@ -3008,9 +3017,29 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "What WIP limits do and what to do when a column is full"
       },
       {
+        "title": "SAFe: PI Planning",
+        "url": "https://framework.scaledagile.com/pi-planning",
+        "why": "Two days, every 8 to 12 weeks, for the whole Agile Release Train"
+      },
+      {
+        "title": "SAFe: PI Planning Facilitator's Guide",
+        "url": "https://framework.scaledagile.com/wp-content/uploads/2026/03/SAFe-PI-Planning-Facilitators-Guide.docx.pdf",
+        "why": "ROAM and the vote of confidence (PDF, March 2026)"
+      },
+      {
+        "title": "SAFe: ART Sync",
+        "url": "https://framework.scaledagile.com/art-sync",
+        "why": "What it is for, and its two parts"
+      },
+      {
         "title": "Atlassian: Sprint velocity",
         "url": "https://www.atlassian.com/agile/project-management/velocity-scrum",
         "why": "Velocity forecasting and why it does not compare teams"
+      },
+      {
+        "title": "Atlassian: Burndown charts",
+        "url": "https://www.atlassian.com/agile/tutorials/burndown-charts",
+        "why": "What a line above the ideal, a flat stretch and a step up mean"
       },
       {
         "title": "Atlassian: Scrum of Scrums",

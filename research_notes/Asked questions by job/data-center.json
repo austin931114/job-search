@@ -1363,7 +1363,7 @@
   },
   {
    "id": "DC-098",
-   "ref": "",
+   "ref": "dcc-power",
    "jobs": [
     "dc-ops"
    ],
@@ -1788,17 +1788,6 @@
    ]
   }
  },
- "missing": [
-  {
-   "ask": "What is the difference between delta and wye?",
-   "rows": [
-    "DC-098"
-   ],
-   "jobs": [
-    "dc-ops"
-   ],
-   "why": "No part explains the two ways to connect three phases. One list without a date. A source is named in research/66-check-datacenter-supply.md, under Useful."
-  }
- ],
+ "missing": [],
  "dupes": []
 }

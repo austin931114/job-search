@@ -185,6 +185,10 @@ window.INTERVIEW.db = { id: "db", roles: ["support"], topic: "databases", name: 
       u: "https://www.postgresql.org/docs/current/trigger-definition.html" },
     pg_proc: { g: "PostgreSQL", t: "Stored procedures",
       u: "https://www.postgresql.org/docs/current/xproc.html" },
+    pg_ctas: { g: "PostgreSQL", t: "CREATE TABLE AS",
+      u: "https://www.postgresql.org/docs/current/sql-createtableas.html" },
+    pg_ctab: { g: "PostgreSQL", t: "CREATE TABLE: LIKE, INCLUDING ALL",
+      u: "https://www.postgresql.org/docs/current/sql-createtable.html" },
     pg_part: { g: "PostgreSQL", t: "Partitioned tables",
       u: "https://www.postgresql.org/docs/current/ddl-partitioning.html" },
     pg_dumpb: { g: "PostgreSQL", t: "What a dump can and cannot do",
@@ -265,6 +269,7 @@ window.INTERVIEW.db = { id: "db", roles: ["support"], topic: "databases", name: 
     // SQL Server
     ms_pool: { g: "SQL Server", t: "Connection pools in .NET",
       u: "https://learn.microsoft.com/en-us/sql/connect/ado-net/sql-server-connection-pooling" },
+    ms_into: { g: "SQL Server", t: "SELECT INTO: a new table from a query", u: "https://learn.microsoft.com/en-us/sql/t-sql/queries/select-into-clause-transact-sql" },
     ms_uniq: { g: "SQL Server", t: "Unique constraints",
       u: "https://learn.microsoft.com/en-us/sql/relational-databases/tables/unique-constraints-and-check-constraints?view=sql-server-ver16" },
     ms_norm: { g: "SQL Server", t: "Microsoft: normalization, explained simply",

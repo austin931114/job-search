@@ -105,7 +105,7 @@ window.CONCEPTS.add('dc', {
     'dh-stop': 'When the serial number and the ticket disagree',
     esd: 'Sudden flow of static charge that can damage chips',
     loto: 'Locks an energy source off while someone works',
-    mop: 'Step-by-step written instructions for one job, usually on live systems',
+    mop: 'Step-by-step written instructions for one planned job on critical equipment',
     sanitize: 'Makes drive data unrecoverable: clear, purge or destroy',
     'ab-feed': 'Two independent power paths to each rack, so one can fail',
     'iec-c13-c19': 'C13 and C14: most servers; C19 and C20: high-power ones',

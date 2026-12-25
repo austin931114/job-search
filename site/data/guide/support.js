@@ -28,7 +28,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "How long is the loop, and when do you hear back?",
-        "a": "Four to six interviews of 45 to 60 minutes. Amazon aims to answer within five business days, and within two after a phone interview."
+        "a": "Often four to six interviews of 45 to 60 minutes. Amazon aims to answer within five business days, and within two after a phone interview."
       }
     ],
     "blocks": [
@@ -82,7 +82,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "More to know",
-        "p": "**The exact format of your loop.** Four to six interviews is the general number. No Amazon page gives one for support engineers, so ask your recruiter. Amazon's page on the loop still names Zoom and Amazon Chime for video calls, but AWS ended Chime on February 20, 2026. Use the link that you get.",
+        "p": "**The exact format of your loop.** Four to six interviews is only the usual number. No Amazon page gives one for support engineers, so ask your recruiter. Amazon's page on the loop still names Zoom and Amazon Chime for video calls, but AWS ended Chime on February 20, 2026. Use the link that you get.",
         "tier": "more"
       }
     ],

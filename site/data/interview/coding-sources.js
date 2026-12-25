@@ -161,6 +161,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       "py-hashlib": { g: DOC, t: "Python documentation: hashlib (file_digest, update)", u: "https://docs.python.org/3/library/hashlib.html" },
       "py-importlib": { g: DOC, t: "Python documentation: importlib.metadata (version)", u: "https://docs.python.org/3/library/importlib.metadata.html" },
       "pa-parquet": { g: DOC, t: "Apache Arrow documentation: pyarrow.parquet.ParquetFile (iter_batches)", u: "https://arrow.apache.org/docs/python/generated/pyarrow.parquet.ParquetFile.html" },
+      "pd-r": { g: DOC, t: "pandas documentation: comparison with R and its libraries", u: "https://pandas.pydata.org/docs/getting_started/comparison/comparison_with_r.html" },
+      dplyr: { g: DOC, t: "dplyr (R): the main functions, compared with base R", u: "https://dplyr.tidyverse.org/articles/base.html" },
       "pd-3": { g: DOC, t: "pandas documentation: What's new in 3.0.0 (January 21, 2026)", u: "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html" },
       "dbt-tests": { g: DOC, t: "dbt documentation: Add data tests to your DAG (singular tests)", u: "https://docs.getdbt.com/docs/build/data-tests" },
       "pytest-param": { g: DOC, t: "pytest documentation: How to parametrize fixtures and test functions", u: "https://docs.pytest.org/en/stable/how-to/parametrize.html" },

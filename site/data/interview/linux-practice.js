@@ -86,7 +86,7 @@
     { same: "sup-osbasics", level: "hard", imp: "more", q: "The load average is 40, but the CPU is 95 percent idle. `ps` shows 38 processes in the state `D`. What is your next step?",
       a: "They all wait for storage. Check `iostat -xz 1`, the status of the EBS volume, and network file systems. [[m-uptime m-ps m-iostat]]" },
     { at: "boot", level: "hard", imp: "more", q: "A service has `Restart=always`, but systemd does not start it again. Why?",
-      a: "It failed too often in a short time, by default 5 starts in 10 seconds. Fix the cause, run `systemctl reset-failed NAME`, and start it. Or somebody ran `systemctl stop`: then systemd leaves it stopped. [[y-sysconf m-systemdunit m-systemdservice m-systemctl]]" },
+      a: "It failed too often in a short time, by default 5 starts in 10 seconds. Fix the cause. Then wait 10 seconds, or run `systemctl reset-failed NAME`, and start it. Or somebody ran `systemctl stop`: then systemd leaves it stopped. [[y-sysconf m-systemdunit m-systemdservice m-systemctl]]" },
     { same: "sup-scripts", level: "hard", imp: "more", q: "A script has `set -e`, but a failed `pg_dump` in `pg_dump db | gzip > db.gz` does not stop it. Why?",
       a: "The result of a pipe is the result of its last command, and gzip worked. Add `set -o pipefail`. [[m-bash]]" },
     { at: "linux-net", level: "hard", imp: "less", q: "Containers on one host can't reach a company server at `172.18.4.7`, but other hosts can. What do you suspect?",

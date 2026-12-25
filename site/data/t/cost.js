@@ -300,7 +300,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A small set of measures that show whether a program is meeting its goals.",
     "more": "A good KPI has a clear definition, inputs the measured team cannot easily shift, and a target linked to an action.",
     "ex": "Install cycle time measured from order receipt in the ordering system, not from a date a scheduler types in.",
-    "vs": "A metric is any measurement. A KPI is one of the few chosen to steer decisions.",
+    "vs": "A metric is any measurement. A KPI is one of the few chosen to steer decisions. An OKR is a goal: the objective says where you want to go, and the key results show in numbers how close you are.",
     "test": "Be ready to name a KPI that can be gamed and how you would harden it.",
     "see": [
       "leading-indicator",

@@ -330,7 +330,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "database index"
     ],
     "short": "A separate sorted structure that lets the database find rows by a column value without reading the whole table.",
-    "more": "It works like a book index: look up the value, then jump to the rows. It speeds up selective filters and joins, but costs storage and slows every write a little, because each insert or update must also change the index.",
+    "more": "It works like a book index: look up the value, then jump to the rows. It speeds up selective filters and joins, but costs storage and slows writes a little, because an insert, and most updates, must also change the index.",
     "ex": "`EXPLAIN` shows a sequential scan of 50 million rows for `WHERE customer_id = 42`. After `CREATE INDEX idx_orders_customer ON orders (customer_id);` the plan shows an index scan and the query returns in milliseconds.",
     "test": "Slow query, plan shows a full scan, and the filter returns few rows: add an index on the filter column. Multi-AZ, read replicas or a bigger instance do not fix a missing index.",
     "see": [

@@ -767,7 +767,7 @@ window.PATHS = {
             ['vendors', 'One large report site lists a difficult negotiation as the most common buyer question. Construction bids come first if the job buys for construction projects, and supplier controls if the employer makes medical devices or lab products.'],
             ['spend', 'Six reports name it: four ask about savings, and two about a strategy for what you buy.']
           ],
-          less: [['dc-supply', 'MRP first, if the job buys parts for a factory.'], 'excel', ['sc-case', 'If a supply chain panel gives you a case to talk through.'], ['ind-dc', 'If the employer builds or supplies data centers.'], ['trade-risk', 'First, if the posting names EAR, ITAR or OFAC, as TTM Technologies does.']],
+          less: [['dc-supply', 'MRP first, if the job buys parts for a factory.'], 'excel', ['sc-case', 'If a supply chain panel gives you a case to talk through.'], ['ind-dc', 'If the employer builds or supplies data centers.'], ['trade-risk', 'First, if the posting names EAR, ITAR or OFAC, as TTM Technologies does, or supplier risk: it also covers the suppliers of your suppliers.']],
           skip: [['dc-power', 'Buyers of power equipment need only the names of the gear.']] },
         { id: 'test', name: 'Excel test or hands-on task', short: 'Excel test',
           what: 'About 11 candidate reports, mostly for analyst and buyer titles, describe an Excel test or an Excel task during the interview: the most reported technical item in this family. No employer here publishes one, so ask the recruiter.',

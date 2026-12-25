@@ -751,6 +751,7 @@ window.INTERVIEW.network = {
     },
     "vpc-what-is-amazon-vpc": { t: "VPC: What is Amazon VPC?", u: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html" },
     "vpc-workwithroutetables": { t: "VPC: Manage subnet route tables", u: "https://docs.aws.amazon.com/vpc/latest/userguide/WorkWithRouteTables.html" },
+    "vpn-cg-requirements": { t: "Site-to-Site VPN: Requirements for a customer gateway device (one pair for each tunnel, and policy-based devices)", u: "https://docs.aws.amazon.com/vpn/latest/s2svpn/CGRequirements.html" },
     "vpn-cgw-best-practice": {
       t: "Site-to-Site VPN: Best practices for an AWS Site-to-Site VPN customer gateway device",
       u: "https://docs.aws.amazon.com/vpn/latest/s2svpn/cgw-best-practice.html"

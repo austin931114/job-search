@@ -2254,7 +2254,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "pm": "more"
   },
   "q": "Use the exhibit. A retailer had about 380,000 Visa transactions a month for the past 12 months, in stores and online. What does Visa expect it to file?",
-  "x": "Visa merchant levels\nLevel 1 | over 6 million Visa transactions a year, all channels | ROC by a QSA\nLevel 2 | 1 million to 6 million a year, all channels | SAQ\nLevel 3 | 20,000 to 1 million online transactions a year | SAQ\nLevel 4 | fewer than 20,000 online, or up to 1 million other | set by the acquirer\nLevels 1 to 3 also need quarterly ASV scans and an AOC.",
+  "x": "Visa merchant levels\nLevel 1 | over 6 million Visa transactions a year, all channels | ROC, usually by a QSA\nLevel 2 | 1 million to 6 million a year, all channels | SAQ\nLevel 3 | 20,000 to 1 million online transactions a year | SAQ\nLevel 4 | fewer than 20,000 online, or up to 1 million other | set by the acquirer\nLevels 1 to 3 also need quarterly ASV scans and an AOC.",
   "o": [
    "A Report on Compliance by a QSA, because it is over 1 million a year.",
    "Nothing formal: under 6 million, the acquirer sets the rules as for Level 4.",

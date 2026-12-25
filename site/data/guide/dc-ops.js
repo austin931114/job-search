@@ -212,7 +212,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "MedlinePlus: Legionnaires' disease", "url": "https://medlineplus.gov/legionnairesdisease.html", "why": "The health risk of Legionella in water mist." },
       { "title": "40 CFR 82.152, who counts as a technician", "url": "https://www.ecfr.gov/current/title-40/section-82.152", "why": "Attaching a gauge already counts as work on the circuit." },
       { "title": "40 CFR 82.161, technician certification", "url": "https://www.ecfr.gov/current/title-40/section-82.161", "why": "Who may work on a refrigerant circuit." },
-      { "title": "NASA Glenn: Bernoulli's equation", "url": "https://www.grc.nasa.gov/www/k-12/airplane/bern.html", "why": "Fast air has low static pressure." }
+      { "title": "NASA Glenn: Bernoulli's equation", "url": "https://www.grc.nasa.gov/www/k-12/airplane/bern.html", "why": "Fast air has low static pressure." },
+      { "title": "Schneider Electric white paper 179: Data center temperature rise during a cooling system outage", "url": "https://www.sustainabilitymatters.net.au/content/sustainability/white-paper/data-centre-temperature-rise-during-a-cooling-system-outage-303657868/download", "why": "How fast a hall gets hot, what still runs, and why a chiller takes minutes to restart." }
     ],
     "blocks": [
       {
@@ -237,7 +238,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What is a psychrometric chart for?** It shows the state of the air on one page: dry bulb, wet bulb, humidity and dew point. When you know two of them, you can read the others. So you see how cold a tower can get its water today, and at which temperature water starts to condense.",
           "**The BMS shows a hot spot. What do you do?** The BMS is the building management system. I check the hot spot at the rack with a second sensor, because a sensor can be wrong. Then the airflow: missing blanking panels, a closed floor tile, an open containment door. Then the air handler: its fan, its filter, its valve and the water temperature. If the temperature keeps rising, I call the lead and follow the emergency procedure.",
           "**The chiller stops on high pressure. What can it be?** The condenser can't give off its heat. I check its water first: is there enough flow, and is it too warm? That means the pump, the valves and the cooling tower. Then dirty tubes. On an air-cooled chiller it is a dirty coil or a fan that stands still. Too much refrigerant, or air in the circuit, is rarer and mostly comes after service. Some chillers run in a vacuum, and there a leak lets air in.",
-          "**How does evaporative cooling work, and why do we use it?** Water that evaporates takes heat with it. That needs fans and pumps, but no compressor, so it saves electricity. It works best in dry air, and it uses a lot of water."
+          "**How does evaporative cooling work, and why do we use it?** Water that evaporates takes heat with it. That needs fans and pumps, but no compressor, so it saves electricity. It works best in dry air, and it uses a lot of water.",
+          "**The cooling of a hall fails. How much time do you have, and what do you do?** Often only minutes. After a power failure, the servers run on from the UPS and keep making heat, but fans, pumps and chillers often wait for the generators, and a chiller then needs 4 to 15 minutes to start again. In one calculated example, a room without any cooling was too hot everywhere after about 5 minutes. I call my lead at once and follow the emergency procedure. I check what has failed: one unit, one loop or the whole plant, and I watch the temperature at the server inlets."
         ]
       },
       {

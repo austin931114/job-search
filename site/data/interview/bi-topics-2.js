@@ -352,7 +352,7 @@
         { q: "What do you do with bad rows?",
           a: "Move them to a side table with a reason, count them, and show the count. Do not drop them silently." },
         { q: "Who fixes a problem in the source?",
-          a: "The team that owns the source. You report it with examples and the size of the effect." },
+          a: "The team that owns the source. You report it with examples and the size of the effect. To prevent the next one, agree with them in writing on what the table promises. The topic **Data contracts and schema changes**, one of the data engineering questions, shows how." },
         { q: "When do you tell the users?",
           a: "As soon as you know the number may be wrong, even before you know why." },
         { q: "You are adding a new data source. Which checks do you set up?", a: "Look at the data first: row counts, nulls, repeats, odd values. Ask the owner of the source three things: how late can data arrive, can old rows change, and are deletes real deletes? The answers also decide how you load it. Then add checks for freshness, the key, the links, value ranges, and one total that matches the source. Start with a few, and add one each time something breaks." },

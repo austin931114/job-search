@@ -406,8 +406,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "interview loop",
       "loop interview"
     ],
-    "short": "Amazon's final round: four to six interviews of 45 to 60 minutes each, on one or two days.",
-    "more": "One of the interviewers is a Bar Raiser from outside the hiring team. Amazon aims to give an answer within five business days after the loop. Each interviewer can ask for stories about the Leadership Principles, in technical interviews too. The number comes from Amazon's guide of April 2025; its page on the loop says that you meet two to seven people.",
+    "short": "Amazon's final round: often four to six interviews of 45 to 60 minutes each, with two to seven people.",
+    "more": "One of the interviewers is a Bar Raiser from outside the hiring team. Amazon aims to give an answer within five business days after the loop. Each interviewer can ask for stories about the Leadership Principles, in technical interviews too. The four to six come from Amazon's guide of April 2025, and the two to seven people from its page on the loop.",
     "ex": "For a support job, two interviews may be technical and two about how you worked in the past.",
     "vs": "A panel interview is several interviewers at once. A loop is several interviews, one after the other.",
     "test": "Ask the recruiter how many interviews there are, which ones are technical, and whether there is an exercise.",

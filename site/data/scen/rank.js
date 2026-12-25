@@ -766,8 +766,8 @@ window.SCEN = (window.SCEN || []).concat([
     "scenario": "You are about to plug a duplex fiber patch cord into a server optic. Put the steps in order.",
     "items": [
       {
-        "t": "Remove the dust caps and inspect both end faces with a fiberscope.",
-        "why": "Inspect before cleaning to see what you are dealing with."
+        "t": "Remove the dust caps, check with a power meter that no light comes out of the cord, and inspect both end faces with a fiberscope.",
+        "why": "A scope can send the light of a live fiber into your eye, so the Fiber Optic Association says: power meter first. Inspecting before cleaning shows what you are dealing with."
       },
       {
         "t": "Dry clean the end faces with a fresh lint-free wipe or a click cleaner.",
@@ -786,7 +786,7 @@ window.SCEN = (window.SCEN || []).concat([
         "why": "Caps keep dust out; labels help the next person."
       }
     ],
-    "e": "Inspect, clean, re-inspect, connect, verify. Never look into the connector.",
+    "e": "Check for light, inspect, clean, inspect again, connect, verify. Never look into the connector.",
     "src": "https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html",
     "from": [
       "technician-prep:r04"

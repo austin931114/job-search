@@ -490,7 +490,7 @@ window.SUBJECTS = [
       also: 'pm-changes',
       q: 'cost-17 cost-18 cost-19 cost-20 cost-21 cost-22 cost-23 cost-13', rest: 'cost', ex: 'pm-m02 pm-c01' },
     { id: 'pm-agile', name: 'Agile basics and writing a user story', can: 'Say who does what in Scrum, and write a requirement that can be tested.',
-      read: 'pm-delivery analytics#ba-story analytics#ba-epic analytics#ba-jira analytics#ba-scrum analytics#ba-uat analytics#ba-process', rest: 'delivery ba', ex: 'pm-j04 pm-m06',
+      read: 'pm-delivery analytics#ba-story analytics#ba-epic analytics#ba-jira analytics#ba-reqs analytics#ba-scrum analytics#ba-uat analytics#ba-process', rest: 'delivery ba', ex: 'pm-j04 pm-m06',
       term: 'acceptance-criteria' },
     { id: 'p6', name: 'Primavera P6 schedules', can: 'Build a small P6 schedule, update it on a data date, and check it for open ends and high float.',
       read: 'pm-p6', q: 'plan-13 plan-14 plan-20 plan-21 plan-22 plan-23' },

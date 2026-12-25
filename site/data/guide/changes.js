@@ -457,7 +457,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Short answer",
         "ask": "Which AWS monitoring and audit tools should you not recommend for new work, and what do you use instead?",
-        "p": "I would not start new work on CloudTrail Lake, the X-Ray SDKs or DevOps Guru. CloudTrail Lake has taken no new customers since May 31, 2026, and AWS points them to CloudWatch. The X-Ray SDKs get only security fixes, so new tracing code uses OpenTelemetry. DevOps Guru ends on September 29, 2027, and AWS points to CloudWatch for anomaly detection and alarms.",
+        "p": "I would not start new work on CloudTrail Lake, the X-Ray SDKs or DevOps Guru. CloudTrail Lake has taken no new customers since May 31, 2026, and AWS points them to CloudWatch. The X-Ray SDKs get only security fixes, so new tracing code uses OpenTelemetry. DevOps Guru has taken no new customers since October 29, 2026, and ends in September 2027. AWS points to CloudWatch for anomaly detection and alarms.",
         "tier": "more",
         "part": "short"
       },
@@ -468,7 +468,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Trails, CloudTrail Insights and the 90-day event history are not affected.",
           "Since February 2026, the X-Ray SDKs and daemon get only security fixes.",
           "New tracing code uses OpenTelemetry.",
-          "Amazon DevOps Guru ends on September 29, 2027, so don't build a new answer around it."
+          "Amazon DevOps Guru has taken no new customers since October 29, 2026, and ends in September 2027, so don't build a new answer around it."
         ],
         "tier": "more",
         "part": "points"
@@ -507,7 +507,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "deep",
         "h": "Good to know",
         "ul": [
-          "Amazon DevOps Guru ends on September 29, 2027 (as of December 2026), so don't build a new answer around it. AWS points to CloudWatch for anomaly detection and alarms, and to AWS Ops Agent (called DevOps Agent until December 2026) for investigations."
+          "Amazon DevOps Guru has taken no new customers since October 29, 2026. It ends on September 30, 2027 by its own page, and on September 29 in AWS's list of services in sunset. So don't build a new answer around it. AWS points to CloudWatch for anomaly detection and alarms, and to AWS Ops Agent (called DevOps Agent until December 2026) for investigations."
         ],
         "tier": "less"
       }
@@ -523,13 +523,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "A team plans a new alerting design on DevOps Guru. What do you say?",
-        "a": "Don't build on it, because it ends on September 29, 2027. Use CloudWatch for anomaly detection and alarms."
+        "a": "Don't build on it. It has taken no new customers since October 29, 2026, and it ends in September 2027. Use CloudWatch for anomaly detection and alarms."
       }
     ],
     "sources": [
       { "title": "CloudTrail Lake availability change", "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html", "why": "No new customers from May 31, 2026, and what is not affected." },
       { "title": "X-Ray SDK and daemon timeline", "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-daemon-timeline.html", "why": "Security fixes only since February 25, 2026." },
       { "title": "AWS services in sunset", "url": "https://docs.aws.amazon.com/general/latest/gr/sunset_services.html", "why": "DevOps Guru's end date and the services AWS points to." },
+      { "title": "Amazon DevOps Guru end of support", "url": "https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html", "why": "No new customers from October 29, 2026, and the end on September 30, 2027." },
       { "title": "AWS What's New: Ops Agent code change risk analysis", "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ops-agent-code-change-analysis/", "why": "Ops Agent was called DevOps Agent until December 2, 2026." },
       { "title": "Athena: query CloudTrail logs", "url": "https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html", "why": "SQL over the trail's files in S3." }
     ]
@@ -2752,7 +2753,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Google's gemini-embedding-2, which also embeds images, has been generally available since April 2026, and the Gemini API shut down text-embedding-004 on January 14, 2026; OpenAI's embedding models did not change.",
           "pgvector 1.0.0 (December 2026) turns on iterative index scans for HNSW indexes (the usual graph index for vectors) by default and drops Postgres 13 and 14.",
-          "The Azure AI Search docs now read Foundry IQ (Azure AI Search); its agentic retrieval plans several subqueries and merges them, and document-level permission filtering is generally available in REST API version 2026-10-01 for supported Blob, ADLS Gen2 and indexed SharePoint sources."
+          "Azure AI Search has been called Foundry IQ since November 2026, and the service is the same; its agentic retrieval plans several subqueries and merges them, and document-level permission filtering is generally available in REST API version 2026-10-01 for supported Blob, ADLS Gen2 and indexed SharePoint sources."
         ],
         "tier": "less"
       }
@@ -2764,7 +2765,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "What does Azure AI Search's agentic retrieval do with a question?",
-        "a": "It plans several subqueries and merges their results. The Azure docs now call the product Foundry IQ (Azure AI Search)."
+        "a": "It plans several subqueries and merges their results. Since November 2026, the product is called Foundry IQ."
       },
       {
         "q": "An old app still uses Google's `text-embedding-004`. What is the problem?",
@@ -2776,7 +2777,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Amazon S3 Vectors", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html", "why": "Full-text and hybrid search in one index." },
       { "title": "Google AI Studio changelog", "url": "https://aistudio.google.com/docs/changelog", "why": "gemini-embedding-2 and the end of text-embedding-004." },
       { "title": "pgvector changelog", "url": "https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md", "why": "pgvector 1.0.0." },
-      { "title": "What is Azure AI Search", "url": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search", "why": "Foundry IQ, agentic retrieval and permission filtering." }
+      { "title": "What is Azure AI Search", "url": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search", "why": "Agentic retrieval and permission filtering." },
+      { "title": "What's new in Foundry IQ (Azure AI Search)", "url": "https://learn.microsoft.com/en-us/azure/search/whats-new", "why": "The new name, under November 2026." }
     ]
   },
   {
@@ -2851,7 +2853,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "MCP's earlier versions were 2025-03-26 (Streamable HTTP and OAuth), 2025-06-18 (structured tool output, and elicitation, where the server asks the user for input) and 2025-11-25 (URL elicitation, and experimental tasks for long calls).",
           "MCP, goose and AGENTS.md moved to the Linux Foundation's new Agentic AI Foundation on December 9, 2025, with AWS, Anthropic, Google, Microsoft and OpenAI among its platinum members.",
           "LangChain and LangGraph 1.0 (October 2025) moved the ready-made agent to LangChain's `create_agent`, which replaces `create_react_agent` from the now deprecated `langgraph.prebuilt`, and Microsoft Agent Framework 1.0 (April 2026) follows Semantic Kernel and AutoGen for new work.",
-          "A2A, the protocol for agents to talk to each other, reached version 1.0 in March 2026."
+          "A2A, the protocol for agents to talk to each other, reached version 1.0 in March 2026.",
+          "How an app registers with an MCP server's sign-in: version 2026-07-28 deprecates Dynamic Client Registration, where the app signs itself up. Instead, the app gives a web address with a document that describes it, a Client ID Metadata Document. The old way stays for sign-in servers that can't do this yet."
         ],
         "tier": "less"
       }

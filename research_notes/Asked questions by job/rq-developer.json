@@ -8819,7 +8819,7 @@
   },
   {
    "id": "rq-developer-0630",
-   "ref": "coding#slowcode",
+   "ref": "web#code-python",
    "jobs": [
     "swe"
    ],
@@ -14140,6 +14140,20 @@
    "year": 2025
   },
   {
+   "id": "rq-developer-1008-2",
+   "ref": "sup-ch-db",
+   "jobs": [
+    "swe"
+   ],
+   "kind": "tech",
+   "words": "Difference between DELETE and TRUNCATE",
+   "src": [
+    "GeeksforGeeks, software engineer, 2025",
+    "https://www.geeksforgeeks.org/interview-experiences/lumen-technologiescenturylink-inc-interview-experience-on-campus/"
+   ],
+   "year": 2025
+  },
+  {
    "id": "rq-developer-1009",
    "ref": "coding#warmups",
    "jobs": [
@@ -18372,7 +18386,7 @@
   },
   {
    "id": "rq-developer-1311",
-   "ref": "devops#rounds",
+   "ref": "pm-delivery",
    "jobs": [
     "swe"
    ],
@@ -24176,7 +24190,7 @@
   },
   {
    "id": "rq-developer-1724",
-   "ref": "",
+   "ref": "devops#mlt",
    "jobs": [
     "swe"
    ],
@@ -26654,7 +26668,7 @@
   },
   {
    "id": "rq-developer-1901",
-   "ref": "",
+   "ref": "db#indexes",
    "jobs": [
     "swe"
    ],

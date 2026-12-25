@@ -1215,9 +1215,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The current General Purpose SSD volume type for EBS; every gp3 volume gets a baseline of 3,000 IOPS and 125 MiB/s, whatever its size.",
     "more": "More IOPS and throughput can be bought separately from size, up to 80,000 IOPS and 2,000 MiB/s (as of December 2026). There are no burst credits, so performance does not sag after a busy period.",
-    "ex": "A customer moves a 2 TiB volume from gp2 to gp3 and disk I/O gets slower. gp2 gave 6,144 IOPS (3 per GiB); gp3 starts at 3,000. They must provision at least 6,144 IOPS on gp3.",
+    "ex": "A customer moves a 2 TiB volume from gp2 to gp3 and disk I/O gets slower. gp2 gave 6,144 IOPS (3 per GiB) and 250 MiB/s, and the gp3 volume runs at the base of 3,000 IOPS and 125 MiB/s. They set at least the old values on gp3.",
     "vs": "gp2 performance grows with size, at 3 IOPS per GiB, and small volumes burst on credits. gp3 performance is set independently of size and costs up to 20% less per GiB.",
-    "test": "gp3 has no burst credits, so it does not slow down after a busy period the way a small gp2 volume does. Changing gp2 to gp3 needs no detach; for a large gp2 volume, provision at least the IOPS it had.",
+    "test": "gp3 has no burst credits, so it does not slow down after a busy period the way a small gp2 volume does. Changing gp2 to gp3 needs no detach. For a large gp2 volume, set the IOPS and the throughput yourself, at least as high as they were: AWS's own pages disagree on what it gets without a value (December 2026).",
     "see": [
       "ebs",
       "iops",

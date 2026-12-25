@@ -12,7 +12,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "lead times"
     ],
     "short": "Equipment whose time from order to delivery is long enough to set the project schedule.",
-    "more": "A 2026 CRE Finance Council primer lists transformers at 70 to 100 weeks, switchgear 52 to 70, generators 40 to 52, and advanced cooling 35 to 40.",
+    "more": "A 2026 CRE Finance Council primer lists transformers at 70 to 100 weeks, switchgear 52 to 70, generators 40 to 52, and advanced cooling 35 to 40. A guide of August 2026 has 60 to 100 weeks for generators, so ask the factory for a date.",
     "ex": "A hall due in week 96 needs switchgear ordered by week 20.",
     "vs": "Lead time runs from order to delivery; it does not include installation.",
     "test": "Work back from the need date by every step, not only the lead time.",

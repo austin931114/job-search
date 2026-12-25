@@ -68,7 +68,7 @@
       title: "Tell me about yourself: 60 seconds, one version for each job family",
       terms: ["recruiter-screen", "knockout-question"],
       why: "Nearly every first call starts here, and it steers what comes next, because the manager will dig into what you name.",
-      what: "\"Tell me about yourself\" asks for a short introduction, not your whole resume. Career guides suggest about 30 to 90 seconds, told in three parts: what you do now, what you did before, and why this job. [[penn]] No study measures the best length, and the often-quoted \"93% of hiring managers ask it\" traces back to a statistics blog that names no source.",
+      what: "\"Tell me about yourself\" asks for a short introduction, not your whole resume. Career guides suggest about 30 to 90 seconds, told in three parts: what you do now, what you did before, and why this job. [[penn]] We found no study that measures the best length, and the often-quoted \"93% of hiring managers ask it\" traces back to a statistics blog that names no source.",
       table: {
         head: ["Job family", "Lead with", "End with why this job"],
         rows: [
@@ -144,7 +144,7 @@
       group: "calls",
       imp: "more",
       title: "Why this company, and why this team",
-      why: "It is in almost every process, and by recruiters' accounts the manager's view often carries the most weight. The recruiter checks hard limits such as pay and place; the manager checks whether you can do this team's work, and whether you want to.",
+      why: "It is in almost every process, and you talk to the person you would work for. The recruiter checks hard limits such as pay and place; the manager checks whether you can do this team's work, and whether you want to.",
       see: "se#t-manager support#t-y-resume",
       what: "In the hiring manager screen, expect a walkthrough of one project, why this team, and how you work. Capital One calls it a 30-minute pre-screen about the role and your background, to judge fit. [[c1]]",
       table: {
