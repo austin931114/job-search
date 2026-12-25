@@ -469,5 +469,21 @@ dialog.steps:has(> .foot) { padding-bottom: 0; scroll-padding-bottom: 12rem; }
   .q.method > h2 { break-after: avoid; }
   main.one > .q > .choose, main.one > .q > .hint { max-width: 46rem; }
 }
-/* A phone in a session: the menu goes up with the page, so that the question and the answer have the screen. */
-@media (max-width: 47.99rem) { body:has(.dock, .q-bar):not(:has(.hidden .dock, .hidden .q-bar)) > header.top { position: static; } }
+/* A phone in a session: the menu goes up with the page, so that the question and the answer have the screen. Where the way back and the place
+   stand over the question, there is no menu at all (research/69-study-site-design-2026-12-24.md: one clear way out, the place and the way back stay). In a quiz and
+   in some tasks the button End stands there (.stop), so they keep it. */
+@media (max-width: 47.99rem) {
+  body:has(.dock, .q-bar):not(:has(.hidden .dock, .hidden .q-bar)) > header.top { position: static; }
+  body:has(.dock:not(:empty)):has(.stepline > .back + *):not(:has(.hidden .dock, .stop)) > header.top { display: none; }
+  html:has(.dock, .q-bar):not(:has(.hidden .dock, .hidden .q-bar)) { scroll-padding-top: 0.75rem; }
+}
+/* An iPad held sideways and a computer: the way back, the parts, the numbers and the place in one row. */
+@media (min-width: 66rem) {
+  .stepline:has(> .track) { display: flex !important; flex-wrap: nowrap; gap: 0 1.25rem; margin-bottom: 0.75rem; }
+  .stepline:has(> .track) > * { flex: none; }
+  .stepline > .track { display: contents; }
+  .stepline > .track > .ptabs { flex: 1 0 auto; margin: 0; }
+  .stepline > .track > .segs { flex: 0 1 auto; min-width: 0; margin: 0; }
+  .stepline:has(> .track) > .jump { order: 1; margin: 0 0 0 auto; }
+  .stepline:has(> .track) > .clock { order: 2; }
+}

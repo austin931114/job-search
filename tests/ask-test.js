@@ -633,6 +633,13 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
   const s = JSON.parse(box['prepSite.v1']);
   check('storage full with a long history: the older half that the server has makes room', s.test === 1 && s.log.length === 501 && s.log[0].uid === 'u3' && s.log[500].uid === 'u999' && told === 0, s.log.length + ' ' + (s.log[0] || {}).uid + ' told ' + told);
 }
+{
+  // "No job yet" says: the questions that all jobs ask most. A puzzle that a few jobs ask very often doesn't belong in its first set.
+  const w = full('', {}), A = w.Ask, jobs = Object.keys(w.ASKED.jobs), few = [];
+  w.StudyPlan.saveMix({ name: 'No job', kind: 'tech' });
+  A.plan({ mix: 'No job', time: '1d', role: 'support' }).sets.slice(0, 2).forEach((s) => s.refs.forEach((ref) => { const n = jobs.filter((job) => A.list({ job, kind: 'tech' }).some((x) => x.ref === ref && x.hit)).length; if (n < jobs.length / 2) few.push(ref + ' ' + n); }));
+  check('without a job, the first two sets of a technical round are questions that at least half of the jobs report', !few.length, few.join(', '));
+}
 
 console.log('\n' + pass + ' passed' + (fail ? ', ' + fail + ' FAILED' : ''));
 process.exit(fail ? 1 : 0);

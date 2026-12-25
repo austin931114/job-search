@@ -653,7 +653,7 @@ Prep.ready(function (R) {
     return d;
   }
 
-  $('reveal').onclick = function () { session.items[session.i].revealed = true; renderQ(); };
+  $('reveal').onclick = function () { session.items[session.i].revealed = true; renderQ(); $('qOpts').scrollIntoView({ block: 'nearest' }); };
   $('confBox').addEventListener('click', function (e) {
     var b = e.target.closest('[data-conf]'), item = session.items[session.i];
     if (!b || b.disabled || !item.picked.length) return;
@@ -674,9 +674,9 @@ Prep.ready(function (R) {
         { q: item.q, order: P.shuffle(item.order), picked: [], checked: false, spent: 0, repeat: isRight(item) ? 'guess' : 'miss' });
     }
     renderQ();
-    // On a phone the feedback starts below the options: bring it into view, under the bar's edge.
+    // On a phone the feedback starts below the options: bring its start into view, with "Correct" or "Wrong" and the right answer.
     var f = $('qFeedback').firstChild;
-    if (f && f.getBoundingClientRect().top > window.innerHeight * 0.75) f.scrollIntoView({ block: 'center' });
+    if (f && f.getBoundingClientRect().top > window.innerHeight * 0.5) f.scrollIntoView({ block: 'nearest' });
   }
   // In practice: the next one that is not answered, also one that was skipped. A test goes on in its order, and can leave some out.
   function after() { return session.mode === 'practice' ? window.Steps.nextOpen(session.items.length, session.i, function (k) { return openItem(session.items[k]); }) : session.i + 1 < session.items.length ? session.i + 1 : -1; }

@@ -6,6 +6,7 @@
 //   Steps.segs(states)     the line under it. states: '', 'on' (got it), 'again' (not yet), 'done' (no result yet), 'now'
 //   Steps.use({ at, items, go, one })   after each screen. items: [{ text (HTML), state, note, had, extra, topic (its name) }], go(i) shows an item. Steps.use(null) on
 //                          a screen without questions
+//   Steps.open(el)         after a tap on "Show the answer": el, the answer, gets the screen, and the question stays above it
 (function () {
   'use strict';
   var P = window.Prep, opened = false, now = null, box = null, esc = P.esc;
@@ -101,6 +102,12 @@
     if (i !== now.at && i < now.items.length) now.go(i);
   });
 
+  // What a tap has opened gets the room: when it would begin near the middle of the screen or lower, its question goes to the top.
+  function open(el) {
+    var ask = document.querySelector('main h1'), bar = document.querySelector('.dock');
+    if (ask && bar && el.getBoundingClientRect().top > bar.getBoundingClientRect().top * 0.45) ask.scrollIntoView({ block: 'start' });
+  }
+
   // The next open item after i, or else the first open one before it, or -1. open(k): whether item k is still open.
   function nextOpen(n, i, open) {
     var k;
@@ -108,5 +115,5 @@
     for (k = 0; k < i; k++) if (open(k)) return k;
     return -1;
   }
-  window.Steps = { html: html, segs: segs, use: use, nextOpen: nextOpen };
+  window.Steps = { html: html, segs: segs, use: use, open: open, nextOpen: nextOpen };
 })();

@@ -296,10 +296,10 @@
     part('sum').innerHTML = '<p class="one-line sum">Loading.</p>';
     load(flat(ctx.sheet.areas.map(conceptsOf)).filter(function (c) { return C().shows(ctx.v.id, c.from); }), flat(ctx.sheet.areas.map(function (a) { return a.rows; })), ctx.v.id, go);
   }
-  // The way to the next area, at the end of the one that is shown.
+  // The way to the next area, at the end of the one that is shown. It says which one of how many, so that the end is in sight.
   function after(at) {
     var i = now.findIndex(function (a) { return a.id === at; }), next = i < 0 ? null : now[i + 1];
-    function go(cls, name) { return next ? '<button type="button" class="btn ' + cls + '" data-next="' + esc(next.id) + '">Next: ' + esc(name) + '</button>' : ''; }
+    function go(cls, name) { return next ? '<button type="button" class="btn ' + cls + '" data-next="' + esc(next.id) + '">Next: ' + esc(name) + ' (' + (i + 2) + ' of ' + now.length + ')</button>' : ''; }
     part('after').innerHTML = flow() ? '' : go('big', next && next.name);
     if (flow()) part('dock').innerHTML = go('primary', next && brief(next.id)) || '<button type="button" class="btn primary" data-over>' + esc(window.Practice.ahead().label) + '</button>';
   }

@@ -251,7 +251,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
         : card(p.doneName, n.lead + 'a full mock interview: ' + P.manyWords('mock', 10, all) + ' from all of them, out loud.', mockHref(p), 'Start the mock interview', all, on);
     }
     // One tap starts the step. A set has the ways that the reader chose for sets, or goes on where it was left.
-    return card(n.title, n.line, n.kind === 'employer' ? '#about' : n.href, n.label, n.count, { segs: n.segs, attr: n.kind === 'employer' ? data('open', 'about') : X.overLink(p.o, n), more: X.extras(p.o, n) + (n.kind !== 'set' ? '' :
+    return card(n.title, n.line, here(n) ? '#about' : n.href, n.label, n.count, { segs: n.segs, attr: here(n) ? data('open', 'about') : X.overLink(p.o, n), more: X.extras(p.o, n) + (n.kind !== 'set' ? '' :
       '<a class="quiet" href="' + esc(X.setHref(p.o, n.set)) + '">Choose how</a>' + (A.started(p.o, n.set) ? '<button type="button" class="linkish"' + data('reset', n.set) + '>Reset this set</button>' : '') + A.repeat(A.due(now, p.o).length, p.o)) });
   }
 
@@ -292,9 +292,11 @@ main.one > .segs { margin: 0 0 1.1rem; }
     return p.day.list;
   }
   function clock(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+  // A step that stands on this page, under About this round.
+  function here(s) { return /#about$/.test(s.href || ''); }
   // Something between two sets: a break, a repeat, your stories. It says how long it takes, and is a link when it can be done at once.
   function between(s, now, off) {
-    var free = s.id === 'free', go = s.href && (s.kind !== 'repeat' || now) ? s.kind === 'employer' ? '#about"' + data('open', 'about') : esc(s.href) + '"' : '';
+    var free = s.id === 'free', go = s.href && (s.kind !== 'repeat' || now) ? here(s) ? '#about"' + data('open', 'about') : esc(s.href) + '"' : '';
     return '<li class="gap"' + (off ? ' hidden' : '') + '>' + (go ? '<a href="' + go + '>' : '<span>') + '<span class="t">' + esc(free ? 'Free until ' + clock(s.at + s.min * 60000) : s.name) + (free || s.kind === 'last' ? '' : '<i>, ' + P.mins(s.min) + '</i>') + '</span><span class="m at' + (now ? ' act' : '') + '">' + (now ? 'Now' : clock(s.at)) + '</span>' + (go ? '</a>' : '</span>') + '</li>';
   }
   // The name of a day of the list, by the date of its first step: after midnight, the morning that comes is today.
@@ -446,7 +448,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
     if (k === 'test' && !/\bask\b/i.test(h)) h += '<p>Ask which test it is, how long it takes, and if AI tools are allowed.</p>';
     if (k === 'tech' || k === 'final') h += para('What decides it:', fact(t, 'decides', 230));
     if (k === 'tech') h += para('Practice this:', fact(t, 'practice', 260));
-    if (k === 'recruiter' || k === 'final') h += para('For "Why us?":', fact(t, 'why', 230));
+    if (k !== 'test') h += para('For "Why us?":', fact(t, 'why', k === 'tech' ? 150 : 230));
     ask = k === 'test' ? [] : (t && (t.ask || []).length ? t.ask : (SP.sheets(x.job.id, k)[0] || {}).ask || []).map(function (s) { return tidy(s).replace(/^["“](.*)["”]$/, '$1'); });
     ask = ask.filter(function (s) { return !/\bmy\b|\bbased in\b/i.test(s); }).slice(0, 4);
     if (ask.length) h += '<h3>Ask them</h3><ul>' + ask.map(function (s) { return '<li>' + esc(clip(s, 200)) + '</li>'; }).join('') + '</ul>';

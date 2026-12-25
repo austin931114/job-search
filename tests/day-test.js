@@ -129,6 +129,12 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   check('the plan begins with its first set, now', l[0].id === 'set:1' && l[0].at === MORNING, say(l[0]));
   check('all its sets are today, and there is a break of an hour around noon', only(today, 'set').length === r.p.enough && today.some((s) => s.kind === 'break' && s.min === 60 && hourOf(s.at) > 11 && hourOf(s.at) < 14), ids(today));
   check('the stories have the minutes that the plan gives them, in parts between the sets', Math.abs(sum(only(l, 'story'), (s) => s.min) - D.stories) <= 10 && only(today, 'story').length === 2 && today.findIndex((s) => s.kind === 'story') < today.findIndex((s) => s.id === 'set:' + r.p.enough), only(l, 'story').map(say).join(' | '));
+  {
+    // Its button leads to the questions that practice it, also when the plan has no text about the employer. A card has its own text on My plan.
+    const hrefs = (o) => reader(o).list().filter((x) => x.kind === 'employer').map((x) => x.href.replace(/&.*(&step=\w+).*/, '$1')), jobs = W.StudyMap.jobs().map((j) => j.id), odd = [];
+    jobs.forEach((job) => { ['tech', 'final', 'recruiter'].forEach((kind) => { const h = hrefs({ job, kind }), want = kind === 'tech' ? /^mock\.html\?refs=hire%23manager,hire%23ask&step=employer$/ : kind === 'final' ? /^mock\.html\?refs=hire%23manager&step=employer mock\.html\?refs=hire%23ask&step=ask$/ : /^mock\.html\?refs=hire%23manager&step=employer plan\.html\S+#about$/; if (!want.test(h.join(' '))) odd.push(job + ' ' + kind + ' ' + h.join(' ')); }); });
+    check('"Why this job" and "Your questions" open their questions, for every job and round', !odd.length, odd.slice(0, 2).join(' | '));
+  }
   check('why this job comes after the last set', today.findIndex((s) => s.kind === 'employer') > today.findIndex((s) => s.id === 'set:' + r.p.enough), ids(today));
   check('in the evening the questions of the day come once more, the last step of the day', today[today.length - 1].kind === 'repeat' && today[today.length - 1].name === 'Repeat today\'s questions' && hourOf(today[today.length - 1].at) === 20 && today[today.length - 1].n === CLOCK.again, say(today[today.length - 1]));
   same('the last morning', [last[0].name, ids(last)], ['Repeat the questions', 'repeat story:last sheet ready last']);
@@ -288,7 +294,7 @@ check('a list is made fast', slow / lists < 40, (slow / lists).toFixed(1) + ' ms
   check('breaks, repeats and stories say how long they take', /Break, 10 min 1\d:\d\d AM/.test(text) && /My stories, 25 min 1\d:\d\d AM/.test(text) && /Long break, 1 h 1\d:\d\d PM/.test(text) && /Repeat today's questions, 50 min 8:00 PM/.test(text) && /Free until 8:00 PM/.test(text), text);
   check('the next day has its name, and the interview ends the list', /Tomorrow Repeat the questions, 40 min 7:35 AM .* Last 10 minutes 8:50 AM Interview 9:00 AM/.test(text), text.slice(-300));
   check('the line at the top counts all of it, without the breaks', plain(h.top).includes('About ' + r.w.Prep.mins(l.work) + ' with repeats and your stories.'), plain(h.top));
-  check('a repeat is a link when it is its turn, and not before', !/mock\.html/.test(h.list));
+  check('a repeat is a link when it is its turn, and not before', !/again=/.test(h.list));
   const guess = reader({}); guess.w.StudyPlan.setInterview(guess.o, 0); guess.w.StudyPlan.startClock(guess.o, MORNING);
   check('a time that is only a guess can be set, and the list says that it is one', /Interview: tomorrow, about 10:00 AM\. Set the exact time/.test(plain(draw(guess).top)) && !/exact/.test(plain(h.top)) && /Interview about 10:00 AM/.test(plain(draw(guess).list)) && !/about/.test(text), plain(draw(guess).top));
   const some2 = reader({}), third = some2.plan().sets[2];

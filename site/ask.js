@@ -657,12 +657,15 @@
     }
   }
   function withTech(l, tech, every) { return tech.length ? once(woven(l.filter(function (x) { return !x.later; }), tech, every).concat(l)) : l; }
-  // No job yet: what is asked in this round in all jobs, each job with about the same weight, and less when it has few reports.
+  // No job yet: what is asked in this round in all jobs, each job with about the same weight, and less when it has few reports. In a
+  // technical round the questions that at least half of the jobs report come first: a puzzle that a few jobs ask very often is not for all.
   // from: the topics that a pasted posting names, as in ranked.
   function anyJob(kind, from) {
-    var n = table(), part = table(), A = window.ASKED || {};
-    Object.keys(A.jobs || {}).forEach(function (f) { reported(f, kind).forEach(function (x) { var r = moved(x[0]); if (x[1] && topicOf(r)) { n[r] = (n[r] || 0) + x[1]; part[r] = (part[r] || 0) + x[1] / (A.of[f][kind] + 20); } }); });
-    return worth(Object.keys(n).map(function (r) { return [r, part[r], best(r), 0]; }), { more: [], less: [], from: from }, kind).slice(0, FULL).map(function (x) { return { ref: x[0], n: n[x[0]], freq: x[2], v: x.v, hit: true }; });
+    var n = table(), part = table(), jobs = table(), A = window.ASKED || {}, half = Object.keys(A.jobs || {}).length / 2, l;
+    Object.keys(A.jobs || {}).forEach(function (f) { reported(f, kind).forEach(function (x) { var r = moved(x[0]); if (x[1] && topicOf(r)) { n[r] = (n[r] || 0) + x[1]; jobs[r] = (jobs[r] || 0) + 1; part[r] = (part[r] || 0) + x[1] / (A.of[f][kind] + 20); } }); });
+    l = worth(Object.keys(n).map(function (r) { return [r, part[r], best(r), 0]; }), { more: [], less: [], from: from }, kind);
+    if (kind === 'tech') l = sorted(l, function (a, b) { return (jobs[b[0]] >= half) - (jobs[a[0]] >= half); });
+    return l.slice(0, FULL).map(function (x) { return { ref: x[0], n: n[x[0]], freq: x[2], v: x.v, hit: true }; });
   }
   function textOf(id) { return id ? SP().cardText(id) : null; }
   // list(o): [{ ref, n, freq, later, v, hit }], the ones worth most first. v: what it is worth in the order, 0 in a mix. hit: a report on

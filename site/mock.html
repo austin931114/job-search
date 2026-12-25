@@ -73,7 +73,7 @@
   // Nobody answers an interview question in less than this many seconds, so it can't be Got it.
   var SHORT = 5;
   function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
-  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: P.getList(q.get('list')) || list('refs'), again: q.get('again') === '1', mine: q.get('mine') === '1', n: P.manyRead(q.get('n')) || P.many('mock', 5) };
+  var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: P.getList(q.get('list')) || list('refs'), again: q.get('again') === '1', mine: q.get('mine') === '1', step: (/^(employer|ask)$/.exec(q.get('step')) || [''])[0], n: P.manyRead(q.get('n')) || P.many('mock', 5) }; // step: "Why this job" and "Your questions" in the list of a plan (day.js)
   var plan = null, S = null, timer = 0, open = ''; // open: the question whose answer is shown. plan: the plan that these questions belong to. S: { at, set, i, done, list: [{ ref, r, secs, pts, of, again }] }
 
   A.ready(function () {
@@ -154,6 +154,7 @@
     open = a.ref;
     A.fix(box); K.paint(box, a.ref);
     box.querySelector('h2').focus({ preventScroll: true });
+    window.Steps.open(box);
     // Think of the answer to the next question first: it comes with a tap, in the place of the button.
     var tell = box.querySelector('[data-show]');
     if (tell) tell.onclick = function () { var p = tell.nextElementSibling; p.hidden = false; tell.remove(); p.focus({ preventScroll: true }); };
@@ -209,6 +210,7 @@
       // A mock over the whole plan also counts for each learned set whose questions were all in it.
       else if (plan && !X.inSet()) A.plan(plan).sets.forEach(function (s) { if (s.learned && !s.mocked && s.refs.every(function (r) { return refs.indexOf(r) >= 0; })) A.mark(plan, s.num, 'mocked'); });
       X.keep({ mode: 'mock', right: had.length, total: all.length, topics: topics });
+      if (x.step && plan) window.Day.mark({ o: plan }, x.step);
       S.done = true; save();
     }
     // Got it, but with less than half of the points ticked: the schedule brings it back like a Not yet (Ask.thin).

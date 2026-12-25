@@ -299,6 +299,8 @@ const how = (t, h) => { const on = (b) => b.getAttribute('aria-pressed') === 'tr
   const back = open('practice.html?role=support', t.box);
   same('the page keeps the choices for the next time', back.all('[data-from], [data-how]').filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-from') || b.getAttribute('data-how')), ['topics', 'tasks']);
   back.click('[data-from="missed"]'); how(back, 'mock');
+  same('nothing answered yet: it says what comes here', back.at('#there'), 'Nothing here yet. What you rate Not yet comes here.');
+  back.w.Ask.rate('network#dns', 'got'); back.click('[data-from="topics"]'); back.click('[data-from="missed"]');
   same('nothing missed: it says so', back.at('#there'), 'Nothing missed here. Well done.');
   // Every kind of task opens with these topics, with tasks of that kind.
   how(t, 'tasks');
@@ -420,6 +422,12 @@ function mock(t, how, ticks) {
   check('then 5 new ones of these', /^Next Most asked for my job How many Again with 5 new questions$/.test(job.at('.nextup')), job.at('.nextup'));
   check('without a job it goes to Practice', /^practice\.html/.test(open('mock.html?role=all').went || ''));
   check('the set of an online test is a quick quiz', /^quiz\.html\?set=1&/.test(open('mock.html?set=1&job=aws-support&kind=test&time=1d&role=support').went || ''));
+  // "Why this job, and your questions" in the list of a plan opens its two questions, and the last answer ticks the step (day.js).
+  const step = () => Object.keys((why.state.planDone || {})[A.key ? A.key(o) : Object.keys(why.state.planDone || {})[0]] || {}).filter((k) => /^day:/.test(k)), why = open('mock.html?refs=hire%23manager,hire%23ask&' + PLAN + '&step=employer&role=support'), before = step().length;
+  const said = mock(why, 'g', 0);
+  same('the step "Why this job" has its two questions, is ticked after them, and the next step of the plan comes', [said.length, before, step(), /^Next in my plan/.test(why.at('.nextup'))], [2, 0, ['day:employer'], true]);
+  const odd = open('mock.html?refs=hire%23ask&' + PLAN + '&step=set:1&role=support'); mock(odd, 'g', 0);
+  same('no other step can be ticked by an address', JSON.stringify(odd.state.planDone || {}).includes('day:'), false);
   const slow = open('mock.html?topic=dns&n=5&role=support');
   slow.w.Date = CLOCK.ahead(() => 121000);
   check('the clock counts up', /^\d+:\d\d$/.test(slow.at('#clock')), slow.at('#clock'));

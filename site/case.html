@@ -251,8 +251,8 @@ code.long span { white-space: nowrap; }
 
   // ------------------------------------------------------------ the screens
   function back() {
-    var id = x.topics && x.topics.length === 1 ? x.topics[0] : x.id ? A.topicOf(x.id) : '';
-    return plan ? link(A.href.plan(plan), 'My plan', 'back') : id ? link(P.href('learn.html', 'topic=' + id + '&more=cases'), '<span>' + esc(A.topic(id).name) + '</span>', 'back') : link(P.href('practice.html'), 'Practice', 'back');
+    var id = x.topics && x.topics.length === 1 ? x.topics[0] : x.id ? A.topicOf(x.id) : '', at = X.flowNow(), o = plan || (at && at.f.set && at.f.set.o);
+    return o ? link(A.href.plan(o), 'My plan', 'back') : id ? link(P.href('learn.html', 'topic=' + id + '&more=cases'), '<span>' + esc(A.topic(id).name) + '</span>', 'back') : link(P.href('practice.html'), 'Practice', 'back');
   }
   function top(where, segs) { return '<div class="stepline">' + back() + (segs ? window.Steps.html(where) + segs : '<span class="where">' + where + '</span>') + '</div>'; }
   function show(i) {

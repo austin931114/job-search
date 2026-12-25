@@ -130,7 +130,6 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
 /* A new question comes in with a short fade. */
 @media (prefers-reduced-motion: no-preference) { #learn.in > * { animation: come 0.14s ease-out; } @keyframes come { from { opacity: 0; } } }
 @media (max-width: 40rem) {
-  .q .qtop { flex-wrap: nowrap; }
   .q .freq { font-size: 0.76rem; padding: 0.2rem 0.5rem; white-space: nowrap; }
   .mode { margin-right: -0.4rem; }
   .mode button { padding: 0 0.4rem; font-size: 0.84rem; white-space: nowrap; }
@@ -788,11 +787,12 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     if (at && Q && Q.loaded) at.innerHTML = L.exhibit(Q);
   }
   // The answer, once its files are there.
-  function answer(mine) {
-    if (!Q.loaded || !window.InterviewGuide || !window.Sections) { A.load([Q.ref], function () { if (mine === turn) draw(); }); return; }
-    draw();
+  // tap: the reader opened it just now.
+  function answer(mine, tap) {
+    if (!Q.loaded || !window.InterviewGuide || !window.Sections) { A.load([Q.ref], function () { if (mine === turn) draw(tap); }); return; }
+    draw(tap);
   }
-  function draw() {
+  function draw(tap) {
     var a = box.querySelector('.answer'), x;
     if (!a) return;
     if (!Q.loaded) { a.innerHTML = '<p>The answer did not load. Load the page again.</p>'; return; }
@@ -804,6 +804,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     choose(a, place && place[0] === location.href ? place[2] : tab);
     if (state().find) mark(a);
     if (place && place[0] === location.href) { window.scrollTo(0, place[1]); }
+    else if (tap) window.Steps.open(a);
     place = null;
   }
   // Shows one tab of the panel: the one with this key, else the first. The next question opens with the same one.
@@ -837,7 +838,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     exhibit();
     A.fix(box);
     box.querySelector('.answer').focus({ preventScroll: true });
-    answer(turn);
+    answer(turn, true);
   }
   // A question that comes back after a Not yet in this sitting.
   function returned() { return !!state().back || L.came(L.order(R, state())); }

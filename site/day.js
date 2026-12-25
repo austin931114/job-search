@@ -46,12 +46,13 @@
     var m = p.o.mix ? SP().mixOf(p.o.mix) : null;
     return Math.max.apply(null, (m ? SP().roundsOf(m).map(function (r) { return r.kind; }) : []).concat(p.kind).map(function (k) { return ((window.PLANS.day[k] || window.PLANS.day.tech)[time] || {})[what] || 0; }));
   }
-  // Why this job, and the questions to ask them: one step, or two when they are long.
+  // Why this job, and the questions to ask them: one step, or two when they are long. refs: the questions that practice it. A plan with an
+  // employer card, and the call of a recruiter, have the reason or the questions on My plan, under About this round.
   function talksOf(p, time) {
-    var why = share(p, time, 'employer'), ask = share(p, time, 'ask');
+    var why = share(p, time, 'employer'), ask = share(p, time, 'ask'), own = !p.o.card && !p.o.mix, reason = own ? ['hire#manager'] : [], back = own && p.o.kind !== 'recruiter' ? ['hire#ask'] : [];
     return (p.test ? [{ id: 'employer', min: why, name: 'The rules of the test', line: 'How long it takes, and which tools are allowed.' }]
-      : why + ask <= 30 ? [{ id: 'employer', min: why + ask, name: 'Why this job, and your questions', line: 'Say why you want this job, and pick two questions to ask them.' }]
-      : [{ id: 'employer', min: why, name: 'Why this job', line: 'Say out loud why you want this job, with a fact about the employer.' }, { id: 'ask', min: ask, name: 'Your questions to them', line: 'Pick two, and say them out loud.' }])
+      : why + ask <= 30 ? [{ id: 'employer', min: why + ask, refs: reason.concat(back), name: 'Why this job, and your questions', line: 'Say why you want this job, and pick two questions to ask them.' }]
+      : [{ id: 'employer', min: why, refs: reason, name: 'Why this job', line: 'Say out loud why you want this job, with a fact about the employer.' }, { id: 'ask', min: ask, refs: back, name: 'Your questions to them', line: 'Pick two, and say them out loud.' }])
       .filter(function (y) { return y.min; });
   }
 
@@ -259,7 +260,10 @@
       return s;
     }
     function stories(min) { parts.shift(); told += min; step(write ? writing(min) : tale('story:' + nr++, min, 'Tell your stories out loud, about 2 minutes each.')); S.told = t; }
-    function talk(min) { var y = talks.shift(); step({ id: y.id, kind: 'employer', min: min, name: y.name, line: y.line, href: A().href.plan(p.o) + '#about', label: 'Open' }, 1.5); }
+    function talk(min) {
+      var y = talks.shift(), said = (y.refs || []).length;
+      step({ id: y.id, kind: 'employer', min: min, name: y.name, line: y.line, href: said ? A().href.mock({ refs: y.refs, plan: p.o }) + '&step=' + y.id : A().href.plan(p.o) + '#about', label: said ? 'Start' : 'Open' }, 1.5);
+    }
 
     // So many minutes of a step, when it and what comes with it (all) have only this room left: at least the least, or 0.
     function short(min, room, all, least) { return min <= room && all <= room ? min : room < least ? 0 : Math.min(min, down(room), Math.max(least, five(min * room / all))); }

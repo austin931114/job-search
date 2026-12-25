@@ -250,7 +250,7 @@ main h2 { margin: 1.4rem 0 0.6rem; font-size: 1.1rem; }
         else if (!several) put(w.how, '', P.manyField(key(w.how), first(w.how), w.o));
         else put(w.how, P.manyField(key(w.how), first(w.how), { max: w.n || undefined, small: true, label: nameOf(w.how) + ': how many' }).replace(/<label>([^<]*) </, '<label><span class="sr-only">$1</span><') + (w.n ? '<span>' + (each(w) ? 'of each' : 'of ' + total(w)) + '</span>' : ''));
       });
-      $('there').textContent = empty ? 'Choose one topic or more.' : loading ? 'Loading.' : none ? (st.from === 'missed' ? 'Nothing missed here. Well done.' : 'There is nothing of this kind on these topics. Choose another way, or more topics.')
+      $('there').textContent = empty ? 'Choose one topic or more.' : loading ? 'Loading.' : none ? (st.from === 'missed' ? (A.since(0).length ? 'Nothing missed here. Well done.' : 'Nothing here yet. What you rate Not yet comes here.') : 'There is nothing of this kind on these topics. Choose another way, or more topics.')
         : !several && whole(w.how) ? 'The whole set. You can change the size of a set in your plan.'
         : several ? 'One after another, new ones first.' + (st.hows.indexOf('read') >= 0 && st.hows.indexOf('mock') >= 0 ? ' The mock interview asks what you read.' : '')
         : (w.n ? X.many(total(w), w.o.one) + ' to choose from' + (st.from === 'topics' ? ', on ' + X.many(st.topics.length, 'topic') : '') + '. ' + (each(w) ? 'The number is for each kind.' : 'What waits for a repeat comes first, then new ones.') : '');

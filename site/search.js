@@ -292,7 +292,7 @@
     var p = plain(raw.join(' '));
     if (x.names.indexOf(p) >= 0 || raw.join('-') === x.id || (raw.length > 1 && x.names.some(function (n) { return n.length === p.length && sorted(n.split(' ')) === sorted(p.split(' ')); }))) return 2;
     if (x.employer) return (x.names[1] + ' ').indexOf(p + ' ') === 0 ? 2 : 0;
-    return x.kind === 'jobs' && raw.length > 1 && x.names.some(function (n) { return n.indexOf(p) === 0; }) ? 1 : 0;
+    return x.kind === 'jobs' && x.names.some(function (n) { return raw.length > 1 ? n.indexOf(p) === 0 : (n + ' ').indexOf(p + ' ') === 0; }) ? 1 : 0;
   }
   function plain(text) { return words(text).map(stem).join(' '); }
   // The words that matter in what somebody types. Without any, such as in "why do you want to work here": the soft ones and "why".
