@@ -312,6 +312,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/82-buyer-and-technician-questions-2026-12-24.md` | Two questions for buyers (category strategy, savings) and one for technicians (cross-connects, remote hands, returned parts): what candidates report, the sources, and what is open |
 | `research/83-missing-concepts-2026-12-24.md` | The 26 basic concepts that no word explained, from JSON, HTML and Git branch to should-cost, HEDIS and FERPA: each fact with its official source and a quote, what ran on a computer, what the second readers corrected, and what is open |
 | `research/84-practice-without-typing-2026-12-24.md` | Practice with taps only: every kind of practice that had a field to type in, which commit added it, when the plans began to lead to it, and what stands in its place |
+| `research/86-interview-gaps-2026-12-24.md` | What interviews ask and the site does not answer yet, for every job: 1,008 gaps by how often they are asked, answers that a plan shows too late, how it was checked, and its limits. The list with questions, short answers and sources is `research_notes/Interview gaps/gaps.json` |
 
 ## How reliable the content is
 
