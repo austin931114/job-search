@@ -99,7 +99,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/quiz.html` | The quick quiz: multiple-choice questions of a plan, a topic (`?subjects=dns,tls`) or a role, with a reason for every option, how sure you were, exhibits, diagrams, videos and sources. `?mode=missed` asks the missed ones again |
 | `site/scenarios.html` | Tasks that work with taps only. The page checks judgment, read-and-decide, ordering and debugging. Queries, commands and scripts, replies, designs and numbers are worked out in the head or on paper: then the good answer opens, and you tick what you had and rate yourself |
 | `site/behavioral.html` | My stories: the questions about you that candidates report most, your own stories in STAR form with your notes, to read and, with Edit, to change; a story bank sorted by area, which story fits which question, and a timer to tell them, with the first words when you are stuck. `?employer=amazon` for one employer |
-| `site/workstyles.html` | The Amazon work styles drill with a consistency report (support role) |
+| `site/workstyles.html` | The Amazon work styles drill with a consistency report |
 
 The pages are plain HTML, CSS and JavaScript and need no server and no build step. Progress is saved in this browser (localStorage key `prepSite.v1`), with a log of every answer. Opened through `serve.js`, the pages also send each answer to that computer's answer log (see below). The only other network requests are video thumbnails from YouTube's image server, when a video card scrolls into view.
 
@@ -314,6 +314,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/84-practice-without-typing-2026-12-24.md` | Practice with taps only: every kind of practice that had a field to type in, which commit added it, when the plans began to lead to it, and what stands in its place |
 | `research/86-interview-gaps-2026-12-24.md` | What interviews ask and the site does not answer yet, for every job: 1,009 gaps by how often they are asked, answers that a plan shows too late, how it was checked, and its limits. The list with questions, short answers and sources is `research_notes/Interview gaps/gaps.json` |
 | `research/87-study-site-review-2026-12-25.md` | Review of the whole study site by sixteen agents: what is better now, with the numbers before and after, what waits for the owner, what research says about learning fast, and how sure all of this is |
+| `research/88-technician-online-test-2026-12-28.md` | Practice for a data center technician's online test: why work situations come first, what was added to the site, and what rests on judgment |
 
 ## How reliable the content is
 

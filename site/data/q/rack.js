@@ -826,5 +826,39 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "research/72-plan-review-datacenter-program.md"
     ]
+  },
+  {
+    "id": "rk-28",
+    "t": "rack",
+    "topics": [
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "In a rack, U10 to U20 are free, and U1 is at the bottom. A heavy storage unit (4U) and a lighter server (2U) go in, from U10 up and without a gap. Where do they go?",
+    "o": [
+      "Storage in U10 to U13, server in U14 to U15",
+      "Server in U10 to U11, storage in U12 to U15",
+      "Storage in U10 to U14, server in U15 to U16",
+      "Server in U10 to U12, storage in U13 to U16"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The heavier one goes below. Count the first unit too: 4U from U10 are U10, U11, U12 and U13. If the site has a plan of the rack, the plan decides.",
+    "w": [
+      "",
+      "The count is right, but the heavy unit is on top.",
+      "U10 to U14 are five units, not four.",
+      "U10 to U12 are three units, and the heavy unit is on top."
+    ],
+    "s": "https://www.ibm.com/docs/en/STAKKZ/safety_rack.html",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md"
+    ]
   }
 ]);

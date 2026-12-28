@@ -1,5 +1,5 @@
 // Work styles practice (Amazon online assessment): the 16 Leadership Principles with one-line summaries in plain words,
-// 18 two-statement items and 24 rating statements. Original practice items, not Amazon's. From aws-support-prep/workstyles.html.
+// 22 two-statement items and 24 rating statements. Original practice items, not Amazon's. From aws-support-prep/workstyles.html.
 window.WORKSTYLES = {
  "src": "https://www.aboutamazon.com/about-us/leadership-principles",
  "from": "aws-support-prep/workstyles.html",
@@ -355,6 +355,66 @@ window.WORKSTYLES = {
     "fit": true
    },
    "note": "Both are principles. With a customer waiting, say what you know and when you will have the rest."
+  },
+  {
+   "id": "ws-p19",
+   "from": "research/88-technician-online-test-2026-12-28.md",
+   "a": {
+    "t": "I start with a small safe step and learn from it.",
+    "lp": "ba",
+    "fit": true
+   },
+   "b": {
+    "t": "I read all the steps before I touch anything.",
+    "lp": "dd",
+    "fit": true
+   },
+   "note": "Both are principles. With hardware, a step that can't be undone is worth the reading."
+  },
+  {
+   "id": "ws-p20",
+   "from": "research/88-technician-online-test-2026-12-28.md",
+   "a": {
+    "t": "I finish one task before I open the next.",
+    "lp": "dr",
+    "fit": true
+   },
+   "b": {
+    "t": "I switch tasks when something more urgent comes in.",
+    "lp": "co",
+    "fit": true
+   },
+   "note": "Both are principles. Whoever switches also has to come back to the first task."
+  },
+  {
+   "id": "ws-p21",
+   "from": "research/88-technician-online-test-2026-12-28.md",
+   "a": {
+    "t": "I raise a concern at once, in the group.",
+    "lp": "bb",
+    "fit": true
+   },
+   "b": {
+    "t": "I raise a concern after I have checked my facts.",
+    "lp": "ar",
+    "fit": true
+   },
+   "note": "Both are principles. When somebody could get hurt, say it at once."
+  },
+  {
+   "id": "ws-p22",
+   "from": "research/88-technician-online-test-2026-12-28.md",
+   "a": {
+    "t": "I ask for help early.",
+    "lp": "et",
+    "fit": true
+   },
+   "b": {
+    "t": "I try several ideas before I ask for help.",
+    "lp": "ow",
+    "fit": true
+   },
+   "note": "Both are principles. Decide before you start how long you try alone."
   }
  ],
  "rate": [

@@ -1137,5 +1137,39 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "support-db:sup-db-r3"
     ]
+  },
+  {
+    "id": "dct-r06",
+    "type": "rank",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "oa#sjt",
+    "title": "Four tasks on a warehouse morning",
+    "scenario": "An online test can put you anywhere in the company. You work in a warehouse, and it is Tuesday morning. Put the tasks in order, first to last.",
+    "items": [
+      {
+        "t": "Liquid is dripping onto a busy walkway beside a conveyor belt.",
+        "why": "Somebody can get hurt now. Block the walkway and call for help: this takes a minute."
+      },
+      {
+        "t": "One of the two label printers has failed. The other one still handles all orders, and the trucks leave in three hours.",
+        "why": "Nothing has stopped yet, but one more fault stops all shipping."
+      },
+      {
+        "t": "Prepare the shelves for goods that arrive tomorrow afternoon.",
+        "why": "It is due tomorrow."
+      },
+      {
+        "t": "Count the spare shelf labels for the monthly list, due on Friday.",
+        "why": "It can wait until Friday, and nobody depends on it before."
+      }
+    ],
+    "e": "People first, then what customers would notice, then the dates. A system that has lost its reserve comes before work with a date, although nothing is down. With two people, the first two tasks can start together.",
+    "src": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.22",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-r06"
+    ]
   }
 ]);

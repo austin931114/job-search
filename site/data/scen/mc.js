@@ -2091,5 +2091,110 @@ window.SCEN = (window.SCEN || []).concat([
     "imp": {
       "analyst": "less"
     }
+  },
+  {
+    "id": "dct-m07",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-diag dct-stor",
+    "title": "The same drive bay again",
+    "scenario": "Each new drive worked at first. Today S-31 reports a failed drive in bay 4 again. What do you do?",
+    "exhibit": "Date     Server  Bay  Work done\nDec 2    S-31    4    failed drive replaced\nDec 9    S-18    1    failed drive replaced\nDec 11   S-31    4    failed drive replaced\nDec 20   S-31    4    failed drive replaced",
+    "options": [
+      {
+        "t": "Replace the drive again and close the ticket.",
+        "why": "The ticket is closed fast, and the fault will probably come back."
+      },
+      {
+        "t": "Replace the drives in all bays of S-31.",
+        "why": "The other bays show no fault, and every drive that you pull is a risk."
+      },
+      {
+        "t": "Show your lead the pattern, and ask for a check of the bay.",
+        "why": "Correct. Four failures in one bay suggest a shared cause, such as the connection behind the bay. The table alone doesn't prove which one."
+      },
+      {
+        "t": "Ask for a better brand of drive for all servers.",
+        "why": "Only one bay fails again and again. The brand doesn't explain that."
+      }
+    ],
+    "a": 2,
+    "src": "https://sre.google/sre-book/postmortem-culture/",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-m07"
+    ]
+  },
+  {
+    "id": "dct-m08",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-shift",
+    "title": "The handover note and the screen disagree",
+    "scenario": "It is 7:05 AM, and your shift begins. The handover note says: \"Server 18 is shut down for a fan replacement. The part arrives at 9:00.\" The colleague who wrote it is still at the door. What do you do?",
+    "exhibit": "Monitoring, 7:05 AM\nServer 18   running\nServer 81   off since 6:40 AM\nAll others  running",
+    "options": [
+      {
+        "t": "Ask the colleague now, and check both servers at the rack.",
+        "why": "Correct. The digits may be swapped, so the wrong server may be off. The person who knows is still here."
+      },
+      {
+        "t": "Shut down server 18, so that it matches the note.",
+        "why": "Then two servers are off, and perhaps nobody approved either."
+      },
+      {
+        "t": "Start server 81, because the note doesn't mention it.",
+        "why": "This may bring a service back. But if somebody is working on that server, it is dangerous."
+      },
+      {
+        "t": "Wait for the fan at 9:00, then look at both servers.",
+        "why": "If the wrong server is off, its owner waits two hours for nothing."
+      }
+    ],
+    "a": 0,
+    "src": "https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-m08"
+    ]
+  },
+  {
+    "id": "dct-m09",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "oa#sjt",
+    "title": "Read the table of a delivery station",
+    "scenario": "Three teams sort packages. Which statement does the table support?",
+    "exhibit": "Team    Packages sorted   Sent to a wrong route\nEarly   400               20\nLate    520               130\nNight   350               20",
+    "options": [
+      {
+        "t": "Late is the most accurate team, because it sorted the most packages.",
+        "why": "Its error rate is the highest: 130 of 520 is 25%. Early has 5% and Night about 6%."
+      },
+      {
+        "t": "Without the wrong-route packages, Early and Late are almost equal.",
+        "why": "Correct. 400 less 20 is 380, and 520 less 130 is 390."
+      },
+      {
+        "t": "People on the Late team are careless and need more training.",
+        "why": "The table shows no cause. Late may get the harder packages."
+      },
+      {
+        "t": "Night is the least accurate team, because it sorted the fewest packages.",
+        "why": "Fewer packages don't mean more errors. Its rate is about 6%."
+      }
+    ],
+    "a": 1,
+    "basis": "original",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-m09"
+    ]
   }
 ]);

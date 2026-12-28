@@ -685,5 +685,76 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "research/72-plan-review-datacenter-program.md"
     ]
+  },
+  {
+    "id": "dct-cl-21",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet",
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A server and its switch both support 1 Gb/s over copper and choose the speed by themselves. The link is up, but only at 100 Mb/s. What do you try first?",
+    "o": [
+      "Reinstall the network driver of the server",
+      "Swap in a patch cable that is known to be good",
+      "Give the server a new IP address",
+      "Replace the switch with a new one"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Copper Ethernet needs all four pairs of wires for 1 Gb/s. When only two pairs connect, some network chips fall back to 100 Mb/s. So one broken wire or a bad plug can make a link slow without cutting it. Other devices show no link at all in this case. When a good cable changes nothing, check the speed setting of the port.",
+    "w": [
+      "Possible, but a cable takes a minute, and it breaks more often.",
+      "",
+      "The address has nothing to do with the speed of the link.",
+      "This cuts off every server on it, for a fault on one link."
+    ],
+    "s": "https://ti.com/document-viewer/DP83867E/datasheet/GUID-D620BDEB-08CB-40F0-ACCE-CEEE3FAFA4EB",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md"
+    ]
+  },
+  {
+    "id": "dct-cl-22",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet",
+      "networking"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "Many servers on a switch are slow. The log shows the same MAC address, the hardware address of a network card, on two ports. What do you do?",
+    "x": "14:02:01.1  address ends 7A:10  port 5\n14:02:01.4  address ends 7A:10  port 17\n14:02:01.8  address ends 7A:10  port 5\n14:02:02.1  address ends 7A:10  port 17",
+    "o": [
+      "Nothing, because addresses move between ports all the time",
+      "Unplug port 17 at once, to see if it helps",
+      "Restart the server that has this address",
+      "Report a possible network loop, and name both ports"
+    ],
+    "a": [
+      3
+    ],
+    "e": "A switch notes on which port it sees each address. When one address jumps between two ports several times a second, traffic may be going round in a circle: a loop. Two links that should work as one group, but are not set up that way, look the same. Somebody has to find out what is on both ports before one is shut.",
+    "w": [
+      "An address moves when a cable or a virtual machine moves, not several times a second.",
+      "It could stop a loop. But the port may carry other traffic, and you have no approval.",
+      "The address is only what the switch sees twice. The server may be fine.",
+      ""
+    ],
+    "s": "https://www.cisco.com/c/en/us/support/docs/ip/syslog/221140-troubleshoot-mac-address-flap-notificati.html",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md"
+    ]
   }
 ]);

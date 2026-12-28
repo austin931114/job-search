@@ -1829,5 +1829,355 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "support-db:sup-db-j2"
     ]
+  },
+  {
+    "id": "dct-j06",
+    "type": "judge",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-safe dct-request",
+    "title": "The job grows while you work",
+    "scenario": "Your approved change says: move the cables of ports 1 to 12 on a switch, between 10:00 PM and midnight. Ports 1 to 9 are done. At 10:35 PM the engineer writes: \"While you are there, please move ports 13 to 16 too. Same thing, two minutes.\"",
+    "options": [
+      {
+        "t": "Move ports 13 to 16 now, and add them to the ticket after the work.",
+        "why": "Least effective. A message from the engineer is a request, not an approval. Nobody has checked what runs on those four ports."
+      },
+      {
+        "t": "Stop the whole job, and leave ports 10 to 12 for another night.",
+        "why": "Too careful. Ports 1 to 12 are approved, and half a job is a risk of its own."
+      },
+      {
+        "t": "Finish ports 1 to 12, and ask for approval to add 13 to 16.",
+        "why": "Best. You finish what is approved and give the rest its proper way. Some sites let the change owner approve a small addition in the chat: then you have your approval."
+      },
+      {
+        "t": "Tell the engineer that extra requests are not your job.",
+        "why": "You stay inside the approval, but you give the engineer no way to get the work done."
+      }
+    ],
+    "best": 2,
+    "worst": 0,
+    "src": "https://www.servicenow.com/docs/r/it-service-management/change-management/change-types.html",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-j06"
+    ]
+  },
+  {
+    "id": "dct-j07",
+    "type": "judge",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-rack dct-safe",
+    "title": "The procedure says stop",
+    "scenario": "You are about to replace the B side power strip of a rack. Step 3 says: if any A side power supply is not healthy, do not continue, and contact the change owner. Step 4 switches the B side off. Eleven of 12 servers have a healthy A side. Server 7 shows a fault on its A side and still runs.",
+    "options": [
+      {
+        "t": "Go on to step 4, because 11 of the 12 servers are healthy.",
+        "why": "Least effective. Server 7 lives on the B side only, so step 4 switches it off."
+      },
+      {
+        "t": "Leave the B side on, and contact the change owner.",
+        "why": "Best. This is the case that step 3 was written for."
+      },
+      {
+        "t": "Replace the A side supply of server 7, then go on to step 4.",
+        "why": "It repairs the right part, but nobody approved this work. The change owner may choose it."
+      },
+      {
+        "t": "Shut down server 7 first, so that it can't fail during the work.",
+        "why": "A planned outage needs the yes of the server's owner."
+      }
+    ],
+    "best": 1,
+    "worst": 0,
+    "src": "https://www.osti.gov/servlets/purl/1649806",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-j07"
+    ]
+  },
+  {
+    "id": "dct-j08",
+    "type": "judge",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-diag dct-shift",
+    "title": "A network outage in your row",
+    "scenario": "Several racks in one row lose their network. An incident lead, the person who directs the repair, is already running a call. You stand in that row.",
+    "options": [
+      {
+        "t": "Restart the switch at the end of the row, because that often helps.",
+        "why": "Least effective. It feels like fast action, but it can destroy the evidence and make the outage larger. Only the people whom the lead assigns change the system."
+      },
+      {
+        "t": "Write what you see in the ticket, and keep an eye on it.",
+        "why": "A record helps, but the people who decide may read it too late."
+      },
+      {
+        "t": "Move the cables of one rack to a free switch as a test.",
+        "why": "A change that nobody knows about makes the fault harder to find."
+      },
+      {
+        "t": "Join the call, say where you are and what you see, and ask what to check.",
+        "why": "Best. The lead gets eyes in the room, and one plan stays one plan."
+      }
+    ],
+    "best": 3,
+    "worst": 0,
+    "src": "https://sre.google/sre-book/managing-incidents/",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-j08"
+    ]
+  },
+  {
+    "id": "dct-j09",
+    "type": "judge",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-hw dct-safe",
+    "title": "One screw is missing",
+    "scenario": "You finished work inside a server that is switched off. Eight screws were in your tray at the start, and now one is missing. The owner wants the server back.",
+    "options": [
+      {
+        "t": "Search in and around the server before you connect the power.",
+        "why": "Best. A loose screw can cause a short circuit or block a fan. If you don't find it, tell the owner and your lead before the power goes on."
+      },
+      {
+        "t": "Take a new screw from the box, close the cover, and start the server.",
+        "why": "Least effective. The hole is filled, but the first screw may still be inside, and nobody knows about it."
+      },
+      {
+        "t": "Start the server, and listen for strange noises for a few minutes.",
+        "why": "A short circuit makes no noise before it does its damage."
+      },
+      {
+        "t": "Start the server, and note the missing screw in the ticket.",
+        "why": "The note is honest, but it comes with the risk already taken."
+      }
+    ],
+    "best": 0,
+    "worst": 1,
+    "src": "https://pubs.lenovo.com/sr650-v3/complete_the_parts_replacement",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-j09"
+    ]
+  },
+  {
+    "id": "dct-j10",
+    "type": "judge",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-safe",
+    "title": "Somebody else's lock is on the switch",
+    "scenario": "A power switch carries a lock and a tag with a colleague's name: the power must stay off. The colleague went home an hour ago. Your rack needs this power, and its ticket is due today.",
+    "options": [
+      {
+        "t": "Remove the lock, because the colleague is not in the building any more.",
+        "why": "Least effective. The lock protects people. Their work behind the switch may still be open."
+      },
+      {
+        "t": "Call the colleague, and remove the lock when they say it is fine.",
+        "why": "The call is a good idea, but a yes on the phone doesn't make you the person who may remove it."
+      },
+      {
+        "t": "Leave the lock on, tell your lead now, and say that your ticket will be late.",
+        "why": "Best. The person who put the lock on removes it. If they are away, the employer may do it, but only by a written procedure. That is for your lead to start."
+      },
+      {
+        "t": "Feed the rack from another circuit until tomorrow.",
+        "why": "A new power path needs a check of its load and an approval."
+      }
+    ],
+    "best": 2,
+    "worst": 0,
+    "src": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-j10"
+    ]
+  },
+  {
+    "id": "dct-j11",
+    "type": "judge",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-decom",
+    "title": "Six drives, but five on the list",
+    "scenario": "You bring removed drives to the secure cabinet. The log lists five serial numbers, and your tray holds six drives. All of them may contain customer data.",
+    "options": [
+      {
+        "t": "Put all six drives in the cabinet, and correct the log tomorrow.",
+        "why": "The drives are safe, but overnight nobody knows that a record is wrong."
+      },
+      {
+        "t": "Add the sixth serial number to the log, and carry on.",
+        "why": "The numbers match again, and the question is hidden: where did this drive come from?"
+      },
+      {
+        "t": "Put the extra drive on the spare parts shelf, because it is not on the list.",
+        "why": "Least effective. A drive with customer data leaves the controlled area."
+      },
+      {
+        "t": "Keep all six with you in the secure area, and report it now.",
+        "why": "Best. It may come from the wrong server, or a record is missing. The drives stay under control while somebody finds out."
+      }
+    ],
+    "best": 3,
+    "worst": 2,
+    "src": "https://aws.amazon.com/compliance/data-center/controls/",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-j11"
+    ]
+  },
+  {
+    "id": "dct-j12",
+    "type": "judge",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-safe",
+    "title": "A second check that was none",
+    "scenario": "Before you unplug a cable, a second person has to confirm the port. Your partner looks at a phone and says: \"Yes, looks good.\"",
+    "options": [
+      {
+        "t": "Ask your partner to read the port number aloud from the switch.",
+        "why": "Best. A second check only works when the other person looks. This is quick and polite."
+      },
+      {
+        "t": "Unplug the cable, since your partner has now confirmed the port.",
+        "why": "The rule is kept on paper, but nobody checked."
+      },
+      {
+        "t": "Check the port twice yourself, and record your partner as the second check.",
+        "why": "Least effective. It skips the check and writes a false record. To unplug without a check would be nearly as bad."
+      },
+      {
+        "t": "Report your partner to the manager before you go on with the work.",
+        "why": "A fair question to your partner solves this now. If it happens often, the lead should know."
+      }
+    ],
+    "best": 0,
+    "worst": 2,
+    "src": "https://www.osti.gov/servlets/purl/1649806",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-j12"
+    ]
+  },
+  {
+    "id": "dct-j13",
+    "type": "judge",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-hw dct-safe",
+    "title": "The written step does not fit this server",
+    "scenario": "The procedure says: push the latch on the left. This newer model has its latch on the right, and the left side does not move. A colleague says: \"Everybody knows that page is old.\"",
+    "options": [
+      {
+        "t": "Use the latch on the right, and carry on.",
+        "why": "It probably works today. But another step may be wrong too, and the next colleague meets the same page."
+      },
+      {
+        "t": "Pause, confirm the step with your lead or the maker's manual, and report the page.",
+        "why": "Best. A short question makes this job safe, and the report helps everybody after you."
+      },
+      {
+        "t": "Push harder on the left side, as the page says.",
+        "why": "Least effective. The page and the hardware don't match, and force breaks parts."
+      },
+      {
+        "t": "Refuse all work on this model until the page has been rewritten.",
+        "why": "It is safe, but one question to the lead is enough to go on."
+      }
+    ],
+    "best": 1,
+    "worst": 2,
+    "src": "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2026.AnnualOutageAnalysis.pdf",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-j13"
+    ]
+  },
+  {
+    "id": "dct-j14",
+    "type": "judge",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-hw dct-shift",
+    "title": "A new colleague wants to try it alone",
+    "scenario": "A new colleague has watched you replace one power supply. Now they want to do the next one alone, on a running server. The rules allow practice under supervision.",
+    "options": [
+      {
+        "t": "Do it yourself again, because it is faster.",
+        "why": "It is safe, but your colleague learns little."
+      },
+      {
+        "t": "Give them the written procedure, and come back in an hour.",
+        "why": "Least effective. The document is right, but to watch once is not enough for work alone on a running server."
+      },
+      {
+        "t": "Tell them to wait for the official training next month.",
+        "why": "Safe as well, but the rules allow practice today, and you are there."
+      },
+      {
+        "t": "Let them do it while you watch, and ask them to say each step first.",
+        "why": "Best. They get real practice, and you can stop a mistake before it happens."
+      }
+    ],
+    "best": 3,
+    "worst": 1,
+    "src": "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2026.AnnualOutageAnalysis.pdf",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-j14"
+    ]
+  },
+  {
+    "id": "dct-j15",
+    "type": "judge",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-shift",
+    "title": "The same alert, three nights in a row",
+    "scenario": "You are on call. At 2:10 AM an alert says that a cooling fan runs slowly. At 2:14 AM it is normal again. The same happened on the last two nights. The written steps say: check the current reading, record it, and call the engineer if the alert is still active.",
+    "options": [
+      {
+        "t": "Follow the steps, and send the owner all three dates in the morning.",
+        "why": "Best. The reading is normal, so nobody has to be woken up. The pattern still needs somebody who looks into it."
+      },
+      {
+        "t": "Mark the alert as seen, and go back to sleep.",
+        "why": "Easy at 2 AM. But on the fourth night nobody will know about the first three."
+      },
+      {
+        "t": "Silence this alert for a week, so that people can sleep.",
+        "why": "Least effective. A fan that really fails would then stay unseen."
+      },
+      {
+        "t": "Call the engineer now, because three nights in a row are a pattern.",
+        "why": "You could argue for this one, for example if the fan cools many servers or the slow phases get longer. With a normal reading the steps don't ask for it."
+      }
+    ],
+    "best": 0,
+    "worst": 2,
+    "src": "https://sre.google/sre-book/being-on-call/",
+    "from": [
+      "research/88-technician-online-test-2026-12-28.md#dct-j15"
+    ]
   }
 ]);
