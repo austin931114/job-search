@@ -166,6 +166,9 @@ window.PLANS = {
     'ai-eng': { final: 'hire#intro hire#manager' },
     'swe': { final: 'hire#intro hire#manager' }
   },
+  // Rounds that no interview report covers, although their kind is known. Their own topics (more in data/paths.js) come first, in that order,
+  // and every set has tasks. Take a round out when reports on it name questions.
+  byTopic: { 'dc-tech': 'test' },
   tasks: {
     'analytics-eng': { test: 'sql:sql', other: 'sql:sql sql:sql sql:sql design:model design script' },
     'data-analyst': { test: 'sql:sql sql:sql script', other: 'sql:sql sql:sql sql:sql fault:bizcase case script' },

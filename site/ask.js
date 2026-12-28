@@ -591,6 +591,7 @@
   }
   // The part of a list that a job family and a kind of round give. text: the employer card's text, when there is one. What the round begins
   // with (first in data/plans.js) stands in front, when a report on this round names it. fix keeps it in set 1.
+  function byTopic(fam, kind) { return split(at(window.PLANS.byTopic, fam)).indexOf(kind) >= 0; }
   function famList(fam, kind, text) {
     var seen = {}, out = [], r = SP().ranked(fam, kind, text), ids = r.more.concat(r.less), later = false;
     // A list has each question once, also when two answers go with the same words, such as "Tell me about yourself."
@@ -603,6 +604,8 @@
     }
     // What no report names yet: two questions of each topic in turn, in the order of the study sheets, so that a short plan has more topics.
     function core(ids) { twos(ids.map(function (id) { return topic(id).core.filter(function (ref) { return !own(seen, ref); }); })).forEach(function (ref) { add(ref, 0, 0); }); }
+    // No report covers this round, so its own topics decide, and not the reports on other rounds (byTopic in data/plans.js).
+    if (byTopic(fam, kind)) core(r.more);
     worth(reported(fam, kind), r, kind).forEach(function (x) { add(x[0], x[1] || x[3], x[2], x.v, x[1]); });
     core(r.more); core(r.less);
     split(at(at(window.PLANS.first, fam), kind)).reverse().forEach(function (ref) {
@@ -933,7 +936,7 @@
   // task: one task. puzzle: a task that is an algorithm puzzle (owner, 2026-12-24, from research/71). sheet: the 15 min version of the cheat
   // sheet, once. OWN: an answer about yourself takes longer, because you have to find your example first. These are the only minutes of the
   // site: every page asks minutes(what, refs or a number, depth). For tasks the refs are their ids.
-  var MIN = { read: 3.5, deep: 7, say: 2, quiz: 1.5, task: 12, puzzle: 25, sheet: 15 }, OWN = 1.4;
+  var MIN = { read: 3.5, deep: 7, say: 2, quiz: 1.5, task: 12, short: 4, puzzle: 25, sheet: 15 }, OWN = 1.4;
   function minutes(what, refs, depth) {
     var each = MIN[what === 'read' && depth === 'deep' ? 'deep' : what];
     if (typeof refs === 'number' || what === 'quiz') return each * (refs.length || refs);
@@ -1055,17 +1058,19 @@
   // research/72-plan-review-datacenter-program.md, change 3).
   // The ways that the reader chose for sets (state.practice.setOwn) take the place of this mix. setquiz, settask: their numbers.
   var MORE = 1.8, TYPED = 0.1;
-  function mixer(kind, role, depth, typed, choose) {
-    var own = ((P().load().practice || {}).setOwn || []).filter(Boolean), auto = !own.length, test = kind === 'test', quizzes = P().many('setquiz', 0), most = P().many('settask', 1), first = true, turn = true;
+  // work: a round that is mostly tasks (byTopic in data/plans.js). Every set has some, also the first, and a shorter quiz.
+  // They are short: a situation to read, and one choice (MIN.short).
+  function mixer(kind, role, depth, typed, choose, work) {
+    var own = ((P().load().practice || {}).setOwn || []).filter(Boolean), auto = !own.length, test = kind === 'test', quizzes = P().many('setquiz', 0), most = P().many('settask', work ? 3 : 1), first = true, turn = true;
     return function (s) {
       var n = s.refs.length, ids = uniq(s.refs.map(topicOf)).filter(Boolean), l = [], quiz, task, opens;
       function there(of) { return uniq(flat(ids.map(of))).length; }
       function add(how, k, min) { if (k) l.push({ how: how, n: k, minutes: Math.round(min) }); }
-      quiz = Math.min(there(function (id) { return M().split(M().picks(id).q); }), quizzes || (test ? 2 * n : n));
+      quiz = Math.min(there(function (id) { return M().split(M().picks(id).q); }), quizzes || (test && !work ? 2 * n : n));
       task = Math.min(there(function (id) { return M().tasksFor(id, role).concat(topic(id).cases); }), most);
       if (auto) {
         if (!test && (kind !== 'tech' || turn || s.refs.filter(aboutYou).length * 2 > n)) quiz = 0;
-        if (first || !turn || (kind !== 'tech' && !test)) task = 0;
+        if (!work && (first || !turn || (kind !== 'tech' && !test))) task = 0;
         // turn: whose turn the next set is, a task's or not. A task that found no set yet keeps it.
         turn = typed || !turn || !task; first = false;
       }
@@ -1075,7 +1080,7 @@
       if (on('tasks') && !test) add('tasks', task, minutes('task', opens));
       if (auto ? !test : on('mock')) add('mock', n, minutes('say', s.refs));
       if (on('quiz')) add('quiz', quiz, minutes('quiz', quiz));
-      if (on('tasks') && test) add('tasks', task, minutes('task', opens));
+      if (on('tasks') && test) add('tasks', task, work ? opens.reduce(function (a, id) { return a + (/^(judge|rank|mc)$/.test(about(id).type) ? MIN.short : minutes('task', [id])); }, 0) : minutes('task', opens));
       if (!l.length) add('read', n, minutes('read', s.refs, depth));
       s.parts = l;
       s.minutes = l.reduce(function (a, x) { return a + x.minutes; }, 0);
@@ -1206,7 +1211,7 @@
     var total = P().many('plan:' + key(o), 0), count = 0, D = total ? null : (at(window.PLANS.day, K.id) || {})[T.id], room = D ? D.work - D.stories - D.employer - D.ask - D.check : 0, l = list(o), all = setsOf(l, reportsOn(mix || { job: J.id, kind: K.id })), done = ticks(o), sets = [], used = 0, fit = 0, full = false, enough;
     // The role whose tasks count: that of the page, or of the job when only the choices of a plan are given.
     var main = mix && !J ? M().job((SP().card(mix.card) || mix).job) : J, role = o.role || (main || {}).role || P().role;
-    var parts = mixer(K.id, role, deep, K.id === 'tech' && isTyped(l), chooser((main || {}).id, K.id, role));
+    var parts = mixer(K.id, role, deep, K.id === 'tech' && isTyped(l), chooser((main || {}).id, K.id, role), byTopic((main || {}).id, K.id));
     all.some(function (refs) {
       if (total ? count >= total : full && sets.length >= Math.round(fit * MORE)) return true;
       if (total) refs = refs.slice(0, total - count);
@@ -1225,7 +1230,7 @@
     sheetFirst(sets[0], K.id, T.id, !!done.sheet);
     used = sets.slice(0, enough).reduce(function (a, s) { return a + s.minutes; }, 0); // minutes: the sets that are enough
     var refs = flat(sets.map(function (s) { return s.refs; })), now = sets.filter(function (s) { return !s.done; })[0];
-    return { o: o, name: mix ? mix.name : c ? c.employer + ': ' + c.title : J.name, kind: K.id, kindName: K.name, when: T.name, at: SP().interviewAt(o), depth: deep, test: K.id === 'test',
+    return { o: o, name: mix ? mix.name : c ? c.employer + ': ' + c.title : J.name, kind: K.id, kindName: K.name, when: T.name, at: SP().interviewAt(o), depth: deep, test: K.id === 'test', byTopic: byTopic((main || {}).id, K.id),
       count: refs.length, enough: enough, doneName: 'Your ' + (enough > 1 ? enough + ' sets are' : 'set is') + ' done', doneCount: refs.filter(function (r) { return state(r) === 'got'; }).length, minutes: used, sets: sets, setsDone: sets.filter(function (s) { return s.done; }).length,
       next: now ? { set: now.num, what: now.learned ? 'mock' : 'learn' } : null, roundDone: !!sets.length && (!now || (!SP().over(o) && now.later && !now.learned && !sets[now.num - 2].later)), of: l.length, left: flat(all).filter(function (r) { return refs.indexOf(r) < 0; }) };
   }

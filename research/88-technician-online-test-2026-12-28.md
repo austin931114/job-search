@@ -22,6 +22,10 @@ All items are original practice. None is from an employer's test. The best answe
 
 Two situations take place outside a data center (`dct-r06`, `dct-m09`), because a test can use other parts of a company.
 
+## The order of the plan
+
+No report covers this round, and reports on the technical interviews would put hardware first. So `byTopic` in `site/data/plans.js` lets the topics of the round decide, and each set has up to three short tasks, also the first set. `node check-data.js` complains as soon as reports on this round name questions: then take the round out of `byTopic`.
+
 ## What was left out, because the site has it
 
 - Which parts can be changed while the server runs (`hw-10`), cable categories (`rk-16`), heavy devices at the bottom (`rk-02`), and why each power side stays at half load (`pw-06`).

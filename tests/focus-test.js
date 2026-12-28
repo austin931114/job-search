@@ -58,6 +58,14 @@ const checking = new Promise((done) => {
   }
 }
 
+// ---------------------------------------------------------------- a round without any report, whose kind is known (byTopic in data/plans.js)
+{
+  const p = A.plan({ job: 'dc-tech', kind: 'test', time: '1d' }), tasks = (s) => (s.parts.find((x) => x.how === 'tasks') || {}).n, t = p.sets[0].task;
+  check('the online test of a technician begins with its own topics, and with work situations in set 1', p.byTopic && A.topicOf(p.sets[0].refs[0]) === 'oa-self' && tasks(p.sets[0]) === 3 && t.kind === 'judge', JSON.stringify([p.sets[0].refs, tasks(p.sets[0]), t]));
+  check('no other round follows this rule', PLANS_ALL().every((x) => !!A.plan(x).byTopic === (x.job === 'dc-tech' && x.kind === 'test')));
+}
+function PLANS_ALL() { return JOBS.flatMap((j) => KINDS.map((kind) => ({ job: j, kind, time: '1d' }))); }
+
 // ---------------------------------------------------------------- the rules, with parts made up for this test
 // The real ones are in site/data/focus.js. These are only as large as the rules need.
 const RULES = {

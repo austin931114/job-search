@@ -447,6 +447,11 @@ Object.keys(PL.tasks || {}).forEach((f) => {
 });
 // The jobs whose final loop has technical sets (techSets), and the questions that a round of a job begins with (first). A question that no
 // report on this round names would stay where it is, so a line for it says nothing.
+Object.keys(PL.byTopic || {}).forEach((f) => SP.split(PL.byTopic[f]).forEach((k) => {
+  const w = 'data/plans.js byTopic ' + f;
+  if (!((PL.rounds || {})[f] || {})[k]) bad(w, 'the job has no round for ' + k);
+  if ((((W.ASKED || {}).jobs || {})[f] || {})[k] && W.ASKED.jobs[f][k].some((x) => x[1])) bad(w, k + ' has reports now: take it out, so that they give the order');
+}));
 Object.keys(PL.techSets || {}).forEach((f) => {
   const w = 'data/plans.js techSets ' + f, n = PL.techSets[f];
   if (!PT.jobs.some((j) => j.id === f)) bad(w, 'no job family ' + f);

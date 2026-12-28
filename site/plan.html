@@ -224,7 +224,7 @@ main.one > .segs { margin: 0 0 1.1rem; }
     var room = !fit ? ' There is no time left for ' + (done ? 'another one.' : y.sets.length > 1 ? 'any of them.' : 'it.') : ' You have time for ' + (done ? fit + ' more' : fit > 1 ? 'the first ' + fit : 'the first one') + ', a' + time + what;
     var line = !p.sets.length ? '' : done === y.sets.length ? p.doneName + (extra ? ', and ' + extra + ' extra' : '') + '.' + (all ? ' A' + time + ' left' + what : '')
       : done ? done + ' of ' + plural(y.sets.length, 'set') + ' done.' + (late ? room : ' A' + time + ' left' + what)
-      : plural(y.n, 'question') + ' in ' + plural(y.sets.length, 'set') + (y.sets.length > 1 ? ', the most asked first' : '') + '.' + (late ? room : ' A' + time + what +
+      : plural(y.n, 'question') + ' in ' + plural(y.sets.length, 'set') + (y.sets.length > 1 ? (p.byTopic ? ', the topics of this test first' : ', the most asked first') : '') + '.' + (late ? room : ' A' + time + what +
         (y.more.length ? ' That\'s enough. ' + (y.more.length > 1 ? 'The other ' + y.more.length + ' sets are extra.' : 'One more set is extra.') : ''));
     var over = SP.over(p.o, now), exact = (SP.clockOf(p.o, now) || {}).set;
     return '<div class="phead"><div><h1>' + esc(m ? m.name : nameOf(x)) + '</h1><p class="lead">' + esc(who(m, xs) + line) + '</p></div>' +
