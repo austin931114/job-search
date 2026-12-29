@@ -12,7 +12,7 @@
 **Posted:** 2026-12-23
 **Posting copy:** jds/228-2026-12-28_aledade_software-engineer-ii-backend-data.md
 **PDF:** output/228-aledade-software-eng-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
+**Status:** Applied 2026-12-28 (batch 7).
 
 **Apply.** The CV meets the SQL, pipeline, container and CI/CD parts well, and the full-stack requirement reasonably. The risks are a likely coding test and a pay range whose top is above the owner's ceiling signal.
 

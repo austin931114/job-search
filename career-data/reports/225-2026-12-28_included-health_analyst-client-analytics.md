@@ -12,7 +12,7 @@
 **Posted:** 2026-11-30
 **Posting copy:** jds/225-2026-12-28_included-health_analyst-client-analytics.md
 **PDF:** output/225-included-health-analyst-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
+**Status:** Applied 2026-12-28 (batch 7).
 
 **Apply.** SQL and Python reporting automation, data models and data quality match the CV directly. Looker and healthcare data are the only clear gaps, and the posting calls Looker a plus.
 

@@ -12,7 +12,7 @@
 **Posted:** 2026-12-09
 **Posting copy:** jds/222-2026-12-28_cohere-health_ai-engineer-ii.md
 **PDF:** output/222-cohere-health-ai-engineer-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
+**Status:** Evaluated 2026-12-28; form filled in for batch 7, waiting for the owner, not submitted.
 
 **Apply.** This is a close match: backend services for AI agents, model deployment and monitoring, and data preparation. The design interviews and the thinner evidence for formal evaluation suites are the main risks.
 

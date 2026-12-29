@@ -12,7 +12,7 @@
 **Posted:** not shown
 **Posting copy:** jds/223-2026-12-28_veryon_cx-agentic-forward-deployed-engineer.md
 **PDF:** output/223-veryon-fde-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
+**Status:** Applied 2026-12-28 (batch 7).
 
 **Apply.** The role is building LLM agents for customer onboarding and support, which the CV shows directly at Volvo Cars and Proptimal. The gaps are formal eval suites, years in a customer-facing delivery seat and aviation knowledge (preferred only).
 

@@ -12,7 +12,7 @@
 **Posted:** 2026-11-17
 **Posting copy:** jds/224-2026-12-28_orderful_product-support-engineer.md
 **PDF:** output/224-orderful-support-engineer-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
+**Status:** Applied 2026-12-28 (batch 7).
 
 **Apply.** A rank 1 role that asks for a support engineer who automates tickets away with scripts and AI agents, which matches the CV's support automation work. The main gap is that no CV job title is technical support.
 

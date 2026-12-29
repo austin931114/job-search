@@ -11,8 +11,8 @@
 **Pay:** not posted
 **Posted:** 2026-11-30
 **Posting copy:** jds/232-2026-12-28_ediphi_product-engineer-ai.md
-**PDF:** output/232-ediphi-product-engineer-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
+**PDF:** output/232-ediphi-cv-and-letter-yong-nan-chang-2026-12-28.pdf
+**Status:** Applied 2026-12-28 (batch 7).
 
 **Apply.** The job is an assistant that answers from a customer's own data with checkable numbers, which closely matches the Proptimal agent design. The stack is Node and TypeScript, which the CV does not list, and pay is not shown.
 
