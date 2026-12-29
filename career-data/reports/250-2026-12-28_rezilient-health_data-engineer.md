@@ -11,8 +11,8 @@
 **Pay:** not posted
 **Posted:** 2026-12-23
 **Posting copy:** jds/250-2026-12-28_rezilient-health_data-engineer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/250-rezilient-data-eng-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** SQL, Python, cloud warehouses, pipelines and data quality match well. Healthcare data experience and dbt-style tooling are required and are weak or missing.
 

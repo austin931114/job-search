@@ -11,8 +11,8 @@
 **Pay:** $120,000-$150,000 base
 **Posted:** 2026-12-17
 **Posting copy:** jds/234-2026-12-28_chooch_devops-cloud-engineer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/234-chooch-devops-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** The platform stack matches the Volvo Cars work well. The thinner points are the 3 to 5 years in DevOps specifically and the security, networking and on-call duties.
 

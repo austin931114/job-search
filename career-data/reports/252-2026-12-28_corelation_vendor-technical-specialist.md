@@ -12,7 +12,7 @@
 **Posted:** not shown
 **Posting copy:** jds/252-2026-12-28_corelation_vendor-technical-specialist.md
 **PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**Status:** Skipped by the owner 2026-12-29; not submitted.
 
 **Apply.** The bar is low (2 years in software technology) and the integration work suits an engineer who can explain systems to many audiences. The role is more coordination than building, and the pay sits under the target.
 

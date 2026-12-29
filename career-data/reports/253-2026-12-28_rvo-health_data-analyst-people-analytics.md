@@ -11,8 +11,8 @@
 **Pay:** $75,000 - $95,000 starting salary
 **Posted:** 2026-11-18
 **Posting copy:** jds/253-2026-12-28_rvo-health_data-analyst-people-analytics.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/253-rvo-people-analytics-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** A mid-level remote analyst job whose core tools (SQL, Python or R, dashboards, automation) are well supported by the CV. The HR and workforce analytics emphasis is not, so it clears the bar only narrowly.
 

@@ -11,8 +11,8 @@
 **Pay:** Base Salary Range: $98,000-$120,000 plus equity
 **Posted:** 2026-12-02
 **Posting copy:** jds/254-2026-12-28_carrot_software-engineer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/254-carrot-software-eng-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** A remote product engineering job that asks for 2+ years, daily AI coding tools and a stack that overlaps the CV. Depth in production web development is thinner than the text expects, and a coding round is likely.
 

@@ -11,8 +11,8 @@
 **Pay:** $125,000 - $175,000 US base
 **Posted:** 2026-11-23
 **Posting copy:** jds/244-2026-12-28_smartsheet_software-engineer-ii-ai-experience.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/244-smartsheet-ai-eng-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** The agent, tool calling and MCP duties match the CV well. Eval design with golden datasets, a listed requirement, has no direct evidence, the upper half of the pay is above the ceiling, and a coding test is likely.
 

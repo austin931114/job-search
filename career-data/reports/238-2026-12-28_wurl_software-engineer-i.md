@@ -11,8 +11,8 @@
 **Pay:** $110,000 - $166,000 base for all states except CA, NY, WA (those: $122,000 - $182,000)
 **Posted:** 2026-11-24
 **Posting copy:** jds/238-2026-12-28_wurl_software-engineer-i.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/238-wurl-software-eng-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** Python services, root cause tracing and cloud automation fit the CV well at an entry title. The risks are a likely coding test, a new streaming and ad tech domain, and a window that may be closing.
 

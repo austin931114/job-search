@@ -11,8 +11,8 @@
 **Pay:** $80,000 - $85,000
 **Posted:** 2026-12-15
 **Posting copy:** jds/245-2026-12-28_planned-parenthood-federation-of-america_digital-insights-analyst.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/245-ppfa-insights-analyst-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** A plain, entry-level remote analyst job asking for SQL, spreadsheets and Looker, with BigQuery preferred. Web analytics tools are the one required area the CV does not show.
 

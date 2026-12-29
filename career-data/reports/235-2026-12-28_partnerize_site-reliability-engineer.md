@@ -11,8 +11,8 @@
 **Pay:** $105,000 - $115,000 base
 **Posted:** 2026-12-07
 **Posting copy:** jds/235-2026-12-28_partnerize_site-reliability-engineer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/235-partnerize-sre-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** Kubernetes, Docker, Linux and scripting are the essentials and the CV supports them. Formal SRE practice, on-call and ITIL are not shown.
 

@@ -11,8 +11,8 @@
 **Pay:** $74K - $115K
 **Posted:** 2026-12-16
 **Posting copy:** jds/240-2026-12-28_codat_customer-support-engineer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/240-codat-support-eng-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** An early-career technical support job in the top ranked archetype, remote from the East Coast, with no on-call. The APIs and automation are well covered; a year in a formal SaaS support role is only partly shown.
 

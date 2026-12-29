@@ -11,8 +11,8 @@
 **Pay:** not posted
 **Posted:** not shown
 **Posting copy:** jds/243-2026-12-28_first-stop-health_devops-engineer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/243-first-stop-health-devops-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** Terraform, containers, CI/CD and scripting are on the CV and the level fits. The posting is AWS and ECS specific, while the CV's platform depth is on Azure and Kubernetes, and no on-call history is stated.
 

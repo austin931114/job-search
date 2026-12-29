@@ -11,8 +11,8 @@
 **Pay:** not posted
 **Posted:** not shown
 **Posting copy:** jds/237-2026-12-28_a-t-still-university_ai-support-developer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/237-atsu-ai-support-dev-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** The duties match the CV closely: Claude, Gemini, MCP, context files, GCP and AI-written code review. It is an entry-level post, so the pay may be modest and should be confirmed early.
 

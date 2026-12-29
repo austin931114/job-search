@@ -11,8 +11,8 @@
 **Pay:** $70,000 - $110,000
 **Posted:** 2026-12-16
 **Posting copy:** jds/239-2026-12-28_protective_associate-data-engineer-fabric-power-bi-sql.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/239-protective-data-eng-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** All required skills (SQL, Python, pipelines) are on the CV. Fabric, Data Factory, Power BI and DAX are not, and the location header names the New York area, so remote from Virginia should be confirmed.
 

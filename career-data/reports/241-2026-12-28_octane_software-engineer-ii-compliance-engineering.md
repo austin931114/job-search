@@ -11,8 +11,8 @@
 **Pay:** $115,000 to $130,000 base
 **Posted:** 2026-12-22
 **Posting copy:** jds/241-2026-12-28_octane_software-engineer-ii-compliance-engineering.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/241-octane-software-eng-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** This is a good fit on stack and on the stakeholder ownership it asks for. Django and lending compliance are the gaps, and a coding round is likely.
 

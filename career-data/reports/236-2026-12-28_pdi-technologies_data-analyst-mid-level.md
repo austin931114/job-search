@@ -11,8 +11,8 @@
 **Pay:** not posted
 **Posted:** 2026-12-02
 **Posting copy:** jds/236-2026-12-28_pdi-technologies_data-analyst-mid-level.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/236-pdi-data-analyst-cv-yong-nan-chang-2026-12-29.pdf
+**Status:** Applied 2026-12-29 (batch 9).
 
 **Apply.** A solid mid level BI role where the SQL stack matches well. Marketing audience work and QuickSight are the gaps.
 
