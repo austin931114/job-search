@@ -11,7 +11,7 @@ window.CONCEPTS.add('dc', {
     gpu: 'dh-gpu dh-links infiniband roce xid-error dh-xidsteps dcgm row-remapping gpu-device-plugin mig gpu-time-slicing dh-cluster',
     'hw-safety': 'dh-stop loto esd fiber optic mop dh-fire ab-feed iec-c13-c19 sanitize structured-cabling cat6a',
     'dc-net': 'vlan trunk-port console-port spine-leaf dh-optics lldp pxe answer-file',
-    'dc-work': 'cross-connect remote-hands rma dh-receiving dh-spares dh-decom dh-batch dh-mistake handover'
+    'dc-work': 'cross-connect remote-hands rma dh-receiving dh-spares dh-decom dh-batch dh-change dh-escalate dh-mistake handover'
   },
   lines: {
     'dh-commissioning': 'Tests what was built against the owner\'s requirements',
@@ -125,6 +125,8 @@ window.CONCEPTS.add('dc', {
     'dh-spares': 'Every part taken is booked at once, with the ticket number',
     'dh-optics': 'SR is for short runs, LR for long runs; they can\'t link',
     'dh-batch': 'Small first group, and a stop rule agreed before the start',
+    'dh-change': 'Before it begins: approval, right device, time window, way back',
+    'dh-escalate': 'At once with danger, otherwise by time, with five facts',
     'dh-mistake': 'Stop first, report it in the first minute, write down the time',
     'dh-decom': 'List and owners first, off before out, drives with a record',
     handover: 'Passing open work and risks on, face to face and in writing'
@@ -250,6 +252,8 @@ window.CONCEPTS.add('dc', {
     'dh-spares': { name: 'Spare parts in stock', what: 'dct-parts.points:4', how: 'dct-parts.next:2/2 cycle-count.short', ex: 'dct-parts.next:4/2-4', vs: '-' },
     'dh-optics': { name: 'Two optics that have to match', what: 'dct-optic.points:1', how: 'dct-optic.points:3', ex: 'dct-optic.points:2', vs: 'dct-optic.points:4', not: 'the shape of the plug', texts: 'dct-optic' },
     'dh-batch': { name: 'The same change on many servers', what: 'dct-many.points:3', how: 'dct-many.points:1-2 +dct-many.points:5', ex: '-', vs: '-', texts: 'dct-many' },
+    'dh-change': { name: 'A planned change', what: 'dct-change.points:1', how: 'dct-change.points:2-5', ex: '-', vs: '-', texts: 'dct-change' },
+    'dh-escalate': { name: 'A call for help', what: 'dct-escalate.points:1', how: 'dct-escalate.points:2-4', ex: '-', vs: '-', texts: 'dct-escalate' },
     'dh-mistake': { name: 'After a mistake', what: 'dct-mistake.points:1', how: 'dct-mistake.points:2-4', ex: 'dct-mistake.next:4/2', vs: '-', texts: 'dct-mistake dct-practice' },
     'dh-decom': { name: 'Taking equipment out of service', what: 'dct-decom.points:1', how: 'dct-decom.points:2/1 dct-decom.points:3 dct-decom.points:5 +dct-decom.points:4', ex: 'scream-test.ex:1-3', vs: '-', texts: 'dct-decom', also: 'scream-test' },
     handover: { how: '1', ex: '1', vs: '1', not: 'a ticket update', texts: 'dct-shift' }

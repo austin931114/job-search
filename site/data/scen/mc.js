@@ -1237,7 +1237,7 @@ window.SCEN = (window.SCEN || []).concat([
     "asks": "dct-diag",
     "title": "Read the BMC event log",
     "scenario": "Ticket: \"Host rebooted twice overnight.\" You pull the BMC event log with `ipmitool sel elist`. What is the most likely cause, and what do you do first?",
-    "exhibit": "Composed example log\n 1a | 12/14/2026 | 23:02:11 | Memory #0x87 | Correctable ECC | Asserted | DIMM A3\n 1b | 12/14/2026 | 23:40:56 | Memory #0x87 | Correctable ECC | Asserted | DIMM A3\n 1c | 12/15/2026 | 01:13:20 | Memory #0x87 | Correctable ECC | Asserted | DIMM A3\n 1d | 12/15/2026 | 02:05:47 | Memory #0x87 | Uncorrectable ECC | Asserted | DIMM A3\n 1e | 12/15/2026 | 02:05:49 | System Event | OEM System Boot Event | Asserted\n 1f | 12/15/2026 | 04:31:02 | Memory #0x87 | Uncorrectable ECC | Asserted | DIMM A3\n 20 | 12/15/2026 | 04:31:04 | System Event | OEM System Boot Event | Asserted",
+    "exhibit": "Composed example log\n 1a | 12/14/2026 | 23:02:11 | Memory ECC_Err | Correctable ECC | Asserted | DIMM A3\n 1b | 12/14/2026 | 23:40:56 | Memory ECC_Err | Correctable ECC | Asserted | DIMM A3\n 1c | 12/15/2026 | 01:13:20 | Memory ECC_Err | Correctable ECC | Asserted | DIMM A3\n 1d | 12/15/2026 | 02:05:47 | Memory ECC_Err | Uncorrectable ECC | Asserted | DIMM A3\n 1e | 12/15/2026 | 02:05:49 | System Event | OEM System Boot Event | Asserted\n 1f | 12/15/2026 | 04:31:02 | Memory ECC_Err | Uncorrectable ECC | Asserted | DIMM A3\n 20 | 12/15/2026 | 04:31:04 | System Event | OEM System Boot Event | Asserted",
     "options": [
       {
         "t": "A failing DIMM in slot A3. Save the log, confirm the slot and serial, and follow the memory replacement process (cold swap, server drained).",
@@ -1415,7 +1415,7 @@ window.SCEN = (window.SCEN || []).concat([
     "options": [
       {
         "t": "Replace the power supplies.",
-        "why": "Both supplies show input power, and the LED pattern points at a start-up state, not a power fault."
+        "why": "Both supplies show input power, and the server was just plugged in, so the controller is probably still starting. If the fast blink does not stop after some minutes, suspect the power of the system board."
       },
       {
         "t": "Wait until the management controller finishes starting (the LED changes to a slow blink), then press the power button again.",

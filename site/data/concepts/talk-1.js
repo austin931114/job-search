@@ -165,10 +165,10 @@ window.CONCEPTS.add('talk', {
     'tk-conflict-story': { name: 'Conflict story', what: 'hire#conflict.points:1 hire#conflict.points:5', how: 'hire#conflict.points:2 hire#conflict.points:4', ex: 'hire#conflict.more:4', vs: '-', texts: 'hire#conflict' },
     'tk-bad-news': { name: 'Bad news to a customer', what: 'se#stories.next:4/1', how: 'se#stories.next:4/2-4', ex: 'se#stories.more:5/1-2', vs: '-' },
     'tk-disagreement': { name: 'Disagreement with your manager', what: 'hire#disagree.what:1-3', how: 'hire#disagree.points:1', ex: 'hire#disagree.more:4', vs: '-', texts: 'hire#disagree' },
-    'tk-own-initiative': { name: 'Work that nobody owned', what: 'hire#notmyjob.points:1 hire#notmyjob.points:5', how: 'hire#notmyjob.points:2 hire#notmyjob.points:4', ex: 'hire#notmyjob.more:3/2-6', vs: '-', texts: 'hire#notmyjob' },
+    'tk-own-initiative': { name: 'Work that nobody owned', what: 'hire#notmyjob.points:1 hire#notmyjob.points:5', how: 'hire#notmyjob.points:2 hire#notmyjob.points:4', ex: 'hire#notmyjob.more:3/2-6', vs: '-', texts: 'hire#notmyjob hire#customer' },
     'tk-process-story': { name: 'Process improvement story', what: 'hire#faster.what:1', how: 'hire#faster.what:2', ex: 'hire#faster.more:4', vs: '-', texts: 'hire#faster hire#standard' },
-    'tk-data-story': { name: 'Decision made with data', what: 'hire#datachoice.points:1', how: 'hire#datachoice.what:3', ex: 'hire#datachoice.more:4', vs: '-', texts: 'hire#datachoice' },
-    'tk-fast-quality': { name: 'Speed without lost quality', what: 'hire#fastgood.points:2-3', how: 'hire#fastgood.points:4', ex: 'hire#fastgood.more:4', vs: '-', texts: 'hire#fastgood' },
+    'tk-data-story': { name: 'Decision made with data', what: 'hire#datachoice.points:1', how: 'hire#datachoice.what:3', ex: 'hire#datachoice.more:4', vs: '-', texts: 'hire#datachoice hire#rootcause' },
+    'tk-fast-quality': { name: 'Speed without lost quality', what: 'hire#fastgood.points:2-3', how: 'hire#fastgood.points:4', ex: 'hire#fastgood.more:4', vs: '-', texts: 'hire#fastgood hire#procedure' },
     'tk-made-up-case': { name: 'Made-up case: a customer finds a mistake', what: 'hire#honest.points:1-2', how: 'hire#honest.points:3-5', ex: 'hire#honest.checks:1', vs: '-', texts: 'hire#honest' },
     'tk-value-story': { name: 'Story for a company value', what: 'sol-values.points:2', how: 'sol-values.points:3 sol-values.points:5', ex: 'se#stories.next:11/1-2', vs: '-', texts: 'sol-values' },
 

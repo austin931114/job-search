@@ -11,24 +11,24 @@
    "kind": "tech",
    "words": "The lights of the server are on, but there is no picture and no BIOS screen. What do you do?",
    "src": [
-    "Glassdoor, data center technician at Amazon, 2024",
+    "Glassdoor, data center technician at Amazon, no date",
     "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW84869379.htm"
    ],
-   "year": 2024
+   "year": 0
   },
   {
    "id": "DC-002",
-   "ref": "hire#aiscreen",
+   "ref": "hire#rootcause",
    "jobs": [
     "dc-tech"
    ],
    "kind": "tech",
    "words": "Tell me about a time you troubleshot a hardware problem.",
    "src": [
-    "Glassdoor, data center technician at Amazon, 2026",
+    "Glassdoor, data center technician at Amazon, no date",
     "https://www.glassdoor.co.in/Interview/Amazon-Interview-E6036-RVW84869379.htm"
    ],
-   "year": 2026
+   "year": 0
   },
   {
    "id": "DC-003",
@@ -242,7 +242,7 @@
   },
   {
    "id": "DC-018",
-   "ref": "hire#aiscreen",
+   "ref": "hire#rootcause",
    "jobs": [
     "dc-tech"
    ],
@@ -480,7 +480,7 @@
   },
   {
    "id": "DC-035",
-   "ref": "it-tickets",
+   "ref": "support#u-queue",
    "jobs": [
     "dc-tech"
    ],
@@ -648,7 +648,7 @@
   },
   {
    "id": "DC-047",
-   "ref": "hire#aiscreen",
+   "ref": "hire#rootcause",
    "jobs": [
     "dc-tech"
    ],
@@ -718,7 +718,7 @@
   },
   {
    "id": "DC-052",
-   "ref": "dco-chill",
+   "ref": "dcc-cooling",
    "jobs": [
     "dc-tech"
    ],
@@ -774,7 +774,7 @@
   },
   {
    "id": "DC-056",
-   "ref": "dct-hw",
+   "ref": "dct-board",
    "jobs": [
     "dc-tech"
    ],
@@ -915,7 +915,7 @@
   },
   {
    "id": "DC-066",
-   "ref": "linux#memory",
+   "ref": "dct-cli",
    "jobs": [
     "dc-tech"
    ],
@@ -1811,7 +1811,7 @@
   },
   {
    "id": "DC-130",
-   "ref": "dct-rack",
+   "ref": "dcc-power",
    "jobs": [
     "dc-tech"
    ],
@@ -1834,6 +1834,132 @@
    "src": [
     "Glassdoor, data center technician, several employers, no date",
     "https://clear.glassdoor.nl/Interview/data-center-technician-interview-questions-SRCH_KO0,22_IP53.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-132",
+   "ref": "hire#customer",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you went above and beyond for a customer. Why did you do it, how did they react, and what was the result?",
+   "src": [
+    "Glassdoor, data center technician at Amazon Web Services, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Data-Center-Technician-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-133",
+   "ref": "hire#rootcause",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a technical or hardware problem that you troubleshot.",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2026",
+    "https://www.glassdoor.com/Interview/Amazon-Data-Center-Technician-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-134",
+   "ref": "hire#rootcause",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you dug deep to find the root cause.",
+   "src": [
+    "Glassdoor, data center operations technician at Amazon, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Data-Center-Operations-Technician-Interview-Questions-EI_IE6036.0,6_KO7,40.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-135",
+   "ref": "se#manager",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a project that you owned and handed to a new owner.",
+   "src": [
+    "Glassdoor, data center operations technician at Amazon, no date",
+    "https://www.glassdoor.co.in/Interview/Amazon-Data-Center-Operations-Technician-Interview-Questions-EI_IE6036.0,6_KO7,40.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-136",
+   "ref": "hire#procedure",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you had to cut corners.",
+   "src": [
+    "Glassdoor, data center technician at Amazon, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Data-Center-Technician-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-137",
+   "ref": "hire#fastgood",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you worked under pressure.",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2026",
+    "https://www.glassdoor.com/Interview/Amazon-Datacenter-Technician-Interview-Questions-EI_IE6036.0,6_KO7,28.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-138",
+   "ref": "support#y-reflect",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a mistake you made.",
+   "src": [
+    "Glassdoor, data center technician at Amazon, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Data-Center-Technician-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-139",
+   "ref": "hire#disagree",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you said no to somebody above you.",
+   "src": [
+    "Glassdoor, data center operations technician at Amazon Web Services, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-DCO-Interview-Questions-EI_IE7470741.0,19_KO20,23.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-140",
+   "ref": "support#u-angry",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about an upset customer.",
+   "src": [
+    "Glassdoor, data center operations technician at Amazon Web Services, no date",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-DCO-Interview-Questions-EI_IE7470741.0,19_KO20,23.htm"
    ],
    "year": 0
   }
@@ -1936,6 +2062,25 @@
   "dct-many": {
    "ask": "You have to add memory to 1,600 servers, and there is a deadline. How do you plan it?",
    "also": []
+  },
+  "hire#customer": {
+   "ask": "Tell me about a time you did more for a customer than you had to.",
+   "also": [
+    "Tell me about a time you went above and beyond for a customer."
+   ]
+  },
+  "hire#procedure": {
+   "ask": "Tell me about a time you kept to the procedure, although a shortcut was faster.",
+   "also": [
+    "Tell me about a time you had to cut corners."
+   ]
+  },
+  "hire#rootcause": {
+   "ask": "Tell me about a hard problem that you followed to its cause.",
+   "also": [
+    "Tell me about a time you troubleshot a hardware problem.",
+    "Tell me about a time you dug deep to find the root cause."
+   ]
   }
  },
  "missing": [],

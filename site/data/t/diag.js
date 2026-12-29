@@ -73,11 +73,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "uncorrectable error",
       "uncorrectable errors"
     ],
-    "short": "Memory that detects errors and fixes single-bit ones as they happen.",
-    "more": "Corrected errors were fixed and the system ran on. Uncorrected errors could not be fixed: data was lost or the system may halt. A rising corrected count on one DIMM predicts failure.",
+    "short": "Memory that detects errors and fixes the small ones, at least every single-bit error, as they happen.",
+    "more": "Corrected errors were fixed and the system ran on. Uncorrected errors could not be fixed: data was lost or the system may halt. A rising corrected count on one DIMM is a warning: often a planned restart lets the memory repair itself, and if not, the DIMM is replaced.",
     "ex": "`ras-mc-ctl --error-count` shows corrected and uncorrected counts per DIMM.",
     "vs": "A swap test separates a DIMM fault from a slot fault.",
-    "test": "Mainland vendors use both 可纠正 and 可更正 for \"correctable\".",
+    "test": "Read the maker's step for the message before you move the DIMM. The repair is planned for the slot where it is now.",
     "see": [
       "dimm",
       "sel"

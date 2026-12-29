@@ -300,7 +300,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "A coin cell (often CR2032) that keeps the clock running when the server has no power.",
     "more": "When it dies, the date resets after each power loss. Lenovo lists it as a consumable. Lithium batteries need correct disposal.",
-    "ex": "After a CMOS battery swap, set the date and time again.",
+    "ex": "After a CMOS battery swap, set the date, the time and any passwords again.",
     "vs": "The RAID cache battery protects write cache; the CMOS battery only keeps the clock.",
     "test": "Clock resets after power loss: think CMOS battery.",
     "see": [

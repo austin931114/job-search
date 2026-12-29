@@ -2873,7 +2873,6 @@
    "id": "rq-aws-support-198",
    "ref": "dct-diag",
    "jobs": [
-    "dc-tech",
     "devops"
    ],
    "kind": "tech",
@@ -2888,8 +2887,7 @@
    "id": "rq-aws-support-199",
    "ref": "support#p-plain",
    "jobs": [
-    "aws-support",
-    "dc-tech"
+    "aws-support"
    ],
    "kind": "final",
    "words": "How do you work with a stakeholder who is not technical?",

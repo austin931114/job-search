@@ -466,7 +466,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "The link light shows that the cable and both ports work. The other server shows that the router works. What is left is the setting of this one switch port, above all its VLAN.",
+    "e": "The link light shows that the two ports have a link. The other server shows that the router works. What is left is the setting of this one switch port, above all its VLAN.",
     "w": [
       "The other server reaches it, so it works.",
       "The link is up at both ends. Dirt is possible, but it is not the first guess.",
@@ -639,7 +639,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "The order is: address, name of the boot file, file. The address is there. So check whether DHCP names the right file, whether the TFTP server has it, and whether a firewall blocks TFTP.",
+    "e": "The order is: address, name of the boot file, file. The address is there. So check whether DHCP, or the separate PXE server, names the right file, whether the TFTP server has it, and whether a firewall blocks TFTP.",
     "w": [
       "The address came over this cable, so it works.",
       "The disks are not used at this point.",

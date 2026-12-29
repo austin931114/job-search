@@ -595,12 +595,13 @@
   // with (first in data/plans.js) stands in front, when a report on this round names it. fix keeps it in set 1.
   function byTopic(fam, kind) { return split(at(window.PLANS.byTopic, fam)).indexOf(kind) >= 0; }
   function famList(fam, kind, text) {
-    var seen = {}, out = [], r = SP().ranked(fam, kind, text), ids = r.more.concat(r.less), later = false;
+    var seen = {}, out = [], r = SP().ranked(fam, kind, text), ids = r.more.concat(r.less), later = false, skip = table();
+    split(at(window.PLANS.skip, fam)).forEach(function (ref) { skip[moved(ref)] = true; });
     // A list has each question once, also when two answers go with the same words, such as "Tell me about yourself."
     function add(ref, n, freq, v, hit) {
       ref = moved(ref);
       var x = { ref: ref, n: n, freq: freq, v: v || 0, hit: !!hit }, says = 'says ' + (asked(ref).ask || ref);
-      if (own(seen, ref) || own(seen, says) || !topicOf(ref)) return;
+      if (own(seen, ref) || own(seen, says) || skip[ref] || !topicOf(ref)) return;
       if (later) x.later = true;
       seen[ref] = seen[says] = true; out.push(x);
     }

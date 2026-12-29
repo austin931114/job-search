@@ -228,7 +228,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The CMOS battery (a CR2032 coin cell on this server) keeps the real-time clock running when the server has no power. After a swap the date and time may be lost, so Lenovo tells you to set the date and time again. A clock that resets after every power loss is the classic sign of a dead CMOS battery.",
+    "e": "The CMOS battery (a CR2032 coin cell on this server) keeps the real-time clock running when the server has no power. After a swap the date and time may be lost, so Lenovo tells you to set the date, the time and any passwords again. A clock that resets after every power loss is the classic sign of a dead CMOS battery.",
     "w": [
       "The battery powers the clock; it does not store your settings for you.",
       "",
@@ -541,7 +541,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That doesn't heat one processor.",
       "That warms the air at the front."
     ],
-    "s": "https://docs.oracle.com/en/servers/x86/x9-2/exa-database/troubleshooting-system-cooling-issues.html",
+    "s": "https://pubs.lenovo.com/st650-v3/fan_problems",
     "from": [
       "research/89-technician-learning-kit-2026-12-28.md"
     ]

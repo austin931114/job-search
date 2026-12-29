@@ -87,7 +87,7 @@
     'se#manager': 'proudest', 'se#present': 'proudest', 'devops#p-why': 'proudest', 'support#y-resume': 'proudest hard', 'aieng#ps-project': 'built-used proudest', 'revops#gtmloop': 'simplify built-used', 'oa#hirevue': 'built-used simplify',
     'hire#conflict': 'conflict', 'hire#disagree': 'persuade', 'hire#teammate': 'feedback conflict', 'hire#nopower': 'influence', 'hire#lead': 'lead-team', 'hire#lowperf': 'teaching lead-team', 'it-hire': 'difficult-customer', 'dcc-interview': 'vendor',
     'support#y-reflect': 'mistake forecast-wrong', 'hire#aiscreen': 'hard', 'sup-dep-lp': 'hard outage', 'devops#post': 'outage hard mistake', 'se#stories': 'difficult-customer hard bad-news', 'hire#honest': 'ethics mistake', 'revops#ownership': 'safety raise-bar',
-    'se#p-story': 'ambiguity', 'hire#notmyjob': 'not-my-job', 'hire#faster': 'simplify', 'hire#datachoice': 'decision', 'hire#standard': 'raise-bar', 'hire#fastgood': 'fast-quality', 'incident#adv-trade': 'decision facts', 'analytics#ba-push': 'urgent'
+    'se#p-story': 'ambiguity', 'hire#notmyjob': 'not-my-job', 'hire#customer': 'real-need difficult-customer', 'hire#procedure': 'procedure safety', 'hire#rootcause': 'hard facts', 'hire#faster': 'simplify', 'hire#datachoice': 'decision', 'hire#standard': 'raise-bar', 'hire#fastgood': 'fast-quality', 'incident#adv-trade': 'decision facts', 'analytics#ba-push': 'urgent'
   };
   var NO_STORY = 'sol-values network#stories'.split(' ');
   var GROUPS = [['work', 'Projects and results'], ['people', 'Working with people'], ['wrong', 'When things go wrong'], ['you', 'About you']];

@@ -398,7 +398,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Rx power is the light reaching the receiver, in dBm. In Cisco's example output for `show interfaces transceiver detail`, -40.0 dBm sits far below the low alarm threshold of -13.9 dBm, which means no usable light arrives. Check the far-end Tx, the patching, polarity and cleanliness, one change at a time.",
+    "e": "Rx power is the light reaching the receiver, in dBm. In Cisco's example, the low alarm threshold is -13.9 dBm. A value of -40.0 dBm is far below it, which means no usable light arrives. Check the far-end Tx, the patching, polarity and cleanliness, one change at a time.",
     "w": [
       "Strong signal is near 0 dBm or slightly below.",
       "",
@@ -473,7 +473,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "RJ45 is the copper Ethernet jack, not a fiber connector.",
       "ST is an older single-fiber connector with a twist lock."
     ],
-    "s": "https://www.thefoa.org/tech/ref/testing/test/test-MPO.html",
+    "s": "https://networkingdocs.hpe.com/documentation/us/en/hardware/400g-optics-cables-guide/optics/topics/concept/400g-connector-types.html",
     "from": [
       "dc-it-2026-12-23:rk-17"
     ]

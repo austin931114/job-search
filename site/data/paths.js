@@ -262,18 +262,19 @@ window.PATHS = {
       also: ['Server Break-Fix Technician', 'Data Center Operations Technician', 'Installation Technician', 'Service Delivery Technician'],
       about: 'You replace server parts, find hardware faults, and lay cables, safely and by the procedure.',
       near: 'dc-ops support', work: 'the hardware and network faults',
-      sure: 'Counted in 39 candidate reports, nearly all read only as search summaries (Amazon, Microsoft, Google, Digital Realty, Equinix and others), and in 22 postings of 8 employers. No employer publishes its questions. (Research notes 15, 35, 66 and 74)',
+      sure: 'Counted in 70 candidate reports, nearly all read only as search summaries (Amazon, Microsoft, Google, Digital Realty, Equinix and others), and in 22 postings of 8 employers. No employer publishes its questions. (Research notes 15, 35, 66, 74 and 90)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], ask: ['Is this job about the servers, or about power and cooling? Some employers use the title for both.', 'Is there a practical test with real hardware?', 'Which shifts does the team work, and how often at night or on weekends?', 'Which rounds come next, and how long is each one?'] },
         { id: 'test', name: 'Online test', what: 'Amazon names two common kinds of online assessment for all its jobs: work situations (20 minutes to an hour) and work styles (10 to 20 minutes). It doesn\'t say which one technicians get, and no detailed report was found. So this plan has the situations first and the hardware basics second. (Research note 88)',
           more: [['oa-self', 'The two kinds that Amazon names. Answer the work styles as you really are.'], ['hw-safety', 'When to stop, and whom to tell.'], ['dc-work', 'Handover, requests, and drives with customer data.'], 'hw'], less: ['oa-start', 'dc-net', 'ip', 'lp', 'dc-power'] },
-        { id: 'tech', name: 'Interview: hardware and how you work', short: 'Technical', time: '45 to 60 minutes', what: 'Reports ask most often how you find the fault in a server that is down (13 of 37). Then come a fiber link that is down, server parts, Linux commands, RAID, and how you work with others. Amazon runs a first round of about an hour and then 3 or 4 interviews of 45 to 60 minutes, each on one area.',
+        { id: 'tech', name: 'Interview: hardware and how you work', short: 'Technical', time: '45 to 60 minutes', what: 'Reports ask most often about the parts of a server, the fault in a server that is down, fiber and links, Linux commands, and RAID. At Amazon, nearly every interview also asks for true stories. Amazon runs a first round of about an hour and then 3 or 4 interviews of 45 to 60 minutes, each on one area.',
           more: [
             'hw',
-            ['hw-safety', '11 of 37 reports ask about fiber: a link that is down, the types, and cleaning.'],
-            ['stories', 'Have one about safety, and one about following a procedure.'],
+            ['hw-safety', 'Reports ask about fiber as often as about a server that is down: the types, cleaning, and a dark link.'],
+            ['stories', 'Have one about a customer, one about a cause that you found, and one about following a procedure.'],
+            ['dc-net', 'No report by a technician asks about VLANs, but Amazon\'s posting prefers people who know the first two network layers.'],
             'people-lead'
-          ], less: ['dc-power', ['dc-net', 'One report from Google asks for most of it: VLANs, the console port of a switch, and what a leaf is. 5 of 22 postings name the installation of an operating system.'], ['dc-work', 'Three reports name a part of it: racks that go out of service, shifts, and work alone or in a team. Of 22 postings, 19 name shifts or being on call, 8 stock and shipping, and 4 cross-connects.'], 'ip', 'tcp', 'dns', 'disk', 'dc-plant', ['boot', 'Reports ask more about the Linux commands that show a fault. They are under Server hardware.'], 'os', 'net-tools', 'reply', 'ind-dc', ['gpu', 'Vultr FDE\'s card sends its prep to this sheet, and its posting names GPU faults: Xids, ECC errors and link flaps.']] },
+          ], less: ['dc-power', ['dc-work', 'Three reports name a part of it: racks that go out of service, shifts, and work alone or in a team. Of 22 postings, 19 name shifts or being on call, 8 stock and shipping, and 4 cross-connects.'], 'ip', 'tcp', 'dns', 'disk', 'dc-plant', ['boot', 'Reports ask more about the Linux commands that show a fault. They are under Server hardware.'], 'os', 'net-tools', 'reply', 'ind-dc', ['gpu', 'Vultr FDE\'s card sends its prep to this sheet, and its posting names GPU faults: Xids, ECC errors and link flaps.']] },
         { id: 'final', kind: 'final', less: ['hw-safety'] }
       ] },
 

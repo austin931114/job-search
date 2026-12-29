@@ -151,7 +151,7 @@ window.PLANS = {
   },
   techSets: { 'aws-support': 2, 'it-gov': 2, devops: 2, 'dc-ops': 3, fde: 2, 'analytics-eng': 3, 'data-analyst': 2, 'data-eng': 2, 'data-sci': 2, 'ml-eng': 2, 'ai-eng': 2, swe: 2 },
   first: {
-    'dc-tech': { recruiter: 'hire#intro dct-shift', tech: 'dct-hire' },
+    'dc-tech': { recruiter: 'hire#intro dct-shift', tech: 'dct-hire dct-diag', final: 'hire#customer hire#rootcause support#y-reflect hire#conflict hire#procedure' },
     procure: { tech: 'hire#manager' },
     'aws-support': { final: 'hire#intro hire#manager' },
     'it-gov': { final: 'hire#intro hire#manager' },
@@ -165,6 +165,12 @@ window.PLANS = {
     'ml-eng': { final: 'hire#intro hire#manager' },
     'ai-eng': { final: 'hire#intro hire#manager' },
     'swe': { final: 'hire#intro hire#manager' }
+  },
+  // skip: the questions that no plan of a job shows, although a report on another job, or its topic, would bring them. Each one was compared
+  // with a posting of the job and with its reports. They stay on the site, and in the plans of the other jobs.
+  // For dc-tech: research/90-technician-fact-check-2026-12-28.md.
+  skip: {
+    'dc-tech': 'hire#rtr hire#agencycall hire#rate hire#contracts hire#payzone hire#pii hire#honest hire#lowperf support#y-product support#y-aws support#u-hand support#p-plain support#g-fail sol-values se#leader se#present incident#ai-work incident#adv-trade psk-tools psk-aicode psk-power dcc-interview aieng#ps-project aieng#ps-news aieng#ps-prompt bi#ai revops#aiwork analytics#ba-leaders analytics#ba-push it-tickets sup-lp sup-chd-config web#web-attacks network#sgnacl network#usernet network#stories network#mtu network#cidr linux#hot linux#memory oa#pace oa#invite oa#station oa#phonecam'
   },
   // Rounds that no interview report covers, although their kind is known. Their own topics (more in data/paths.js) come first, in that order,
   // and every set has tasks. Take a round out when reports on it name questions.

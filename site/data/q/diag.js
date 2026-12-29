@@ -24,7 +24,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Lenovo's front panel table says a fast blink (about 4 per second) means the server is off and the XCC is initializing, so the server is not ready to power on. A slow blink (about 1 per second) means standby, ready to power on. Solid means on.",
+    "e": "Lenovo's front panel table says a fast blink (about 4 per second) means the server is off and the XCC is initializing, so the server is not ready to power on. A slow blink (about 1 per second) means standby, ready to power on. Solid means on. If the fast blink never stops, the table names a second cause: the power of the system board has failed.",
     "w": [
       "A failed power supply shows on its own LEDs, not as this blink pattern.",
       "",
@@ -126,7 +126,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The kernel EDAC documentation separates corrected errors (ECC fixed the bits) from uncorrected errors (ECC could not fix them; the kernel treats fatal errors as a separate level). One corrected error is not urgent. A rising count on one DIMM predicts failure. An uncorrected error usually means the DIMM should be replaced after the usual checks.",
+    "e": "The kernel EDAC documentation separates corrected errors (ECC fixed the bits) from uncorrected errors (ECC could not fix them; the kernel treats fatal errors as a separate level). One corrected error is not urgent. A rising count on one DIMM is a warning: follow the maker's step for that message, often a planned restart so that the memory can repair itself. An uncorrected error usually means the DIMM should be replaced after the usual checks.",
     "w": [
       "They are different classes with different urgency.",
       "",

@@ -4351,8 +4351,7 @@
    "id": "CTL-O04",
    "ref": "dct-safe",
    "jobs": [
-    "pm",
-    "dc-tech"
+    "pm"
    ],
    "kind": "tech",
    "words": "Something in the data center is not safe. What do you do?",
