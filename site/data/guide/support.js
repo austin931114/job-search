@@ -28,7 +28,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "How long is the loop, and when do you hear back?",
-        "a": "Often four to six interviews of 45 to 60 minutes. Amazon aims to answer within five business days, and within two after a phone interview."
+        "a": "Often four to six interviews of 45 to 60 minutes, with two to seven people. Amazon aims to answer within five business days, and within two after a phone interview."
       }
     ],
     "blocks": [

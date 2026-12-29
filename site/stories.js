@@ -89,7 +89,7 @@
     'support#y-reflect': 'mistake forecast-wrong', 'hire#aiscreen': 'hard', 'sup-dep-lp': 'hard outage', 'devops#post': 'outage hard mistake', 'se#stories': 'difficult-customer hard bad-news', 'hire#honest': 'ethics mistake', 'revops#ownership': 'safety raise-bar',
     'se#p-story': 'ambiguity', 'hire#notmyjob': 'not-my-job', 'hire#customer': 'real-need difficult-customer', 'hire#procedure': 'procedure safety', 'hire#rootcause': 'hard facts', 'hire#faster': 'simplify', 'hire#datachoice': 'decision', 'hire#standard': 'raise-bar', 'hire#fastgood': 'fast-quality', 'incident#adv-trade': 'decision facts', 'analytics#ba-push': 'urgent'
   };
-  var NO_STORY = 'sol-values network#stories'.split(' ');
+  var NO_STORY = 'sol-values network#stories hire#mypart'.split(' ');
   var GROUPS = [['work', 'Projects and results'], ['people', 'Working with people'], ['wrong', 'When things go wrong'], ['you', 'About you']];
   // The stories to write first: the five that people were asked for most, and what else each of them can answer. Together they
   // answer about 8 in 10 of the reported questions that need a story (tests/stories-test.js counts it). In support, people were

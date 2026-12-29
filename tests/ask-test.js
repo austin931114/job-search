@@ -227,15 +227,17 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
 
 // ---------------------------------------------------------------- the order of a plan, its sets, their titles, and how many are enough
 {
-  const order = [], five = [], far = [], twice = [], title = [], enough = [], short = [], many = {}, of = (job, kind) => ((W.ASKED.of || {})[job] || {})[kind] || 0;
+  const order = [], late = [], five = [], far = [], twice = [], title = [], enough = [], short = [], many = {}, of = (job, kind) => ((W.ASKED.of || {})[job] || {})[kind] || 0;
   const area = (r) => (W.StudyMap.groupOf(A.topicOf(r)) || {}).id, about = (r) => /^(talk|hire)$/.test(area(r));
   jobs.forEach((job) => KINDS.forEach((kind) => {
     const o = { job, kind, time: 'all' }, id = job + ' ' + kind, p = A.plan(o), l = A.list(o), place = {}, n = {};
     l.forEach((x, i) => { place[x.ref] = i; });
     ((W.ASKED.jobs[job] || {})[kind] || []).forEach((x) => { const r = A.moved(x[0]); n[r] = (n[r] || 0) + x[1]; });
     // The technical sets of a final loop have the order of the technical round, and the others their own (tests/final-test.js). What a round
-    // begins with (first in data/plans.js) stands in front whatever its number.
-    const begins = ((W.PLANS.first[job] || {})[kind] || '').split(' ').map(A.moved);
+    // begins with (first in data/plans.js) stands in front whatever its number, and what only a posting names (named) has places of its own:
+    // never in the first five, and never later than two for each set from set 2 on.
+    const named = ((W.PLANS.named[job] || {})[kind] || '').split(' ').filter(Boolean).map(A.moved), begins = ((W.PLANS.first[job] || {})[kind] || '').split(' ').concat(named).map(A.moved);
+    named.forEach((r, i) => { if (!(place[r] <= 5 * (2 + Math.floor(i / 2)) + 4)) late.push(id + ' ' + r); });
     [[l.filter((x) => !x.tech && !begins.includes(x.ref)), kind, l], [l.filter((x) => x.tech), 'tech', A.list({ job, kind: 'tech' })]].forEach(([l, kind, whole]) => {
       const n = {}, total = {}, first = {}, all = {};
       ((W.ASKED.jobs[job] || {})[kind] || []).forEach((x) => { const r = A.moved(x[0]); n[r] = (n[r] || 0) + x[1]; all[r] = (all[r] || 0) + x[1] + (x[2] || 0) / 50; });
@@ -273,6 +275,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     });
   }));
   check('the most reported questions come first: in a topic, and between topics', !order.length, some(order));
+  check('the duties that a posting names stand where data/plans.js puts them', !late.length, some(late));
   {
     // The jobs of an employer, for the job field of the start page.
     const same = (name, got, want) => check(name, JSON.stringify(got) === JSON.stringify(want), JSON.stringify(got));

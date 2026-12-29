@@ -178,7 +178,7 @@ window.CONCEPTS.add('dc', {
     'capacity-forecast': { how: 'dcc-capacity.points:3-5', ex: '1', vs: '1', not: 'a budget' },
     cage: { how: '1', ex: '1', vs: '-', also: 'remote-hands flat-rate-power metered-power wholesale-retail powered-shell' },
     'cross-connect': { how: '1 dct-request.points:2', ex: '1', vs: '1', not: 'cabling inside one rack', also: 'letter-of-authorization' },
-    'remote-hands': { how: '1 dct-request.points:4', ex: '1', vs: '-', texts: 'dct-request' },
+    'remote-hands': { how: '1 dct-request.points:4', ex: '1', vs: '-', texts: 'dct-request dct-vendor dct-travel' },
     dcim: { how: '1', ex: '1', vs: '1', not: 'a BMS' },
 
     bms: { how: '1', ex: '1', vs: '1', not: 'an EPMS', texts: 'ginf-dcdata' },
@@ -213,7 +213,7 @@ window.CONCEPTS.add('dc', {
     nic: { how: 'test:1-2', ex: '1', vs: '1', not: 'the BMC port' },
     bmc: { how: '2', ex: '1', vs: '1', not: 'the BIOS', also: 'ipmi redfish sel uid' },
     post: { how: '1', ex: '-', vs: '1', not: 'an OS crash', also: 'beep-code firmware' },
-    'dh-diag': { name: 'Fault diagnosis', what: 'troubleshoot.short:1', how: 'troubleshoot.test:1 dct-diag.points:2', ex: 'minimum-config.ex:1-2', vs: '-', texts: 'dct-diag dct-cli dct-hot linux#hot', also: 'minimum-config alarm' },
+    'dh-diag': { name: 'Fault diagnosis', what: 'troubleshoot.short:1', how: 'troubleshoot.test:1 dct-diag.points:2', ex: 'minimum-config.ex:1-2', vs: '-', texts: 'dct-diag dct-cli dct-hot linux#hot dct-repeat', also: 'minimum-config alarm' },
 
     'dh-gpu': { name: 'Healthy GPU node', what: 'ginf-gpu.short:1', how: 'ginf-gpu.points:1/2-4', ex: 'ginf-gpu.deep:2/2', vs: '-', texts: 'ginf-gpu' },
     'dh-links': { name: 'Links between GPUs', what: 'ginf-gpu.points:3/2', how: 'ginf-gpu.deep:17/1-2', ex: '-', vs: '-' },
@@ -228,7 +228,7 @@ window.CONCEPTS.add('dc', {
     'gpu-time-slicing': { how: '1-2', ex: '1', vs: '1', not: 'MIG' },
     'dh-cluster': { name: 'GPU cluster build order', what: 'ginf-gpu.points:5/1-2', how: 'ginf-gpu.deep:20 ginf-gpu.deep:21/1 ginf-gpu.deep:23', ex: 'ginf-gpu.deep:19/2', vs: '-' },
 
-    'dh-stop': { name: 'Stop and confirm', what: 'dct-safe.trap:1/3', how: 'dct-safe.short:2', ex: 'mop.test:1', vs: '-', texts: 'dct-safe', also: 'handover rma' },
+    'dh-stop': { name: 'Stop and confirm', what: 'dct-safe.trap:1/3', how: 'dct-safe.short:2', ex: 'mop.test:1', vs: '-', texts: 'dct-safe dct-arrive', also: 'handover rma' },
     esd: { how: '1 3', ex: '1', vs: '1', not: 'electric shock', also: 'wrist-strap' },
     loto: { how: '1-2', ex: '1', vs: '1', not: 'unplugging a server', also: 'qualified arc-flash' },
     mop: { how: '2', ex: '1', vs: '1', not: 'a ticket' },
@@ -250,7 +250,7 @@ window.CONCEPTS.add('dc', {
     'answer-file': { how: '1-2', ex: '1', vs: '1-2', not: 'an image' },
     'dh-receiving': { name: 'Receiving a shipment', what: 'dct-parts.points:1', how: 'dct-parts.points:3 dct-parts.points:5', ex: 'dct-parts.points:2', vs: '-', texts: 'dct-parts' },
     'dh-spares': { name: 'Spare parts in stock', what: 'dct-parts.points:4', how: 'dct-parts.next:2/2 cycle-count.short', ex: 'dct-parts.next:4/2-4', vs: '-' },
-    'dh-optics': { name: 'Two optics that have to match', what: 'dct-optic.points:1', how: 'dct-optic.points:3', ex: 'dct-optic.points:2', vs: 'dct-optic.points:4', not: 'the shape of the plug', texts: 'dct-optic' },
+    'dh-optics': { name: 'Two optics that have to match', what: 'dct-optic.points:1', how: 'dct-optic.points:3', ex: 'dct-optic.points:2', vs: 'dct-optic.points:4', not: 'the shape of the plug', texts: 'dct-optic dct-errors' },
     'dh-batch': { name: 'The same change on many servers', what: 'dct-many.points:3', how: 'dct-many.points:1-2 +dct-many.points:5', ex: '-', vs: '-', texts: 'dct-many' },
     'dh-change': { name: 'A planned change', what: 'dct-change.points:1', how: 'dct-change.points:2-5', ex: '-', vs: '-', texts: 'dct-change' },
     'dh-escalate': { name: 'A call for help', what: 'dct-escalate.points:1', how: 'dct-escalate.points:2-4', ex: '-', vs: '-', texts: 'dct-escalate' },

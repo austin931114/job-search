@@ -160,7 +160,7 @@ window.CONCEPTS.add('talk', {
 
     // stories
     'star-method': { how: 'star-method.more:2', ex: '1-4', vs: 'star-r.vs:1-2', not: 'STAR(R)', also: 'star-r growth-mindset', texts: 'se#p-story' },
-    'tk-story-set': { name: 'A set of work stories', what: 'se#stories.checks:1', how: 'se#stories.checks:2', ex: 'se#stories.more:6/1', vs: '-', texts: 'se#stories' },
+    'tk-story-set': { name: 'A set of work stories', what: 'se#stories.checks:1', how: 'se#stories.checks:2', ex: 'se#stories.more:6/1', vs: '-', texts: 'se#stories hire#mypart' },
     'tk-mistake-story': { name: 'Mistake story', what: 'support#y-reflect.what:1', how: 'support#y-reflect.checks:3', ex: 'support#y-reflect.next:1', vs: '-', texts: 'support#y-reflect' },
     'tk-conflict-story': { name: 'Conflict story', what: 'hire#conflict.points:1 hire#conflict.points:5', how: 'hire#conflict.points:2 hire#conflict.points:4', ex: 'hire#conflict.more:4', vs: '-', texts: 'hire#conflict' },
     'tk-bad-news': { name: 'Bad news to a customer', what: 'se#stories.next:4/1', how: 'se#stories.next:4/2-4', ex: 'se#stories.more:5/1-2', vs: '-' },

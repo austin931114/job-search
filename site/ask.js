@@ -615,6 +615,11 @@
       var x = out.filter(function (y) { return y.hit && y.ref === moved(ref); })[0];
       if (x) { x.fix = true; out.splice(out.indexOf(x), 1); out.unshift(x); }
     });
+    split(at(at(window.PLANS.named, fam), kind)).forEach(function (ref, i) {
+      add(ref, 0, 0);
+      var x = out.filter(function (y) { return y.ref === moved(ref); })[0], to = 8 + i + 3 * Math.floor(i / 2), from = out.indexOf(x);
+      if (x && !x.fix && from > to) { out.splice(from, 1); out.splice(to, 0, x); }
+    });
     if (out.length >= FULL) return out;
     later = true;
     function round(f, k) {

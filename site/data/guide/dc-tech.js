@@ -300,7 +300,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What is parity?** It is extra calculated data that lets the array rebuild a lost drive. RAID 5 gives one drive's worth of space to it, and RAID 6 gives two.",
           "**What does a hot spare do?** It is an idle drive. When a member fails, the controller starts the rebuild onto it by itself.",
           "**Can you put a SAS drive on a SATA controller?** No. A SAS controller accepts SATA drives, but a SATA controller cannot run SAS drives.",
-          "**A RAID 5 array has 12 drives. How many can fail?** One. The number of drives makes no difference. More drives only make it more likely that a second one fails during the rebuild. With 12 drives, I would rather see RAID 6, which survives two."
+          "**A RAID 5 array has 12 drives. How many can fail?** One. The number of drives makes no difference. More drives only make it more likely that a second one fails during the rebuild. With 12 drives, I would rather see RAID 6, which survives two.",
+          "**A server loses all its data drives at once. How do you find the cause?** Many drives rarely die in the same moment. So I suspect what they share: the backplane, its power or signal cable, or the controller. I read the log first, then check these parts one at a time, by the maker's steps. I don't create a new array and don't initialize anything, because that can destroy the data. Before each risky step, I ask the owner whether there is a backup."
         ],
         "tier": "more",
         "part": "followups"
@@ -454,7 +455,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**When do you use fiber, and when copper?** Copper for short links, often inside the rack: it costs less. Cat6A carries 10 gigabit over at most 100 meters. Fiber for longer or faster links between racks and halls: short-reach optics carry 10 gigabit over 300 to 400 meters, LR optics over 10 kilometers. Fiber also needs less power than Cat6A.",
           "**How do you clean a fiber connector?** First I check with a power meter that no light comes out. Then I look at the end with a scope, best one with a screen, because any other one would send the light into my eye. I clean it with a cleaner made for fiber, or with a lint-free pad and pure alcohol, and dry it. Then I look again, and connect it only when it is clean. Never cotton swabs or cloth, because they leave threads. A dust cap stays on every open end.",
           "**A link goes up and down all the time. What do you do?** I look in the log since when, how often, and what changed. Then I read the light and the error counters at both ends. Light can look normal while the link is up, and drop only at the moment when it fails. I clean and reseat both ends, then swap the patch cord, then the optic, one at a time. If the fault moves with a part, that part is bad. If it stays with the port, I hand it to the network team. It is fixed when the log stays quiet and the counters stop rising.",
-          "**Do you know dark fiber, and DS1 and DS3 lines?** Dark fiber is fiber that is in the ground, but without the equipment that sends light. The customer rents the strands, puts its own optics at both ends and decides on the speed. With lit service, the carrier supplies the equipment and sells a speed. DS1 and DS3 are older lines of this second kind: a DS1, also called T1, carries about 1.5 megabits per second, and a DS3 about 45, as much as 28 DS1."
+          "**Do you know dark fiber, and DS1 and DS3 lines?** Dark fiber is fiber that is in the ground, but without the equipment that sends light. The customer rents the strands, puts its own optics at both ends and decides on the speed. With lit service, the carrier supplies the equipment and sells a speed. DS1 and DS3 are older lines of this second kind: a DS1, also called T1, carries about 1.5 megabits per second, and a DS3 about 45, as much as 28 DS1.",
+          "**Which tool shows what?** A power meter shows how much light arrives. A visual fault locator sends red light into the fiber, so that I can find a break or the right strand. A scope shows whether the connector is clean. For copper, a simple cable tester shows whether each wire reaches the right pin, but not whether the cable can carry the speed."
         ],
         "tier": "more",
         "part": "followups"
@@ -1078,7 +1080,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**How do you install a hundred servers?** The same way for all of them. A list has the serial number, the hardware address of the network card (MAC address), the name and the IP address of each server. All of them start from the network and use the same answer file. I install one first and check it, then a small group, then the rest, so that a mistake hits one server and not a hundred. At the end, a script compares each server with the list.",
           "**What do you set before the installation?** The things that the installer needs: the RAID level, so that it finds the disks as planned, the boot order, and the address of the BMC. I also bring the firmware to the version that the site uses, because that is easier before anybody works on the server.",
           "**Why does it matter if a server uses BIOS or UEFI?** Both are the firmware that starts the server, and UEFI is the newer one. The boot file from the network has to be made for the one that the server uses. And a system starts in the mode in which it was installed, so I don't change the mode afterwards.",
-          "**The installation is done. When do you hand the server over?** When it has started once from its own disk, and I have compared it with the ticket: version, name, address, all disks, all memory, both network links. The updates are in, the clock is right, monitoring sees the server, and no password from the installation is left. Then the record gets the serial number, the rack position and the date."
+          "**The installation is done. When do you hand the server over?** When it has started once from its own disk, and I have compared it with the ticket: version, name, address, all disks, all memory, both network links. The updates are in, the clock is right, monitoring sees the server, and no password from the installation is left. Then the record gets the serial number, the rack position and the date.",
+          "**When would you start a server from a USB stick?** When it can't start from its own disk or from the network: to install a system, to repair one, or to run the maker's test. I choose the stick once in the boot menu, and don't change the fixed order. It can also happen by mistake: the stick was left in and comes first in the boot order, or the server doesn't find its own disk any more. So I take the stick out afterwards. I use only one that the site allows, because a strange one can carry harmful software."
         ],
         "tier": "more"
       },
@@ -1658,7 +1661,9 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Which topics come up most after troubleshooting?** Behavioral questions, then Linux basics and server parts. RAID, DNS and DHCP, fiber, and power and cooling follow.",
           "**Do you need a certification?** Postings name A+, Network+ or Server+ as preferred, not required. Their objectives are still a good map of the topics.",
           "**What if the interview is at the data center itself?** Ask the recruiter which ID you need at the gate, what to wear, and if there is a tour or a practical part. At Equinix, every visitor shows a government photo ID, and photos need permission first. Wear long pants and closed shoes: C Spire, another operator, forbids shorts and open sandals. The topic \"The interview day: in person, or on camera\" has the rest.",
-          "**How would you show the work to a new colleague?** I explain what the step is for, and do it once while they watch. Then they do it, and I watch. At the end they tell me when they would stop and call somebody. That shows me more than \"Is everything clear?\" [One true example of something you taught.]"
+          "**How would you show the work to a new colleague?** I explain what the step is for, and do it once while they watch. Then they do it, and I watch. At the end they tell me when they would stop and call somebody. That shows me more than \"Is everything clear?\" [One true example of something you taught.]",
+          "**May you use notes in a video interview at Amazon?** Yes, a short sheet with facts is fine, but don't read your answers from it. For an interview in person, AWS recruiters advise against looking at notes. Don't use an AI tool during the talk. Amazon may ask whether it can transcribe the interview. You can say no, and Amazon says that this doesn't change how you are judged.",
+          "**Two interviewers ask for the same kind of story. What do you do?** Amazon calls it a common mistake to give every interviewer the same examples. Prepare eight different stories, and mark which one you told to whom. If you have to repeat one, say so: \"I told your colleague about this project. May I tell another part of it, or would you like a different example?\""
         ],
         "tier": "more",
         "part": "followups"
@@ -2224,7 +2229,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**One of several fans has failed. How urgent is that?** The other fans carry on, but there is no reserve left. I replace it soon, by the maker's steps. Many fans can change while the server runs, but the maker sets a time limit. On a Lenovo SR650 V3 it is 30 seconds.",
           "**What does a missing blanking panel do?** Hot air from the back flows through the hole to the front, and the servers take it in again. So their air gets warmer, although the cooling of the room works.",
           "**At which temperature does a server switch off?** That differs by model, so I don't guess a number. The BMC shows the limits for each sensor, and the maker's guide has them too.",
-          "**Would you switch a hot server off?** Not on my own. I tell the owner and my lead what I see and how fast it rises. They decide, unless there is smoke or a burnt smell. Then the emergency procedure of the site applies."
+          "**Would you switch a hot server off?** Not on my own. I tell the owner and my lead what I see and how fast it rises. They decide, unless there is smoke or a burnt smell. Then the emergency procedure of the site applies.",
+          "**How is a liquid-cooled server different, and what do you do with a leak?** AI chips can get too hot for fans. So a metal plate with liquid in it, a cold plate, sits on the chip, and the liquid carries the heat away in a closed loop. If I see liquid or a leak alarm, I don't reach in, because water and electricity together are dangerous. I keep people away, and call my lead and facilities at once. Trained people switch off the power and the liquid by the site's procedure. The server below needs a check too."
         ],
         "tier": "more"
       },
@@ -2347,7 +2353,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**The disks are encrypted. What do you ask first?** Whether the key is kept in the TPM, a security chip on the board. A new board has another chip, so the owner needs the recovery key before I start.",
           "**The server does not start with the new board. What do you do?** I check what I touched: power cables, memory, processor, cards. Then I go down to the parts that it needs at the least, and add the others one at a time. The old board stays on the bench until the server runs.",
           "**How much thermal paste do you use?** What the maker says for that processor. For the Lenovo SR650 V3 it is four small dots of about 0.1 ml. A new heat sink often comes with paste, and then nothing is added.",
-          "**One screw is left over. What now?** The server stays off until I know where the screw belongs. A loose screw on a board can cause a short circuit."
+          "**One screw is left over. What now?** The server stays off until I know where the screw belongs. A loose screw on a board can cause a short circuit.",
+          "**How do you update the firmware of a server?** Only with a plan or a ticket, to the version that the site approved, and not simply to the newest. I check the exact model, write down the old version, and follow the order in the maker's guide. While it runs, I leave the power alone. Afterwards I check the version, the log, and that all parts are there. If it stops halfway, I don't switch it off. I read the log and call my lead."
         ],
         "tier": "more"
       },
@@ -3025,6 +3032,494 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "trap": "**Trying for hours, because you nearly have it.** The limit is there for the customer, and not for you.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-errors",
+    "title": "A link that is up, but slow or losing packets",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "linuxnet",
+      "rack"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/91-technician-coverage-2026-12-29.md",
+    "sub": "The light only shows a link. The error counters show whether the data arrives whole.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "The CRC counter shows 5,000. Is the cable bad?",
+        "a": "You don't know yet. Read it again after a minute: only a rising number is a fault of today."
+      },
+      {
+        "q": "What does a link light not prove?",
+        "a": "That the data arrives whole, and that the speed and the settings are right."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cisco: Troubleshoot switch port and interface problems",
+        "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html",
+        "why": "CRC errors, duplex mismatch, and a cable that links but damages packets."
+      },
+      {
+        "title": "ethtool manual page",
+        "url": "https://man7.org/linux/man-pages/man8/ethtool.8.html",
+        "why": "The commands for speed, duplex and counters."
+      },
+      {
+        "title": "Amazon: Data Center Technician, Sterling, Virginia (posting)",
+        "url": "https://atoz.amazon/en-us/jobs/job/10632148",
+        "why": "The duties that this question comes from (read 2026-12-29)."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "The link light is on, but the connection is slow or drops packets. What do you check?",
+        "p": "A link light only shows that the two ends found each other. The data can still arrive damaged. So I read the error counters of the port at both ends, wait a minute, and read them again: only rising errors count. CRC errors mean damaged frames, so I suspect the cable, the connector, the optic or the port. I also compare speed and duplex at both ends. Then I change one thing at a time: clean the fiber, or try a good cable. If the errors stay with the port, I give the network team the port, the counters and what I tested.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "A link light does not prove that the data arrives whole.",
+          "Read the counters twice. Old errors are history, and rising ones are the fault.",
+          "CRC errors are damaged frames: often a cable, a connector, an optic or a port.",
+          "Compare speed and duplex at both ends.",
+          "Change one thing at a time, and read the counters again."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**What is a duplex mismatch?** One end sends and receives at the same time, and the other does only one of them at once. The link is up, but slow, and connections drop. Both ends should agree by themselves, or both need the same fixed setting.",
+          "**Which command shows it on Linux?** `ethtool eth0` shows the speed, the duplex setting and the link. `ethtool -S eth0` shows the counters. The name of the port can be another one, and `ip link` lists them.",
+          "**The tester says that the cable is good, but the errors stay. Why?** A simple tester shows that every wire reaches the right pin. It doesn't show that the cable can carry the speed. So I swap in a good cable and compare the counters.",
+          "**How do you know that it is repaired?** The counters stop rising while the link is in use, and the person who reported it says that it is fast again."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Changing the cable because the counter is not zero.** The number can be months old. Only a rising one counts.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-arrive",
+    "title": "A complete rack arrives",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "rack",
+      "safety"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/91-technician-coverage-2026-12-29.md",
+    "sub": "Check it before it moves, secure it before you open it, and finish the checklist.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What do you check before a new rack moves?",
+        "a": "Damage, the shock and tilt indicators, the serial number, the way and the floor."
+      },
+      {
+        "q": "When may the first server slide out?",
+        "a": "When the feet are down and the rack is secured."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Amazon: Inside an AWS data center",
+        "url": "https://www.aboutamazon.com/news/aws/aws-data-center-inside",
+        "why": "New racks arrive daily. A team checks each one against a long list, also the tilt indicator, and sends doubtful ones back."
+      },
+      {
+        "title": "Oracle: Move the rack",
+        "url": "https://docs.oracle.com/en/servers/options/rack-cabinet-1242/user-guide/gshlu.html",
+        "why": "Feet up, at least three people, and no pushing on the side panels."
+      },
+      {
+        "title": "IBM: Rack safety",
+        "url": "https://www.ibm.com/docs/en/STAKKZ/safety_rack.html",
+        "why": "The way, the load of the floor, and one drawer at a time."
+      },
+      {
+        "title": "Amazon: Data Center Technician, Sterling, Virginia (posting)",
+        "url": "https://atoz.amazon/en-us/jobs/job/10632148",
+        "why": "The duties that this question comes from (read 2026-12-29)."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "A complete rack with servers arrives. What do you do until it is in service?",
+        "p": "First I check it before anybody moves it: damage, the tilt indicator, and the serial number against the order. If it may have fallen over, I stop and call my lead. Then I check that the way is free and the floor can carry it. The rack moves only with enough trained people. At its place, it is secured before anybody pulls a server out. I look for loose parts and cables. The people who are allowed to do it connect the power, side A and side B. I connect the network by the plan, and check labels and links. Whatever is not right goes into the ticket.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Check first and move later: the tilt indicator, damage, the serial number.",
+          "Feet up to move it, and feet down to stand.",
+          "Push a rack from behind, and never on its side panels.",
+          "Secure the rack before a server slides out, and pull out only one at a time.",
+          "Finish the checklist: power A and B, network, labels, record."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**The tilt indicator is red. What now?** I don't power it on. I write it down, tell my lead, and the rack is inspected. Amazon says that its team sends doubtful racks back.",
+          "**All servers in the new rack have power, but none has a network. Where do you look?** At what they share: the switch in the rack, its power, and its uplink cables. I compare the ports with the plan. If all of that is right, the network team checks the settings.",
+          "**How many people move a full rack?** The rules of the site decide. Oracle asks for at least three, and IBM for professional movers above 227 kg (500 lb).",
+          "**Why only one server at a time on its rails?** Its weight hangs in front of the rack. With several out at once, the whole rack can tip over."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Helping to push a full rack because it is quick.** If you are not trained for it, or if people are missing, wait.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-vendor",
+    "title": "A vendor comes to repair something",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "safety",
+      "rack"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/91-technician-coverage-2026-12-29.md",
+    "sub": "An approved visit, somebody who stays with the visitor, the right device, and your own test at the end.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "Who tests the server after the vendor's repair?",
+        "a": "You do, and you write the result into the ticket."
+      },
+      {
+        "q": "May the vendor take the failed drive along?",
+        "a": "No. It can hold customer data, so it stays under the control of the site."
+      }
+    ],
+    "sources": [
+      {
+        "title": "AWS: Data center controls",
+        "url": "https://aws.amazon.com/compliance/data-center/controls/",
+        "why": "Visitors show ID, are signed in and escorted. Media with customer data stays under AWS control."
+      },
+      {
+        "title": "AWS: Perimeter layer",
+        "url": "https://aws.amazon.com/compliance/data-center/perimeter-layer/",
+        "why": "Vendors need a reason and an approval, for a limited time and area."
+      },
+      {
+        "title": "Amazon: Data Center Technician, Sterling, Virginia (posting)",
+        "url": "https://atoz.amazon/en-us/jobs/job/10632148",
+        "why": "The duties that this question comes from (read 2026-12-29)."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "A technician from an outside company comes to replace a part. How do you work with this person?",
+        "p": "Before the visit, I check that it is approved: who comes, for which device, and when. Security checks the ID and signs the person in, and a visitor is escorted the whole time. At the rack, we compare the serial number with the ticket together, and agree on what they will do and what they must not touch. If they leave the plan, I stop the work. A drive doesn't leave with them, because it can hold customer data. At the end, I test the server myself, and write down both serial numbers and what was done.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "The visit is approved: the right person, the right device, the right time.",
+          "Visitors are signed in and escorted, and you never lend a badge.",
+          "Compare the device and the serial number together.",
+          "Drives stay under the control of the site.",
+          "Test the server yourself, and write the record."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Somebody without a badge walks in behind you. What do you do?** I stay polite, and ask them to use their own badge or to go to security. If they refuse, I don't argue and I don't hold them. I call security at once and say what I saw.",
+          "**The vendor wants to do \"one more small thing\". Do you agree?** No, because it isn't approved. I write it down, and it gets its own ticket.",
+          "**The vendor is late, and your shift ends. What do you do?** I tell the ticket's owner and my lead, and hand the visit over by name: who comes, for which device, and what is agreed. The visitor doesn't work without the person who is responsible.",
+          "**The vendor says that the part is fine, but you see the fault. What now?** I show the log and what I tested, and ask what they measured. If we still disagree, my lead and the vendor's support decide. Nobody closes the ticket while the fault is there.",
+          "**How is a data center kept secure?** In layers: the fence and the guards, the door with a badge, the server hall for the few who need it, and the locked rack. Cameras watch and record. Everybody gets access only for a reason, a place and a time. Drives with customer data don't leave the building until they are wiped or destroyed. My part is small and important: use my own badge, let nobody follow me in, and report what looks wrong."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Leaving the vendor alone \"because they come every week\".** The rule is about the room, and not about whether you know the person.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-repeat",
+    "title": "The same fault comes back",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "diag",
+      "hiring"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/91-technician-coverage-2026-12-29.md",
+    "sub": "First the service, then the pattern, and at the end one change that has an owner and a date.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "Three drives failed in the same bay. What do you suspect?",
+        "a": "What they share: the bay, the cable or the board behind it."
+      },
+      {
+        "q": "What belongs to a good change at the end?",
+        "a": "One owner and one date."
+      }
+    ],
+    "sources": [
+      {
+        "title": "AWS Well-Architected: Perform post-incident analysis",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_evolve_ops_perform_rca_process.html",
+        "why": "Causes, earlier detection, better steps and an owner. The page is about software."
+      },
+      {
+        "title": "Amazon: Data Center Technician, Sterling, Virginia (posting)",
+        "url": "https://atoz.amazon/en-us/jobs/job/10632148",
+        "why": "The duties that this question comes from (read 2026-12-29)."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "The same server fails for the third time this month. What do you do?",
+        "p": "I don't simply replace the same part again. First I get the server safe or back in service, because the customer needs it. Then I read the old tickets: which part, which slot, what time. I look for what is the same each time. If three drives failed in the same bay, the bay or the board behind it is more likely than three bad drives. I test one idea at a time. If I can't prove it, I give my lead the dates and the pattern. When the cause is found, I propose one change, such as an alarm or a missing step in the procedure.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "The service comes first and the cause second, but the cause does get its turn.",
+          "Read the history before you order a part.",
+          "The same bay, slot or time points to something that they share.",
+          "End with one change: an alarm, a check or a step in the procedure.",
+          "The change needs an owner and a date."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**You find a wrong step in the procedure. What do you do?** I stop at that step and ask the owner of the text. I don't invent a new way. Then I send the correction with the reason.",
+          "**How do you know that the repair worked?** The log is clean, and the fault stays away for longer than the time between the last failures.",
+          "**What is a root cause?** The first thing that has to change so that the fault doesn't come back. \"The drive was bad\" explains one failure. \"The bay loses contact\" explains all three.",
+          "**A colleague made the mistake. Do you write the name down?** I write what happened, and why the mistake was easy to make. A name doesn't prevent the next one. A clear label or a second check does."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**\"Human error\" as the cause.** Ask why the mistake was easy to make.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-nohands",
+    "title": "You have never worked with hardware",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "hiring"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/91-technician-coverage-2026-12-29.md",
+    "sub": "Say it in one sentence, then prove what carries over, and what you did to close the gap.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "How long do you talk about the gap?",
+        "a": "One sentence. Then comes the proof."
+      },
+      {
+        "q": "What do you say about your first weeks?",
+        "a": "You follow the procedure, work next to somebody, and ask before you touch what you don't know."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Amazon: Data Center Technician, Sterling, Virginia (posting)",
+        "url": "https://atoz.amazon/en-us/jobs/job/10632148",
+        "why": "The duties that this question comes from (read 2026-12-29)."
+      },
+      {
+        "title": "Amazon: Interview loop",
+        "url": "https://atoz.amazon/en-us/jobs/hiring-process/interview-loop",
+        "why": "How Amazon wants examples told."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "You have never worked as a hardware technician. Why should we take you?",
+        "p": "That's right, I haven't done it as a job. What carries over is how I find a fault: I read the logs, test one thing at a time, and write down what I found. For example, [one true case, with its result]. To close the gap, I have [what you really did, such as taking a PC apart and building it again]. In my first weeks, I'd follow the procedure, work next to somebody with experience, and ask before I touch something that I don't know. I know that this job also means [shifts, lifting and hours on your feet], and I'm fine with that.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Admit the gap in one sentence, and don't say sorry.",
+          "Give one true case that shows how you find a fault.",
+          "Name one thing that you really did with hardware.",
+          "Say how you would learn safely in the first weeks.",
+          "Show that you know the physical side of the job."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Isn't this job below your level?** \"It's a different job, and not a smaller one. I can't do yet what your technicians do. I want to learn it from the start, and my experience helps me with logs and the network.\"",
+          "**How long until you can work alone?** \"That depends on your sign-off rules, so I don't want to guess. I'd like to know which tasks a new person learns first.\" Then name one thing that you once learned fast, and how long it took.",
+          "**What will be hardest for you?** One true thing that isn't dangerous, such as working fast with my hands at first. Then what you do about it.",
+          "**What did you do with your own hands?** Only what is true. Say what went wrong, and what you learned. The question \"Hands-on practice without server hardware\" has four small exercises.",
+          "**Which data center equipment have you worked with?** Name only what you really touched. Then say: \"I haven't worked with [the rest, such as chillers]. I know what they do: a chiller cools the water that takes the heat out of the building. I'd leave them to the facilities team.\""
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**\"It's just like software.\"** To a technician, that sounds as if you don't know the work.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Practice that you didn't do.** The next question is about a detail of it.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-travel",
+    "title": "Travel between the sites",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "hiring"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/91-technician-coverage-2026-12-29.md",
+    "sub": "The posting asks for it. Say your true answer, and ask how often and how it is paid.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What do you ask after your yes?",
+        "a": "How often, how far, and how the time and the miles are paid."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Amazon: Data Center Technician, Sterling, Virginia (posting)",
+        "url": "https://atoz.amazon/en-us/jobs/job/10632148",
+        "why": "The duties that this question comes from (read 2026-12-29)."
+      },
+      {
+        "title": "US Department of Labor: Travel time (Fact Sheet 22A)",
+        "url": "https://www.dol.gov/agencies/whd/fact-sheets/22A-flsa-travel-time",
+        "why": "Home to work isn't work time. Travel between sites during the day is."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "Can you travel to our other sites, and do you have a way to get there?",
+        "p": "[Your true answer, such as: Yes. I have a license and a car.] I read in the posting that the job includes work at other active sites, and that some can be more than 50 miles away. [Your true limit, if you have one.] How often does that happen for this team? And how are the time and the miles paid?",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Begin with a true yes, or with your true limit.",
+          "Show that you read the posting: other sites, some of them more than 50 miles away.",
+          "Ask how often, and how long before you hear about it.",
+          "Ask how the time and the miles are paid."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Your training could be at another site for some weeks. Is that okay?** Say what is true for you. If you need notice, say how much: \"Yes, if I know it [number] weeks before.\"",
+          "**What if you are called at night, to a site that is farther away?** \"I'd go if I'm on call for it. How is that planned here, and who covers which sites?\"",
+          "**Is the time for travel paid?** In the US, the normal way from home to work isn't paid time. Travel from one site to another during the workday is. For the rest, ask for the rule of the team."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**A quick yes, without knowing how far and how often.** You will have to keep it.",
         "tier": "more"
       }
     ]

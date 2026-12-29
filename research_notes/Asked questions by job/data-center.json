@@ -1962,6 +1962,34 @@
     "https://www.glassdoor.com/Interview/Amazon-Web-Services-DCO-Interview-Questions-EI_IE7470741.0,19_KO20,23.htm"
    ],
    "year": 0
+  },
+  {
+   "id": "DC-141",
+   "ref": "dct-stor",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A server loses all its data drives. How do you find the cause and repair it?",
+   "src": [
+    "Glassdoor, data center operations technician at Amazon Web Services, 2024",
+    "https://www.glassdoor.co.in/Interview/Amazon-Web-Services-DCO-Tech-L4-Interview-Questions-EI_IE7470741.0,19_KO20,31.htm"
+   ],
+   "year": 2024
+  },
+  {
+   "id": "DC-142",
+   "ref": "dct-vendor",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How is a data center kept secure?",
+   "src": [
+    "Glassdoor, data center operations technician at Amazon Web Services, 2025",
+    "https://www.glassdoor.co.in/Interview/Amazon-Web-Services-DCO-Tech-III-Interview-Questions-EI_IE7470741.0,19_KO20,32.htm"
+   ],
+   "year": 2025
   }
  ],
  "refs": {
@@ -2001,7 +2029,8 @@
    "ask": "Explain RAID, and how you replace a failed drive safely.",
    "also": [
     "What is the difference between RAID 0, 1, 5 and 10?",
-    "Which RAID level would you use for two drives, and which for six?"
+    "Which RAID level would you use for two drives, and which for six?",
+    "A server loses all its data drives at once. How do you find the cause?"
    ]
   },
   "dct-rack": {
@@ -2080,6 +2109,18 @@
    "also": [
     "Tell me about a time you troubleshot a hardware problem.",
     "Tell me about a time you dug deep to find the root cause."
+   ]
+  },
+  "dct-vendor": {
+   "ask": "A vendor comes to repair something. How do you work with them, and how do you keep the site secure?",
+   "also": [
+    "How is a data center kept secure?"
+   ]
+  },
+  "dct-nohands": {
+   "ask": "You have never worked with hardware. Why should we take you?",
+   "also": [
+    "Have you worked on chillers and other data center equipment?"
    ]
   }
  },

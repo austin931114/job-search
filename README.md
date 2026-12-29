@@ -317,6 +317,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/88-technician-online-test-2026-12-28.md` | Practice for a data center technician's online test: why work situations come first, what was added to the site, and what rests on judgment |
 | `research/89-technician-learning-kit-2026-12-28.md` | New questions, tasks and 45 videos for the technician interview: what reports name, what is judgment, and how the videos were checked |
 | `research/90-technician-fact-check-2026-12-28.md` | Fact check of the technician plan: reports that had the wrong job, questions that did not fit, 18 corrected sentences, videos checked by their transcripts, and what is not verified |
+| `research/91-technician-coverage-2026-12-29.md` | What the technician plan still lacked, compared with the posting and with new reports: 7 new questions, and the list `named` in the plans |
 
 ## How reliable the content is
 

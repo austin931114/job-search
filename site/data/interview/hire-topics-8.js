@@ -8,6 +8,7 @@
     goog_apply: { g: OWN, t: "Google: how often you may apply (read December 24, 2026)", u: "https://support.google.com/googlecareers/answer/6095391?hl=en" },
     c1_limit: { g: OWN, t: "Capital One: careers FAQ, with the limit of open applications (read December 24, 2026)", u: "https://www.capitalonecareers.com/faq/" },
     gl_again: { g: OWN, t: "GitLab handbook: questions of candidates, with the waiting times (read December 24, 2026)", u: "https://handbook.gitlab.com/handbook/hiring/candidate-faq/" },
+    amz_faqapp: { g: OWN, t: "Amazon: questions about applying (read December 29, 2026)", u: "https://atoz.amazon/en-us/faq/application" },
     amz_bie: { g: OWN, t: "Amazon: interview prep for business intelligence engineers, with the wait after an online test (read December 24, 2026)", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer" },
     pf_goog: { g: PREP, t: "Prepfully: Google site reliability engineer, with the committee and the team match (read December 24, 2026)", u: "https://prepfully.com/interview-guides/google-site-reliability-engineer.md" },
     pf_meta: { g: PREP, t: "Prepfully: Meta production engineer, with the committee, the level and the team match (read December 24, 2026)", u: "https://prepfully.com/interview-guides/meta-production-engineer.md" },
@@ -42,6 +43,7 @@
           ["Google", "After 90 days. For technical jobs, people did best with 12 to 18 months more experience [[goog_apply]]", "Up to 3 applications in any 30 days [[goog_apply]]"],
           ["GitLab", "After 6 months, or as soon as you have the skill that was missing. For a similar job, sometimes longer [[gl_again]]", "Not printed there"],
           ["Capital One", "Not printed there", "Up to 5 open applications in the US. Then you wait until one is closed [[c1_limit]]"],
+          ["Amazon, all jobs", "Not printed there. Ask the recruiter", "Up to 10 open applications [[amz_faqapp]]"],
           ["Amazon, for business intelligence engineers", "Six months after an online test that you didn't pass [[amz_bie]]", "Not printed there"]
         ]
       },
@@ -72,7 +74,7 @@
       points: ["**Yes or no first.** The truth, in one word.", "**When, and how far.** The month, the job and the round.", "**What has changed.** One concrete thing that you've done since.", "**Your other applications.** Name them, and say which job comes first.", "**The rule.** Ask whether you have to wait."],
       basis: "frame",
       own: "If it's your first time, say so in one sentence, and go on to why you're applying now.",
-      s: "goog_apply gl_again c1_limit amz_bie"
+      s: "goog_apply gl_again c1_limit amz_bie amz_faqapp"
     },
     {
       id: "decide",

@@ -9,7 +9,58 @@
     amz_lpint: { g: OWN, t: "Amazon: how to answer questions on the Leadership Principles (May 14, 2025; read December 28, 2026)", u: "https://www.aboutamazon.com/news/workplace/amazon-leadership-principles-interview" },
     sre_trouble: { g: OWN, t: "Google SRE book: effective troubleshooting (read December 28, 2026)", u: "https://sre.google/sre-book/effective-troubleshooting/" }
   });
+  Object.assign(G.sources, {
+    amz_loop9: { g: OWN, t: "Amazon: interview loop (read December 29, 2026)", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-loop" },
+    amz_seven: { g: OWN, t: "Amazon: job interview tips (2024; read December 29, 2026)", u: "https://www.aboutamazon.com/news/workplace/amazon-job-interview-tips" }
+  });
   G.topics = (G.topics || []).concat([
+    {
+      id: "mypart",
+      group: "people",
+      imp: "more",
+      title: "Your own part in a story",
+      why: "Amazon's interviewers ask about details after a story, and they want to hear what you did yourself. [[amz_loop9 amz_seven]]",
+      terms: ["star-method"],
+      what: "The story is only the beginning. The questions after it check whether it is true, whether you did the work yourself, and whether you learned from it. Answer each one in two or three sentences, and then stop.",
+      table: {
+        head: ["They ask", "They want to know"],
+        rows: [
+          ["What was your part?", "Your own actions, apart from the team's"],
+          ["Why did you do it that way?", "Your reason, and what you decided against"],
+          ["How did you know that it worked?", "A check or a number"],
+          ["What would you do differently?", "One honest change"]
+        ]
+      },
+      more: [
+        "**You don't remember a number.** Say so: \"I don't remember the exact number. It was about [an honest estimate].\" An invented number falls apart with the next question.",
+        "**The story had no good result.** That is allowed. Amazon says that not every story has to be a success. Say what it cost, what your share was, and what you do differently since then. [[amz_loop9]]",
+        "**A made-up example.** \"My part was the test. I plugged each of the 20 cables into a tester, and found two bad ones. My colleague ordered the new ones. I began with the cables, because all the failures were on one shelf.\""
+      ],
+      breaks: [
+        "You tell the whole story again.",
+        "You say \"we\", and nobody knows what you did.",
+        "You invent a number.",
+        "You get annoyed, because it feels like doubt. It is their normal way of asking."
+      ],
+      checks: [
+        "For each story, write one sentence that begins with \"My part was\".",
+        "Know one thing that you decided against, and why.",
+        "Know one number, or how you saw that it worked."
+      ],
+      next: [
+        { q: "Who else worked on it, and what did they do?", a: "Name the roles, and not only yourself: \"[A colleague] did [their part]. I did [mine].\" Giving credit makes your own part easier to believe." },
+        { q: "What would have happened if you had done nothing?", a: "One sentence on the damage: who would have waited, for how long, or what would have been lost." },
+        { q: "Can you give me another example?", a: "Have a second story for your three most important principles. If you have none, say so: \"My best example is the one I told you. A smaller one is [one sentence].\"" },
+        { q: "What was the hardest moment?", a: "One moment, and what you did in it. Don't begin a new story." }
+      ],
+      q: "\"You said that the team solved it. What exactly was your part?\"",
+      a: "You're right, I should say that more clearly. My part was [one or two actions]. [The role of a colleague] did [the rest], and [another person] decided [what was not yours to decide]. I began with [your first step], because [your reason]. I also thought about [another way], but I decided against it, because [why]. I knew that it worked, because [a check or a number that you saw yourself]. Without that step, [what would have happened]. Today I would [one change], because [what you learned].",
+      short: "My part was [one or two actions]. [A colleague's role] did [the rest]. I did it this way because [reason], and I knew that it worked because [a check or a number]. Today I would [one change].",
+      points: ["**Your part.** One or two actions, with \"I\".", "**Why.** Your reason, and what you decided against.", "**The proof.** A check or a number that is true.", "**What you'd change.** One honest thing.", "**Short.** Two or three sentences, then stop."],
+      basis: "frame",
+      own: "Go through your own stories, and say these answers for each one out loud.",
+      s: "amz_loop9 amz_seven"
+    },
     {
       id: "customer",
       group: "people",
