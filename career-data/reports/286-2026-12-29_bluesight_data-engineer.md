@@ -12,7 +12,7 @@
 **Posted:** 2026-11-25
 **Posting copy:** jds/286-2026-12-29_bluesight_data-engineer.md
 **PDF:** output/286-bluesight-data-engineer-cv-yong-nan-chang-2026-12-29.pdf
-**Status:** Evaluated 2026-12-29; not submitted.
+**Status:** Applied 2026-12-29 (batch 11).
 
 **Apply.** SQL, Spark, ETL, tests and data quality all match. Healthcare data is only preferred.
 

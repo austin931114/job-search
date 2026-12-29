@@ -57,11 +57,10 @@ The scanner, the title review, the JazzHR reader, the board sweep, Amazon's own 
 
 ### Apply
 
-Nothing in this list has been submitted. Amazon allows 10 active applications at a time, and all 10 are in use, so an Amazon job here needs a free place first.
+The ones submitted so far are under "Batch 11" below. Amazon allows 10 active applications at a time, and all 10 are in use, so an Amazon job here needs a free place first.
 
 | # | Score | Employer | Job | Place | Pay | Notes |
 |---|---|---|---|---|---|---|
-| 285 | 4.5 | Bechtel | [AI Engineer](https://jobs.bechtel.com/us/en/job/302421/AI-Engineer) | Reston, VA, hybrid (in person at least three days each week) | $84,600-$122,400 | LangGraph agents, RAG, Azure and Python match a 1-2 year bar in Reston. Databricks and MLflow are the gaps. |
 | 286 | 4.4 | Bluesight | [Data Engineer](https://jobs.lever.co/bluesight/8a3408a8-6909-4b66-92c1-98a5c80ba0a9) | Remote (US) | $110,000-$130,000 | SQL, Spark, ETL, tests and data quality all match. Healthcare data is only preferred. |
 | 287 | 4.2 | Motive | [GTM AI Engineer](https://job-boards.greenhouse.io/gomotive/jobs/8992802002) | Remote (US) | $112,000-$140,000 (Virginia falls under "other locations") | Agents, MCP, token cost work and Python match closely. Full stack enterprise years are partial; possible non-compete. |
 | 288 | 4.1 | Sumble | [Software Engineer (Integrations)](https://apply.workable.com/j/DDA441A229) | Remote (Americas time zones) | not posted | Python, API integrations, SQL and client work match. Frontend depth is lighter; pay not posted. |
@@ -99,3 +98,5 @@ The owner approved these in chat. Each one listed here ended on the employer's c
 | 289 | Lazarus | [Forward Deployed Software Engineer](https://job-boards.greenhouse.io/lazarusenterprises/jobs/5325992007) | 4.0 | $100,000-$125,000 |
 | 290 | Enterprise Health (Medical Informatics Engineering) | [Data Migration Engineer](https://job-boards.greenhouse.io/medicalinformaticsengineering/jobs/4551466009) | 4.0 | not posted |
 | 291 | Lucidworks | [Client Success Engineer](https://jobs.lever.co/lucidworks/68b9129f-0eeb-4c62-b3bb-ccb132ef37cc) | 4.0 | $110,000-$150,000 |
+| 286 | Bluesight | [Data Engineer](https://jobs.lever.co/bluesight/8a3408a8-6909-4b66-92c1-98a5c80ba0a9) | 4.4 | $110,000-$130,000 |
+| 293 | Pathward | [BI Software Engineer II (Req 1336)](https://job-boards.greenhouse.io/pathward/jobs/6276367004) | 3.8 | $72,000-$120,000 |

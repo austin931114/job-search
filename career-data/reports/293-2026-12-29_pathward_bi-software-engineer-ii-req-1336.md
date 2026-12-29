@@ -12,7 +12,7 @@
 **Posted:** 2026-12-08
 **Posting copy:** jds/293-2026-12-29_pathward_bi-software-engineer-ii-req-1336.md
 **PDF:** output/293-pathward-bi-software-eng-cv-yong-nan-chang-2026-12-29.pdf
-**Status:** Evaluated 2026-12-29; not submitted.
+**Status:** Applied 2026-12-29 (batch 11).
 
 **Apply.** SQL, modeling and BI work match. Power BI is required and only Tableau is on the CV.
 

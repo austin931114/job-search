@@ -352,7 +352,6 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://apply.workable.com/j/0B7DA11B0B | Bask Health | Solutions Engineer | United States · Remote | posted: 2026-11-17 | note: rules read 4.3: pay not posted, 2+ years, remote US; estimate, not from the posting: area pay for sales engineers (BLS May 2025, all levels) 25th percentile $132,240, median $153,410
 
 - [ ] https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Remote/System-Software-Engineer_JR2032388 | NVIDIA | System Software Engineer | US, CA, Remote | posted: 2026-12-28 | yrs: 3+
-- [x] #285 | https://jobs.bechtel.com/global/en/job/302421/AI-Engineer | Bechtel | AI Engineer | 4.5/5 | PDF ✅
 - [ ] https://www.governmentjobs.com/careers/alexandria/jobs/5588462/safe-streets-program-manager | City of Alexandria | Safe Streets Program Manager | Alexandria, VA | yrs: unread
 - [ ] https://jobicy.com/jobs/173091-project-manager-international-production | BAMKO | Project Manager, International Production | USA | posted: 2026-12-29 | yrs: 3-5 | note: rules maybe 2.8 (2026-12-29): $85K-$125K, 3-5 years, remote US (years in apparel required)
 - [ ] https://jobicy.com/jobs/173010-client-success-manager-enterprise | Doximity | Client Success Manager, Enterprise | USA | posted: 2026-12-29 | yrs: 4+ | note: rules maybe 2.9 (2026-12-29): $91K-$138K, 4+ years, remote US (years in healthcare required)
