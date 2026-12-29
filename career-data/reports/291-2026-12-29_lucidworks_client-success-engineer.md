@@ -12,7 +12,7 @@
 **Posted:** 2026-12-11
 **Posting copy:** jds/291-2026-12-29_lucidworks_client-success-engineer.md
 **PDF:** output/291-lucidworks-client-success-eng-cv-yong-nan-chang-2026-12-29.pdf
-**Status:** Evaluated 2026-12-29; not submitted.
+**Status:** Applied 2026-12-29 (batch 11).
 
 **Apply.** Client work, RAG, SQL and Kubernetes match. No Solr or Elasticsearch; goals include client retention.
 

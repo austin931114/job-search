@@ -12,7 +12,7 @@
 **Posted:** 2026-12-14
 **Posting copy:** jds/289-2026-12-29_lazarus_forward-deployed-software-engineer.md
 **PDF:** output/289-lazarus-forward-deployed-cv-yong-nan-chang-2026-12-29.pdf
-**Status:** Evaluated 2026-12-29; not submitted.
+**Status:** Applied 2026-12-29 (batch 11).
 
 **Apply.** Python, LLMs, prompts and client delivery match a 1-3 year bar. Virginia is not among the preferred locations.
 

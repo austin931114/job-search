@@ -12,7 +12,7 @@
 **Posted:** 2026-12-14
 **Posting copy:** jds/290-2026-12-29_enterprise-health-medical-informatics-en_data-migration-engineer.md
 **PDF:** output/290-enterprise-health-data-migration-cv-yong-nan-chang-2026-12-29.pdf
-**Status:** Evaluated 2026-12-29; not submitted.
+**Status:** Applied 2026-12-29 (batch 11).
 
 **Apply.** SQL, CSV cleaning, Python and validation match. Pay not posted and may be low.
 

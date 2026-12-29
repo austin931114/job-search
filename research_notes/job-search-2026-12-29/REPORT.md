@@ -88,3 +88,14 @@ Nothing in this list has been submitted. Amazon allows 10 active applications at
 | 301 | 3.3 | Aleph | [RevOps Engineer](https://jobs.ashbyhq.com/aleph/d6551957-1628-4a09-8910-8c1fe571c8e2) | Remote (Americas) | $76,000-$210,000 | Agent building matches. No CRM, commissions or RevOps ownership. |
 | 302 | 3.3 | Bynder | [Technical Specialist, API & Integrations](https://jobs.ashbyhq.com/bynder/779bbc51-0807-40ee-a3b2-762b252f857e) | Boston or remote (US) | not posted | API and client work match. No content management background; pay not posted. |
 | 303 | 3.2 | Fleetworthy | [Implementation Specialist, Enterprise](https://job-boards.greenhouse.io/bestpass/jobs/4734695006) | Remote (US) | not posted | Data mapping and client work match. Four years of rollouts is a stretch; pay not posted. |
+
+### Batch 11: submitted
+
+The owner approved these in chat. Each one listed here ended on the employer's confirmation page, and each used a CV made for that posting.
+
+| # | Employer | Job | Score | Base pay a year |
+|---|---|---|---|---|
+| 287 | Motive | [GTM AI Engineer](https://job-boards.greenhouse.io/gomotive/jobs/8992802002) | 4.2 | $112,000-$140,000 (Virginia falls under "other locations") |
+| 289 | Lazarus | [Forward Deployed Software Engineer](https://job-boards.greenhouse.io/lazarusenterprises/jobs/5325992007) | 4.0 | $100,000-$125,000 |
+| 290 | Enterprise Health (Medical Informatics Engineering) | [Data Migration Engineer](https://job-boards.greenhouse.io/medicalinformaticsengineering/jobs/4551466009) | 4.0 | not posted |
+| 291 | Lucidworks | [Client Success Engineer](https://jobs.lever.co/lucidworks/68b9129f-0eeb-4c62-b3bb-ccb132ef37cc) | 4.0 | $110,000-$150,000 |

@@ -12,7 +12,7 @@
 **Posted:** 2026-12-28
 **Posting copy:** jds/287-2026-12-29_motive_gtm-ai-engineer.md
 **PDF:** output/287-motive-gtm-ai-engineer-cv-yong-nan-chang-2026-12-29.pdf
-**Status:** Evaluated 2026-12-29; not submitted.
+**Status:** Applied 2026-12-29 (batch 11).
 
 **Apply.** Agents, MCP, token cost work and Python match closely. Full stack enterprise years are partial; possible non-compete.
 
