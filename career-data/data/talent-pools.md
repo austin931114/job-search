@@ -19,6 +19,7 @@ Written by `node tools/board-sweep.mjs`. Greenhouse lists these posts with the j
 | Rubrik Job Board | Join Our Talent Community | 2026-12-28 | https://job-boards.greenhouse.io/rubrik/jobs/2333116 |
 | Testlio | QA Analyst (Future Roles) | 2026-12-28 | https://job-boards.greenhouse.io/testlio/jobs/6979353 |
 | Testlio | QA Tester (Future Roles) | 2026-12-28 | https://job-boards.greenhouse.io/testlio/jobs/6953297 |
+| Toast | Senior Software Engineer - BE | 2026-12-29 | https://job-boards.greenhouse.io/toast/jobs/7455101 |
 | Verisign | General Application - International positions | 2026-12-28 | https://job-boards.greenhouse.io/verisign/jobs/4403234003 |
 | Verisign | General Application - U.S. positions | 2026-12-28 | https://job-boards.greenhouse.io/verisign/jobs/4403206003 |
 | Woolpert | Aviation Design Intern - Expression of Interest | 2026-12-28 | https://job-boards.greenhouse.io/woolpert/jobs/4028315009 |
