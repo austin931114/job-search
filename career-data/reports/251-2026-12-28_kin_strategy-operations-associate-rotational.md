@@ -12,7 +12,7 @@
 **Posted:** 2026-12-11
 **Posting copy:** jds/251-2026-12-28_kin_strategy-operations-associate-rotational.md
 **PDF:** output/251-kin-strategy-operations-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
+**Status:** Applied 2026-12-28 (batch 7).
 
 **Apply.** The program prizes academic standing, structured problem solving and AI building, which the CV supports. It has no finance or consulting history, and applications close on December 30th, 2026.
 

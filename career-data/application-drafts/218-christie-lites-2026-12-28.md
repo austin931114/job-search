@@ -1,4 +1,4 @@
-Not submitted yet (prepared 2026-12-28 for the owner's batch 7).
+Not submitted yet: form filled in on 2026-12-28 (batch 7), waiting for the owner.
 
 # Application draft: Christie Lites, Agentic AI & Business Automation Specialist
 

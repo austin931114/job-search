@@ -12,7 +12,7 @@
 **Posted:** 2026-12-27
 **Posting copy:** jds/217-2026-12-28_makai-labs_ai-engineer.md
 **PDF:** output/217-makai-labs-ai-engineer-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
+**Status:** Evaluated 2026-12-28; form partly filled in for batch 7, waiting for the owner, not submitted.
 
 **Apply.** The duties (LLM workflows, retrieval, agents, structured outputs, prototype to reliable system) are very close to what the CV shows. The soft points are a target profile aimed at early career and a computer science background that the CV does not have.
 
