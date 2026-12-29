@@ -57,6 +57,8 @@ function broken(html) {
   if (open.length) return 'leaves ' + open.join() + ' open';
   return /undefined<|>undefined|\[object |\[\[[a-z][\w-]*( [\w-]+)*\]\]/.test(html) ? 'has a gap in its text' : '';
 }
+// The questions that a technical round begins with (first in data/plans.js) also come first in the technical sets of a final loop.
+const opens = (job) => ((W.PLANS.first[job] || {}).tech || '').split(' ');
 const words = (html) => String(html).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
 const W = full('?role=support'), A = W.Ask, SP = W.StudyPlan;
@@ -235,9 +237,9 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
     ((W.ASKED.jobs[job] || {})[kind] || []).forEach((x) => { const r = A.moved(x[0]); n[r] = (n[r] || 0) + x[1]; });
     // The technical sets of a final loop have the order of the technical round, and the others their own (tests/final-test.js). What a round
     // begins with (first in data/plans.js) stands in front whatever its number, and what only a posting names (named) has places of its own:
-    // never in the first five, and never later than two for each set from set 2 on.
+    // never in the first five, and never later than two for each set from set 2 on, not counting the technical sets.
     const named = ((W.PLANS.named[job] || {})[kind] || '').split(' ').filter(Boolean).map(A.moved), begins = ((W.PLANS.first[job] || {})[kind] || '').split(' ').concat(named).map(A.moved);
-    named.forEach((r, i) => { if (!(place[r] <= 5 * (2 + Math.floor(i / 2)) + 4)) late.push(id + ' ' + r); });
+    named.forEach((r, i) => { if (!(place[r] - l.slice(0, place[r]).filter((x) => x.tech).length <= 5 * (2 + Math.floor(i / 2)) + 4)) late.push(id + ' ' + r); });
     [[l.filter((x) => !x.tech && !begins.includes(x.ref)), kind, l], [l.filter((x) => x.tech), 'tech', A.list({ job, kind: 'tech' })]].forEach(([l, kind, whole]) => {
       const n = {}, total = {}, first = {}, all = {};
       ((W.ASKED.jobs[job] || {})[kind] || []).forEach((x) => { const r = A.moved(x[0]); n[r] = (n[r] || 0) + x[1]; all[r] = (all[r] || 0) + x[1] + (x[2] || 0) / 50; });
@@ -247,7 +249,7 @@ const refs = [...new Set(named.map(A.moved))], jobs = W.StudyMap.jobs().map((j) 
         // In a topic: most reported first. Between topics: a question never waits for a topic that has fewer reports in all
         // its questions. 50 reports on other rounds count as one. The technical sets of a final loop are cut already, and there a question
         // may come one set earlier when it is worth nearly as much (near in ask.js).
-        if (before && (all[x.ref] || 0) > (all[before] || 0) && n[x.ref] > 1) order.push(id + ' ' + before + ' before ' + x.ref);
+        if (before && (all[x.ref] || 0) > (all[before] || 0) && n[x.ref] > 1 && !(x.tech && opens(job).includes(before))) order.push(id + ' ' + before + ' before ' + x.ref);
         if (!before && !about(x.ref) && n[x.ref]) l.slice(0, i).forEach((y, k) => { if (!about(y.ref) && total[A.topicOf(y.ref)] * (x.tech && i - k <= 5 ? 1.25 : 1) < n[x.ref]) order.push(id + ' ' + y.ref + ' before ' + x.ref); });
         first[t] = x.ref;
       });

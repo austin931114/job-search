@@ -149,9 +149,9 @@ window.PLANS = {
     'calls': { recruiter: 'recruiter hire-leaving hire-pay hire-auth why hire-agency hire-rtr questions', tech: 'why project stories questions', final: 'hire-offer hire-checks why hire-pay questions stories project' },
     '_any': { recruiter: 'recruiter hire-leaving hire-pay hire-auth why questions hire-agency', final: 'stories why project pm-people hire-leaving questions ai-tools hire-offer hire-checks' }
   },
-  techSets: { 'aws-support': 2, 'it-gov': 2, devops: 2, 'dc-ops': 3, fde: 2, 'analytics-eng': 3, 'data-analyst': 2, 'data-eng': 2, 'data-sci': 2, 'ml-eng': 2, 'ai-eng': 2, swe: 2 },
+  techSets: { 'aws-support': 2, 'it-gov': 2, devops: 2, 'dc-ops': 3, 'dc-tech': 3, fde: 2, 'analytics-eng': 3, 'data-analyst': 2, 'data-eng': 2, 'data-sci': 2, 'ml-eng': 2, 'ai-eng': 2, swe: 2 },
   first: {
-    'dc-tech': { recruiter: 'hire#intro dct-shift', tech: 'dct-hire dct-diag', final: 'hire#customer hire#rootcause support#y-reflect hire#conflict hire#procedure' },
+    'dc-tech': { recruiter: 'hire#intro dct-shift', tech: 'dct-hire dct-diag', final: 'hire#intro hire#manager hire#customer hire#rootcause support#y-reflect' },
     procure: { tech: 'hire#manager' },
     'aws-support': { final: 'hire#intro hire#manager' },
     'it-gov': { final: 'hire#intro hire#manager' },
@@ -193,7 +193,7 @@ window.PLANS = {
     'ml-eng': { test: 'script:code-puzzle script:code-puzzle script', other: 'script:code-puzzle script:code-puzzle script:code-puzzle script design design design' },
     'ai-eng': { test: 'script:code-puzzle script:code-puzzle script:code-build script', other: 'script script script design design design script:code-puzzle script:code-puzzle' },
     'swe': { test: 'script:code-puzzle script:code-puzzle script:code-build', other: 'script:code-puzzle script:code-puzzle script:code-puzzle script:code-build design:design-blocks design:design-blocks script' },
-    'dc-tech': { test: 'judge judge mc,debug rank', other: 'mc,debug:hw mc,debug:hw fault rank:hw' },
+    'dc-tech': { test: 'judge judge mc,debug rank', other: 'fault:hw fault:hw mc,debug:hw rank:hw' },
     'dc-capacity': { test: 'calc', other: 'calc:dc-power calc:dc-capacity mc,debug:dc-capacity case' },
     procure: { test: 'calc', other: 'role:vendors case:spend calc' },
     pm: { test: 'judge', other: 'case mc,debug calc judge' }

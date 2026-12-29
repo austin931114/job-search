@@ -481,6 +481,7 @@ window.DATA_FILES = {
     "data/diagrams.js"
   ],
   "media": [
+    "data/cues.js",
     "data/media.js"
   ],
   "behavioral": [

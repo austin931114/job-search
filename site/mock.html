@@ -25,7 +25,9 @@
 .then .eyebrow { margin: 0; font-size: 0.82rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); }
 .then .asks { margin: 0.15rem 0 0.6rem; font-size: 1.12rem; font-weight: 600; line-height: 1.35; }
 .then { margin-top: 1.5rem; }
-.then .btn { min-height: 44px; }
+.then .btn, .keys .linkish { min-height: 44px; }
+.keys ul { margin: 0.25rem 0 0; padding-left: 1.2rem; font-size: 1.05rem; line-height: 1.6; }
+.keys ul:focus, .then .asks:focus { outline: none; }
 .then > p:last-child { margin-bottom: 0; }
 .score { margin: 0.5rem 0 1.25rem; }
 .score h1 { margin: 0 0 0.3rem; }
@@ -72,6 +74,8 @@
   var AMBER = 120, HOUR = 3600000, KEEP;
   // Nobody answers an interview question in less than this many seconds, so it can't be Got it.
   var SHORT = 5;
+  // How many questions in a row follow an answer at most.
+  var FOLLOW = 3;
   function list(k) { return q.get(k) ? q.get(k).split(',').filter(Boolean) : null; }
   var x = { set: Number(q.get('set')) || 0, topics: list('topic'), refs: P.getList(q.get('list')) || list('refs'), again: q.get('again') === '1', mine: q.get('mine') === '1', step: (/^(employer|ask)$/.exec(q.get('step')) || [''])[0], n: P.manyRead(q.get('n')) || P.many('mock', 5) }; // step: "Why this job" and "Your questions" in the list of a plan (day.js)
   var plan = null, S = null, timer = 0, open = ''; // open: the question whose answer is shown. plan: the plan that these questions belong to. S: { at, set, i, done, list: [{ ref, r, secs, pts, of, again }] }
@@ -91,7 +95,10 @@
     if (!c || !c.refs.length) { nothing(); return; }
     // The questions of the set first, then the earlier ones that are due again.
     var own = c.refs.length - (c.older || 0);
-    S = { at: Date.now(), run: P.startRun(), set: c.set || 0, i: 0, done: false, list: P.shuffle(c.refs.slice(0, own)).map(function (r) { return { ref: r }; }).concat(P.shuffle(c.refs.slice(own)).map(function (r) { return { ref: r, old: true }; })) };
+    // In a set, the question that was read last is never the first one here: it would test the last minute, not the memory.
+    var mix = P.shuffle(c.refs.slice(0, own));
+    if (c.set && own > 1 && mix[0] === c.refs[own - 1]) mix.push(mix.shift());
+    S = { at: Date.now(), run: P.startRun(), set: c.set || 0, i: 0, done: false, list: mix.map(function (r) { return { ref: r }; }).concat(P.shuffle(c.refs.slice(own)).map(function (r) { return { ref: r, old: true }; })) };
     A.load(c.refs, show, { src: false });
   }, { more: function () { return SP.cardFiles(X.plan()); } });
 
@@ -124,7 +131,7 @@
   function show() {
     var y = S.list[S.i], a = A.q(y.ref), t0 = P.awake();
     save(); open = '';
-    main.innerHTML = top(y) + '<article class="q" id="q"><h1 tabindex="-1">' + esc(spoken(a.ask)) + '</h1><p class="hint">Answer out loud or in your head.</p></article><div class="dock" id="dock"><button class="btn primary" id="done">I have answered</button></div>';
+    main.innerHTML = top(y) + '<article class="q" id="q"><h1 tabindex="-1">' + esc(spoken(a.ask)) + '</h1><p class="hint">Say your answer out loud. Where you have to be quiet, say it in your head.</p>' + (a.cues.length ? '<div class="keys"><button type="button" class="linkish" id="keys">Show key words</button></div>' : '') + '</article><div class="dock" id="dock"><button class="btn primary" id="done">I have answered</button></div>';
     window.Steps.use({ at: S.i, go: function (i) { clearInterval(timer); S.i = i; show(); }, items: S.list.map(function (z) { return { text: esc(spoken(A.q(z.ref).ask)), topic: A.q(z.ref).topicName, state: z.r === 'got' ? 'on' : z.r ? 'again' : '', note: z.again && !z.r ? 'Once more' : '', extra: z.again }; }) });
     window.scrollTo(0, 0);
     if (S.i) main.querySelector('h1').focus({ preventScroll: true });
@@ -133,6 +140,10 @@
       var s = Math.floor((P.awake() - t0) / 1000), c = document.getElementById('clock');
       c.textContent = clock(s); c.classList.toggle('long', s >= AMBER);
     }, 500);
+    // The key words are help for a first try. An answer with them counts as Not yet, so the question comes once more without them.
+    var keys = document.getElementById('keys');
+    y.keys = false;
+    if (keys) keys.onclick = function () { y.keys = true; keys.parentNode.innerHTML = '<ul tabindex="-1">' + a.cues.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>'; main.querySelector('.keys ul').focus({ preventScroll: true }); };
     document.getElementById('done').onclick = function () { clearInterval(timer); y.secs = Math.round((P.awake() - t0) / 1000); answer(y, a); };
   }
   // The words of the answer open their explanation, as on the reading page.
@@ -145,25 +156,37 @@
   function answer(y, a) {
     var log = A.saidNow(P.load().log || [])[A.keyOf(a.ref)] || [], last = log[log.length - 1], n = a.points.length;
     // One of the questions that they ask next, another one each time. A card of practice cases (#p-) has only other cases there.
-    var more = /#p-/.test(a.ref) ? [] : a.next, next = more.filter(function (z) { return z.a; }), then = next.length ? next[log.length % next.length] : more[0], box = document.createElement('div');
+    var more = /#p-/.test(a.ref) ? [] : a.next, next = more.filter(function (z) { return z.a; }), then = next.length ? next[log.length % next.length] : more[0], asked = 1, box = document.createElement('div');
     box.className = 'answer';
-    var quick = y.secs < SHORT, short = (KIND[a.shortKind] ? '<p class="kind">' + KIND[a.shortKind] + '</p>' : '') + '<p class="lead">' + a.short + '</p>';
+    var quick = y.secs < SHORT || y.keys, short = (KIND[a.shortKind] ? '<p class="kind">' + KIND[a.shortKind] + '</p>' : '') + '<p class="lead">' + a.short + '</p>';
     // The points to tick, and beside them (on a phone: under them) the answer in full and the question that comes next.
-    box.innerHTML = '<div><h2 tabindex="-1">What a good answer has</h2>' + (n ? '<p class="hint">' + (quick ? 'You took ' + X.many(y.secs, 'second') + ', so this one counts as Not yet.' : 'Tick what was in your answer.') + '</p><ul class="points">' + a.points.map(function (h, i) {
+    box.innerHTML = '<div><h2 tabindex="-1">What a good answer has</h2>' + (n ? '<p class="hint">' + (y.keys ? 'You used the key words, so this one counts as Not yet and comes back.' : quick ? 'You took ' + X.many(y.secs, 'second') + ', so this one counts as Not yet.' : 'Tick what was in your answer.') + '</p><ul class="points">' + a.points.map(function (h, i) {
       return '<li' + (last && last.pts && i < (last.of || 0) && last.pts.indexOf(i) < 0 ? ' class="missed-last"' : '') + '><label class="check"><input type="checkbox" data-i="' + i + '"><span>' + h + '</span></label></li>';
     }).join('') + '</ul>' : short) +
       (a.trap.length ? '<div class="trap"><b>' + esc(a.trapName || 'Common mistake') + '</b> ' + a.trap[0] + '</div>' : '') + '</div>' +
-      (n || then ? '<aside class="extra" aria-label="More about this question">' + myStory(y.ref) + (n ? '<h2>The 30-second answer</h2>' + short : '') + (then ? '<section class="then"><p class="eyebrow">Then they ask</p><p class="asks">' + then.q + '</p>' + (then.a ? '<button type="button" class="btn" data-show>Show the answer</button><p tabindex="-1" hidden>' + then.a + '</p>' : '') + '</section>' : '') + '</aside>' : '');
-    document.querySelector('#q .hint').remove();
+      (n || then ? '<aside class="extra" aria-label="More about this question">' + myStory(y.ref) + (n ? '<h2>The 30-second answer</h2>' + short : '') + (then ? '<section class="then">' + follow(then) + '</section>' : '') + '</aside>' : '');
+    [].forEach.call(document.querySelectorAll('#q .hint, #q .keys'), function (z) { z.remove(); });
     document.getElementById('q').insertAdjacentHTML('beforeend', K.tools(a.ref));
     document.getElementById('q').appendChild(box);
     open = a.ref;
     A.fix(box); words(box, a.ref); K.paint(box, a.ref);
     box.querySelector('h2').focus({ preventScroll: true });
     window.Steps.open(box);
-    // Think of the answer to the next question first: it comes with a tap, in the place of the button.
-    var tell = box.querySelector('[data-show]');
-    if (tell) tell.onclick = function () { var p = tell.nextElementSibling; p.hidden = false; tell.remove(); p.focus({ preventScroll: true }); };
+    // Think of the answer to the next question first: it comes with a tap, in the place of the button. Interviewers often ask two or three
+    // in a row, so the next one waits behind a button, up to FOLLOW.
+    function follow(z) { return '<p class="eyebrow">Then they ask</p><p class="asks" tabindex="-1">' + z.q + '</p>' + (z.a ? '<button type="button" class="btn" data-show>Show the answer</button><p tabindex="-1" hidden>' + z.a + '</p>' : ''); }
+    var then1 = box.querySelector('.then');
+    if (then1) then1.onclick = function (e) {
+      var b = e.target.closest('button'), p;
+      if (!b) return;
+      if (b.hasAttribute('data-show')) {
+        p = b.nextElementSibling; p.hidden = false; b.remove(); p.focus({ preventScroll: true });
+        if (asked < Math.min(FOLLOW, next.length)) then1.insertAdjacentHTML('beforeend', '<p><button type="button" class="btn" data-more>Next question</button></p>');
+      } else if (b.hasAttribute('data-more')) {
+        then1.innerHTML = follow(next[(log.length + asked++) % next.length]);
+        A.fix(then1); words(then1, a.ref); then1.querySelector('.asks').focus();
+      }
+    };
     var ul = box.querySelector('ul.points'), dock = document.getElementById('dock'), pts = [];
     if (ul) ul.addEventListener('change', function () {
       ul.classList.toggle('some', !!ul.querySelector('input:checked'));

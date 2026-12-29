@@ -9,6 +9,13 @@ window.INTERVIEW.linux = {
   title: "Linux for the technical interview",
   checked: "2026-12-22",
   sources: {
+    "hwd-psu": { t: "Lenovo SR650 V3: Power supply LEDs", u: "https://pubs.lenovo.com/sr650-v3/power_supply_leds" },
+    "hwd-led": { t: "Lenovo SR650 V3: Front panel LEDs", u: "https://pubs.lenovo.com/sr650-v3/server_front_panel_leds" },
+    "hwd-min": { t: "Dell PowerEdge R660: Minimum configuration to POST", u: "https://www.dell.com/support/manuals/en-us/poweredge-r660/r660_ism_pub/minimum-configuration-to-post?guid=guid-2ae0356f-12c2-4de0-b6fb-51507857e022&lang=en-us" },
+    "hwd-mem": { t: "Lenovo SR650 V3: Event FQXSFMA0026G, corrected memory errors", u: "https://pubs.lenovo.com/sr650-v3/FQXSFMA0026G" },
+    "hwd-l1": { t: "NVIDIA Cumulus Linux: Troubleshoot layer 1", u: "https://docs.nvidia.com/networking-ethernet-software/cumulus-linux-516/Monitoring-and-Troubleshooting/Troubleshooting-Network-Interfaces/Troubleshoot-Layer-1/" },
+    "hwd-clean": { t: "Cisco: Inspection and cleaning of fiber connections", u: "https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html" },
+    "hwd-sre": { t: "Google SRE book: Effective troubleshooting", u: "https://sre.google/sre-book/effective-troubleshooting/" },
     "al-crontimers": { t: "Amazon Linux 2023 guide: systemd timers replace cron", u: "https://docs.aws.amazon.com/linux/al2023/ug/cron.html" },
     "al-determ": { t: "Amazon Linux 2023 guide: Deterministic upgrades through versioned repositories on AL2023", u: "https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades.html" },
     "al-determ-usage": { t: "Amazon Linux 2023 guide: Using Deterministic upgrades through versioned repositories", u: "https://docs.aws.amazon.com/linux/al2023/ug/deterministic-upgrades-usage.html" },

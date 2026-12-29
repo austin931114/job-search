@@ -9,9 +9,120 @@
     { id: "service", title: "Services and jobs" },
     { id: "net", title: "Network, names and certificates" },
     { id: "box", title: "Containers and deployments" },
-    { id: "sim", title: "Simulations: practice like in the interview" }
+    { id: "sim", title: "Simulations: practice like in the interview" },
+    { id: "hw", title: "Server hardware in a data center" }
   ];
   G.scenarios = [
+    // ------------------------------------------------------------ server hardware: made-up faults for a data center technician.
+    // Each step says what you find. One step in each doesn't help, as in real work (research/92-question-format-and-cues-2026-12-29.md).
+    { id: "hw-dead", group: "hw", imp: "more", sim: true, title: "The server has no power",
+      says: "The server in position 20 of rack 12 is dead. There is no light on it.",
+      first: "Is it only this server? Since when? Did anybody work at this rack today?",
+      steps: [
+        { do: "Compare the label and the serial number with the ticket.", tells: "It is the right server. Its lights are all off." },
+        { do: "Look at the servers above and below it.", tells: "Most of them run, so the whole rack has power. One more server is dark, in position 22." },
+        { do: "Look at the lights of both power supplies.", tells: "No input light on either one. So the problem is before the power supplies. Two of them rarely fail at the same time. [[hwd-psu]]" },
+        { do: "Push in both cords at both ends, and try one good cord.", tells: "Nothing changes, so it is not the cord. Undo this step and write it down." },
+        { do: "Follow both cords to the power strips of the rack.", tells: "Both cords go to the same strip, side A. They should go to A and B. The server in position 22 is wired the same way." },
+        { do: "Look at strip A.", tells: "The breaker of one group of outlets is off. Both dark servers hang on this group." },
+        { do: "Stop before you switch it on. Tell your lead and facilities.", tells: "A breaker trips for a reason, such as too much load or a short circuit. Your site's procedure says who may switch it on again." }
+      ],
+      cause: "A breaker in power strip A had tripped, and both cords of the server went to that strip.",
+      proof: "Both input lights were dark, and the only other dark server hung on the same group of outlets.",
+      fix: "Facilities finds out why the breaker tripped. Then one cord of each server goes to side B, with an approved change, after a check that side B can carry the load. At the end, both supplies show input power.",
+      tell: "Two servers lost power because a breaker tripped. Both of their cords went to the same side. Facilities is looking for the reason. I ask for approval to move one cord of each server to side B.",
+      s: "hwd-psu" },
+
+    { id: "hw-post", group: "hw", imp: "more", sim: true, title: "The server has power, but no picture",
+      says: "We put more memory into this server. Now the fans run, but the screen stays black.",
+      first: "Which memory was added, and in which slots? Did the server start normally before?",
+      steps: [
+        { do: "Check the screen, its cable and its input.", tells: "The screen works at the next server. So this server does not finish its power-on checks (POST)." },
+        { do: "Read the lights at the front and the event log of the BMC, the small computer that manages the server.", tells: "The log names a memory problem, but not one clear slot. Look up the message in the guide of this model." },
+        { do: "Switch it off by the procedure, pull all cords, and put on the wrist strap.", tells: "Memory is a part that you change only without power." },
+        { do: "Seat the new memory modules again.", tells: "The screen stays black. So a loose module is not the cause, or not the only one." },
+        { do: "Take out only what was added last.", tells: "Now the server starts. So the fault is in the new modules, or in the way they were put in." },
+        { do: "Compare the new modules and their slots with the guide of the model.", tells: "Two of the new modules are of another type than the old ones. The guide does not allow the two types together." },
+        { do: "Put in the right modules, in the order of the guide, and start again.", tells: "The server starts and shows all of its memory." }
+      ],
+      cause: "Two of the new memory modules were of a type that does not work together with the old ones.",
+      proof: "The server started as soon as the new modules were out, and their labels showed another type.",
+      fix: "Use matching modules in the slots that the guide names. Then check the total memory and the event log, and send the wrong modules back.",
+      tell: "The new memory was of a type that does not work with the old one. The right modules are in now, and the server shows all of its memory.",
+      s: "hwd-min hwd-led" },
+
+    { id: "hw-dimm", group: "hw", imp: "more", sim: true, title: "The memory error stays after the repair",
+      says: "The log reports memory errors in slot A3. A technician already put in a new module. The errors are back.",
+      first: "Are the errors corrected or not? Does the number still rise? Is the server in use now?",
+      steps: [
+        { do: "Read the event log again, with the times.", tells: "New errors came after the repair, and again in slot A3. The server corrects them, but the number rises." },
+        { do: "Read in the ticket which slot was repaired.", tells: "The serial number shows that the new module is really in A3. So the repair was done in the right place." },
+        { do: "Agree on a time to switch the server off.", tells: "It still runs, so its owner chooses the time. If the errors can no longer be corrected, it is urgent." },
+        { do: "Exchange the modules of A3 and B3, when the guide allows it. Change nothing else.", tells: "Now you can see whether the error moves with the module or stays with the slot." },
+        { do: "Start the server, and read the log again.", tells: "The errors are still in A3, now with the other module. So both modules are good." },
+        { do: "Look at the slot, without power.", tells: "There is no dust and no damage that you can see. What is left is the slot, the processor or the system board." },
+        { do: "Hand it over with what you tested.", tells: "Give the log, both serial numbers and the result of the exchange. The next step follows the guide of the maker." }
+      ],
+      cause: "The fault is not in the memory module. It is in the slot, the processor or the system board.",
+      proof: "After the exchange, the error stayed in slot A3, although another module was in it.",
+      fix: "Don't put in a third module. Escalate, or order the next part by the guide of the maker. After that repair, the error count must stay the same.",
+      tell: "The new memory is fine. The error stays with the slot, so the fault is on the board or in the processor. I have handed it over with the log and my test.",
+      s: "hwd-mem" },
+
+    { id: "hw-drives", group: "hw", imp: "more", sim: true, title: "All data drives are gone",
+      says: "The server runs, but all eight data drives disappeared at the same moment.",
+      first: "Was anybody at the server? Is there a backup? Who owns the data?",
+      steps: [
+        { do: "Look at the drives, but pull none of them.", tells: "All eight lights are off. Eight drives rarely fail in the same second, so look for what they share." },
+        { do: "Read the event log and the log of the RAID controller.", tells: "Both logs show that all drives were lost at 10:42. The controller itself still answers." },
+        { do: "Ask what happened at 10:42.", tells: "A colleague changed a fan in this server at that time." },
+        { do: "Tell the owner, and ask about the backup before you go on.", tells: "Don't create a new array, and don't initialize anything. Both can destroy the data." },
+        { do: "Switch the server off by the procedure. Look at the backplane, the board that all the drives plug into.", tells: "The data cable is in its place. The power cable of the backplane is loose." },
+        { do: "Plug the power cable in, and start the server.", tells: "All eight lights are on." },
+        { do: "Check the array before anybody uses it.", tells: "The controller finds the array again. Follow its messages, and tell the owner before you confirm anything." }
+      ],
+      cause: "The power cable of the drive backplane came loose while somebody changed a fan.",
+      proof: "All drives went at the same moment, during work in the server, and the controller still answered.",
+      fix: "Plug the cable in, check the array and the data with the owner, and write down what happened. Add a look at the cables to the steps for changing a fan.",
+      tell: "The drives are fine. A power cable came loose during the work at 10:42. The drives are back, and I am checking the data with you before we go on.",
+      s: "hwd-sre" },
+
+    { id: "hw-link", group: "hw", imp: "more", sim: true, title: "The link stays down after the move",
+      says: "We moved this server to another rack. The fiber is plugged in, but the link is down.",
+      first: "Which port should it use? Did only the cable change, or the optics too?",
+      steps: [
+        { do: "Compare the port with the ticket, at both ends.", tells: "Both ends are in the right ports, and the switch port is switched on." },
+        { do: "Look at the link on the server.", tells: "`ethtool` says that no link is detected. The other links on this switch work." },
+        { do: "Compare the two optics and the fiber.", tells: "Both optics are of the short-reach type, and the fiber is aqua, multimode. They fit together." },
+        { do: "Read how much light each optic receives.", tells: "About minus 40 dBm at both ends. That means no light, and not only weak light." },
+        { do: "Make sure that the fiber is dark. Then look at the ends, clean them, and look again.", tells: "They are clean now, but the link is still down. Dirt was not the cause." },
+        { do: "Check that transmit on one side goes to receive on the other.", tells: "It doesn't. The two strands are in the wrong order, so each optic sends into the other one's sender." },
+        { do: "Swap the two strands at one end only.", tells: "The link comes up. The light is in the normal range at both ends." }
+      ],
+      cause: "The two strands of the fiber were swapped, so transmit went to transmit.",
+      proof: "Both optics sent light, and neither one received any.",
+      fix: "Swap the strands at one end. Then check the light and the error counters at both ends, and label the cable.",
+      tell: "The two strands of the fiber were in the wrong order after the move. The link is up now, and I am watching the counters for errors.",
+      s: "hwd-l1 hwd-clean" },
+
+    { id: "hw-hundred", group: "hw", imp: "more", sim: true, title: "One server is offline, and then a hundred",
+      says: "A server went offline ten minutes ago. While you walk there, a hundred more go offline.",
+      first: "Which servers are they? Where do they stand? Did anybody change something in the last hour?",
+      steps: [
+        { do: "Stop working on the one server.", tells: "A hundred servers don't break one by one in ten minutes. Now it is one large problem, not many small ones." },
+        { do: "Report it at once, before you know the cause.", tells: "Say what is offline, since when, and where you are going. Many customers can be affected." },
+        { do: "Make a list of what the servers share.", tells: "All of them stand in the same row. Servers in the next row work." },
+        { do: "Go to the row, and look at the lights. Stay out if you see smoke or water.", tells: "The servers have power and their fans run. So it is not the power, and not the servers. Look at the network next." },
+        { do: "Look at the link lights and the switches of the row.", tells: "The racks have links to their own switches. But the lines from these switches to the rest of the network are down." },
+        { do: "Ask for the changes of the last hour.", tells: "Fifteen minutes ago, somebody began a change on the network of this row." },
+        { do: "Give the network team what you know, and stay in contact.", tells: "They take the change back, because they own it. You check the lights in the row while they work." }
+      ],
+      cause: "A change on the network cut the connection of the whole row.",
+      proof: "All servers had power, only one row was affected, and the change began just before.",
+      fix: "The network team takes the change back. Then check the row, and the first server too, because it may have a problem of its own. Write down the times for the report.",
+      tell: "The servers in this row have power, but no connection to the network. It started right after a change. The network team is taking the change back, and I check the row while they work.",
+      s: "hwd-sre" },
+
     // ------------------------------------------------------------ getting in
     { id: "sc-timeout", group: "access", imp: "more", title: "SSH says \"Connection timed out\"",
       says: "I can't connect to my instance. SSH waits for a long time and then gives up.",

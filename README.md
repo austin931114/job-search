@@ -318,6 +318,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/89-technician-learning-kit-2026-12-28.md` | New questions, tasks and 45 videos for the technician interview: what reports name, what is judgment, and how the videos were checked |
 | `research/90-technician-fact-check-2026-12-28.md` | Fact check of the technician plan: reports that had the wrong job, questions that did not fit, 18 corrected sentences, videos checked by their transcripts, and what is not verified |
 | `research/91-technician-coverage-2026-12-29.md` | What the technician plan still lacked, compared with the posting and with new reports: 7 new questions, and the list `named` in the plans |
+| `research/92-question-format-and-cues-2026-12-29.md` | Which kinds of questions technicians get, and how heavy the answer pages are: six server faults, key words, follow-up questions in a row |
 
 ## How reliable the content is
 

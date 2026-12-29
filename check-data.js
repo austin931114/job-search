@@ -309,6 +309,19 @@ Object.keys(IV).forEach((k) => {
   notes.push('interview guide ' + k + ': ' + (g.topics || []).length + ' topics, ' + asked.length + ' model answers, ' + (g.scenarios || []).length + ' scenarios, ' + (g.practice || []).length + ' practice questions, ' + used.size + ' sources');
 });
 
+// In a task for a technician, the right option is not the longest by far: else a reader can score without knowing the subject
+// (research/92-question-format-and-cues-2026-12-29.md). Counted in words; the others need at least two thirds of its length on average.
+[].concat(...Object.values(W.SCEN || {})).filter((x) => x && /^dct-m/.test(x.id) && Array.isArray(x.options)).forEach((x) => {
+  const len = x.options.map((o) => String(o.t).split(/\s+/).length), rest = len.filter((n, i) => i !== x.a), mean = rest.reduce((a, b) => a + b, 0) / rest.length;
+  if (len[x.a] * 2 > mean * 3) bad('scen ' + x.id, 'the right option has ' + len[x.a] + ' words, the others about ' + Math.round(mean));
+});
+// data/cues.js: one short cue for each key point of a question that exists.
+Object.keys(W.CUES || {}).forEach((ref) => {
+  const c = W.CUES[ref].split('|');
+  if (!(W.ASKED.q || {})[ref] && !/^\w[\w-]*(#[\w-]+)?$/.test(ref)) bad('cues ' + ref, 'is no question');
+  c.forEach((t) => { if (!t.trim() || t.trim() !== t || t.split(' ').length > 6 || /\.$/.test(t)) bad('cues ' + ref, 'a cue has 1 to 6 words and no full stop: ' + t); });
+});
+
 // ---------------------------------------------------------------- the subject map (data/subjects.js, data/picks.js)
 // Every topic, pattern, case and section is on a subject page or linked from one, and no text is on two pages. Every question,
 // exercise and term has a subject.

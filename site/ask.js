@@ -319,6 +319,11 @@
     ['short', 'deep'].forEach(function (k) { o[k] = links(clean(o[k] || '')); });
     o.deep = figures(o.deep);
     ['points', 'trap'].forEach(function (k) { o[k] = o[k].map(clean); });
+    // data/cues.js: the few words that bring a key point back. cues: those of all points, or [] when a point has none.
+    var c = at(window.CUES, moved(ref)), m;
+    if (c && c.split('|').length === o.points.length) o.points = o.points.map(function (h, i) { return '<b>' + P().esc(c.split('|')[i]) + (/\?$/.test(c.split('|')[i]) ? '' : '.') + '</b> ' + h; });
+    o.cues = o.points.map(function (h) { m = /^\s*<(b|strong)>([\s\S]*?)<\/\1>/.exec(h); m = m ? m[2].replace(/<[^>]+>/g, '').replace(/[.:]\s*$/, '') : ''; return m.split(' ').length <= 6 ? m : ''; });
+    if (!o.cues.every(Boolean)) o.cues = [];
     // frame: a text with [blanks] to fill in. sample: an example, to be told with an own story. answer: say it as it is.
     o.shortKind = o.basis === 'frame' || /\[[^\]]{2,}\]/.test(o.short.replace(/<code\b[\s\S]*?<\/code>/g, '')) ? 'frame' : o.basis === 'sample' || o.basis === 'bridge' ? 'sample' : 'answer';
     o.next = o.next.map(function (x) { return { q: x.q, a: links(clean(x.a)) }; });
@@ -342,7 +347,7 @@
   // q(ref, o): one question. o: the plan to count in ({ job, card or mix, kind }); without it, the plan in the address, or all
   // reports. The answer (short to sources) is drawn when it is first read, so a list of questions costs nothing. loaded says
   // whether its files are there.
-  var MISTAKE = 'Common mistake', EMPTY = { short: '', shortKind: 'answer', points: [], trap: [], trapName: MISTAKE, next: [], deep: '', media: '', sources: '' };
+  var MISTAKE = 'Common mistake', EMPTY = { short: '', shortKind: 'answer', points: [], cues: [], trap: [], trapName: MISTAKE, next: [], deep: '', media: '', sources: '' };
   function q(ref, o) {
     ref = moved(ref);
     var id = isTask(ref) ? '' : topicOf(ref), s = id && subject(id), p = place(ref), a = asked(ref), x = null, c = null;

@@ -389,7 +389,7 @@ function mock(t, how, ticks) {
 }
 {
   const address = 'mock.html?set=1&' + PLAN + '&role=support', box = { local: {} }, t = look(open(address, box), 'mock, a question', 7), n = A.plan(o).sets[0].refs.length;
-  check('one question with its number and one button', t.at('.where') === 'Question 1 of ' + n && t.all('button').filter((b) => !b.hasAttribute('data-step') && !b.hasAttribute('data-q')).map(text).join() === 'I have answered', t.at('.where'));
+  check('one question with its number and one button', t.at('.where') === 'Question 1 of ' + n && t.all('button').filter((b) => !b.hasAttribute('data-step') && !b.hasAttribute('data-q') && b.id !== 'keys').map(text).join() === 'I have answered', t.at('.where'));
   check('no part of the answer before the tap', !t.body.querySelector('.answer') && !t.body.querySelector('[data-i]'));
   answered(t);
   look(t, 'mock, the answer', 24);
@@ -467,7 +467,7 @@ const fields = (t) => t.all('textarea, select, input').filter((e) => !/^(checkbo
 const buttons = (t, bar) => t.all((bar || '#dock') + ' button').map((b) => text(b) + (b.classList.contains('primary') ? '!' : '')).join(); // ! is the main one
 {
   const box = { local: {} }, t = open('mock.html?topic=dns&n=2&role=support', box);
-  same('a question has no field, and one button', [fields(t), t.at('#q .hint'), buttons(t)], [0, 'Answer out loud or in your head.', 'I have answered!']);
+  same('a question has no field, and one button', [fields(t), t.at('#q .hint'), buttons(t)], [0, 'Say your answer out loud. Where you have to be quiet, say it in your head.', 'I have answered!']);
   t.click('#done');
   same('an answer after 0 seconds is no answer: only Not yet, and the page says why', [fields(t), t.at('.answer .hint'), buttons(t)], [0, 'You took 0 seconds, so this one counts as Not yet.', 'Not yet!']);
   t.click('[data-r="again"]'); answered(t);
@@ -479,6 +479,28 @@ const buttons = (t, bar) => t.all((bar || '#dock') + ' button').map((b) => text(
   const list = open('review.html?tab=history&role=support', box), s = open(list.one('#list .rows2 a').getAttribute('href'), box);
   s.click(s.all('.past [data-area]')[1]);
   check('and the history says how many', of > 2 && s.at('.pane').includes('Your answer You had 2 of ' + of + ' key points. Read the answer'), s.at('.pane'));
+}
+
+// Key words before the answer, and several questions in a row after it (research/92-question-format-and-cues-2026-12-29.md).
+{
+  const t = open('mock.html?topic=hw&n=3&role=dc-tech', { local: {} }), q = t.w.Ask.q(Object.keys(t.w.CUES).find((ref) => t.w.Ask.topicOf(ref) === 'hw' && t.w.Ask.q(ref).ask === t.at('.q h1')));
+  same('each key point of a technician question has a cue in front, in bold', [q.points.length, q.cues.length, q.points[0].startsWith('<b>' + q.cues[0] + '.</b> ')], [5, 5, true]);
+  same('the key words wait behind a button', [t.at('#keys'), t.all('.keys li').length], ['Show key words', 0]);
+  t.click('#keys');
+  same('a tap shows them, and only them', [t.all('.keys li').map(text), t.all('[data-i]').length], [q.cues, 0]);
+  answered(t);
+  same('an answer with the key words counts as Not yet, and the page says why', [t.at('.answer .hint'), buttons(t), t.all('.keys').length], ['You used the key words, so this one counts as Not yet and comes back.', 'Not yet!', 0]);
+  const asks = [];
+  for (let i = 0; i < 5; i++) { asks.push(t.at('.then .asks')); if (t.body.querySelector('[data-show]')) t.click('[data-show]'); if (!t.body.querySelector('[data-more]')) break; t.click('[data-more]'); }
+  check('three questions follow one after another, each with its answer behind a button', asks.length === 3 && new Set(asks).size === 3, asks.join(' | '));
+  t.click('[data-r="again"]');
+  for (let i = 0; i < 9 && !/^Once more/.test(t.at('.where')); i++) { answered(t); t.click('[data-r="got"]'); }
+  same('the question comes once more, without the key words', [t.at('.q h1') === q.ask, t.all('.keys li').length, t.at('#keys')], [true, 0, 'Show key words']);
+}
+{
+  const all = (t) => t.w.CUES, t = open('mock.html?topic=hw&n=1&role=dc-tech&list=dct-diag', { local: {} }), A = t.w.Ask, bad = [];
+  Object.keys(all(t)).forEach((ref) => { if (!A.topicOf(ref)) bad.push(ref + ' is no question'); else if (A.q(ref).loaded && A.q(ref).cues.length !== A.q(ref).points.length) bad.push(ref + ' has ' + A.q(ref).points.length + ' points'); });
+  check('each line of data/cues.js belongs to a question and has a cue for each of its points', !bad.length, bad.join(', '));
 }
 
 // ---------------------------------------------------------------- quiz.html

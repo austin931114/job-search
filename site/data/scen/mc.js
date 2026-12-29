@@ -1237,22 +1237,22 @@ window.SCEN = (window.SCEN || []).concat([
     "asks": "dct-diag",
     "title": "Read the BMC event log",
     "scenario": "Ticket: \"Host rebooted twice overnight.\" You pull the BMC event log with `ipmitool sel elist`. What is the most likely cause, and what do you do first?",
-    "exhibit": "Composed example log\n 1a | 12/14/2026 | 23:02:11 | Memory ECC_Err | Correctable ECC | Asserted | DIMM A3\n 1b | 12/14/2026 | 23:40:56 | Memory ECC_Err | Correctable ECC | Asserted | DIMM A3\n 1c | 12/15/2026 | 01:13:20 | Memory ECC_Err | Correctable ECC | Asserted | DIMM A3\n 1d | 12/15/2026 | 02:05:47 | Memory ECC_Err | Uncorrectable ECC | Asserted | DIMM A3\n 1e | 12/15/2026 | 02:05:49 | System Event | OEM System Boot Event | Asserted\n 1f | 12/15/2026 | 04:31:02 | Memory ECC_Err | Uncorrectable ECC | Asserted | DIMM A3\n 20 | 12/15/2026 | 04:31:04 | System Event | OEM System Boot Event | Asserted",
+    "exhibit": "Composed example log, shortened\n Time | Source | Event | Place\n 23:02 | Memory | Correctable ECC | DIMM A3\n 23:40 | Memory | Correctable ECC | DIMM A3\n 01:13 | Memory | Correctable ECC | DIMM A3\n 02:05 | Memory | Uncorrectable ECC | DIMM A3\n 02:05 | System | Boot | \n 04:31 | Memory | Uncorrectable ECC | DIMM A3\n 04:31 | System | Boot | ",
     "options": [
       {
-        "t": "A failing DIMM in slot A3. Save the log, confirm the slot and serial, and follow the memory replacement process (cold swap, server drained).",
-        "why": "Correct. Rising correctable errors on one DIMM, then uncorrectable errors right before each reboot, point at that module. Save the evidence before anything else."
+        "t": "The memory module in slot A3 is failing. Save the log first.",
+        "why": "Correct. Rising correctable errors on one DIMM, then uncorrectable errors right before each reboot, point at that module. Save the evidence before anything else. Then confirm the slot and the serial number, and replace the module with the server switched off."
       },
       {
-        "t": "A power supply fault. Replace PSU 1.",
+        "t": "A power supply is failing. Change the first one, then watch.",
         "why": "No power supply event appears. The reboots line up with memory errors."
       },
       {
-        "t": "A software crash. Reinstall the operating system.",
+        "t": "The operating system crashes. Save the files, then install it again.",
         "why": "The hardware log shows an uncorrectable memory error seconds before each reboot. That is a hardware cause."
       },
       {
-        "t": "Clear the event log and watch whether it happens again.",
+        "t": "Nothing is clear yet. Clear the log, and see what comes back.",
         "why": "Clearing destroys the evidence and the pattern is already clear."
       }
     ],
@@ -1275,19 +1275,19 @@ window.SCEN = (window.SCEN || []).concat([
     "exhibit": "PSU 1: input LED green, output LED green, error LED off\nPSU 2: input LED off,   output LED off,   error LED off",
     "options": [
       {
-        "t": "PSU 2 has failed. Order a replacement.",
+        "t": "Power supply 2 has failed. Order a new one of the same type.",
         "why": "The input LED is off, so the supply is getting no AC. That is a feed or cord problem until proven otherwise."
       },
       {
-        "t": "PSU 2 has no input power. Check its power cord at both ends and whether the PDU outlet or feed it uses is live.",
+        "t": "Power supply 2 gets no power. Check its cord and its outlet.",
         "why": "Correct. Input off means no AC is reaching the supply. Check the cheap and likely causes first: a loose cord or a dead PDU outlet or feed."
       },
       {
-        "t": "Both supplies have failed.",
+        "t": "Both power supplies have failed. Switch the server off now.",
         "why": "PSU 1 shows normal input and output, and the server is running on it."
       },
       {
-        "t": "The system board has failed.",
+        "t": "The system board has failed. Plan a time to replace it.",
         "why": "Nothing points at the board. The evidence is on the input side of PSU 2."
       }
     ],
@@ -1310,19 +1310,19 @@ window.SCEN = (window.SCEN || []).concat([
     "exhibit": "Composed example output\nPersonalities : [raid1]\nmd0 : active raid1 sdb1[1](F) sda1[0]\n      976630464 blocks super 1.2 [2/1] [U_]\n\nunused devices: <none>",
     "options": [
       {
-        "t": "The array is healthy.",
+        "t": "The array is healthy. Close the alert, and check it again tomorrow.",
         "why": "`[2/1]` means one of two members is working, and `[U_]` shows one missing. `(F)` marks sdb1 as failed."
       },
       {
-        "t": "sdb1 has failed and the mirror runs on sda alone. Confirm the physical drive for sdb by serial, then fail, remove, replace and add it back under the change process.",
-        "why": "Correct. The mirror has no redundancy left, so the next pull must be the right drive. Match the serial (`lsblk -o NAME,SERIAL`) to the label before removal."
+        "t": "`sdb1` has failed. Find that drive by its serial number first.",
+        "why": "Correct. The mirror has no redundancy left, so the next pull must be the right drive. Match the serial (`lsblk -o NAME,SERIAL`) to the label before removal. Then fail, remove, replace and add it back, under the change process."
       },
       {
-        "t": "sda1 has failed. Replace sda.",
+        "t": "`sda1` has failed. Replace the drive `sda`, and add it back.",
         "why": "`(F)` is on sdb1, not sda1. Pulling sda would take the only working member and lose the array."
       },
       {
-        "t": "Run `mdadm --create` to make a new array.",
+        "t": "The array is broken. Make a new one with `mdadm --create`.",
         "why": "Create builds a new array and can destroy the data. This is a member replacement."
       }
     ],
@@ -1345,19 +1345,19 @@ window.SCEN = (window.SCEN || []).concat([
     "exhibit": "Composed example DOM readings\nPort   Temp(C)  Tx(dBm)  Rx(dBm)  Rx Low Alarm  Rx Low Warn\nEth1/7  38.2    -1.1     -40.0     -13.9         -9.9",
     "options": [
       {
-        "t": "The switch optic is overheating.",
+        "t": "The optic in the switch is too hot, so it switched its light off.",
         "why": "38 C is a normal module temperature."
       },
       {
-        "t": "No light reaches the switch receiver: check the patch at the server end, the polarity (Tx and Rx swapped) and the cleanliness, one change at a time.",
-        "why": "Correct. The switch transmits normally, but Rx is at the floor value. Light from the server is not arriving. A recabling job makes a swapped pair or wrong port likely."
+        "t": "No light comes from the server side, for example because of swapped strands.",
+        "why": "Correct. The switch transmits normally, but Rx is at the floor value. Light from the server is not arriving. A recabling job makes a swapped pair or wrong port likely. Check the patch at the server end, the order of the strands and the cleanliness, one at a time."
       },
       {
-        "t": "The switch optic transmitter is dead.",
+        "t": "The optic in the switch can't send any more and has to be replaced.",
         "why": "Tx is -1.1 dBm, which is a normal transmit level."
       },
       {
-        "t": "The link is fine; -40 dBm is normal.",
+        "t": "The light is normal at -40 dBm, so the fault is in the settings.",
         "why": "-40 dBm is far below the low alarm of -13.9 dBm. It means no usable light."
       }
     ],
@@ -1380,19 +1380,19 @@ window.SCEN = (window.SCEN || []).concat([
     "exhibit": "Composed example output (abridged)\nSMART overall-health self-assessment test result: PASSED\nID# ATTRIBUTE_NAME          VALUE WORST THRESH RAW_VALUE\n  5 Reallocated_Sector_Ct   088   088   010    312\n197 Current_Pending_Sector  100   100   000    48\n198 Offline_Uncorrectable   100   100   000    48",
     "options": [
       {
-        "t": "The drive is healthy because the health test says PASSED.",
+        "t": "The drive is healthy, because the health test at the top says PASSED.",
         "why": "PASSED only means no attribute crossed its vendor threshold yet. Hundreds of reallocated sectors and 48 pending sectors show a drive that is wearing out."
       },
       {
-        "t": "The drive is degrading: many sectors were remapped and 48 are pending or uncorrectable. Raise it for a proactive replacement with the array owner.",
+        "t": "The drive is getting worse. Plan its replacement with the owner.",
         "why": "Correct. Attributes 5, 197 and 198 with non-zero raw values are classic early warnings. RAID 6 still has redundancy, so this is a planned swap, not a rush."
       },
       {
-        "t": "The cable is bad.",
+        "t": "The drive is fine, but its cable is bad. Replace the cable.",
         "why": "A cable fault shows as interface CRC errors (attribute 199), not as pending sectors on the media."
       },
       {
-        "t": "Pull the drive now without telling anyone.",
+        "t": "The drive is dead. Pull it now, and tell the owner later.",
         "why": "Changes are coordinated. Pulling a drive without the owner knowing can collide with other work, such as a rebuild."
       }
     ],
@@ -1414,19 +1414,19 @@ window.SCEN = (window.SCEN || []).concat([
     "scenario": "A server was just installed. You press the power button and nothing happens. The front power LED is blinking fast, about four times a second. Both power supplies show input LED green. What should you do?",
     "options": [
       {
-        "t": "Replace the power supplies.",
+        "t": "Replace both power supplies, because the server gets too little power.",
         "why": "Both supplies show input power, and the server was just plugged in, so the controller is probably still starting. If the fast blink does not stop after some minutes, suspect the power of the system board."
       },
       {
-        "t": "Wait until the management controller finishes starting (the LED changes to a slow blink), then press the power button again.",
+        "t": "Wait until the light blinks slowly, then press the button again.",
         "why": "Correct. On the Lenovo SR650 V3, a fast blink means the XCC is initializing and the server is not ready to power on. A slow blink means standby."
       },
       {
-        "t": "Hold the power button for 30 seconds.",
+        "t": "Hold the power button for 30 seconds, then let it go.",
         "why": "A long press is a force-off on many servers. It does not speed up the controller start."
       },
       {
-        "t": "Reseat all DIMMs.",
+        "t": "Pull the cords, and seat all of the memory modules again.",
         "why": "Nothing points at memory yet. The server has not tried to start."
       }
     ],
@@ -2214,15 +2214,15 @@ window.SCEN = (window.SCEN || []).concat([
         "why": "It does show a little less, because the system keeps some. But 8 times 32 is 256, and here a whole module is missing."
       },
       {
-        "t": "The server does not see the module in slot 6. The ticket stays open: plan a time to switch off, reseat it, and check again.",
-        "why": "Correct. Both commands agree: one module of 32 GB is missing. Often it is not seated well. If reseating does not help, exchange it with another one to find out whether the module or the slot is bad."
+        "t": "The module in slot 6 is missing. Plan a time to switch off.",
+        "why": "Correct. Both commands agree: one module of 32 GB is missing. Often it is not seated well. If reseating does not help, exchange it with another one to find out whether the module or the slot is bad. The ticket stays open until all 256 GB show."
       },
       {
-        "t": "The system needs a newer kernel to see 256 GB.",
+        "t": "The system needs a newer kernel before it can see 256 GB.",
         "why": "The second command reads what the firmware reports, and the firmware does not see the module either."
       },
       {
-        "t": "Pull module 6 and push it in again now, while the server runs.",
+        "t": "Slot 6 has a loose module. Push it in now, while it runs.",
         "why": "Memory is not hot-swap in a normal server. Power off, and all cords out first."
       }
     ],
@@ -2245,19 +2245,19 @@ window.SCEN = (window.SCEN || []).concat([
     "exhibit": "Composed example output (abridged)\n$ ethtool eth0\n  Speed: 25000Mb/s\n  Link detected: yes\n\n$ ethtool -S eth0 | grep crc\n  rx_crc_errors: 10412\n\n(one minute later)\n  rx_crc_errors: 11873",
     "options": [
       {
-        "t": "The link is up, so the network is fine. Send the ticket to the owner of the application.",
+        "t": "The link is up, so the network is fine. Send the ticket to the application team.",
         "why": "Link detected only means that both ends hear each other. About 1,400 damaged packets in one minute is not fine."
       },
       {
-        "t": "The errors are old. They were counted since the last start.",
+        "t": "The errors are old. They were counted since the last start, so ignore them.",
         "why": "That could be true for one reading. The second one is higher, so it happens now."
       },
       {
-        "t": "Damaged packets arrive now. Read the light at both ends, clean and reseat, then swap one part at a time.",
-        "why": "Correct. A CRC counter that rises often points at the cable, the optic, dirt or the port. One change at a time shows which one."
+        "t": "Damaged packets arrive right now. Check the light, then clean and reseat both ends.",
+        "why": "Correct. A CRC counter that rises often points at the cable, the optic, dirt or the port. One change at a time shows which one. If that does not help, swap one part at a time."
       },
       {
-        "t": "Set the speed to 10 gigabit at the server, and close the ticket.",
+        "t": "The speed is wrong. Set it to 10 gigabit at the server, and close the ticket.",
         "why": "Both ends need the same speed, so the link would go down. And the cause would stay."
       }
     ],
@@ -2280,19 +2280,19 @@ window.SCEN = (window.SCEN || []).concat([
     "exhibit": "Composed example output (abridged)\n$ ipmitool sdr elist\nInlet Temp   | ok  | 22 degrees C\nCPU1 Temp    | cr  | 94 degrees C\nCPU2 Temp    | ok  | 58 degrees C\nFan 1        | ok  | 14800 RPM\nFan 2        | ok  | 14600 RPM\nFan 3        | ok  | 14700 RPM\nFan 4        | ok  | 14900 RPM",
     "options": [
       {
-        "t": "At the cooling of the room: call facilities.",
+        "t": "At the cooling of the room: tell facilities that the air is too warm.",
         "why": "The air at the front has 22 degrees, and the neighbors are normal. The room is fine."
       },
       {
-        "t": "At the fans: replace all four.",
+        "t": "At the fans: replace all four, because they turn too slowly.",
         "why": "All four turn, and fast. They work hard because processor 1 is hot."
       },
       {
-        "t": "At processor 1: its heat sink, its thermal paste, and the air baffle over it. Plan a time to switch off.",
-        "why": "Correct. Cool air comes in, all fans turn, and only one of two processors is hot. So the heat does not get from that chip into the air."
+        "t": "At processor 1: its heat sink, its paste and its air baffle.",
+        "why": "Correct. Cool air comes in, all fans turn, and only one of two processors is hot. So the heat does not get from that chip into the air. Plan a time to switch the server off before you open it."
       },
       {
-        "t": "At the sensor: a value of 94 can only be wrong.",
+        "t": "At the sensor: a value of 94 degrees can only be a wrong reading.",
         "why": "It could be wrong, but fast fans fit a real problem. Treat it as real until you know better."
       }
     ],
@@ -2315,19 +2315,19 @@ window.SCEN = (window.SCEN || []).concat([
     "exhibit": "Composed example output (abridged)\n$ sudo dmesg | tail -4\nsd 2:0:0:0: [sdc] Unrecovered read error\nI/O error, dev sdc, sector 48213504\nsd 2:0:0:0: [sdc] Unrecovered read error\nI/O error, dev sdc, sector 48213512\n\n$ lsblk -o NAME,SIZE,SERIAL\nsda  1.8T  ZX11A7Q2\nsdb  1.8T  ZX11B0M4\nsdc  1.8T  ZX11C9K8",
     "options": [
       {
-        "t": "At `sdc`, serial ZX11C9K8: read its health with `smartctl -a /dev/sdc`, and check the state of the array before anybody pulls it.",
-        "why": "Correct. The log names one disk, and `lsblk` gives the serial number to find it. The state of the array says whether it is safe to replace it now."
+        "t": "At the disk `sdc`: read its health, and check the state of the array.",
+        "why": "Correct. The log names one disk, and `lsblk` gives the serial number to find it. The state of the array says whether it is safe to replace it now. Read its health with `smartctl -a /dev/sdc`."
       },
       {
-        "t": "At bay 3, because c is the third letter.",
+        "t": "At the drive in bay 3, because c is the third letter. Pull it now.",
         "why": "The letter does not tell the bay, and it can change after a restart. The serial number tells which drive it is."
       },
       {
-        "t": "At the network card, because the server is slow.",
+        "t": "At the network card, because a slow server often has a slow link.",
         "why": "Nothing in the log points there. The disk reports read errors."
       },
       {
-        "t": "Restart the server to clear the errors.",
+        "t": "At no device yet: restart the server, and see if the errors come back.",
         "why": "The messages disappear from the screen, and the bad sectors stay. The restart also puts load on a drive that fails."
       }
     ],
