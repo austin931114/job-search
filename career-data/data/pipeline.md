@@ -915,7 +915,7 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [x] #-- | https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/AI-Engineer-4--AI-Foundations-_R1005134-1 | skipped (triage FAIL 1.5: posted McLean, VA pay $197,300-$225,100, above the $150K ceiling; src: scan 2026-12-16)
 - [x] #-- | https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Data-Engineer-4--Python--PySpark--AWS-_R1001960 | skipped (triage FAIL 1.5: posted McLean, VA pay $197,300-$225,100, above the $150K ceiling; src: scan 2026-12-16)
 - [x] #-- | https://micron.eightfold.ai/careers?pid=45630589&domain=micron.com | skipped (triage FAIL 1.5: 8-10+ years; $133,000-$227,000; src: scan 2026-12-16)
-- [x] #-- | https://micron.eightfold.ai/careers?pid=45944870&domain=micron.com | skipped (triage FAIL 1.0: hands-on fab equipment work (pumps, chillers, abatement); src: scan 2026-12-16)
+- [x] #275 | https://micron.eightfold.ai/careers?pid=45944870&domain=micron.com | Micron | New College Grad - Fab Support Engineer | N/A | PDF ✅
 - [x] #-- | https://job-boards.greenhouse.io/starburst/jobs/5455394008 | skipped (triage FAIL: Pacific time zone only, required question "Are you in PST timezone?"; $95,000-$125,000; src: deep research 2026-12-15)
 - [x] #-- | https://job-boards.greenhouse.io/starburst/jobs/5430686008 | skipped (triage FAIL: $180,000-$225,000 above ceiling; 5+ years; 25% travel; src: deep research 2026-12-15)
 - [x] #-- | https://jobs.lenovo.com/en_US/careers/JobDetail/AI-Data-Specialist/83607 | skipped (triage FAIL: $120,600-$184,920 mostly above $150K ceiling; 5+ years; src: deep research 2026-12-15)
