@@ -11,7 +11,7 @@
 **Pay:** not posted
 **Posted:** 2026-12-07
 **Posting copy:** jds/292-2026-12-29_owkin-waiv-board_customer-support-engineer.md
-**PDF:** not made yet
+**PDF:** output/292-owkin-customer-support-eng-cv-yong-nan-chang-2026-12-29.pdf
 **Status:** Evaluated 2026-12-29; not submitted.
 
 **Apply.** LLM agents, APIs, SQL and Python match. No history of running a support queue; pay not posted.

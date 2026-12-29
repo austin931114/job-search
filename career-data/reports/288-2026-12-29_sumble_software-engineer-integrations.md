@@ -11,7 +11,7 @@
 **Pay:** not posted
 **Posted:** 2026-12-10
 **Posting copy:** jds/288-2026-12-29_sumble_software-engineer-integrations.md
-**PDF:** not made yet
+**PDF:** output/288-sumble-software-eng-integrations-cv-yong-nan-chang-2026-12-29.pdf
 **Status:** Evaluated 2026-12-29; not submitted.
 
 **Apply.** Python, API integrations, SQL and client work match. Frontend depth is lighter; pay not posted.

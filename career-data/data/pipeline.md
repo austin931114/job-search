@@ -234,7 +234,7 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [x] #252 | https://recruiting.paylocity.com/Recruiting/Jobs/Details/4727263 | Corelation | Vendor Technical Specialist | 3.5/5 | PDF ❌
 
 - [ ] https://jobs.ashbyhq.com/aurora-operations-inc/fcb3a054-12de-4438-af1e-37758310293f | Aurora Innovation | IT Support Specialist I | Pittsburgh, PA · Remote · Pittsburgh, Pennsylvania, United States | posted: 2026-12-22 | note: rules read 3.9: $79K-$119K, 2+ years, remote label, but the text asks for office days (entry level)
-- [x] #292 | https://jobs.ashbyhq.com/owkin/44e6fc3e-513c-455c-b5f3-cc88fc565c02 | Owkin (Waiv board) | Customer Support Engineer | 3.9/5 | PDF ❌
+- [x] #292 | https://jobs.ashbyhq.com/owkin/44e6fc3e-513c-455c-b5f3-cc88fc565c02 | Owkin (Waiv board) | Customer Support Engineer | 3.9/5 | PDF ✅
 - [ ] https://jobs.ashbyhq.com/trm-labs/c97e44bb-bb04-458b-86aa-dc79376a740f | TRM Labs | Customer Success Systems, Revenue Ops | United States · South America · Buenos Aires, Argentina · São Paulo, Brazil · Remote | posted: 2026-12-11 | note: rules read 3.9: pay not posted, remote US
 - [ ] https://carilionclinic.wd12.myworkdayjobs.com/external_careers/job/Remote/EPIC-Application-Analyst--MyChart_R164203 | carilionclinic | EPIC Application Analyst II- MyChart | Remote | note: rules read 3.8: $77K-$115K, 2+ years, remote US
 - [ ] https://carilionclinic.wd12.myworkdayjobs.com/external_careers/job/Remote/EPIC-APPLICATION-ANALYST-II---Cadence-SER_R164245 | carilionclinic | EPIC APPLICATION ANALYST II - Cadence/SER | Remote | note: rules read 3.8: $77K-$115K, 2+ years, remote US
@@ -288,7 +288,7 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [x] #-- | https://jobicy.com/jobs/171505-technical-support-engineer-ii-channel-data-management-cdm | Vendavo | Technical Support Engineer II - Channel Data Management | skipped (evaluated 2026-12-28: 1.0, Non-US hire: the text places the job in India on the Hyderabad team, despite the aggregator's US label.)
 - [ ] https://jobicy.com/jobs/171466-business-analyst-workforce-development-software | Career Team | Business Analyst - Workforce Development Software | USA | posted: 2026-12-25 | yrs: 2+ | note: rules read 3.5 (2026-12-28): pay not posted, 2+ years, remote US; estimate, not from the posting: area pay for management analysts (BLS May 2025, all levels) 25th percentile $101,400, median $126,830
 - [ ] https://builtin.com/job/si-business-analyst/9597758 | OIP Insurtech | SI Business Analyst | Remote · United States | 90000-110000 | posted: 2026-12-28 | yrs: none stated
-- [x] #287 | https://builtin.com/job/gtm-ai-engineer/13981941 | Motive | GTM AI Engineer | 4.2/5 | PDF ❌
+- [x] #287 | https://builtin.com/job/gtm-ai-engineer/13981941 | Motive | GTM AI Engineer | 4.2/5 | PDF ✅
 - [ ] https://builtin.com/job/bilingual-insurance-verification-specialist-remote/12291038 | Globe Life | Bilingual Insurance Verification Specialist (Remote) | Remote · USA | posted: 2026-12-28 | yrs: none stated
 - [ ] https://builtin.com/job/bilingual-insurance-verification-specialist-remote/12275575 | Globe Life | Part-Time Bilingual Insurance Verification Specialist (Remote) | Remote · USA | posted: 2026-12-28 | yrs: none stated
 - [ ] https://builtin.com/job/customer-success-manager/13984248 | Alpha II | Customer Success Manager | Remote · United States | posted: 2026-12-28 | yrs: none stated
@@ -352,7 +352,7 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://apply.workable.com/j/0B7DA11B0B | Bask Health | Solutions Engineer | United States · Remote | posted: 2026-11-17 | note: rules read 4.3: pay not posted, 2+ years, remote US; estimate, not from the posting: area pay for sales engineers (BLS May 2025, all levels) 25th percentile $132,240, median $153,410
 
 - [ ] https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Remote/System-Software-Engineer_JR2032388 | NVIDIA | System Software Engineer | US, CA, Remote | posted: 2026-12-28 | yrs: 3+
-- [x] #285 | https://jobs.bechtel.com/global/en/job/302421/AI-Engineer | Bechtel | AI Engineer | 4.5/5 | PDF ❌
+- [x] #285 | https://jobs.bechtel.com/global/en/job/302421/AI-Engineer | Bechtel | AI Engineer | 4.5/5 | PDF ✅
 - [ ] https://www.governmentjobs.com/careers/alexandria/jobs/5588462/safe-streets-program-manager | City of Alexandria | Safe Streets Program Manager | Alexandria, VA | yrs: unread
 - [ ] https://jobicy.com/jobs/173091-project-manager-international-production | BAMKO | Project Manager, International Production | USA | posted: 2026-12-29 | yrs: 3-5 | note: rules maybe 2.8 (2026-12-29): $85K-$125K, 3-5 years, remote US (years in apparel required)
 - [ ] https://jobicy.com/jobs/173010-client-success-manager-enterprise | Doximity | Client Success Manager, Enterprise | USA | posted: 2026-12-29 | yrs: 4+ | note: rules maybe 2.9 (2026-12-29): $91K-$138K, 4+ years, remote US (years in healthcare required)
@@ -386,14 +386,14 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [x] #-- | https://job-boards.greenhouse.io/kellerpostman/jobs/5329074007 | Keller Postman | Data Integrity Operations Specialist | skipped (evaluated 2026-12-29: 2.8, the work is staffing and workload management for an audit team at a law firm)
 - [ ] https://apply.workable.com/j/55B24A4BBF | Prointegrate | Software Engineer - Backend - Remote | United States · Remote | posted: 2026-12-16 | note: rules read 4.2: pay not posted, remote US; estimate, not from the posting: area pay for software developers (BLS May 2025, all levels) 25th percentile $123,720, median $154,930
 - [x] #-- | https://jobs.lever.co/truetandem/da6e31b4-7a89-4c09-859b-5a2a65ee9604 | truetandem | Software Systems Engineer | skipped (evaluated 2026-12-29: 2.6, C# .NET, React and SQL Server are all required, and the CV has no .NET product work)
-- [x] #289 | https://job-boards.greenhouse.io/lazarusenterprises/jobs/5325992007 | Lazarus | Forward Deployed Software Engineer | 4.0/5 | PDF ❌
+- [x] #289 | https://job-boards.greenhouse.io/lazarusenterprises/jobs/5325992007 | Lazarus | Forward Deployed Software Engineer | 4.0/5 | PDF ✅
 - [x] #299 | https://apply.workable.com/j/BE7400E512 | Pavago (staffing, client not named) | Data Engineer | 3.4/5 | PDF ❌
-- [x] #291 | https://jobs.lever.co/lucidworks/68b9129f-0eeb-4c62-b3bb-ccb132ef37cc | Lucidworks | Client Success Engineer | 4.0/5 | PDF ❌
-- [x] #288 | https://apply.workable.com/j/DDA441A229 | Sumble | Software Engineer (Integrations) | 4.1/5 | PDF ❌
-- [x] #293 | https://job-boards.greenhouse.io/pathward/jobs/6276367004 | Pathward | BI Software Engineer II (Req 1336) | 3.8/5 | PDF ❌
+- [x] #291 | https://jobs.lever.co/lucidworks/68b9129f-0eeb-4c62-b3bb-ccb132ef37cc | Lucidworks | Client Success Engineer | 4.0/5 | PDF ✅
+- [x] #288 | https://apply.workable.com/j/DDA441A229 | Sumble | Software Engineer (Integrations) | 4.1/5 | PDF ✅
+- [x] #293 | https://job-boards.greenhouse.io/pathward/jobs/6276367004 | Pathward | BI Software Engineer II (Req 1336) | 3.8/5 | PDF ✅
 - [ ] https://apply.workable.com/j/4BCDA6E3D9 | Pavago | Software Engineer | United States · Remote | posted: 2026-12-08 | note: rules read 4.2: pay not posted, remote US; estimate, not from the posting: area pay for software developers (BLS May 2025, all levels) 25th percentile $123,720, median $154,930
 - [x] #301 | https://jobs.ashbyhq.com/aleph/d6551957-1628-4a09-8910-8c1fe571c8e2 | Aleph | RevOps Engineer | 3.3/5 | PDF ❌
-- [x] #286 | https://jobs.lever.co/bluesight/8a3408a8-6909-4b66-92c1-98a5c80ba0a9 | Bluesight | Data Engineer | 4.4/5 | PDF ❌
+- [x] #286 | https://jobs.lever.co/bluesight/8a3408a8-6909-4b66-92c1-98a5c80ba0a9 | Bluesight | Data Engineer | 4.4/5 | PDF ✅
 - [x] #-- | https://job-boards.greenhouse.io/zoo/jobs/4757764005 | Zoo | Technical Writer | skipped (evaluated 2026-12-29: 2.5, 3+ years of technical writing with a portfolio required)
 - [x] #-- | https://job-boards.greenhouse.io/coherehealth/jobs/8208449003 | Cohere Health | Integration Support Analyst | skipped (evaluated 2026-12-29: 2.7, 3+ years with healthcare integrations (FHIR, X12) asked)
 - [x] #-- | https://jobs.ashbyhq.com/zip/6afa02a1-82ed-4479-a04b-b01ea05a6422 | zip | Solutions Delivery Manager - Intake & Orchestration | skipped (evaluated 2026-12-29: 2.0, 8+ years of software implementations required)
@@ -403,7 +403,7 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [x] #-- | https://jobs.ashbyhq.com/iceye/9dc49b37-2a22-4e94-9af3-d4312f366cd8 | iceye | AI Solutions Engineer | skipped (evaluated 2026-12-29: 2.0, hybrid job based in Espoo, Finland)
 - [x] #300 | https://apply.workable.com/j/65C974DB3A | Pavago (staffing, client not named) | AI Automation Specialist | 3.4/5 | PDF ❌
 - [x] #-- | https://jobs.ashbyhq.com/cohere/603cdc81-013f-48fb-98f1-ec3e69e0bfbf | cohere | RevOps Deal Desk Analyst | skipped (evaluated 2026-12-29: 2.4, 3+ years in deal desk or sales operations required, and pay is posted in Canadian dollars)
-- [x] #290 | https://job-boards.greenhouse.io/medicalinformaticsengineering/jobs/4551466009 | Enterprise Health (Medical Informatics Engineering) | Data Migration Engineer | 4.0/5 | PDF ❌
+- [x] #290 | https://job-boards.greenhouse.io/medicalinformaticsengineering/jobs/4551466009 | Enterprise Health (Medical Informatics Engineering) | Data Migration Engineer | 4.0/5 | PDF ✅
 - [ ] https://apply.workable.com/j/BC247ACE71 | Procon Consulting | Business Analyst | Tampa, United States · Remote | posted: 2026-12-14 | note: rules read 4.1: pay not posted, remote US; estimate, not from the posting: area pay for management analysts (BLS May 2025, all levels) 25th percentile $101,400, median $126,830
 - [x] #303 | https://job-boards.greenhouse.io/bestpass/jobs/4734695006 | Fleetworthy | Implementation Specialist, Enterprise | 3.2/5 | PDF ❌
 - [x] #-- | https://job-boards.greenhouse.io/planetlabs/jobs/8431751 | Planet | Infrastructure Solutions Engineer | skipped (evaluated 2026-12-29: 2.5, people near an office work there 3 days a week, and the nearest office is in Washington, DC)

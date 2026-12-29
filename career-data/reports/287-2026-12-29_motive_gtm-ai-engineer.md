@@ -11,7 +11,7 @@
 **Pay:** $112,000-$140,000 (Virginia falls under "other locations")
 **Posted:** 2026-12-28
 **Posting copy:** jds/287-2026-12-29_motive_gtm-ai-engineer.md
-**PDF:** not made yet
+**PDF:** output/287-motive-gtm-ai-engineer-cv-yong-nan-chang-2026-12-29.pdf
 **Status:** Evaluated 2026-12-29; not submitted.
 
 **Apply.** Agents, MCP, token cost work and Python match closely. Full stack enterprise years are partial; possible non-compete.
