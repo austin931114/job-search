@@ -12,7 +12,7 @@
 **Posted:** not shown
 **Posting copy:** jds/229-2026-12-28_agent-iq_ai-nlp-data-engineer.md
 **PDF:** output/229-agent-iq-nlp-engineer-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; form filled in for batch 7, waiting for the owner, not submitted.
+**Status:** Applied 2026-12-28 (batch 7, sent by the owner).
 
 **Apply.** The work is building NLP and generative AI models and the pipelines around them, which the CV supports well. Check that the opening is still active, because the page shows no date.
 
