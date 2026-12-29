@@ -75,13 +75,13 @@ Closing soon: Kin on 2026-12-30. Climate Cabinet has a priority deadline of 2027
 | 3.5 | Carrot | [Software Engineer](https://job-boards.greenhouse.io/carrotfertility/jobs/6270410004) | Remote | $98K-$120K | 254 | AI-assisted building and cloud match; thin .NET/TypeScript depth. Likely coding test. Second Carrot application in 30 days. |
 | 3.5 | Obviant | [Data Scientist](https://jobs.ashbyhq.com/obviant/4fb80f55-7f3b-4507-8a55-e142e2c68bf8) | Arlington, VA · Remote | $140K-$160K | 255 | Messy data, NLP, Spark match; years partial, no entity resolution, forecasting or dbt/Airflow. Pay near the ceiling. |
 
-### Batch 7: 12 submitted, 5 open
+### Batch 7: 13 submitted, 4 open
 
 The owner approved 10 of the 17 drafts on 2026-12-28. Submitted the same day, each with a confirmation page: HomeVision (220), Veryon (223), Orderful (224), Included Health (225), Runlayer (226), Aledade (228), memoryBlue (230) and Ediphi (232).
 
-The owner sent the last two, Cohere Health (222) and Agent IQ (229), the same day; both show a confirmation page. Later that evening the owner approved the rest. Kin (251) and Climate Cabinet (227) were submitted, each with a confirmation page.
+The owner sent the last two, Cohere Health (222) and Agent IQ (229), the same day; both show a confirmation page. Later that evening the owner approved the rest. Kin (251), Climate Cabinet (227) and Christie Lites (218) were submitted, each with a confirmation page.
 
-Still open, waiting for the owner: Christie Lites (218, form filled in), Makai Labs (217, form partly filled in), OpenSesame (219), ClassLink (216) and Premier NX (221).
+Still open, waiting for the owner: Makai Labs (217) and OpenSesame (219), both partly filled in, ClassLink (216) and Premier NX (221).
 
 The owner chose the jobs scored 3.8 and up, plus Kin. The 17 drafts with their own CVs are in `career-data/application-drafts/`: ClassLink (216), Makai Labs (217), Christie Lites (218), OpenSesame (219), HomeVision (220), Premier NX (221), Cohere Health (222), Veryon (223), Orderful (224), Included Health (225), Runlayer (226), Climate Cabinet (227), Aledade (228), Agent IQ (229), memoryBlue (230), Ediphi (232) and Kin (251, closes 2026-12-30).
 

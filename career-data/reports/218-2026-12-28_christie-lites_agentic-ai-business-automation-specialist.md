@@ -12,7 +12,7 @@
 **Posted:** 2026-12-21
 **Posting copy:** jds/218-2026-12-28_christie-lites_agentic-ai-business-automation-specialist.md
 **PDF:** output/218-christie-lites-ai-automation-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; form filled in for batch 7, waiting for the owner, not submitted.
+**Status:** Applied 2026-12-28 (batch 7).
 
 **Apply.** The core of the job, building AI agents with tools, approvals and checks for business teams, is work the CV shows directly. The one real gap among the requirements is experience with a named workflow automation platform.
 

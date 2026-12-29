@@ -12,7 +12,7 @@
 **Posted:** 2026-12-02
 **Posting copy:** jds/219-2026-12-28_opensesame_applied-ai-engineer-internal-automation.md
 **PDF:** output/219-opensesame-ai-engineer-cv-yong-nan-chang-2026-12-28.pdf
-**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
+**Status:** Evaluated 2026-12-28; form partly filled in for batch 7, waiting for the owner, not submitted.
 
 **Apply.** The duties match the CV closely: taking AI proofs of concept to production, RAG, automation and infrastructure as code. The wide range and selective hiring are the only cautions.
 
