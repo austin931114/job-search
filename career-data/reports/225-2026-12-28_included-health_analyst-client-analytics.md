@@ -11,8 +11,8 @@
 **Pay:** $74,810 - $140,000 base
 **Posted:** 2026-11-30
 **Posting copy:** jds/225-2026-12-28_included-health_analyst-client-analytics.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/225-included-health-analyst-cv-yong-nan-chang-2026-12-28.pdf
+**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
 
 **Apply.** SQL and Python reporting automation, data models and data quality match the CV directly. Looker and healthcare data are the only clear gaps, and the posting calls Looker a plus.
 

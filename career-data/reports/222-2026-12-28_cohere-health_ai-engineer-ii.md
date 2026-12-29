@@ -11,8 +11,8 @@
 **Pay:** $125,000 to $145,000 annually, plus bonus
 **Posted:** 2026-12-09
 **Posting copy:** jds/222-2026-12-28_cohere-health_ai-engineer-ii.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/222-cohere-health-ai-engineer-cv-yong-nan-chang-2026-12-28.pdf
+**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
 
 **Apply.** This is a close match: backend services for AI agents, model deployment and monitoring, and data preparation. The design interviews and the thinner evidence for formal evaluation suites are the main risks.
 

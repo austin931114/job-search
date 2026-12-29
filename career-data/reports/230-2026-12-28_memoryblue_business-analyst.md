@@ -11,8 +11,8 @@
 **Pay:** not posted
 **Posted:** 2026-12-08
 **Posting copy:** jds/230-2026-12-28_memoryblue_business-analyst.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/230-memoryblue-analyst-cv-yong-nan-chang-2026-12-28.pdf
+**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
 
 **Apply.** A hybrid Northern Virginia analytics role where SQL, Python, dashboards, statistics and data modeling all have CV evidence. The gaps are thin sales funnel knowledge and a line about senior or lead duties and mentoring analysts; pay is not shown.
 

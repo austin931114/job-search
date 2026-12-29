@@ -11,8 +11,8 @@
 **Pay:** not posted
 **Posted:** 2026-12-22
 **Posting copy:** jds/226-2026-12-28_runlayer_applied-ai-engineer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/226-runlayer-ai-engineer-cv-yong-nan-chang-2026-12-28.pdf
+**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
 
 **Apply.** The LLM work asked for, agents, retrieval and structured extraction with internal users, is what the CV shows. The posting asks for a strong full-stack engineer, which the CV supports only partly, and the bar at this company is likely high.
 

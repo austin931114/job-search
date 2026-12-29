@@ -3,7 +3,7 @@
 **Date:** 2026-12-28
 **Archetype:** Data, Analytics and Automation (rank 2)
 **Score:** 3.8/5
-**Decision:** Apply
+**Decision:** Skip
 **Legitimacy:** High Confidence. Employer's own Ashby board, detailed and current. The text repeats one section, which is only an editing slip.
 **Work Auth:** not stated
 **URL:** https://jobs.ashbyhq.com/snowflake/e8b43774-6ade-4c0a-ab68-9d92fc4ace7b
@@ -12,9 +12,9 @@
 **Posted:** 2026-11-24
 **Posting copy:** jds/231-2026-12-28_snowflake_strategic-finance-analyst-ii-ai-data-systems.md
 **PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**Status:** SKIP 2026-12-28.
 
-**Apply.** An early career builder role in data and AI automation that fits the CV closely. Remote status from Virginia is unclear, so check it before applying.
+**Skip (changed 2026-12-28).** Hybrid job at the Menlo Park, CA office on the employer's own job board, not fully remote. The first reading was: An early career builder role in data and AI automation that fits the CV closely. Remote status from Virginia is unclear, so check it before applying.
 
 ## A) Role Summary
 

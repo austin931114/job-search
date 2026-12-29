@@ -11,8 +11,8 @@
 **Pay:** $80,000 to $110,000
 **Posted:** not shown
 **Posting copy:** jds/221-2026-12-28_premier-nx_associate-solution-architect.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/221-premier-nx-architect-cv-yong-nan-chang-2026-12-28.pdf
+**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
 
 **Apply.** An associate solutions role with a stated growth path, asking for 2 to 5 years and a broad technical base that the CV covers well. The flags are travel up to 25% and limited direct pre-sales evidence.
 

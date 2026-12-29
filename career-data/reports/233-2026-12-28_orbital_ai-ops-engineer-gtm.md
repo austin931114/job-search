@@ -3,7 +3,7 @@
 **Date:** 2026-12-28
 **Archetype:** Applied AI without a LeetCode loop (rank 4)
 **Score:** 3.8/5
-**Decision:** Apply
+**Decision:** Skip
 **Legitimacy:** High Confidence
 **Work Auth:** not stated
 **URL:** https://jobs.ashbyhq.com/orbital/c611ac8a-86f8-4962-b4dd-0832bc352c4f
@@ -12,9 +12,9 @@
 **Posted:** 2026-11-13
 **Posting copy:** jds/233-2026-12-28_orbital_ai-ops-engineer-gtm.md
 **PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**Status:** SKIP 2026-12-28.
 
-**Apply.** An early-career build role for AI agents and integrations where the CV's strongest work applies directly. Check that it is open to remote work from Virginia, and expect the sales and CRM side to be new.
+**Skip (changed 2026-12-28).** Hybrid job at the New York office on the employer's own job board, not fully remote. The first reading was: An early-career build role for AI agents and integrations where the CV's strongest work applies directly. Check that it is open to remote work from Virginia, and expect the sales and CRM side to be new.
 
 ## A) Role Summary
 

@@ -11,8 +11,8 @@
 **Pay:** $124,000 - $167,000 base, plus annual bonus and equity
 **Posted:** 2026-12-23
 **Posting copy:** jds/228-2026-12-28_aledade_software-engineer-ii-backend-data.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/228-aledade-software-eng-cv-yong-nan-chang-2026-12-28.pdf
+**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
 
 **Apply.** The CV meets the SQL, pipeline, container and CI/CD parts well, and the full-stack requirement reasonably. The risks are a likely coding test and a pay range whose top is above the owner's ceiling signal.
 

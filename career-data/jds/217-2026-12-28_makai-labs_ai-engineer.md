@@ -1,4 +1,5 @@
-URL: https://jobicy.com/jobs/172190-ai-engineer-10
+URL: https://jobs.ashbyhq.com/makai-labs/a350e730-8d80-4528-9d41-497acbd01223
+Also listed: https://jobicy.com/jobs/172190-ai-engineer-10
 Title: AI Engineer
 Location: Remote · United States
 Pay field: $115,000 - $130,000

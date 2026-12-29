@@ -11,8 +11,8 @@
 **Pay:** $99,750-$105,250
 **Posted:** 2026-12-18
 **Posting copy:** jds/227-2026-12-28_climate-cabinet_data-engineer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/227-climate-cabinet-data-eng-cv-yong-nan-chang-2026-12-28.pdf
+**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
 
 **Apply.** A solid data engineering fit at a pay level on target. The strongly preferred political or civic data experience is absent, and the start date is not until February 2027.
 

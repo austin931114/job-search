@@ -4,15 +4,15 @@
 **Archetype:** Applied AI without a LeetCode loop (rank 4)
 **Score:** 4.2/5
 **Decision:** Apply
-**Legitimacy:** Proceed with Caution. The link is a Jobicy aggregator page, not the employer's own posting, so it needs confirming on an employer page before a draft.
+**Legitimacy:** High Confidence. The employer's own Ashby board has the same text and pay (checked 2026-12-28). It gives the employment type as Contract and lists New York, California, Massachusetts, Texas, New Jersey and North Carolina, not Virginia.
 **Work Auth:** not stated
-**URL:** https://jobicy.com/jobs/172190-ai-engineer-10
+**URL:** https://jobs.ashbyhq.com/makai-labs/a350e730-8d80-4528-9d41-497acbd01223
 **Location:** Remote · United States ("Fully remote role, Eastern time zone")
 **Pay:** $115,000 - $130,000
 **Posted:** 2026-12-27
 **Posting copy:** jds/217-2026-12-28_makai-labs_ai-engineer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/217-makai-labs-ai-engineer-cv-yong-nan-chang-2026-12-28.pdf
+**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
 
 **Apply.** The duties (LLM workflows, retrieval, agents, structured outputs, prototype to reliable system) are very close to what the CV shows. The soft points are a target profile aimed at early career and a computer science background that the CV does not have.
 

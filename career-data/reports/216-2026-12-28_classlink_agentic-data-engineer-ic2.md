@@ -11,8 +11,8 @@
 **Pay:** $105,000 to $115,000
 **Posted:** not shown
 **Posting copy:** jds/216-2026-12-28_classlink_agentic-data-engineer-ic2.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/216-classlink-data-engineer-cv-yong-nan-chang-2026-12-28.pdf
+**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
 
 **Apply.** The required stack (Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, ETL, AI-assisted development) is close to a line-by-line match with the CV. The weaker points are the depth of AWS work and a likely coding test.
 

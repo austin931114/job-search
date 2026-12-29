@@ -11,8 +11,8 @@
 **Pay:** $85,000 to $135,000 depending on location, experience and talent level
 **Posted:** 2026-12-07
 **Posting copy:** jds/220-2026-12-28_homevision_data-analytics-engineer.md
-**PDF:** not made yet
-**Status:** Evaluated 2026-12-28; not submitted.
+**PDF:** output/220-homevision-data-engineer-cv-yong-nan-chang-2026-12-28.pdf
+**Status:** Evaluated 2026-12-28; draft ready for batch 7, not submitted.
 
 **Apply.** A strong data role match: pipelines, modeling, dashboards and AI automation on a cloud warehouse. dbt and Redshift are learnable gaps.
 
