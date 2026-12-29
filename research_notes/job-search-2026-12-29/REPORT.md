@@ -53,7 +53,7 @@ The owner approved both in chat, also going over the limit of 2 per employer. Ea
 
 ## Search of the afternoon, with Amazon
 
-The scanner, the title review, the JazzHR reader, the board sweep, Amazon's own search (2,373 jobs in Virginia) and three web searches ran. Of the postings waiting, the most promising were read in full. Not checked by hand today: NOVEC, Arlington County, VCCS, Dice and the other sites that `_custom.md` lists. 733 postings of the board sweep are left for the next run.
+The scanner, the title review, the JazzHR reader, the board sweep, Amazon's own search (2,373 jobs in Virginia) and three web searches ran. Of the postings waiting, the most promising were read in full. The local sites were left out here and checked later the same day (see "Recheck of the evening"). 733 postings of the board sweep are left for the next run.
 
 ### Apply
 
@@ -100,3 +100,21 @@ The owner approved these in chat. Each one listed here ended on the employer's c
 | 291 | Lucidworks | [Client Success Engineer](https://jobs.lever.co/lucidworks/68b9129f-0eeb-4c62-b3bb-ccb132ef37cc) | 4.0 | $110,000-$150,000 |
 | 286 | Bluesight | [Data Engineer](https://jobs.lever.co/bluesight/8a3408a8-6909-4b66-92c1-98a5c80ba0a9) | 4.4 | $110,000-$130,000 |
 | 293 | Pathward | [BI Software Engineer II (Req 1336)](https://job-boards.greenhouse.io/pathward/jobs/6276367004) | 3.8 | $72,000-$120,000 |
+
+## Recheck of the evening: Senior titles, Google and the local sites
+
+The owner changed the rule for Senior titles: such a job still drops, unless its own posting asks for little experience. The tools now open a Senior posting and keep it when it asks for 3 years or fewer. A posting that names no years still drops.
+
+Two rechecks ran with the new rule: the jobs that the scans of the last days had dropped (1,441), and the board sweep (1,517). 310 postings could not be read, among them builtin.com, GovernmentJobs, Dell, Bechtel and part of Capital One. 92 of these are in Northern Virginia.
+
+| Source | Result |
+|---|---|
+| Google careers | 88 jobs in Virginia, none a clear fit. Closest: Technical Program Manager I, Colocation Infrastructure, Reston, which asks for data center and network infrastructure experience |
+| NOVEC | 17 jobs, no new fit |
+| NRECA | 13 jobs, no fit |
+| PBS | 5 jobs, no open fit |
+| Arlington County | 33 jobs, no fit. The scanner now reads this board |
+| VCCS | nothing new in Northern Virginia |
+| M.C. Dean | nothing newer than 12 days |
+| Dice | seven days, 30 miles: no clear fit |
+| VHC Health, EMCOR | not checked: their job sites have no address |

@@ -4768,6 +4768,19 @@ tracked_companies:
     provider: oraclecloud
     enabled: true
     notes: "McLean HQ. About 4,300 jobs, mostly at hotels; the location filter keeps Northern Virginia and remote US. Corporate roles are in McLean."
+  - name: Arlington County Government
+    careers_url: https://fa-exkk-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs
+    provider: oraclecloud
+    enabled: true
+    notes: "Added 2026-12-29. The county's own job board; the page arlingtonva.gov refuses programs."
+  - name: Google
+    provider: google
+    google:
+      queries: ["data center", "technician", "data analyst", "data engineer", "customer engineer", "program manager", "operations"]
+      location: "Virginia, USA"
+    max_pages: 1
+    enabled: true
+    notes: "Added 2026-12-29. Only first pages: Google's robots.txt does not allow page= links."
   - name: Microsoft (Virginia)
     careers_url: https://apply.careers.microsoft.com/careers?domain=microsoft.com
     provider: eightfold

@@ -3,7 +3,7 @@
 // Run from the repository root: node tests/job-tools-test.mjs
 // The postings here are made up. It asks no site for anything, touches no file and does not need career-ops.
 import { LIMITS, checkJob, checkPlace, payHere, specialField, toolsIn, travelPercent, yearsNeeded } from '../tools/job-rules.mjs';
-import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromPage, fromPaylocity, fromWorkable, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
+import { fromAshby, fromBamboo, fromGreenhouse, fromLever, fromOracle, fromPage, fromPaylocity, fromWorkable, openReader, paylocityJobs, postingKey, textOf } from '../tools/read-posting.mjs';
 import { bestFirst, decisionOf, decisionsOf, foldRepeats, markPipeline, noPayNotes, openRecords, placeKey, readPipeline, readTracker, reason, readLine, recordsOf, report, sameJob } from '../tools/prescreen.mjs';
 import { dueBoards, greenhouseTargets, looksRight, mayAsk, mergePools, poolsText, readPools, sweep, SYSTEMS, waitUntil } from '../tools/board-sweep.mjs';
 import { gatesText } from '../tools/form-gates.mjs';
@@ -22,8 +22,12 @@ const REMOTE = 'Remote, United States';
 const verdict = (title, more = {}, extra = {}) => checkJob({ title, company: 'Example', location: REMOTE, ...more }, extra);
 for (const title of ['Technical Support Engineer', 'Implementation Specialist', 'Associate Data Analyst', 'Solutions Engineer I', 'Customer Success Manager', 'IT Support Specialist', 'GTM Engineer', 'Onboarding Specialist', 'Revenue Operations Analyst', 'Customer Success Manager, Mid-Market - Legal'])
   check(`passes: ${title}`, verdict(title).verdict !== 'skip', verdict(title).line);
-for (const [title, why] of [['Senior Data Analyst', 'level'], ['Staff Engineer', 'level'], ['Team Lead, Support', 'level'], ['Software Engineer IV', 'level'], ['Manager, Customer Support', 'level'], ['Registered Nurse Analyst', 'field'], ['Events Marketing Coordinator', 'field'], ['Account Executive', 'field'], ['Customer Support Specialist - Spanish', 'language'], ['Teaching Assistant, Part-Time', 'part-time']])
+for (const [title, why] of [['Senior Principal Analyst', 'level'], ['Senior Manager, Support', 'level'], ['Staff Engineer', 'level'], ['Team Lead, Support', 'level'], ['Software Engineer IV', 'level'], ['Manager, Customer Support', 'level'], ['Registered Nurse Analyst', 'field'], ['Events Marketing Coordinator', 'field'], ['Account Executive', 'field'], ['Customer Support Specialist - Spanish', 'language'], ['Teaching Assistant, Part-Time', 'part-time']])
   check(`stops: ${title}`, verdict(title).stops.some((s) => s.startsWith(why)), verdict(title).line);
+// "Senior" alone (owner, 2026-12-29): the years that the posting asks for decide, not the title.
+check('Senior: the title alone is no stop', !verdict('Senior Data Analyst').stops.length, verdict('Senior Data Analyst').line);
+for (const [min, ok] of [[0, true], [2, true], [3, true], [5, false], [null, false]])
+  check(`Senior: ${ok ? 'passes' : 'stops'} when the posting asks for ${min ?? 'no stated'} years`, verdict('Senior Data Analyst', { text: 'Strong SQL and clear writing.' }, { years: { min, display: min == null ? '' : `${min}+` } }).stops.some((s) => s.startsWith('level')) === !ok, verdict('Senior Data Analyst', { text: 'Strong SQL.' }, { years: { min } }).line);
 check('"Mid/Senior" is no stop, but gets a note', !verdict('Data Analyst (Mid/Senior)').stops.length && /mixed level/.test(verdict('Data Analyst (Mid/Senior)').line), verdict('Data Analyst (Mid/Senior)').line);
 check('an employer that is not named is a stop', verdict('Data Analyst', { company: 'Jobgether' }).stops.includes('employer not named'));
 check('a target title scores above a manager of projects', verdict('Support Engineer').score > verdict('Project Manager').score);
@@ -293,12 +297,16 @@ same('a repeat under a similar name counts once; two teams, or two jobs without 
 same('what to add: `read` first, the last week first in it, and never a job the add-on rules out', [bestFirst(found).map((j) => j.url), bestFirst(found, 1).map((j) => j.url)], [['u3', 'u1', 'u4'], ['u3']]);
 same('a line of a list: only a real date counts as one', [readLine('https://x.co/1 | Acme | Data Analyst | Remote | 2026-12-20'), readLine('- [ ] https://x.co/2 | Acme | Data Analyst | Remote | soon').posted, readLine('https://x.co/3')], [{ url: 'https://x.co/1', company: 'Acme', title: 'Data Analyst', place: 'Remote', posted: '2026-12-20' }, '', { url: 'https://x.co/3', company: '', title: '', place: '', posted: '' }]);
 
+const oracle = fromOracle({ items: [{ Title: 'Senior Data Center Technician', PrimaryLocation: 'Ashburn, VA, United States', ExternalDescriptionStr: '<p>Checks cabling.</p>', ExternalPostedStartDate: '2026-12-01T11:40:39+00:00', requisitionFlexFields: [{ Prompt: 'Years', Value: '0 to 2+ years' }, { Prompt: 'Relocation', Value: 'No' }] }] });
+same('Oracle: title, place, date and the years field', [oracle.title, oracle.location, oracle.posted, oracle.text], ['Senior Data Center Technician', 'Ashburn, VA, United States', '2026-12-01', 'Required: 0 to 2+ years of experience\nChecks cabling.']);
+same('Oracle: no job behind the link means closed', fromOracle({ items: [] }), { closed: true });
+
 // ---------------------------------------------------------------- the board sweep
 const known = { busy: [200, '2026-12-22', '2026-12-20'], quiet: [200, '2026-12-20', ''], old: [200, '2026-12-10', '2026-10-01'], gone: [404, '2026-12-20', ''], today: [200, '2026-12-23', '2026-12-22'] };
 same('busy boards first, then unread ones, then those a week old', dueBoards(['gone', 'old', 'quiet', 'new', 'busy', 'today'], known, '2026-12-23'), ['busy', 'new', 'old']);
 same('a board may have the name of a built-in word', dueBoards(['constructor', 'toString'], {}, '2026-12-23'), ['constructor', 'toString']);
 check('looksRight: title and place', looksRight({ title: 'Data Analyst', company: 'x', place: 'Reston, VA' }) && !looksRight({ title: 'Data Analyst', company: 'x', place: 'Austin, TX' }) && !looksRight({ title: 'Data Analyst', company: 'x', place: 'Seattle' }));
-const boards = { a: { jobs: [{ id: 1, title: 'Data Analyst', location: { name: 'Remote - US' }, first_published: '2026-12-20' }, { id: 2, title: 'Senior Data Analyst', location: { name: 'Remote - US' } }] } };
+const boards = { a: { jobs: [{ id: 1, title: 'Data Analyst', location: { name: 'Remote - US' }, first_published: '2026-12-20' }, { id: 2, title: 'Staff Data Analyst', location: { name: 'Remote - US' } }] } };
 const state = {};
 const got = await sweep(SYSTEMS.greenhouse, ['a', 'b'], state, { today: '2026-12-23', until: Date.now() + 5000, gapMs: 0, get: async (url) => { const b = /boards\/([^/]+)/.exec(url)[1]; if (!boards[b]) throw Object.assign(new Error('HTTP 404'), { status: 404 }); return boards[b]; } });
 same('a sweep keeps the fitting job and remembers both boards', [got.jobs.map((j) => j.url), state], [['https://job-boards.greenhouse.io/a/jobs/1'], { a: [200, '2026-12-23', '2026-12-20'], b: [404, '2026-12-23', ''] }]);

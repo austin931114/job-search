@@ -15,7 +15,7 @@ Read `private/career-profile/profile-private.md` together with this file, before
 ## Your Target Roles
 
 Ranked in the candidate's order of preference. Rank 1 is the top choice. Since 2026-12-18 the search is broad: any title in config/profile.yml target_roles is in scope, including data center capacity and deployment, DCIM, project controls, coordinators, and Mandarin bilingual roles.
-Level for every archetype: entry or mid. Never senior, staff, principal, or director.
+Level for every archetype: entry or mid. Never staff, principal, or director. Senior only when the posting itself asks for 3 years or fewer (owner, 2026-12-29).
 
 | Rank | Archetype | Typical titles | What they buy |
 |------|-----------|----------------|---------------|
@@ -41,7 +41,7 @@ config/profile.yml under `dealbreakers`.
    - Examples: Aldie, Chantilly, Centreville, South Riding, Ashburn, Sterling, Dulles, Herndon, Reston, Leesburg, Manassas, Gainesville, Haymarket, Fairfax, Tysons, McLean, Vienna, Arlington, Alexandria, Falls Church, Springfield, Woodbridge.
    - Excluded: Washington DC, anywhere in Maryland, and Virginia outside Northern Virginia. Ask the owner about edge places such as Fauquier or Stafford County.
    - Fully remote US jobs are fine.
-2. **No senior, staff, principal, or director roles, and no role with base pay mostly above $150,000** (a sign the level is too high).
+2. **No senior, staff, principal, or director roles** (a Senior title passes when the posting itself asks for 3 years or fewer; no years stated means no; owner, 2026-12-29)**, and no role with base pay mostly above $150,000** (a sign the level is too high).
 3. **No low-pay remote-hands, cabling-only, field service, or licensed electrical trade jobs.**
 
 Amazon and AWS postings are allowed again (owner, 2026-12-22: "i can also apply to other amazon job now"). The rule against them is lifted. The cap of 2 applications per employer in 30 days in `_custom.md` still applies to Amazon unless the owner says yes to more.
