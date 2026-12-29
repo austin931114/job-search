@@ -175,6 +175,24 @@ export function fromBamboo(data) {
     questions,
   };
 }
+// Oracle Recruiting (Oracle, Hilton, Navy Federal, Vertiv, Inova and others). The page itself is empty: its own data has
+// the posting. Fields such as "Years: 0 to 2+ years" stand beside the text, so they are added to it.
+export const ORACLE = /^(https:\/\/[a-z0-9.-]+\.oraclecloud\.com)\/hcmUI\/CandidateExperience\/.*?\/sites\/([^/?#]+)\/(?:requisitions\/(?:preview|job)|job)\/(\d+)/i;
+export function fromOracle(data) {
+  const j = data?.items?.[0];
+  if (!j) return { closed: true };
+  const fields = (j.requisitionFlexFields ?? []).filter((f) => f?.Prompt && f.Value && !/^no$/i.test(String(f.Value).trim()));
+  return {
+    title: j.Title ?? '',
+    location: list([j.PrimaryLocation, ...(j.secondaryLocations ?? []).map((l) => l.Name), /remote/i.test(j.WorkplaceType ?? '') ? 'Remote' : /hybrid/i.test(j.WorkplaceType ?? '') ? 'Hybrid' : '']),
+    text: [
+      ...fields.map((f) => (/^years\b/i.test(f.Prompt) && /year/i.test(f.Value) ? `Required: ${f.Value} of experience` : `${f.Prompt}: ${f.Value}`)),
+      textOf(j.ExternalDescriptionStr), textOf(j.ExternalResponsibilitiesStr), textOf(j.ExternalQualificationsStr),
+    ].filter(Boolean).join('\n'),
+    pay: '',
+    posted: day(j.ExternalPostedStartDate),
+  };
+}
 // Paylocity. A board is a page that carries its jobs as data, a posting is a page with marked parts.
 const pageData = (html) => { try { return JSON.parse(/window\.pageData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/.exec(html)[1]); } catch { return null; } };
 export function paylocityJobs(html) {
@@ -268,6 +286,8 @@ export function openReader({ delayMs = 200, cacheMs = CACHE_MS, get = getJson, f
       const employer = wk[1] ?? /\.com\/([^/]+)\/j\//.exec(await movedTo(`https://apply.workable.com/j/${wk[2]}`))?.[1];
       return employer ? fromWorkable(await ask(`https://apply.workable.com/api/v2/accounts/${encodeURIComponent(employer)}/jobs/${wk[2]}`)) : { closed: true };
     }
+    const oracle = ORACLE.exec(url);
+    if (oracle) return fromOracle(await ask(`${oracle[1]}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%22${oracle[3]}%22,siteNumber=${oracle[2]}`));
     await turn(url);
     if (link?.system === 'pl') return fromPaylocity(await page(url)) ?? { closed: true };
     const text = await fallback(url, boards);

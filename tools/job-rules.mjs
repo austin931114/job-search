@@ -20,6 +20,7 @@ export const LIMITS = {
   payFloor: 80_000, //            top of the range below this: at most `maybe`
   travelMax: 30, //               percent
   yearsStop: 7, //                a posting that requires this many years
+  seniorYears: 3, //              a Senior title is fine when the posting asks for at most this many years
   readFrom: 3.5,
   maybeFrom: 2.7,
   employerMax: 2, //             applications to one employer in `employerDays` days
@@ -98,6 +99,10 @@ const OTHER_FIELD = any([
 
 const LEVEL_OUT = /\b(senior|sr|staff|principal|director|head of|head,|vp|avp|svp|vice president|president|chief|distinguished|fellow|founding|intern|internship|co-op)\b/i;
 const LEVEL_MIXED = /\b(?:mid(?:-?level)?\s*(?:\/|or|to|-)\s*(?:senior|sr)|(?:ii|2)\s*\/\s*(?:iii|3|senior|sr)|associate\s*(?:\/|or)\s*(?:senior|sr)|(?:senior|sr)\.?\s+associate|key accounts?\s*\/\s*senior)\b/i;
+// "Senior" as the only level word: the posting itself decides (owner, 2026-12-29). A Senior data center technician at
+// Oracle asked for 0 to 2 years. Without the text of the posting, the title alone does not stop the job.
+const SENIOR_WORD = /\b(?:senior|sr)\b\.?/gi;
+export const onlySenior = (title) => { const rest = title.replace(SENIOR_WORD, ' '); return rest !== title && !LEVEL_OUT.test(rest) && !LEAD.test(rest) && !LEVEL_NUMBER.test(rest) && !MANAGER_FIRST.test(rest.trim()); };
 // No pay posted: in 655 postings with pay read on 2026-12-23, most ranges for these titles ended under $80,000.
 const PAYS_LESS = /\b(?:coordinator|customer (?:support|service|care) (?:specialist|representative|agent|associate)|support (?:representative|agent)|representative|agent|assistant|receptionist|clerk|health information|patient)\b/i;
 const LEAD = /\blead(?:er)?\b(?!\s*(?:gen|management|time|routing))/i;
@@ -476,7 +481,13 @@ export function checkJob(job, extra = {}) {
 
   // Level
   const mixed = LEVEL_MIXED.test(title);
+  const senior = !mixed && onlySenior(title);
   if (mixed) notes.push('mixed level title, ask');
+  else if (senior) {
+    const asked = text ? yearsNeeded(extra.years) : null;
+    if (asked && asked.min <= LIMITS.seniorYears) notes.push('Senior title, but few years asked');
+    else if (text) stops.push(asked ? 'level: senior' : 'level: senior, years not stated');
+  }
   else if (LEVEL_OUT.test(title)) stops.push(`level: ${LEVEL_OUT.exec(title)[1]}`);
   else if (LEAD.test(title)) stops.push('level: lead');
   else if (LEVEL_NUMBER.test(title)) stops.push(`level: ${LEVEL_NUMBER.exec(title)[0]}`);
@@ -509,7 +520,7 @@ export function checkJob(job, extra = {}) {
   const titleTools = extra.cvTools ? [...toolsIn(title)].filter((t) => !extra.cvTools.has(t)) : [];
   if (titleTools.length) { step('titleTool'); cvNotes.push(`title names ${titleTools.slice(0, 2).join(', ')}`); }
   if (/\b(?:iii|3)\b/i.test(title) && !mixed) step('levelThree', 'level III');
-  if (!mixed && SENIOR_TEXT.test(text)) step('seniorText', 'the text looks for a senior, ask');
+  if (!mixed && !senior && SENIOR_TEXT.test(text)) step('seniorText', 'the text looks for a senior, ask');
   if (CERT_NEEDED.test(text)) step('certNeeded', 'a certification is required');
   // Place
   const place = checkPlace({ title, location: job.location, text });
