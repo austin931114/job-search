@@ -10,8 +10,8 @@ window.CONCEPTS.add('dc', {
     hw: 'server hot-swap psu dimm ecc drive raid smart nic bmc post dh-diag',
     gpu: 'dh-gpu dh-links infiniband roce xid-error dh-xidsteps dcgm row-remapping gpu-device-plugin mig gpu-time-slicing dh-cluster',
     'hw-safety': 'dh-stop loto esd fiber optic mop dh-fire ab-feed iec-c13-c19 sanitize structured-cabling cat6a',
-    'dc-net': 'vlan trunk-port console-port spine-leaf lldp pxe answer-file',
-    'dc-work': 'cross-connect remote-hands rma dh-receiving dh-spares dh-decom handover'
+    'dc-net': 'vlan trunk-port console-port spine-leaf dh-optics lldp pxe answer-file',
+    'dc-work': 'cross-connect remote-hands rma dh-receiving dh-spares dh-decom dh-batch dh-mistake handover'
   },
   lines: {
     'dh-commissioning': 'Tests what was built against the owner\'s requirements',
@@ -123,6 +123,9 @@ window.CONCEPTS.add('dc', {
     'answer-file': 'Answers everything that an installer asks: Kickstart, autoinstall',
     'dh-receiving': 'Look, count and write on the delivery paper, before you sign',
     'dh-spares': 'Every part taken is booked at once, with the ticket number',
+    'dh-optics': 'SR is for short runs, LR for long runs; they can\'t link',
+    'dh-batch': 'Small first group, and a stop rule agreed before the start',
+    'dh-mistake': 'Stop first, report it in the first minute, write down the time',
     'dh-decom': 'List and owners first, off before out, drives with a record',
     handover: 'Passing open work and risks on, face to face and in writing'
   },
@@ -197,7 +200,7 @@ window.CONCEPTS.add('dc', {
     incoterms: { how: '2-3', ex: '1', vs: '1-2', not: 'payment terms', also: 'fob ltl freight-class demurrage hts bill-of-lading' },
     'inventory-turns': { how: '1-2', ex: '1', vs: '1', not: 'days of supply', texts: 'dcc-excess', also: 'excess-stock carrying-cost' },
 
-    server: { how: '1-2', ex: '1', vs: '1', not: 'a blade server', also: 'cpu fpga heatsink backplane riser cmos fru' },
+    server: { how: '1-2', ex: '1', vs: '1', not: 'a blade server', texts: 'dct-board', also: 'cpu fpga heatsink backplane riser cmos fru' },
     'hot-swap': { how: '1-2', ex: '1', vs: '1', not: 'cold swap', texts: 'dct-hw' },
     psu: { name: 'PSU', full: 'power supply unit', what: 'psu.short:1', how: 'psu.short:2 1', ex: '1-2', vs: '1', not: 'a PDU' },
     dimm: { what: 'dimm.short', how: '1-2', ex: '2', vs: '1', not: 'a slot fault', also: 'volatile-memory' },
@@ -208,7 +211,7 @@ window.CONCEPTS.add('dc', {
     nic: { how: 'test:1-2', ex: '1', vs: '1', not: 'the BMC port' },
     bmc: { how: '2', ex: '1', vs: '1', not: 'the BIOS', also: 'ipmi redfish sel uid' },
     post: { how: '1', ex: '-', vs: '1', not: 'an OS crash', also: 'beep-code firmware' },
-    'dh-diag': { name: 'Fault diagnosis', what: 'troubleshoot.short:1', how: 'troubleshoot.test:1 dct-diag.points:2', ex: 'minimum-config.ex:1-2', vs: '-', texts: 'dct-diag dct-cli linux#hot', also: 'minimum-config alarm' },
+    'dh-diag': { name: 'Fault diagnosis', what: 'troubleshoot.short:1', how: 'troubleshoot.test:1 dct-diag.points:2', ex: 'minimum-config.ex:1-2', vs: '-', texts: 'dct-diag dct-cli dct-hot linux#hot', also: 'minimum-config alarm' },
 
     'dh-gpu': { name: 'Healthy GPU node', what: 'ginf-gpu.short:1', how: 'ginf-gpu.points:1/2-4', ex: 'ginf-gpu.deep:2/2', vs: '-', texts: 'ginf-gpu' },
     'dh-links': { name: 'Links between GPUs', what: 'ginf-gpu.points:3/2', how: 'ginf-gpu.deep:17/1-2', ex: '-', vs: '-' },
@@ -245,6 +248,9 @@ window.CONCEPTS.add('dc', {
     'answer-file': { how: '1-2', ex: '1', vs: '1-2', not: 'an image' },
     'dh-receiving': { name: 'Receiving a shipment', what: 'dct-parts.points:1', how: 'dct-parts.points:3 dct-parts.points:5', ex: 'dct-parts.points:2', vs: '-', texts: 'dct-parts' },
     'dh-spares': { name: 'Spare parts in stock', what: 'dct-parts.points:4', how: 'dct-parts.next:2/2 cycle-count.short', ex: 'dct-parts.next:4/2-4', vs: '-' },
+    'dh-optics': { name: 'Two optics that have to match', what: 'dct-optic.points:1', how: 'dct-optic.points:3', ex: 'dct-optic.points:2', vs: 'dct-optic.points:4', not: 'the shape of the plug', texts: 'dct-optic' },
+    'dh-batch': { name: 'The same change on many servers', what: 'dct-many.points:3', how: 'dct-many.points:1-2 +dct-many.points:5', ex: '-', vs: '-', texts: 'dct-many' },
+    'dh-mistake': { name: 'After a mistake', what: 'dct-mistake.points:1', how: 'dct-mistake.points:2-4', ex: 'dct-mistake.next:4/2', vs: '-', texts: 'dct-mistake dct-practice' },
     'dh-decom': { name: 'Taking equipment out of service', what: 'dct-decom.points:1', how: 'dct-decom.points:2/1 dct-decom.points:3 dct-decom.points:5 +dct-decom.points:4', ex: 'scream-test.ex:1-3', vs: '-', texts: 'dct-decom', also: 'scream-test' },
     handover: { how: '1', ex: '1', vs: '1', not: 'a ticket update', texts: 'dct-shift' }
   },
@@ -260,6 +266,12 @@ window.CONCEPTS.add('dc', {
     MW: ['megawatt', 'industry#con-new.deep:1'],
     GSA: ['General Services Administration', 'gi-cap-workplace.deep:1'],
     UCC: ['Uniform Commercial Code', 'dcc-supply.trap:3'],
+    SFP: ['small form-factor pluggable', 'https://networking-docs.nvidia.com/cablemanagfaq/cable-and-connector-definitions'],
+    SFP28: ['small form-factor pluggable, 25 gigabit', 'https://networking-docs.nvidia.com/cablemanagfaq/cable-and-connector-definitions'],
+    QSFP: ['quad small form-factor pluggable', 'https://networking-docs.nvidia.com/cablemanagfaq/cable-and-connector-definitions'],
+    QSFP28: ['quad small form-factor pluggable, 100 gigabit', 'https://networking-docs.nvidia.com/cablemanagfaq/cable-and-connector-definitions'],
+    OSFP: ['octal small form-factor pluggable', 'https://networking-docs.nvidia.com/cablemanagfaq/cable-and-connector-definitions'],
+    AOC: ['active optical cable', 'https://networking-docs.nvidia.com/cablemanagfaq/cable-and-connector-definitions'],
     HSE: ['Health and Safety Executive', 'https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm'],
     ESDA: ['ESD Association', 'https://www.esda.org/'],
     NFPA: ['National Fire Protection Association', 'https://www.nfpa.org/'],

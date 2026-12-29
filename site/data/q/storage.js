@@ -477,5 +477,73 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "dc-it-2026-12-23:st-14"
     ]
+  },
+  {
+    "id": "st-15",
+    "t": "storage",
+    "topics": [
+      "storage"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A RAID 5 array has 12 drives. How many can fail before data is lost?",
+    "o": [
+      "One",
+      "Two",
+      "Three",
+      "Six"
+    ],
+    "a": [
+      0
+    ],
+    "e": "RAID 5 survives one failed drive, whatever the number of drives. RAID 6 survives two.",
+    "w": [
+      "",
+      "Two is the answer for RAID 6.",
+      "No common level survives any three.",
+      "Six is possible only with mirrors, and only when no pair loses both."
+    ],
+    "s": "https://www.redhat.com/sysadmin/raid-intro",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md"
+    ]
+  },
+  {
+    "id": "st-16",
+    "t": "storage",
+    "topics": [
+      "storage"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "You pulled a healthy drive out of an array by mistake. What do you do first?",
+    "o": [
+      "Stop, tell the lead at once, and look at the state of the array",
+      "Push it back in quickly, and say nothing",
+      "Pull the failed drive too, and push both back in",
+      "Restart the server"
+    ],
+    "a": [
+      0
+    ],
+    "e": "What happens when the drive goes back depends on the array and its controller. So nobody touches it before its state is known.",
+    "w": [
+      "",
+      "It may start a rebuild or make things worse, and the owner has to know.",
+      "With RAID 5, a second drive out takes the array down.",
+      "A restart can make the damage worse."
+    ],
+    "s": "https://sre.google/sre-book/emergency-response/",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md"
+    ]
   }
 ]);

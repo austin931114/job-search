@@ -1171,5 +1171,43 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "research/88-technician-online-test-2026-12-28.md#dct-r06"
     ]
+  },
+  {
+    "id": "dct-r07",
+    "type": "rank",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-diag it-tickets",
+    "title": "Five tickets at the start of a shift",
+    "scenario": "Your shift begins. These five tickets are open, and you are alone for the first hour. Put them in order, first to last.",
+    "items": [
+      {
+        "t": "Water drips from the ceiling next to a power strip in row 7.",
+        "why": "Danger to people and to many racks. Keep people away and call facilities at once."
+      },
+      {
+        "t": "Rack 12 is dark. Two customers can't reach their servers.",
+        "why": "Customers are down now."
+      },
+      {
+        "t": "A RAID 5 array runs with one failed drive.",
+        "why": "Nothing is down, but one more failure loses the data. The reserve comes back first."
+      },
+      {
+        "t": "A cable change is approved for the time between 10 AM and noon.",
+        "why": "It has a fixed time, and it can't start yet."
+      },
+      {
+        "t": "Old labels in row 3 have to be replaced by the end of the month.",
+        "why": "It can wait, and nobody is affected."
+      }
+    ],
+    "e": "People first, then what is down now, then what has lost its reserve, then work with a fixed time, then the rest. This order is our judgment. Your site may have its own priorities, so ask for them.",
+    "src": "https://www.pagerduty.com/resources/incident-management-response/learn/incident-priority-matrix/",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md#dct-r07"
+    ]
   }
 ]);

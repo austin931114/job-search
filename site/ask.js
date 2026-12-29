@@ -305,6 +305,8 @@
     var traps = b.trap.filter(function (x) { return x.trap; });
     o.trap = traps.slice(0, 2).map(function (x) { return F(x.trap); });
     var rest = { id: g.id, title: g.title, summary: sh || pts.length ? g.summary : null, blocks: b.deep.concat(b.other, b.short.slice(1), traps.slice(2), b.trap.filter(function (x) { return !x.trap; })).map(untagged), check: g.check };
+    // A list of videos belongs to the section with its id, also when the text has no place for it.
+    if ((window.MEDIA || {})[g.id] && html.indexOf('data-media="' + g.id + '"') < 0) html += '<div class="card learn" data-media="' + g.id + '"></div>';
     o.deep = mediaOf(html, out) + window.Sections.body(rest).replace(/<div class="card"><\/div>/, '') + b.who.map(function (x) { return '<p class="small muted">' + F(x.p || '') + '</p>'; }).join('');
     o.media = out.join('');
     o.sources = sourceList((Array.isArray(g.sources) ? g.sources : []).map(function (s) { return { u: s.url, t: s.title }; }));

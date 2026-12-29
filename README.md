@@ -315,6 +315,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/86-interview-gaps-2026-12-24.md` | What interviews ask and the site does not answer yet, for every job: 1,009 gaps by how often they are asked, answers that a plan shows too late, how it was checked, and its limits. The list with questions, short answers and sources is `research_notes/Interview gaps/gaps.json` |
 | `research/87-study-site-review-2026-12-25.md` | Review of the whole study site by sixteen agents: what is better now, with the numbers before and after, what waits for the owner, what research says about learning fast, and how sure all of this is |
 | `research/88-technician-online-test-2026-12-28.md` | Practice for a data center technician's online test: why work situations come first, what was added to the site, and what rests on judgment |
+| `research/89-technician-learning-kit-2026-12-28.md` | New questions, tasks and 45 videos for the technician interview: what reports name, what is judgment, and how the videos were checked |
 
 ## How reliable the content is
 

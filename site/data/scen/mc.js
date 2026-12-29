@@ -2196,5 +2196,145 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "research/88-technician-online-test-2026-12-28.md#dct-m09"
     ]
+  },
+  {
+    "id": "dct-m10",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-diag dct-hw",
+    "title": "Not all of the memory is there",
+    "scenario": "A server got 8 memory modules of 32 GB. It starts, and nobody complains. Before you close the ticket, you run two commands. What do you say?",
+    "exhibit": "Composed example output (abridged)\n$ free -h\n        total   used   free\nMem:    219Gi   3Gi    215Gi\n\n$ sudo dmidecode -t memory | grep -E \"Locator: DIMM|Size\"\nSize: 32 GB            Locator: DIMM_1\nSize: 32 GB            Locator: DIMM_2\nSize: 32 GB            Locator: DIMM_3\nSize: 32 GB            Locator: DIMM_4\nSize: 32 GB            Locator: DIMM_5\nSize: No Module Installed   Locator: DIMM_6\nSize: 32 GB            Locator: DIMM_7\nSize: 32 GB            Locator: DIMM_8",
+    "options": [
+      {
+        "t": "All is well: `free` always shows a little less than what is installed.",
+        "why": "It does show a little less, because the system keeps some. But 8 times 32 is 256, and here a whole module is missing."
+      },
+      {
+        "t": "The server does not see the module in slot 6. The ticket stays open: plan a time to switch off, reseat it, and check again.",
+        "why": "Correct. Both commands agree: one module of 32 GB is missing. Often it is not seated well. If reseating does not help, exchange it with another one to find out whether the module or the slot is bad."
+      },
+      {
+        "t": "The system needs a newer kernel to see 256 GB.",
+        "why": "The second command reads what the firmware reports, and the firmware does not see the module either."
+      },
+      {
+        "t": "Pull module 6 and push it in again now, while the server runs.",
+        "why": "Memory is not hot-swap in a normal server. Power off, and all cords out first."
+      }
+    ],
+    "a": 1,
+    "src": "https://pubs.lenovo.com/sr650-v3/memory_problems_rack_tower",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md#dct-m10"
+    ]
+  },
+  {
+    "id": "dct-m11",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-optic dct-fiber",
+    "title": "Good light, but errors that rise",
+    "scenario": "Users say that one server is slow. The link is up. You read the counters of its network card twice, one minute apart. What does the output say?",
+    "exhibit": "Composed example output (abridged)\n$ ethtool eth0\n  Speed: 25000Mb/s\n  Link detected: yes\n\n$ ethtool -S eth0 | grep crc\n  rx_crc_errors: 10412\n\n(one minute later)\n  rx_crc_errors: 11873",
+    "options": [
+      {
+        "t": "The link is up, so the network is fine. Send the ticket to the owner of the application.",
+        "why": "Link detected only means that both ends hear each other. About 1,400 damaged packets in one minute is not fine."
+      },
+      {
+        "t": "The errors are old. They were counted since the last start.",
+        "why": "That could be true for one reading. The second one is higher, so it happens now."
+      },
+      {
+        "t": "Damaged packets arrive now. Read the light at both ends, clean and reseat, then swap one part at a time.",
+        "why": "Correct. A CRC counter that rises often points at the cable, the optic, dirt or the port. One change at a time shows which one."
+      },
+      {
+        "t": "Set the speed to 10 gigabit at the server, and close the ticket.",
+        "why": "Both ends need the same speed, so the link would go down. And the cause would stay."
+      }
+    ],
+    "a": 2,
+    "src": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9500-series-switches/218397-troubleshoot-port-flaps-on-catalyst-9000.html",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md#dct-m11"
+    ]
+  },
+  {
+    "id": "dct-m12",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-hot dct-diag",
+    "title": "One hot server in a cool rack",
+    "scenario": "A server reports that its processor is too hot. Its neighbors are normal. You read the sensors. Where do you look first?",
+    "exhibit": "Composed example output (abridged)\n$ ipmitool sdr elist\nInlet Temp   | ok  | 22 degrees C\nCPU1 Temp    | cr  | 94 degrees C\nCPU2 Temp    | ok  | 58 degrees C\nFan 1        | ok  | 14800 RPM\nFan 2        | ok  | 14600 RPM\nFan 3        | ok  | 14700 RPM\nFan 4        | ok  | 14900 RPM",
+    "options": [
+      {
+        "t": "At the cooling of the room: call facilities.",
+        "why": "The air at the front has 22 degrees, and the neighbors are normal. The room is fine."
+      },
+      {
+        "t": "At the fans: replace all four.",
+        "why": "All four turn, and fast. They work hard because processor 1 is hot."
+      },
+      {
+        "t": "At processor 1: its heat sink, its thermal paste, and the air baffle over it. Plan a time to switch off.",
+        "why": "Correct. Cool air comes in, all fans turn, and only one of two processors is hot. So the heat does not get from that chip into the air."
+      },
+      {
+        "t": "At the sensor: a value of 94 can only be wrong.",
+        "why": "It could be wrong, but fast fans fit a real problem. Treat it as real until you know better."
+      }
+    ],
+    "a": 2,
+    "src": "https://pubs.lenovo.com/st650-v3/fan_problems",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md#dct-m12"
+    ]
+  },
+  {
+    "id": "dct-m13",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "asks": "dct-cli dct-stor",
+    "title": "The kernel log names one disk",
+    "scenario": "A server is slow, and you read the kernel log. Which device do you look at next, and with what?",
+    "exhibit": "Composed example output (abridged)\n$ sudo dmesg | tail -4\nsd 2:0:0:0: [sdc] Unrecovered read error\nI/O error, dev sdc, sector 48213504\nsd 2:0:0:0: [sdc] Unrecovered read error\nI/O error, dev sdc, sector 48213512\n\n$ lsblk -o NAME,SIZE,SERIAL\nsda  1.8T  ZX11A7Q2\nsdb  1.8T  ZX11B0M4\nsdc  1.8T  ZX11C9K8",
+    "options": [
+      {
+        "t": "At `sdc`, serial ZX11C9K8: read its health with `smartctl -a /dev/sdc`, and check the state of the array before anybody pulls it.",
+        "why": "Correct. The log names one disk, and `lsblk` gives the serial number to find it. The state of the array says whether it is safe to replace it now."
+      },
+      {
+        "t": "At bay 3, because c is the third letter.",
+        "why": "The letter does not tell the bay, and it can change after a restart. The serial number tells which drive it is."
+      },
+      {
+        "t": "At the network card, because the server is slow.",
+        "why": "Nothing in the log points there. The disk reports read errors."
+      },
+      {
+        "t": "Restart the server to clear the errors.",
+        "why": "The messages disappear from the screen, and the bad sectors stay. The restart also puts load on a drive that fails."
+      }
+    ],
+    "a": 0,
+    "src": "https://manpages.debian.org/unstable/smartmontools/smartctl.8.en.html",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md#dct-m13"
+    ]
   }
 ]);

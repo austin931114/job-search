@@ -477,5 +477,39 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "dc-it-2026-12-23:dg-14"
     ]
+  },
+  {
+    "id": "dg-15",
+    "t": "diag",
+    "topics": [
+      "diag"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "The log names slot A3. The module in A3 was replaced yesterday, and the same error is back. What do you do?",
+    "o": [
+      "Exchange it with an equal module from another slot, and see whether the error moves",
+      "Replace the module in A3 again",
+      "Clear the log",
+      "Replace all modules"
+    ],
+    "a": [
+      0
+    ],
+    "e": "If the error stays with slot A3, the slot, the processor or the board is the suspect, and a third module won't help.",
+    "w": [
+      "",
+      "The last repair didn't help, so the same one again is no test.",
+      "That deletes the evidence.",
+      "That costs a lot and proves nothing about the slot."
+    ],
+    "s": "https://pubs.lenovo.com/sr650-v3/memory_problems_rack_tower",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md"
+    ]
   }
 ]);

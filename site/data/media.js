@@ -1178,5 +1178,483 @@ window.MEDIA = {
       { id: "vqgSdD5vkS0", title: "How do I migrate to an Amazon RDS or Aurora MySQL DB instance using AWS DMS?", channel: "Amazon Web Services", seconds: 308, published: "2021-12-20", qs: [
           "db-31"
         ], why: "A DMS migration end to end: replication instance, endpoints, the task and its migration type (2:43), and monitoring." }
-    ] }
+    ] },
+  "dct-hw": {
+    "videos": [
+      {
+        "id": "fJPXTlccB1g",
+        "title": "How enterprise servers work (inside a Dell PowerEdge)",
+        "channel": "The 7th Minute",
+        "seconds": 391,
+        "published": "2026",
+        "why": "Start here: what sits inside a rack server, and why fans, power and drives have spares."
+      },
+      {
+        "id": "dSHil-hO2cg",
+        "title": "Dell PowerEdge R760: Remove/Install DIMM",
+        "channel": "Dell Enterprise Support",
+        "seconds": 75,
+        "published": "2025",
+        "why": "The hand movements for a memory module. No speech."
+      },
+      {
+        "id": "ipCW-OpIh0I",
+        "title": "Dell PowerEdge R760: Remove/Install Processor and Heatsink",
+        "channel": "Dell Enterprise Support",
+        "seconds": 216,
+        "published": "2025",
+        "why": "How the heat sink and the processor come out and go back."
+      },
+      {
+        "id": "pVAfApShuAI",
+        "title": "Dell PowerEdge R750: Remove/Install PSU",
+        "channel": "Dell Enterprise Support",
+        "seconds": 35,
+        "published": "2025",
+        "why": "A power supply out and in, in half a minute."
+      }
+    ],
+    "docs": [
+      {
+        "title": "Identify key hardware of a data center (Microsoft Learn, 26 min)",
+        "url": "https://learn.microsoft.com/en-us/training/modules/identify-key-hardware-it-infrastructure-components/",
+        "why": "A free lesson that opens without an account."
+      }
+    ]
+  },
+  "dct-diag": {
+    "videos": [
+      {
+        "id": "BmbMqDngW7c",
+        "title": "No POST on Your PowerEdge Server",
+        "channel": "Dell Enterprise Support",
+        "seconds": 270,
+        "published": "2025",
+        "why": "The best one for the question that reports name most: drain the power, take parts out in groups, go down to the minimum, then swap one part at a time."
+      },
+      {
+        "id": "nwm_tgCqK-s",
+        "title": "No Power on Your PowerEdge Server",
+        "channel": "Dell Enterprise Support",
+        "seconds": 104,
+        "published": "2025",
+        "why": "The server shows no reaction at all to the power button."
+      },
+      {
+        "id": "6UYEzboCytw",
+        "title": "No Video on Your PowerEdge Server",
+        "channel": "Dell Enterprise Support",
+        "seconds": 136,
+        "published": "2025",
+        "why": "The server runs, but the screen stays dark."
+      },
+      {
+        "id": "fkYUqPvMFJg",
+        "title": "PowerEdge: How to View or Clear the System Event Log",
+        "channel": "Dell Enterprise Support",
+        "seconds": 160,
+        "published": "2024",
+        "why": "Where the event log is in iDRAC. Save it in the ticket before anybody clears it."
+      }
+    ],
+    "docs": []
+  },
+  "dct-stor": {
+    "videos": [
+      {
+        "id": "5E16qftlfRY",
+        "title": "RAID - CompTIA A+ 220-1201 - 3.4",
+        "channel": "Professor Messer",
+        "seconds": 488,
+        "published": "2025",
+        "why": "The RAID levels, explained for beginners."
+      },
+      {
+        "id": "ryucF6eq--g",
+        "title": "Introduction To Replacing Raid Hard Drives",
+        "channel": "Dell Enterprise Support",
+        "seconds": 454,
+        "published": "2021",
+        "why": "Which drive may take the place of a failed one."
+      },
+      {
+        "id": "Jg2__aorpMk",
+        "title": "PowerEdge: How to physically replace a HDD QuickTips",
+        "channel": "Dell Enterprise Support",
+        "seconds": 106,
+        "published": "2021",
+        "why": "The hand movements of a drive swap, and why an empty bay needs a blank."
+      }
+    ],
+    "docs": []
+  },
+  "dct-safe": {
+    "videos": [
+      {
+        "id": "sDlVVU3oAlA",
+        "title": "Managing Electrostatic Discharge - CompTIA A+ 220-1202 - 4.4",
+        "channel": "Professor Messer",
+        "seconds": 328,
+        "published": "2025",
+        "why": "How static damages parts, and how to work without causing it."
+      },
+      {
+        "id": "MaZm7bcOA6A",
+        "title": "ESD Wrist Straps: DO's & DON'Ts for Proper ESD Protection",
+        "channel": "SCS",
+        "seconds": 190,
+        "published": "2026",
+        "why": "How to wear and ground a wrist strap. From a maker of such products."
+      },
+      {
+        "id": "zss9jRW4oWw",
+        "title": "Lifting in the Workplace",
+        "channel": "WorkSafeBC",
+        "seconds": 89,
+        "published": "2012",
+        "why": "How to lower the risk when you lift. From a public safety agency."
+      }
+    ],
+    "docs": []
+  },
+  "dct-rack": {
+    "videos": [
+      {
+        "id": "-zwnwdOtt0o",
+        "title": "Inside a Data Center Rack: Servers, Switches, Power & Cabling Explained",
+        "channel": "NexLayer Tech",
+        "seconds": 661,
+        "published": "2026",
+        "why": "What is in a rack. The A and B power feeds begin at 5:37, the cables at 6:31."
+      },
+      {
+        "id": "Tkbunnk58wM",
+        "title": "Dell PowerEdge R740: How to Rack a Server, Sliding Rails",
+        "channel": "Cloud Ninjas",
+        "seconds": 253,
+        "published": "2023",
+        "why": "Fitting the rails and setting a 2U server into the rack."
+      },
+      {
+        "id": "FWpWU9tiKs4",
+        "title": "Data Center Redundancy Explained: N, N+1, and 2N Systems",
+        "channel": "MEP Academy",
+        "seconds": 426,
+        "published": "2026",
+        "why": "What the words for spare power and cooling mean."
+      }
+    ],
+    "docs": []
+  },
+  "dct-fiber": {
+    "videos": [
+      {
+        "id": "o4QgSQ5lhUU",
+        "title": "Single Mode vs Multi Mode Fibers: Understanding the Differences",
+        "channel": "EXFO Tube",
+        "seconds": 145,
+        "published": "2023",
+        "why": "Why the two kinds of fiber can't be mixed."
+      },
+      {
+        "id": "PNoqhs5QvFw",
+        "title": "Fiber Connectors - CompTIA Network+ N10-009 - 1.5",
+        "channel": "Professor Messer",
+        "seconds": 235,
+        "published": "2024",
+        "why": "How to tell LC, SC, ST and MPO apart."
+      },
+      {
+        "id": "sPPffk8808c",
+        "title": "Fiber Questions: Cleaning and Inspection",
+        "channel": "FlukeNetworksVideo",
+        "seconds": 456,
+        "published": "2020",
+        "why": "Inspect, clean, inspect again. From a maker of the tools."
+      },
+      {
+        "id": "L9sNUPDYUK0",
+        "title": "Guide to Terminating Unshielded Cat6/6A Pass Through RJ45 Connector",
+        "channel": "trueCABLE",
+        "seconds": 712,
+        "published": "2021",
+        "why": "How a plug goes on a copper cable. One employer asked for this in the interview. From a seller of cables."
+      }
+    ],
+    "docs": []
+  },
+  "dct-optic": {
+    "videos": [
+      {
+        "id": "0aMmwkiuT0o",
+        "title": "Network Transceivers - CompTIA Network+ N10-009 - 1.5",
+        "channel": "Professor Messer",
+        "seconds": 291,
+        "published": "2024",
+        "why": "How SFP, SFP+, QSFP and QSFP+ differ."
+      },
+      {
+        "id": "Fd9RhGafSWE",
+        "title": "FOA Lecture 14: Testing Optical Power",
+        "channel": "thefoainc",
+        "seconds": 420,
+        "published": "2011",
+        "why": "What dB and light levels mean. Old, but the physics is the same."
+      }
+    ],
+    "docs": []
+  },
+  "dct-board": {
+    "videos": [
+      {
+        "id": "5oe5yaOJsCE",
+        "title": "Dell PowerEdge R760: Remove/Install System Board",
+        "channel": "Dell Enterprise Support",
+        "seconds": 277,
+        "published": "2025",
+        "why": "The whole swap on a real server. No speech, so say each step yourself."
+      }
+    ],
+    "docs": []
+  },
+  "dct-vlan": {
+    "videos": [
+      {
+        "id": "jC6MJTh9fRE",
+        "title": "VLAN Explained",
+        "channel": "PowerCert Animated Videos",
+        "seconds": 278,
+        "published": "2018",
+        "why": "What a VLAN is, with moving pictures."
+      },
+      {
+        "id": "ATbzbST_OIw",
+        "title": "VLANs and Trunking - CompTIA Network+ N10-009 - 2.2",
+        "channel": "Professor Messer",
+        "seconds": 749,
+        "published": "2024",
+        "why": "The longer lesson, with trunks between switches."
+      }
+    ],
+    "docs": []
+  },
+  "dct-switch": {
+    "videos": [
+      {
+        "id": "kzaN0PQrpPQ",
+        "title": "How to Connect to Cisco Switches & Routers Using a Console Cable & PuTTY",
+        "channel": "SYSADMIN102",
+        "seconds": 481,
+        "published": "2018",
+        "why": "The first login to a switch through its console port."
+      },
+      {
+        "id": "xjc7WLBb-nI",
+        "title": "Spine and Leaf network architecture explained",
+        "channel": "NETWORKING WITH H",
+        "seconds": 244,
+        "published": "2020",
+        "why": "What a spine and a leaf are. From a seller of courses."
+      }
+    ],
+    "docs": []
+  },
+  "dct-pxe": {
+    "videos": [
+      {
+        "id": "Dm2k4H03L0s",
+        "title": "DHCP and PXE",
+        "channel": "ITFreeTraining",
+        "seconds": 342,
+        "published": "2020",
+        "why": "How a server without a system gets an address and a boot file."
+      }
+    ],
+    "docs": []
+  },
+  "dct-cli": {
+    "videos": [
+      {
+        "id": "3redTP2Zkeg",
+        "title": "Linux Hardware Commands: How To Inspect Hardware on A Linux Instance",
+        "channel": "Akamai Developers",
+        "seconds": 897,
+        "published": "2023",
+        "start": 260,
+        "why": "lspci, lshw, lscpu and lsblk on a real system. It starts after the part on USB."
+      },
+      {
+        "id": "UxYdv6xzbGs",
+        "title": "Mastering dmesg: Linux Kernel Log Analysis for Beginners",
+        "channel": "CodeLucky",
+        "seconds": 259,
+        "published": "2025",
+        "why": "How to read and filter the messages of the kernel."
+      },
+      {
+        "id": "rhV7WJmtr7c",
+        "title": "ethtool to query network driver and hardware settings",
+        "channel": "Asim Code",
+        "seconds": 123,
+        "published": "2021",
+        "why": "Link, speed and driver of a network card."
+      }
+    ],
+    "docs": []
+  },
+  "dct-decom": {
+    "videos": [
+      {
+        "id": "Bq3LXJyvfEs",
+        "title": "Decommissioning Servers & Switches in a Cluster",
+        "channel": "InfraTech Explorer",
+        "seconds": 220,
+        "published": "2025",
+        "why": "The steps, from the plan to the record."
+      },
+      {
+        "id": "PPvoiLREyH0",
+        "title": "NIST 800-88 Data Sanitization Explained",
+        "channel": "Securis",
+        "seconds": 188,
+        "published": "2024",
+        "why": "Clear, purge and destroy. It explains the version before the one of 2025. From a company that destroys drives."
+      }
+    ],
+    "docs": []
+  },
+  "dct-request": {
+    "videos": [
+      {
+        "id": "EqsGDpCS4XI",
+        "title": "What's a Cross Connect in a Data Center?",
+        "channel": "CoreSite",
+        "seconds": 89,
+        "published": "2025",
+        "why": "What a cross-connect is, in 90 seconds, from an operator."
+      }
+    ],
+    "docs": []
+  },
+  "dct-shift": {
+    "videos": [
+      {
+        "id": "Q-kUrBRbRUg",
+        "title": "My Daily Tasks As A Data Center Technician At Google (2025 Edition)",
+        "channel": "Brittany Gates",
+        "seconds": 701,
+        "published": "2025",
+        "why": "What a technician does all day, told by one of them."
+      },
+      {
+        "id": "NhMAOg79R2M",
+        "title": "Meet Lou, Data Center Technician",
+        "channel": "Amazon Web Services",
+        "seconds": 104,
+        "published": "2021",
+        "why": "A technician at AWS about the job. Made for recruiting, so it shows the good side."
+      }
+    ],
+    "docs": []
+  },
+  "dct-hire": {
+    "videos": [
+      {
+        "id": "_Q8FyqI4a9M",
+        "title": "Data Centered: Dallin, Tasha, Fidel",
+        "channel": "Amazon Web Services",
+        "seconds": 334,
+        "published": "2024",
+        "why": "Three people at AWS who came without a technical job before. Made for recruiting."
+      },
+      {
+        "id": "vpZM6ndbCsI",
+        "title": "Official Interview Prep Guide",
+        "channel": "Brittany Gates",
+        "seconds": 194,
+        "published": "2026",
+        "why": "A technician at Google on how to use Google's own guide."
+      }
+    ],
+    "docs": [
+      {
+        "title": "Interview prep guide for data center technicians",
+        "url": "https://www.google.com/about/careers/applications/candidate-prep/dcto",
+        "why": "The only official guide for this job that we found. It fits other employers too."
+      },
+      {
+        "title": "AWS Data Center Foundations (AWS on Coursera, 5 to 6 hours)",
+        "url": "https://www.coursera.org/learn/aws-data-center-foundations",
+        "why": "A free course by AWS that names this job. Its modules on IT infrastructure and on safety come first. It probably needs an account."
+      }
+    ]
+  },
+  "dct-practice": {
+    "videos": [
+      {
+        "id": "tTDm1xYQcgQ",
+        "title": "How Daryl Went From Laid Off to Data Center Tech at AWS",
+        "channel": "Tech With Wali Highlights",
+        "seconds": 1350,
+        "published": "2026",
+        "why": "An offer from AWS in spite of missed answers and one weak story. Spoken practice helped most. The channel sells a course."
+      },
+      {
+        "id": "SxVtrZy0Qhk",
+        "title": "Early Bird EP 8 (a Google data center interview)",
+        "channel": "The IT Blog dotinfo",
+        "seconds": 2503,
+        "published": "2020",
+        "why": "No offer: four interviews in a row, and too much time spent on one topic."
+      },
+      {
+        "id": "t6EoRyc1NPw",
+        "title": "Advice from a technician who interviews candidates",
+        "channel": "Brittany Gates",
+        "seconds": 73,
+        "published": "2025",
+        "why": "Be very good at finding faults in hardware and in networks."
+      }
+    ],
+    "docs": []
+  },
+  "dco-ups": {
+    "videos": [
+      {
+        "id": "uz6unYab6G0",
+        "title": "How Data Center UPS Systems Work",
+        "channel": "MEP Academy",
+        "seconds": 395,
+        "published": "2026",
+        "why": "Rectifier, batteries and inverter."
+      }
+    ],
+    "docs": []
+  },
+  "dco-gen": {
+    "videos": [
+      {
+        "id": "Y_8P3wzxsqY",
+        "title": "Data Center Power Flow: From Utility Grid to Server Rack",
+        "channel": "MEP Academy",
+        "seconds": 465,
+        "published": "2026",
+        "why": "The whole way of the power, with the generator in it."
+      }
+    ],
+    "docs": []
+  },
+  "dco-chill": {
+    "videos": [
+      {
+        "id": "rUiYdpODxJI",
+        "title": "Data Center Chilled Water Systems Explained",
+        "channel": "MEP Academy",
+        "seconds": 404,
+        "published": "2026",
+        "why": "How chillers, pumps and air units carry the heat away."
+      }
+    ],
+    "docs": []
+  }
 };

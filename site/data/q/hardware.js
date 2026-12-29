@@ -511,5 +511,73 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "research/72-plan-review-datacenter-program.md"
     ]
+  },
+  {
+    "id": "hw-16",
+    "t": "hardware",
+    "topics": [
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "The air at the front of a server is cool, all fans turn fast, and one of its two processors is much too hot. What is the most likely cause?",
+    "o": [
+      "The heat sink of that processor does not sit well",
+      "The cooling of the room has failed",
+      "One power supply has failed",
+      "A blanking panel is missing in the rack"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Cool air comes in and the fans turn, so the heat does not get from this one chip into the air. The heat sink, its thermal paste and the air baffle are the suspects.",
+    "w": [
+      "",
+      "Then the air at the front would be warm, and the neighbors would be hot too.",
+      "That doesn't heat one processor.",
+      "That warms the air at the front."
+    ],
+    "s": "https://docs.oracle.com/en/servers/x86/x9-2/exa-database/troubleshooting-system-cooling-issues.html",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md"
+    ]
+  },
+  {
+    "id": "hw-17",
+    "t": "hardware",
+    "topics": [
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "You replaced a system board, and the server starts. What is still missing before you close the ticket?",
+    "o": [
+      "The serial number and the settings of the board, and a check that every part is seen",
+      "Nothing, because the server starts",
+      "A new power supply",
+      "A new RAID array"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A new board doesn't know the serial number, the address of the BMC or the license. Then count the memory, drives, cards and power supplies, and read the log.",
+    "w": [
+      "",
+      "A server can start and still miss a module or a card.",
+      "The power supply moves to the new board, if it is good.",
+      "Never create a new array on drives with data. That can destroy the data."
+    ],
+    "s": "https://pubs.lenovo.com/sr650-v3/install_the_processor_board",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md"
+    ]
   }
 ]);

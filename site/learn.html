@@ -590,7 +590,7 @@ dialog.picture .btn { position: fixed; z-index: 1; top: max(0.75rem, env(safe-ar
     var html = '<div class="main">' + mine + (KIND[q.shortKind] ? '<p class="kind">' + KIND[q.shortKind] + '</p>' : '') + (full ? full.replace(/<p>/g, '<p class="lead">') : '<p class="lead">' + q.short + '</p>') + (deep ? chart : '') + (deep && l.open ? '<div class="deep">' + l.open + '</div>' : '') + list('Key points', pts.slice(0, some)) + trapHtml(name, t.slice(0, deep ? 2 : 1)) +
       (begin || (story && !mine ? '<p class="links">' + link(P.href('behavioral.html'), 'My stories') + '</p>' : '')) +
       (deep ? '<div class="again-say"><h2>' + (test ? 'Now answer it from memory' : 'Now say it') + '</h2><p>' + esc(q.ask) + '</p></div>' : '') + '</div>' +
-      panel([!deep && chart && ['chart', 'Picture'], code && ['look', exhibit(q, true)], q.next.length && ['next', 'They ask next', q.next.length], fill.detail && ['detail', 'More detail'], fill.sources && ['sources', 'Sources']].filter(Boolean));
+      panel([!deep && chart && ['chart', 'Picture'], code && ['look', exhibit(q, true)], q.next.length && ['next', 'They ask next', q.next.length], fill.detail && ['detail', 'More detail'], fill.sources && ['sources', /vcard|data-media/.test(q.media || '') ? 'Videos and sources' : 'Sources']].filter(Boolean));
     return { html: html, fill: fill };
   }
   // question(r, q, shown, again, from): the screen of the question at r.at: first the question alone, then the answer, which the page

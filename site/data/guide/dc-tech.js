@@ -58,7 +58,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Which kinds of drive and memory do you know?** Hard disks spin, and SSDs have no moving parts and are faster. They connect by SATA, SAS or NVMe. NVMe is the fastest, because the drive talks to the processor directly. Server memory is ECC memory: it finds errors and fixes single-bit ones. Memory is volatile: without power, its content is gone. Drives are non-volatile, so they keep it.",
           "**How long can you take on a live swap?** It depends on the vendor. On a Lenovo SR650 V3, a drive bay stays empty for at most two minutes, and a fan takes at most 30 seconds.",
           "**What can you do through the BMC?** The BMC is a small management computer on the board. I can power the server on or off, read sensors and the event log, and open a remote console.",
-          "**What is an FPGA, and what is a GPU?** Both are chips that help the processor, usually on a card. A GPU does very many simple calculations at once, for example for AI. An FPGA is a chip whose circuits are set by a program after it was made, so a company can build a function of its own into it, for example for network traffic. For my work, both are cards: the right slot, enough power, free airflow, and the firmware that the site uses."
+          "**What is an FPGA, and what is a GPU?** Both are chips that help the processor, usually on a card. A GPU does very many simple calculations at once, for example for AI. An FPGA is a chip whose circuits are set by a program after it was made, so a company can build a function of its own into it, for example for network traffic. For my work, both are cards: the right slot, enough power, free airflow, and the firmware that the site uses.",
+          "**What is the BIOS, and what does it do when a server starts?** It is the first program that runs, and it is stored on a chip on the board. It tests the parts, which is called POST, sets them up, and then starts the system from a drive or from the network. Newer servers have UEFI, which does the same job with more functions. Its settings also say which device the server starts from."
         ],
         "tier": "more",
         "part": "followups"
@@ -132,10 +133,12 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**The lights are on, but there is no picture and no BIOS screen. What do you do?** It has power, but it does not finish its power-on checks (POST). I check the screen and its cable first. Then I read the diagnostic lights and the event log, and reseat what was added last, often memory or a card. If that fails, I take out everything it does not need to start, and add the parts back one at a time.",
           "**A hundred servers go offline at once. Where do you look?** At what they share, not at the servers: the same rack or row, the same power feed, the same switch. I report it at once, because many customers may be affected, and I look for a change that was made just before.",
-          "**What is the minimum configuration?** The fewest parts the server needs to start: for example, one processor, one DIMM, one power supply and the system board.",
+          "**Which parts does a server need at the least to start, and how does that help you?** The system board, one processor, one memory module, one power supply and a way to cool the processor. No drives and no extra cards. The guide of the model has the exact list. If it starts like this, I add the parts back one at a time. The last one before the fault comes back is the suspect.",
           "**The log shows memory errors on one DIMM. What do you do?** I check whether they are corrected or uncorrected, and whether the count keeps rising. A rising count predicts failure, so that DIMM is replaced before it fails.",
           "**The server runs but is offline. What do you check?** The port's link LED, `ip link` and `ethtool`, the switch port, the optic's light levels, then the cable. I change one thing at a time.",
-          "**It works again. Are you done?** No. I check the whole system: it boots, the array is healthy and the links are up. Then I find the root cause and document it."
+          "**It works again. Are you done?** No. I check the whole system: it boots, the array is healthy and the links are up. Then I find the root cause and document it.",
+          "**The last technician already replaced the memory module, and the error is still there. What now?** I don't replace it again. I exchange two equal modules and see whether the error moves. If it follows the module, the new module is bad. If it stays with the slot, I suspect the slot, the processor or the board. I also check that the last repair was done in the slot that the log names.",
+          "**A failed drive, a dark rack, and a new server that is due today. What comes first?** The dark rack, because customers are down now. Then the failed drive: nothing is down yet, but the reserve is gone. Then the new server with its date. If somebody could get hurt, for example by smoke or water, that comes before all of them. I tell the people who wait when I will start."
         ],
         "tier": "more",
         "part": "followups"
@@ -219,7 +222,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What is lockout/tagout?** Energy sources are shut down, isolated, locked and verified before servicing. Everyone who uses the equipment or works in that area is told before the lock goes on, and again after it comes off, before the power is back. Only the authorized employee applies the lock, and nobody removes another person's lock. If that person has gone home, only the employer can have it removed, by a written procedure: check that the person is not on site, try to reach them, and tell them before they start work again.",
           "**What happens to a failed drive?** It still holds data, so it stays in custody. I log its serial number and keep it in a locked bin until the site's process sanitizes or destroys it.",
           "**What do you say at a shift handover?** I say exactly what is half done: what is unplugged, drained or rebuilding, and what must not be touched. I do it face to face and in writing.",
-          "**What is the difference between an SOP, a MOP and an EOP?** An SOP, a standard operating procedure, is for a normal task that is always done the same way, such as the daily round. A MOP, a method of procedure, is the script for one planned job on critical equipment while the site keeps running: every step in order, what is switched off and locked, who checks it, and how to go back. An EOP, an emergency operating procedure, is for one kind of emergency, such as a power failure. A site should have at least its 10 to 20 most important EOPs from the first day, and its operators should walk through every step before they need them."
+          "**What is the difference between an SOP, a MOP and an EOP?** An SOP, a standard operating procedure, is for a normal task that is always done the same way, such as the daily round. A MOP, a method of procedure, is the script for one planned job on critical equipment while the site keeps running: every step in order, what is switched off and locked, who checks it, and how to go back. An EOP, an emergency operating procedure, is for one kind of emergency, such as a power failure. A site should have at least its 10 to 20 most important EOPs from the first day, and its operators should walk through every step before they need them.",
+          "**Why does a failed drive not go back to the maker like other parts?** It may still hold data that somebody can read, and because it no longer answers, nobody can erase it with a command. A drive that leaves the building is out of our control. So the site's rule decides: often it is kept and destroyed, and the record names the serial number, the method, the person and the date."
         ],
         "tier": "more",
         "part": "followups"
@@ -237,7 +241,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap"
       }
     ],
-    "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Procedure:</b> confirm the target (rack, locate LED, serial number), follow the written steps in order, and stop and ask when the hardware and the ticket do not match. Failure to follow procedures is the human-error cause of outages that most operators name.</li>\n            <li><b>Scope:</b> only qualified persons work on live electrical parts (OSHA 1910.333). PDU internals, breakers, UPS: decline, explain, escalate.</li>\n            <li><b>ESD:</b> many parts are damaged below 100 V, far less than you feel: in one study, most people felt a discharge at 2,000 V. Wear a wrist strap tested that day (a 1 megohm resistor in the cord), keep parts in antistatic bags, hold them by the edges. No strap near circuits of 250 V or more.</li>\n          </ul>\n        </div>\n        <h3>Follow the procedure, confirm the target, stay in scope <span class=\"tier tier-more\">More important</span></h3>\n        <div data-diagram=\"bf-workflow\"></div>\n        <p>Uptime Institute's 2026 survey found human error a factor in about nine of ten outages, and 59% of respondents named staff failing to follow procedures, the most named cause. On a break-fix job that means: read the whole ticket or MOP first, confirm the target by location, locate LED and serial number, follow the steps in order, and stop and ask when anything does not match. Stay in scope: only qualified electrical workers open PDUs, change breakers or work on UPS systems.</p>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>The ticket says to pull a drive, but the serial number in that bay does not match. What do you do?</b></p>\n          <p>I stop and pull nothing. A wrong pull on a degraded array can lose the data, so the mismatch matters more than the deadline. I check that I am at the right rack, server and bay: the rack label, the locate LED, and the serial numbers of the server and the drive. If they still disagree with the ticket, I write in the ticket what I see, with a photo if the site allows it, and ask the requester or my lead to confirm. I go ahead only when the target is confirmed in writing. The same goes for work outside my scope: if a ticket asks me to open a PDU or reset a breaker, I explain that it needs a qualified electrical worker and escalate.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>MOP</b>: method of procedure, the written steps for one job. <b>Target</b>: the exact rack, server and part that the work is for. <b>Locate LED</b>: a light you turn on to find one server or drive among many. <b>Qualified person</b>: under OSHA, someone trained to work on or near exposed live parts. <b>Stop work</b>: pausing a job when something is unsafe or does not match, until it is cleared.</p>\n        <h3>ESD: why you wear the strap <span class=\"tier tier-more\">More important</span></h3>\n        <p>Electrostatic discharge damages chips at levels you cannot feel. The ESD Association says many parts are damaged below 100 V. In a study with 11 people, most felt a discharge at 2,000 V. The damage is catastrophic (the part is dead) or latent (the part works but fails early). The cord of a wrist strap has a resistor, most often 1 megohm, that limits the current through you if you touch something live. Test a strap you wear every day each day, unless a monitor tests it all the time. CompTIA A+ 220-1202 (objective 4.4) lists ESD straps, ESD mats and antistatic bags.</p>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>How do you prevent ESD damage when you replace a part?</b></p>\n          <p>Static can kill a chip at voltages far below what I can feel, and the damage may not show until the part fails weeks later. So I test my wrist strap, put it on, and clip it to the server's ground point or the ESD mat before I open the part's bag. I keep the new part in its antistatic bag until I install it, hold it by the edges, and never touch the gold contacts or the pins. The old part goes into an antistatic bag too, because it may be returned or analyzed. If the site has no tested strap, I stop and get one instead of skipping it.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>ESD</b>: electrostatic discharge, a sudden flow of static charge. <b>Latent damage</b>: a part weakened by a discharge that still works but fails early. <b>Wrist strap</b>: a band and cord that drain static from your body to ground through a resistor. <b>Antistatic bag</b>: a bag that shields a part from static charge in storage and transport.</p>\n        <h3>The rules hold for contractors too <span class=\"tier tier-more\">More important</span></h3>\n        <p>OSHA asks for protective equipment wherever a hazard makes it necessary (29 CFR 1910.132). When an outside company locks out equipment, the site and that company have to tell each other their lockout procedures (29 CFR 1910.147). So a contractor who works without protection, or removes a lock of the site, is a reason to stop the work.</p>\n        <h3>Electrical work: qualified persons, lockout/tagout and arc flash <span class=\"tier tier-less\">Less important</span></h3>\n        <p>OSHA 1910.333 allows only qualified persons to work on live parts, and a server technician is usually not one. <b>Lockout/tagout</b> (OSHA 1910.147) is how energy sources are locked off for servicing: prepare, shut down, isolate, apply the lock or tag, release stored energy, and verify the isolation. Everyone who uses the equipment or works in that area is told before the locks go on, and again after they come off, before the power is back. Before anybody touches the parts, a qualified person tests with a meter that they are dead. The meter itself is checked on a known live source right before and right after that test. The safety standard NFPA 70E asks for this at every voltage, OSHA only above 600 V. Only the authorized employee who does the work applies the lock, and nobody removes another person's lock. If that person has gone home, only the employer can have it removed, by a written procedure: check that the person is not on site, try to reach them, and tell them before they start work again. The standard does not cover cord-and-plug equipment when unplugging it removes the hazard and the plug stays under the exclusive control of the person doing the work. So for server work, unplugging the cords and keeping them under your control is the usual way to make the server safe, while electrical rooms, PDUs and UPS systems need lockout/tagout by authorized staff. <b>Arc flash:</b> NFPA 70E puts the arc flash boundary where an arc would deliver 1.2 cal/cm2, enough for a second-degree burn. Stay outside a marked boundary unless you are qualified and wear the protection its label names. The 2027 edition also asks for one more person, trained for an emergency, to be present when the permit for live work calls for protective equipment against shock or arc flash.</p>\n        <h3>Data-bearing drives: custody and NIST SP 800-88 Rev. 2 <span class=\"tier tier-less\">Less important</span></h3>\n        <p>A failed drive still holds data. It stays in custody: logged with the ticket and its serial number, kept in a locked bin, and sanitized or destroyed by the site's process. By contract, data-bearing parts are often kept and destroyed instead of being returned to the vendor. NIST SP 800-88 Rev. 2 (September 2025) names three levels. <b>Clear</b>: overwrite or reset with the normal commands, which stops simple recovery. <b>Purge</b>: recovery becomes infeasible even in a lab, for example with the drive's own sanitize command or a cryptographic erase; degaussing counts only for magnetic media, needs a degausser that is strong enough for the drive, and never works on SSDs. <b>Destroy</b>: recovery is infeasible and the drive can no longer store data. Rev. 2 says that multi-pass overwrites are not needed and calls the old DoD 5220.22-M pass counts obsolete. Each sanitization is recorded, for example on a certificate of sanitization.</p>\n        <h3>Lifting and physical requirements <span class=\"tier tier-less\">Less important</span></h3>\n        <p>OSHA has no lifting limit standard. Postings in Northern Virginia ask technicians to lift 25 lb to 50 lb alone; NIOSH's voluntary lifting equation starts from 51 lb in ideal conditions. HPE asks for at least two people for any rack server install. Every posting states its lifting weight and its shifts, often 12-hour or night shifts, so be ready to confirm them with the recruiter.</p>\n        <h3>Jewelry, ladders and noise <span class=\"tier tier-skip\">Can skip</span></h3>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Topic</th><th>Fact</th></tr>\n          <tr><td>Jewelry</td><td>OSHA 1910.333(c)(8): no conductive jewelry where it may touch live parts.</td></tr>\n          <tr><td>Ladders</td><td>Face the ladder, one hand on it, never stand on the top cap (1910.23).</td></tr>\n          <tr><td>Noise</td><td>Hearing conservation at 85 dBA 8-hour average; limit 90 dBA (1910.95).</td></tr>\n        </table></div>\n        <h3>Shift handover (HSE) <span class=\"tier tier-less\">Less important</span></h3>\n        <p>Outgoing staff prepare, both sides exchange face to face, written plus verbal, and the incoming person cross-checks. Say exactly what is half done: what is unplugged, drained or rebuilding, and what must not be touched.</p>\n        <div class=\"callout trap\">\n          <span class=\"label\">Common trap</span>\n          <p>Following a wrong ticket is not \"following procedure\". When the serial number and the ticket disagree, stop and confirm.</p>\n        </div>\n        <p class=\"small muted\">Sources: <a href=\"https://www.esda.org/assets/Documents/FundamentalsPart1.pdf\" target=\"_blank\" rel=\"noopener\">ESDA fundamentals</a>, <a href=\"https://aidic.it/electrostatics2025/programma/Viheriaekoski%201st.pdf\" target=\"_blank\" rel=\"noopener\">a study of 2025 on when people feel a discharge</a>, <a href=\"https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333\" target=\"_blank\" rel=\"noopener\">OSHA 1910.333</a>, <a href=\"https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147\" target=\"_blank\" rel=\"noopener\">OSHA 1910.147 lockout/tagout</a>, <a href=\"https://www.osha.gov/sites/default/files/publications/OSHA4474.pdf\" target=\"_blank\" rel=\"noopener\">OSHA on NFPA 70E arc flash</a>, <a href=\"https://community.nfpa.org/news/11532318\" target=\"_blank\" rel=\"noopener\">NFPA on the second person, 2026</a>, <a href=\"https://lecbyo.files.cmp.optimizely.com/download/cefedfb2b8a511ef809306d06d323538\" target=\"_blank\" rel=\"noopener\">CompTIA A+ 220-1202 objectives</a>, <a href=\"https://csrc.nist.gov/pubs/sp/800/88/r2/final\" target=\"_blank\" rel=\"noopener\">NIST SP 800-88 Rev. 2</a>, <a href=\"https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm\" target=\"_blank\" rel=\"noopener\">HSE shift handover</a>, <a href=\"https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2026.AnnualOutageAnalysis.pdf\" target=\"_blank\" rel=\"noopener\">Uptime 2026 outage analysis</a>, <a href=\"https://www.ecfr.gov/current/title-29/section-1910.132\" target=\"_blank\" rel=\"noopener\">29 CFR 1910.132, protective equipment</a>, <a href=\"https://www.facilitiesnet.com/datacenters/article/Developing-Validating-Emergency-Operational-Procedures-Reduces-Risk-In-Critical-Facilities--15189\" target=\"_blank\" rel=\"noopener\">Facilitiesnet on emergency procedures, 2014</a> (<a href=\"https://www.facilitiesnet.com/datacenters/article/Develop-Site-Specific-Emergency-Operating-Procedures-For-Critical-Facilities--15190\" target=\"_blank\" rel=\"noopener\">part 2</a>), <a href=\"https://www.panduit.com/en/about/blog/nfpa-70e-technical-committee.html\" target=\"_blank\" rel=\"noopener\">Panduit on the test for voltage in NFPA 70E, 2026</a>, <a href=\"https://open-exam-prep.com/study-guides/bicsi-dcdc/ch11-operations-maintenance/sec01-sop-mop-eop-documentation\" target=\"_blank\" rel=\"noopener\">study guide for the BICSI exam: SOP, MOP and EOP</a>, <a href=\"https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf\" target=\"_blank\" rel=\"noopener\">NIST, questions on SP 800-88 Rev. 2 (PDF)</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <p class=\"muted small\">Answer out loud first, then open the answer.</p>\n        <details><summary>Why does a wrist strap cord have a resistor?</summary><p class=\"ans\">To limit current through your body if you touch something live.</p></details>\n        <details><summary>A customer asks you to open a PDU. What do you say?</summary><p class=\"ans\">No: that is work for a qualified electrical worker. Record the issue, check the load display, escalate.</p></details>\n        <details><summary>Is degaussing purge or destroy?</summary><p class=\"ans\">Purge, under NIST SP 800-88 Rev. 2.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"quiz.html?topics=safety&amp;count=all&amp;start=1\">Quiz me on safety (14 questions) <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
+    "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>Procedure:</b> confirm the target (rack, locate LED, serial number), follow the written steps in order, and stop and ask when the hardware and the ticket do not match. Failure to follow procedures is the human-error cause of outages that most operators name.</li>\n            <li><b>Scope:</b> only qualified persons work on live electrical parts (OSHA 1910.333). PDU internals, breakers, UPS: decline, explain, escalate.</li>\n            <li><b>ESD:</b> many parts are damaged below 100 V, far less than you feel: in one study, most people felt a discharge at 2,000 V. Wear a wrist strap tested that day (a 1 megohm resistor in the cord), keep parts in antistatic bags, hold them by the edges. No strap near circuits of 250 V or more.</li>\n          </ul>\n        </div>\n        <h3>Follow the procedure, confirm the target, stay in scope <span class=\"tier tier-more\">More important</span></h3>\n        <div data-diagram=\"bf-workflow\"></div>\n        <p>Uptime Institute's 2026 survey found human error a factor in about nine of ten outages, and 59% of respondents named staff failing to follow procedures, the most named cause. On a break-fix job that means: read the whole ticket or MOP first, confirm the target by location, locate LED and serial number, follow the steps in order, and stop and ask when anything does not match. Stay in scope: only qualified electrical workers open PDUs, replace breakers or work on UPS systems.</p>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>The ticket says to pull a drive, but the serial number in that bay does not match. What do you do?</b></p>\n          <p>I stop and pull nothing. A wrong pull on a degraded array can lose the data, so the mismatch matters more than the deadline. I check that I am at the right rack, server and bay: the rack label, the locate LED, and the serial numbers of the server and the drive. If they still disagree with the ticket, I write in the ticket what I see, with a photo if the site allows it, and ask the requester or my lead to confirm. I go ahead only when the target is confirmed in writing. The same goes for work outside my scope: if a ticket asks me to open a PDU, I explain that it needs a qualified electrical worker, and escalate. A breaker that tripped is switched on again only by the person whom the site allows to do it, and only when the circuit is known to be safe.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>MOP</b>: method of procedure, the written steps for one job. <b>Target</b>: the exact rack, server and part that the work is for. <b>Locate LED</b>: a light you turn on to find one server or drive among many. <b>Qualified person</b>: under OSHA, someone trained to work on or near exposed live parts. <b>Stop work</b>: pausing a job when something is unsafe or does not match, until it is cleared.</p>\n        <h3>ESD: why you wear the strap <span class=\"tier tier-more\">More important</span></h3>\n        <p>Electrostatic discharge damages chips at levels you cannot feel. The ESD Association says many parts are damaged below 100 V. In a study with 11 people, most felt a discharge at 2,000 V. The damage is catastrophic (the part is dead) or latent (the part works but fails early). The cord of a wrist strap has a resistor, most often 1 megohm, that limits the current through you if you touch something live. Test a strap you wear every day each day, unless a monitor tests it all the time. CompTIA A+ 220-1202 (objective 4.4) lists ESD straps, ESD mats and antistatic bags.</p>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>How do you prevent ESD damage when you replace a part?</b></p>\n          <p>Static can kill a chip at voltages far below what I can feel, and the damage may not show until the part fails weeks later. So I test my wrist strap, put it on, and clip it to the server's ground point or the ESD mat before I open the part's bag. I keep the new part in its antistatic bag until I install it, hold it by the edges, and never touch the gold contacts or the pins. The old part goes into an antistatic bag too, because it may be returned or analyzed. If the site has no tested strap, I stop and get one instead of skipping it.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>ESD</b>: electrostatic discharge, a sudden flow of static charge. <b>Latent damage</b>: a part weakened by a discharge that still works but fails early. <b>Wrist strap</b>: a band and cord that drain static from your body to ground through a resistor. <b>Antistatic bag</b>: a bag that shields a part from static charge in storage and transport.</p>\n        <h3>The rules hold for contractors too <span class=\"tier tier-more\">More important</span></h3>\n        <p>OSHA asks for protective equipment wherever a hazard makes it necessary (29 CFR 1910.132). When an outside company locks out equipment, the site and that company have to tell each other their lockout procedures (29 CFR 1910.147). So a contractor who works without protection, or removes a lock of the site, is a reason to stop the work.</p>\n        <h3>Electrical work: qualified persons, lockout/tagout and arc flash <span class=\"tier tier-less\">Less important</span></h3>\n        <p>OSHA 1910.333 allows only qualified persons to work on live parts, and a server technician is usually not one. <b>Lockout/tagout</b> (OSHA 1910.147) is how energy sources are locked off for servicing: prepare, shut down, isolate, apply the lock or tag, release stored energy, and verify the isolation. Everyone who uses the equipment or works in that area is told before the locks go on, and again after they come off, before the power is back. Before anybody touches the parts, a qualified person tests with a meter that they are dead. The meter itself is checked on a known live source right before and right after that test. The safety standard NFPA 70E asks for this at every voltage, OSHA only above 600 V. Only the authorized employee who does the work applies the lock, and nobody removes another person's lock. If that person has gone home, only the employer can have it removed, by a written procedure: check that the person is not on site, try to reach them, and tell them before they start work again. The standard does not cover cord-and-plug equipment when unplugging it removes the hazard and the plug stays under the exclusive control of the person doing the work. So for server work, unplugging the cords and keeping them under your control is the usual way to make the server safe, while electrical rooms, PDUs and UPS systems need lockout/tagout by authorized staff. <b>Arc flash:</b> NFPA 70E puts the arc flash boundary where an arc would deliver 1.2 cal/cm2, enough for a second-degree burn. Stay outside a marked boundary unless you are qualified and wear the protection its label names. The 2027 edition also asks for one more person, trained for an emergency, to be present when the permit for live work calls for protective equipment against shock or arc flash.</p>\n        <h3>Data-bearing drives: custody and NIST SP 800-88 Rev. 2 <span class=\"tier tier-less\">Less important</span></h3>\n        <p>A failed drive still holds data. It stays in custody: logged with the ticket and its serial number, kept in a locked bin, and sanitized or destroyed by the site's process. By contract, data-bearing parts are often kept and destroyed instead of being returned to the vendor. NIST SP 800-88 Rev. 2 (September 2025) names three levels. <b>Clear</b>: overwrite or reset with the normal commands, which stops simple recovery. <b>Purge</b>: recovery becomes infeasible even in a lab, for example with the drive's own sanitize command or a cryptographic erase; degaussing counts only for magnetic media, needs a degausser that is strong enough for the drive, and never works on SSDs. <b>Destroy</b>: recovery is infeasible and the drive can no longer store data. Rev. 2 says that multi-pass overwrites are not needed and calls the old DoD 5220.22-M pass counts obsolete. Each sanitization is recorded, for example on a certificate of sanitization.</p>\n        <h3>Lifting and physical requirements <span class=\"tier tier-less\">Less important</span></h3>\n        <p>OSHA has no lifting limit standard. Postings in Northern Virginia ask technicians to lift 25 lb to 50 lb alone; NIOSH's voluntary lifting equation starts from 51 lb in ideal conditions. HPE asks for at least two people for any rack server install. Every posting states its lifting weight and its shifts, often 12-hour or night shifts, so be ready to confirm them with the recruiter.</p>\n        <h3>Jewelry, ladders and noise <span class=\"tier tier-skip\">Can skip</span></h3>\n        <div class=\"tw\"><table class=\"kv\">\n          <tr><th>Topic</th><th>Fact</th></tr>\n          <tr><td>Jewelry</td><td>OSHA 1910.333(c)(8): no conductive jewelry where it may touch live parts.</td></tr>\n          <tr><td>Ladders</td><td>Face the ladder, one hand on it, never stand on the top cap (1910.23).</td></tr>\n          <tr><td>Noise</td><td>Hearing conservation at 85 dBA 8-hour average; limit 90 dBA (1910.95).</td></tr>\n        </table></div>\n        <h3>Shift handover (HSE) <span class=\"tier tier-less\">Less important</span></h3>\n        <p>Outgoing staff prepare, both sides exchange face to face, written plus verbal, and the incoming person cross-checks. Say exactly what is half done: what is unplugged, drained or rebuilding, and what must not be touched.</p>\n        <div class=\"callout trap\">\n          <span class=\"label\">Common trap</span>\n          <p>Following a wrong ticket is not \"following procedure\". When the serial number and the ticket disagree, stop and confirm.</p>\n        </div>\n        <p class=\"small muted\">Sources: <a href=\"https://www.esda.org/assets/Documents/FundamentalsPart1.pdf\" target=\"_blank\" rel=\"noopener\">ESDA fundamentals</a>, <a href=\"https://aidic.it/electrostatics2025/programma/Viheriaekoski%201st.pdf\" target=\"_blank\" rel=\"noopener\">a study of 2025 on when people feel a discharge</a>, <a href=\"https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333\" target=\"_blank\" rel=\"noopener\">OSHA 1910.333</a>, <a href=\"https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147\" target=\"_blank\" rel=\"noopener\">OSHA 1910.147 lockout/tagout</a>, <a href=\"https://www.osha.gov/sites/default/files/publications/OSHA4474.pdf\" target=\"_blank\" rel=\"noopener\">OSHA on NFPA 70E arc flash</a>, <a href=\"https://community.nfpa.org/news/11532318\" target=\"_blank\" rel=\"noopener\">NFPA on the second person, 2026</a>, <a href=\"https://lecbyo.files.cmp.optimizely.com/download/cefedfb2b8a511ef809306d06d323538\" target=\"_blank\" rel=\"noopener\">CompTIA A+ 220-1202 objectives</a>, <a href=\"https://csrc.nist.gov/pubs/sp/800/88/r2/final\" target=\"_blank\" rel=\"noopener\">NIST SP 800-88 Rev. 2</a>, <a href=\"https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm\" target=\"_blank\" rel=\"noopener\">HSE shift handover</a>, <a href=\"https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2026.AnnualOutageAnalysis.pdf\" target=\"_blank\" rel=\"noopener\">Uptime 2026 outage analysis</a>, <a href=\"https://www.ecfr.gov/current/title-29/section-1910.132\" target=\"_blank\" rel=\"noopener\">29 CFR 1910.132, protective equipment</a>, <a href=\"https://www.facilitiesnet.com/datacenters/article/Developing-Validating-Emergency-Operational-Procedures-Reduces-Risk-In-Critical-Facilities--15189\" target=\"_blank\" rel=\"noopener\">Facilitiesnet on emergency procedures, 2014</a> (<a href=\"https://www.facilitiesnet.com/datacenters/article/Develop-Site-Specific-Emergency-Operating-Procedures-For-Critical-Facilities--15190\" target=\"_blank\" rel=\"noopener\">part 2</a>), <a href=\"https://www.panduit.com/en/about/blog/nfpa-70e-technical-committee.html\" target=\"_blank\" rel=\"noopener\">Panduit on the test for voltage in NFPA 70E, 2026</a>, <a href=\"https://open-exam-prep.com/study-guides/bicsi-dcdc/ch11-operations-maintenance/sec01-sop-mop-eop-documentation\" target=\"_blank\" rel=\"noopener\">study guide for the BICSI exam: SOP, MOP and EOP</a>, <a href=\"https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf\" target=\"_blank\" rel=\"noopener\">NIST, questions on SP 800-88 Rev. 2 (PDF)</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <p class=\"muted small\">Answer out loud first, then open the answer.</p>\n        <details><summary>Why does a wrist strap cord have a resistor?</summary><p class=\"ans\">To limit current through your body if you touch something live.</p></details>\n        <details><summary>A customer asks you to open a PDU. What do you say?</summary><p class=\"ans\">No: that is work for a qualified electrical worker. Record the issue, check the load display, escalate.</p></details>\n        <details><summary>Is degaussing purge or destroy?</summary><p class=\"ans\">Purge, under NIST SP 800-88 Rev. 2.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"quiz.html?topics=safety&amp;count=all&amp;start=1\">Quiz me on safety (14 questions) <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
   },
   {
     "id": "dct-stor",
@@ -295,7 +299,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Which RAID level would you use for two drives, and which for six?** For two, RAID 1, a mirror, because RAID 5 needs at least three. For six, RAID 6 or RAID 10. RAID 6 gives the space of four drives, and any two may fail. RAID 10 gives the space of three and is faster, because it writes no parity. So I ask first what matters more: space or speed.",
           "**What is parity?** It is extra calculated data that lets the array rebuild a lost drive. RAID 5 gives one drive's worth of space to it, and RAID 6 gives two.",
           "**What does a hot spare do?** It is an idle drive. When a member fails, the controller starts the rebuild onto it by itself.",
-          "**Can you put a SAS drive on a SATA controller?** No. A SAS controller accepts SATA drives, but a SATA controller cannot run SAS drives."
+          "**Can you put a SAS drive on a SATA controller?** No. A SAS controller accepts SATA drives, but a SATA controller cannot run SAS drives.",
+          "**A RAID 5 array has 12 drives. How many can fail?** One. The number of drives makes no difference. More drives only make it more likely that a second one fails during the rebuild. With 12 drives, I would rather see RAID 6, which survives two."
         ],
         "tier": "more",
         "part": "followups"
@@ -371,7 +376,9 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**How do you rack a new 2U server?** I check power, ports and weight capacity, set both rails in the same U, and lift it with at least one more person. The maker's manual says how many. The front faces the cold aisle. Heavy gear goes low.",
           "**Which copper cable do you use, and how do you label it?** Cat6A for 10 gigabit, because it carries that over the full 100 meters, and Cat6 only over about 55. Each end gets a label that names both ends of the cable. After the work I update the record, so that the next person can follow the cable without pulling it.",
           "**A rack PDU breaker tripped. What do you do?** I check what lost power: servers with one cord are down, and those with two run on the other side. I report it, and nobody switches it back on yet. I look for the cause: too much load, or a fault, such as a burnt smell. Once the circuit is known to be safe, the person allowed to do it resets it by the site's procedure. If it trips again, I stop and call for help.",
-          "**Why close empty rack units?** A blanking panel stops hot exhaust from looping back to the server inlets and raising their temperature."
+          "**Why close empty rack units?** A blanking panel stops hot exhaust from looping back to the server inlets and raising their temperature.",
+          "**A whole rack is dark. Where do you look?** At the power strips, the PDUs, and not at the servers. If only side A is dark, servers with two cords still run on side B. If both sides are dark, the fault is further up, so I call facilities and my lead at once. If the lights are on but nobody reaches the servers, I look at the switch of that rack.",
+          "**What do volts, amps and watts mean here?** Volts push, amps flow, and watts are the work: about volts times amps. A server that draws 624 watts takes 3 amps at 208 volts. A 30 amp circuit carries 24 amps all day. With A and B feeds, 12 on each side is the limit, because one side has to carry both when the other fails."
         ],
         "tier": "more",
         "part": "followups"
@@ -446,7 +453,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Which types of fiber are there?** Multimode for short runs inside a building: aqua for OM3 and OM4, lime green for OM5, orange for older types. Single-mode for long runs: yellow. The optics at both ends have to fit the type.",
           "**When do you use fiber, and when copper?** Copper for short links, often inside the rack: it costs less. Cat6A carries 10 gigabit over at most 100 meters. Fiber for longer or faster links between racks and halls: short-reach optics carry 10 gigabit over 300 to 400 meters, LR optics over 10 kilometers. Fiber also needs less power than Cat6A.",
           "**How do you clean a fiber connector?** First I check with a power meter that no light comes out. Then I look at the end with a scope, best one with a screen, because any other one would send the light into my eye. I clean it with a cleaner made for fiber, or with a lint-free pad and pure alcohol, and dry it. Then I look again, and connect it only when it is clean. Never cotton swabs or cloth, because they leave threads. A dust cap stays on every open end.",
-          "**A link goes up and down all the time. What do you do?** I look in the log since when, and what changed. Then the light level: a weak signal can hold for a while and drop again. I clean and reseat both ends, then swap the patch cord, then the optic, one at a time. If the fault moves with a part, that part is bad. If it stays with the port, I hand it to the network team.",
+          "**A link goes up and down all the time. What do you do?** I look in the log since when, how often, and what changed. Then I read the light and the error counters at both ends. Light can look normal while the link is up, and drop only at the moment when it fails. I clean and reseat both ends, then swap the patch cord, then the optic, one at a time. If the fault moves with a part, that part is bad. If it stays with the port, I hand it to the network team. It is fixed when the log stays quiet and the counters stop rising.",
           "**Do you know dark fiber, and DS1 and DS3 lines?** Dark fiber is fiber that is in the ground, but without the equipment that sends light. The customer rents the strands, puts its own optics at both ends and decides on the speed. With lit service, the carrier supplies the equipment and sells a speed. DS1 and DS3 are older lines of this second kind: a DS1, also called T1, carries about 1.5 megabits per second, and a DS3 about 45, as much as 28 DS1."
         ],
         "tier": "more",
@@ -1464,7 +1471,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Do you prefer to work alone or in a team?** I can do both, and I can say when. Work with clear steps I do alone, and I finish it. For heavy equipment, for work with a risk, and for a fault that I still don't understand after a while, I want a second person. At night there are often only a few people, so I need to know when to call somebody. [One true example of each.]",
           "**How do you stay awake and safe at night?** I sleep seven to nine hours, at the same time every day, in a dark and quiet room, and I come to work rested. At work, I take my breaks, and I do the difficult work when I am most awake. If I notice that I start to make mistakes, I stop, and ask a second person to check.",
           "**Your phone rings at three in the morning: a rack is down. What do you do?** I write down who calls, what is down and since when. I look at the monitoring: one rack, or more? Then I follow the procedure for this case, and go there if it needs hands. The people who have to know hear from me within the agreed time. If I can't solve it in that time, I call the next person on the list. In the morning, the day shift gets a full handover.",
-          "**How do you deal with the same check every night?** I do it as if it were the first time, with the list in my hand, because the one night when something is different is the reason for the check. I write down the value, and not only \"OK\". Then the next person can see if it slowly changes."
+          "**How do you deal with the same check every night?** I do it as if it were the first time, with the list in my hand, because the one night when something is different is the reason for the check. I write down the value, and not only \"OK\". Then the next person can see if it slowly changes.",
+          "**Could you work 12-hour shifts, and how would you get here?** [Say what is true for you, and how long the way takes, also at night and in snow.] Then ask how the shift is built: how many days in a row, when the breaks are, and how long you stay on nights before it changes."
         ],
         "tier": "more"
       },
@@ -1569,7 +1577,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Which card is in which PCI slot?** `dmidecode -t slot` lists the slots of the board, and what is in use. `lspci -vmm` names the physical slot of each card, when the system knows it.",
           "**You stand at the rack. Which port is eth3, and which drive is sdb?** `ethtool -p eth3` blinks the light of that port. For the drive, I compare the serial number from `lsblk` with the label, and switch on its locate LED.",
           "**What is TTL, and what does spanning tree do?** TTL is a number in each packet. Each router lowers it by one, and at zero the packet is dropped, so that it can't travel in circles for ever. Between switches, spanning tree prevents loops: it blocks extra links until they are needed.",
-          "**A file has the name `-f`. How do you delete it?** `rm -f` does nothing, because `rm` reads `-f` as an option. I put the folder in front: `rm ./-f`. Or I write `rm -- -f`: after the two dashes, everything is a name. `find . -maxdepth 1 -name '-f' -delete` works too, and so does a file manager. Before that, `ls -l ./-f` shows that it is the right file."
+          "**A file has the name `-f`. How do you delete it?** `rm -f` does nothing, because `rm` reads `-f` as an option. I put the folder in front: `rm ./-f`. Or I write `rm -- -f`: after the two dashes, everything is a name. `find . -maxdepth 1 -name '-f' -delete` works too, and so does a file manager. Before that, `ls -l ./-f` shows that it is the right file.",
+          "**The server crashed last night and runs again. Where do you look?** At the log of the start before this one: `journalctl -k -b -1 -p err` shows the errors of the kernel before the crash, if the system keeps old logs. Then `ipmitool sel elist`, because the BMC writes down power, heat and memory faults even when the system can't."
         ],
         "tier": "more",
         "part": "followups"
@@ -2134,5 +2143,707 @@ window.GUIDE = (window.GUIDE || []).concat([
       }
     ],
     "html": "      <div class=\"card\">\n        <div class=\"callout\">\n          <span class=\"label\">In one minute</span>\n          <ul>\n            <li><b>The job:</b> run one business system for the people who use it: their accounts, their reports, their changes and their questions.</li>\n            <li><b>Reports:</b> SQL, plus the system's own tools. In Oracle HCM, OTBI analyses start from a subject area, and BI Publisher reports from a data model.</li>\n            <li><b>Account audits:</b> compare who has access with who should have it, and fix the difference through the normal approval.</li>\n            <li><b>Testing:</b> try every change in a test environment with written test cases, have the users sign off, then release it.</li>\n            <li><b>Records requests:</b> under Virginia's FOIA, a public body must respond within five working days, so the data pull must be quick and right.</li>\n          </ul>\n        </div>\n        <h3>What the posting asks for <span class=\"tier tier-more\">More important</span></h3>\n        <p>The Prince William County IT Analyst posting on the Human Capital Management team lists these duties: supporting the team that runs Oracle Workforce Management across the \"Hire to Retire\" lifecycle, user account audits, data for the FOIA (public records) requests of HR and Payroll, and complex reports. Candidates should show SQL and Fast Formula skills, operational support of cloud systems, and the writing of user guides, test cases, test scripts and process diagrams. Its supplemental questions ask for years of SQL reports, of HR system support, and of enterprise IT. It names no certification, and no interview or test step (<a href=\"https://www.governmentjobs.com/careers/pwcgov/jobs/newprint/5585758\" target=\"_blank\" rel=\"noopener\">Prince William County posting</a>).</p>\n        <p>So prepare: SQL first (the topic <a href=\"subject.html?id=sql\">SQL</a>), a true story about a report you built and how you checked its numbers, a story about a change you tested before release, and the Oracle words below.</p>\n        <div class=\"callout\">\n          <span class=\"label\">Say it in 60 seconds</span>\n          <p><b>How would you test a change to the HR or payroll system before it goes live?</b></p>\n          <p>First I find out what the change should do and whom it affects, and I write test cases from that: the normal case, the edge cases, such as someone hired in the middle of a pay period or a part-time worker, and the cases that must not change. I run them in the test environment, never in production, and I compare each result with what HR or Payroll expects, for example a result worked out by hand. I record every result in the test script, so that someone else could repeat it. Then the people who use the system every day try it and sign off. It goes live in the agreed window, with a way to undo it, and afterwards I check the first real results, such as the first payroll run.</p>\n        </div>\n        <p class=\"small\"><b>Key terms:</b> <b>Test case</b>: one situation to try, with the result you expect. <b>Test script</b>: the written steps of a test, so that anyone can repeat it. <b>Test environment</b>: a copy of the system, apart from the one people use, where changes are tried first. <b>User acceptance testing</b>: the users try the change and confirm that it does what they need. <b>Production</b>: the system that people use for real work.</p>\n        <h3>Oracle HCM words to know <span class=\"tier tier-less\">Less important</span></h3>\n        <ul>\n          <li><b>OTBI</b> (Oracle Transactional Business Intelligence): \"Information in OTBI is grouped into subject areas\", each built around a fact, a number such as headcount or salary. Their names end in \"Real Time\". An analysis of salaries starts from a Compensation subject area (<a href=\"https://docs.oracle.com/en/cloud/saas/human-resources/fahca/hcm-subject-areas-for-transactional-business-intelligence.html\" target=\"_blank\" rel=\"noopener\">Oracle</a>).</li>\n          <li><b>BI Publisher</b> builds formatted reports from a data model, which can join subject areas. Creating a data model needs the BI Administration role (same source).</li>\n          <li><b>Fast Formula</b> is \"a simple way to write formulas using English words and basic mathematical functions\". In payroll it validates entries, calculates values such as proration after a mid-period change, and converts data for loading (<a href=\"https://docs.oracle.com/en/cloud/saas/human-resources/fapuk/overview-of-using-fast-formulas.html\" target=\"_blank\" rel=\"noopener\">Oracle</a>).</li>\n          <li><b>HCM Data Loader</b> loads data in bulk: a .zip file that holds .dat files, each for one business object, such as Worker or Location (<a href=\"https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/hcm-data-loader-data-and-zip-files.html\" target=\"_blank\" rel=\"noopener\">Oracle</a>).</li>\n        </ul>\n        <p>If you have not used Oracle HCM, say so, and say what carries over: SQL, checking a report against a second source, testing, and the way you learned the last system you supported.</p>\n        <h3>User account audits <span class=\"tier tier-less\">Less important</span></h3>\n        <ul>\n          <li>Compare the accounts and their roles in the system with HR's list of current staff and their jobs. Look for people who have left and still have access, people who changed jobs and kept their old roles, shared accounts, and accounts that nobody has used for months.</li>\n          <li>In Active Directory, <code>Search-ADAccount -AccountInactive -TimeSpan 90.00:00:00 -UsersOnly</code> lists the user accounts that have not signed in for 90 days, and <code>-PasswordNeverExpires</code> those whose password never expires (<a href=\"https://learn.microsoft.com/en-us/powershell/module/activedirectory/search-adaccount\" target=\"_blank\" rel=\"noopener\">Microsoft</a>).</li>\n          <li>Fix each difference through the normal request and approval, keep a record of what you found and changed, and fix the cause too, for example a step missing from the off-boarding checklist, one of the documents that A+ 220-1202 objective 4.1 lists (<a href=\"https://lecbyo.files.cmp.optimizely.com/download/cefedfb2b8a511ef809306d06d323538\" target=\"_blank\" rel=\"noopener\">A+ 220-1202 objectives</a>).</li>\n        </ul>\n        <h3>Records requests under Virginia's FOIA <span class=\"tier tier-less\">Less important</span></h3>\n        <ul>\n          <li>Virginia's Freedom of Information Act opens public records to citizens of Virginia and to the press. A public body must respond \"promptly, but in all cases within five working days\": with the records, or in writing, that it withholds all or part of them, that they do not exist, or that it needs more time, which gives it seven more working days. It may charge only its actual cost of finding and copying the records, and a request does not have to mention the law to count (<a href=\"https://law.lis.virginia.gov/vacode/title2.2/chapter37/section2.2-3704/\" target=\"_blank\" rel=\"noopener\">Code of Virginia, section 2.2-3704</a>).</li>\n          <li>In the posting, HR and Payroll handle the requests and the analyst pulls the data. So the query must be quick and exactly what was asked for, and the decision on what to withhold is theirs, not yours.</li>\n        </ul>\n        <p class=\"small muted\">Sources: <a href=\"https://www.governmentjobs.com/careers/pwcgov/jobs/newprint/5585758\" target=\"_blank\" rel=\"noopener\">Prince William County IT Analyst posting</a>, <a href=\"https://docs.oracle.com/en/cloud/saas/human-resources/fahca/hcm-subject-areas-for-transactional-business-intelligence.html\" target=\"_blank\" rel=\"noopener\">Oracle: HCM subject areas for OTBI</a>, <a href=\"https://docs.oracle.com/en/cloud/saas/human-resources/fapuk/overview-of-using-fast-formulas.html\" target=\"_blank\" rel=\"noopener\">Oracle: using Fast Formulas</a>, <a href=\"https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/hcm-data-loader-data-and-zip-files.html\" target=\"_blank\" rel=\"noopener\">Oracle: HCM Data Loader files</a>, <a href=\"https://learn.microsoft.com/en-us/powershell/module/activedirectory/search-adaccount\" target=\"_blank\" rel=\"noopener\">Search-ADAccount</a>, <a href=\"https://law.lis.virginia.gov/vacode/title2.2/chapter37/section2.2-3704/\" target=\"_blank\" rel=\"noopener\">Code of Virginia 2.2-3704</a>, <a href=\"https://lecbyo.files.cmp.optimizely.com/download/cefedfb2b8a511ef809306d06d323538\" target=\"_blank\" rel=\"noopener\">CompTIA A+ 220-1202 objectives</a>.</p>\n      </div>\n      <div class=\"card recall\">\n        <h3>Check yourself</h3>\n        <details><summary>In OTBI, where does an analysis of salaries start?</summary><p class=\"ans\">From a subject area, here a Compensation one. Subject areas are built around a fact, such as salary or headcount.</p></details>\n        <details><summary>How long does a Virginia public body have to respond to a records request?</summary><p class=\"ans\">Five working days. If it cannot in that time, it says so in writing and gets seven more working days.</p></details>\n        <details><summary>What are you looking for in a user account audit?</summary><p class=\"ans\">People who left and still have access, people who changed jobs and kept old roles, shared accounts, and accounts nobody has used for months.</p></details>\n        <div class=\"row\" style=\"margin-top:0.9rem\"><a class=\"btn primary\" href=\"quiz.html?topics=itsupport&amp;count=all&amp;start=1\">Quiz me on IT support <span class=\"arrow\" aria-hidden=\"true\">→</span></a></div>\n      </div>\n"
+  },
+  {
+    "id": "dct-hot",
+    "title": "A server that runs too hot",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "cooling",
+      "hardware"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/89-technician-learning-kit-2026-12-28.md",
+    "sub": "One server or the whole aisle, then the way of the air from the front to the chip.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "The air at the front is cool, but the processor is hot. Where do you look?",
+        "a": "Inside the server: fan, dust, air baffle, heat sink."
+      },
+      {
+        "q": "Why does a server need its top cover?",
+        "a": "It leads the air over the hot parts."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Lenovo SR635 V3: Observable problems",
+        "url": "https://pubs.lenovo.com/sr635-v3/observable_problems_rack_tower",
+        "why": "What to check when a server runs hot: room, fans, fillers, firmware and the event log."
+      },
+      {
+        "title": "Oracle X9-2: Troubleshooting system cooling issues",
+        "url": "https://docs.oracle.com/en/servers/x86/x9-2/exa-database/troubleshooting-system-cooling-issues.html",
+        "why": "The four kinds of cause, and why the cover stays on."
+      },
+      {
+        "title": "Lenovo ST650 V3: Fan problems",
+        "url": "https://pubs.lenovo.com/st650-v3/fan_problems",
+        "why": "Fans that spin fast: blocked openings, air baffles and thermal grease."
+      },
+      {
+        "title": "ipmitool manual",
+        "url": "https://manpages.debian.org/unstable/ipmitool/ipmitool.1.en.html",
+        "why": "The commands for sensors and for the event log."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "A server runs too hot. What can cause it, and what do you check?",
+        "p": "First I ask whether it is one server, or its neighbors too. If several are hot, the cause is the air in the aisle, so I tell facilities. If it is one, I read three values in the BMC, its small management computer: the temperature of the air at the front, the temperature of the processor, and the speed of the fans. Warm air at the front points at the room, or at hot air that comes back around. Cool air at the front but a hot processor points inside: a failed fan, dust, a missing cover or air baffle, or a heat sink that sits badly.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Scope first: one server, or everything around it?",
+          "There are four kinds of cause: the room is too warm, the air is blocked, a cover or filler is missing, or a part such as a fan has failed.",
+          "Read before you open: `ipmitool sdr type Temperature` shows the sensors, and `ipmitool sel elist` the event log.",
+          "Never run a server without its top cover. The cover makes the air flow over the hot parts.",
+          "After the repair, check that the alarm is gone and that the temperature stays normal."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**All fans are very loud, but nothing is broken. Why?** The server speeds up its fans when it needs more air. I look for a blocked front, dust in the heat sinks, a missing filler, or an air baffle that does not sit right. Old or dirty thermal paste under the heat sink is another cause.",
+          "**One of several fans has failed. How urgent is that?** The other fans carry on, but there is no reserve left. I replace it soon, by the maker's steps. Many fans can change while the server runs, but the maker sets a time limit. On a Lenovo SR650 V3 it is 30 seconds.",
+          "**What does a missing blanking panel do?** Hot air from the back flows through the hole to the front, and the servers take it in again. So their air gets warmer, although the cooling of the room works.",
+          "**At which temperature does a server switch off?** That differs by model, so I don't guess a number. The BMC shows the limits for each sensor, and the maker's guide has them too.",
+          "**Would you switch a hot server off?** Not on my own. I tell the owner and my lead what I see and how fast it rises. They decide, unless there is smoke or a burnt smell. Then the emergency procedure of the site applies."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Leaving the cover off \"so that it gets more air\".** Without the cover, the air takes the easy way and misses the hot parts.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Replacing the fan at once.** A fast fan is often the answer to the heat, and not its cause. Look at the air first.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "tier": "more",
+        "h": "What the values tell you",
+        "table": {
+          "head": [
+            "Air at the front",
+            "Processor",
+            "Look at"
+          ],
+          "rows": [
+            [
+              "Warm, also at the neighbors",
+              "Hot",
+              "The cooling of the room: tell facilities"
+            ],
+            [
+              "Warm, only here",
+              "Hot",
+              "Hot air that comes back: missing panels, or a cable bundle in the way"
+            ],
+            [
+              "Cool",
+              "Hot",
+              "Inside: fan, dust, air baffle, heat sink"
+            ],
+            [
+              "Cool",
+              "Normal",
+              "The alarm: is it old, or is one sensor wrong?"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dct-board",
+    "title": "Replacing a system board",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "hardware"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/89-technician-learning-kit-2026-12-28.md",
+    "sub": "Write everything down, move each part to the same slot, then give the new board its identity.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What does a new board not know?",
+        "a": "The serial number, the BMC address, the license and the settings."
+      },
+      {
+        "q": "Why ask about encryption first?",
+        "a": "The key can be in the TPM on the old board."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Lenovo SR650 V3: Install the processor board",
+        "url": "https://pubs.lenovo.com/sr650-v3/install_the_processor_board",
+        "why": "Which parts go back, and that the serial number is written into the new board."
+      },
+      {
+        "title": "Lenovo SR650 V3: Install the processor and heat sink",
+        "url": "https://pubs.lenovo.com/sr650-v3/install_the_microprocessor",
+        "why": "Thermal grease, and how to tighten the heat sink."
+      },
+      {
+        "title": "Lenovo SD650 V3: Update the vital product data",
+        "url": "https://pubs.lenovo.com/sd650-v3/update_vpd",
+        "why": "The fields that identify a server."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "How do you replace the system board of a server?",
+        "p": "Only with the maker's guide for that model, and only if I am trained for it. Before I start, I confirm the server and that its owner has moved the work away. I write down the serial number, the address of the BMC and the settings, and save the event log. Then power off, all cords out, wrist strap on. Each part goes into the same slot on the new board, and the processor gets fresh thermal paste. At the end I enter the serial number, bring the firmware to the site's version, and check that every part is seen and that the log is clean.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Be sure that it is the board. It is the last suspect, after power, memory, cards and the processor.",
+          "Before: serial number, address of the BMC, settings, event log, and photos of the cables if the site allows them.",
+          "Never touch the pins of the processor socket or the contacts of the processor.",
+          "Clean off old thermal paste, put on new paste, and tighten the heat sink in the order on its label.",
+          "After: the serial number, firmware, BMC address and license. Then count: all memory, drives, cards and both power supplies."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why does the new board need the serial number?** Without it, the server has no identity: the warranty, the inventory and the monitoring know it by this number. Lenovo writes the machine type and the serial number into the new board at the end. On a Dell server you can type the service tag only once, so read it twice.",
+          "**The disks are encrypted. What do you ask first?** Whether the key is kept in the TPM, a security chip on the board. A new board has another chip, so the owner needs the recovery key before I start.",
+          "**The server does not start with the new board. What do you do?** I check what I touched: power cables, memory, processor, cards. Then I go down to the parts that it needs at the least, and add the others one at a time. The old board stays on the bench until the server runs.",
+          "**How much thermal paste do you use?** What the maker says for that processor. For the Lenovo SR650 V3 it is four small dots of about 0.1 ml. A new heat sink often comes with paste, and then nothing is added.",
+          "**One screw is left over. What now?** The server stays off until I know where the screw belongs. A loose screw on a board can cause a short circuit."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Starting without the old settings.** When the old board is dead, nobody can read them any more. Look for them in the inventory or in the backup before you take it out.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Forgetting the firmware.** A spare board can carry an older version than the other servers. Bring it to the version that the site uses.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "tier": "more",
+        "h": "Before, during, after",
+        "table": {
+          "head": [
+            "When",
+            "What"
+          ],
+          "rows": [
+            [
+              "Before",
+              "Ticket and serial number match, the owner agrees, settings and log are saved"
+            ],
+            [
+              "Power",
+              "Off, every cord out, wait, wrist strap on"
+            ],
+            [
+              "Parts",
+              "Processor and heat sink, memory, cards, battery, cables: each into the same place"
+            ],
+            [
+              "Identity",
+              "Serial number, BMC address, license, TPM"
+            ],
+            [
+              "Proof",
+              "It starts, every part is seen, the log is clean, the ticket has both board numbers"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dct-optic",
+    "title": "Optics and cables: SFP, QSFP, DAC, and two ends that don't link",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "rack",
+      "linuxnet"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/89-technician-learning-kit-2026-12-28.md",
+    "sub": "The name tells the speed. Both ends have to match in speed, light, fiber and settings.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "Can an SR optic link with an LR optic?",
+        "a": "No. They use different light and different fiber."
+      },
+      {
+        "q": "What has to be set before a breakout cable works?",
+        "a": "Split mode on the switch port."
+      }
+    ],
+    "sources": [
+      {
+        "title": "NVIDIA: Cable and connector definitions",
+        "url": "https://networking-docs.nvidia.com/cablemanagfaq/cable-and-connector-definitions",
+        "why": "Lanes, plugs, DAC, AOC and split cables."
+      },
+      {
+        "title": "Cisco: Troubleshoot fiber links on Catalyst 9000",
+        "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9200-switch-stack/222738-troubleshoot-fiber-links-on-catalyst-900.html",
+        "why": "The checks when two optics don't link."
+      },
+      {
+        "title": "Cisco: 10GBASE SFP+ data sheet",
+        "url": "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html",
+        "why": "Reach, light levels and cable lengths."
+      },
+      {
+        "title": "Cisco: Troubleshoot port flaps on Catalyst 9000",
+        "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9500-series-switches/218397-troubleshoot-port-flaps-on-catalyst-9000.html",
+        "why": "FEC has to be the same at both ends."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "You plug in two new optics, and the link stays down. What do you check?",
+        "p": "I compare the two ends, because they have to match. Is it the same speed and the same type, such as SR with SR? Is it the right fiber for that type? Does transmit go to receive, and are the connectors clean? Then I read how much light arrives. No light means a wrong path, a dead optic or a port that is switched off. If the light is good but the link is still down, I think of the settings: the speed, the error correction called FEC, or a port that has to be split first. Those I check with the network team.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "The names tell the speed: SFP+ is 10 gigabit, SFP28 is 25, QSFP+ is 40, and QSFP28 is 100. OSFP is for 200 and more.",
+          "QSFP28 is four lanes of 25 gigabit side by side. That is why one 100 gigabit port can be split into four links of 25.",
+          "SR is for short runs over multimode fiber, LR for long runs over single-mode. An SR and an LR optic can't link with each other.",
+          "DAC is a copper cable with fixed ends, for a few meters. AOC is a fiber cable with fixed ends, for longer runs.",
+          "Change one thing at a time: patch cord, then optic, then port."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**How much light is normal?** The data sheet of the optic says it. A Cisco 10 gigabit SR optic can receive from about -10 to -1 dBm, and an LR optic from about -14 to 0.5. A value near -40 means no light. Too much light is a fault too: strong optics for long runs need an attenuator on a short one.",
+          "**The light is good at both ends, but the link is down. Why?** Then it is probably a setting. Both ends need the same speed and the same FEC, a way to correct errors on fast links. Some switches also refuse an optic that they don't support, and say so in their log.",
+          "**What is a breakout cable?** One QSFP plug on one side and four SFP plugs on the other. It turns one port of 100 gigabit into four of 25. The switch port has to be set to split mode first, or no link comes up.",
+          "**When do you take a DAC, and when an optic with fiber?** DAC inside one rack: it is one simple cable without active parts. For the next rack or further, fiber. The limit depends on the maker and the speed: passive copper for 10 gigabit goes up to about 5 meters, and faster links often reach less.",
+          "**The link light is on. What does that prove, and what not?** It proves that both ends hear each other. It doesn't prove the right VLAN, the right address, the right speed, or a link without errors. So I also look at the speed and the error counters.",
+          "**One end sees light and the other sees none. What is broken?** One direction only. I follow that one strand: from the transmitter of the good end to the receiver that is dark. Often it is dirt, a broken strand, or a patch in the wrong hole."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Looking only at your own end.** Half of the faults are at the other one. Ask somebody there to read the type, the light and the state of the port.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Mixing optics because both fit into the hole.** The shape says nothing about the light. Read the label: speed, SR or LR, and the wavelength.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "tier": "more",
+        "h": "The plugs side by side",
+        "table": {
+          "head": [
+            "Name",
+            "Lanes",
+            "Speed"
+          ],
+          "rows": [
+            [
+              "SFP+",
+              "1",
+              "10 gigabit"
+            ],
+            [
+              "SFP28",
+              "1",
+              "25 gigabit"
+            ],
+            [
+              "QSFP+",
+              "4",
+              "40 gigabit"
+            ],
+            [
+              "QSFP28",
+              "4",
+              "100 gigabit"
+            ],
+            [
+              "QSFP-DD (double density)",
+              "8",
+              "200 and 400 gigabit"
+            ],
+            [
+              "OSFP",
+              "8",
+              "200 to 800 gigabit"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "dct-many",
+    "title": "The same change on many servers by a deadline",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "rack",
+      "hardware"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/89-technician-learning-kit-2026-12-28.md",
+    "sub": "Count, try a few, then work in groups, with a rule for when to stop.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What is the first group for?",
+        "a": "It shows the real time and the real problems before many servers are touched."
+      },
+      {
+        "q": "What is a stop rule?",
+        "a": "A limit that was agreed before: when it is reached, the work stops until the cause is known."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Google SRE book: Effective troubleshooting",
+        "url": "https://sre.google/sre-book/effective-troubleshooting/",
+        "why": "Look for what the failures have in common, and write down what was tried."
+      },
+      {
+        "title": "Google SRE workbook: Canarying releases",
+        "url": "https://sre.google/workbook/canarying-releases/",
+        "why": "Why a change goes to a small part first."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "You have to add memory to 1,600 servers, and there is a deadline. How do you plan it?",
+        "p": "I start with numbers. How many servers can be off at the same time, how long does one take, and how many people do we have? Then I do a small first group, for example ten servers, and measure the real time. After that we work in groups, and never take all servers of one customer at once. Each server gets the same short list: confirm, drain, switch off, fit, start, check the amount of memory, sign off. We also agree on when to stop, such as two equal failures in one group. Every day I report the count, and I say early if the date is in danger.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Work out the speed first: servers left, divided by days left, is what has to be done each day.",
+          "Ask for the limit: how many servers may be off at once, and in which hours.",
+          "A small first group shows the real time and the real problems.",
+          "The parts come before the date: count them, check that they fit, and have spares.",
+          "Agree on a stop rule before you start, and keep a list of what is done, open and failed."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Do the math for 1,600 servers in 20 working days.** That is 80 a day. If one takes 20 minutes, 80 take about 27 hours of work. With six useful hours in a shift, that is between four and five people each day. The numbers are examples, so I would measure them with the first group.",
+          "**After three days you are behind. What do you do?** I say it at once, with the number: how many we did, and how many it takes. Then I offer choices: more people, more servers off at the same time, or a later date for the least important group. What I don't do is skip the check at the end.",
+          "**Two servers in a group don't start afterwards. Do you go on?** I stop the group and look at what they have in common: the same kind of module, the same slot, the same person, the same firmware. If it is one bad module, I go on. If it could hit every server, I wait until the cause is known.",
+          "**How do you make sure that nobody forgets a server?** One list for all, with the serial number, the state and the name of the person. At the end a command or the inventory counts the memory of every server, so that we don't depend on ticks.",
+          "**How do you keep the work safe when it is the same all day?** The list stays in the hand, also for the hundredth server. We change tasks, take breaks, and a second person checks some of them."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Starting with all servers of one customer.** If something is wrong with the new parts, all of them are down. Spread the first groups.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Counting only the time for the screws.** Draining, starting and checking often take longer than fitting the module.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-mistake",
+    "title": "The wrong cable, drive or server: the first minutes",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "safety",
+      "storage"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/89-technician-learning-kit-2026-12-28.md",
+    "sub": "Stop, say it at once, and put back only what is safe to put back.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What are the first two steps after a mistake?",
+        "a": "Stop, and tell the lead and the owner."
+      },
+      {
+        "q": "Why is a mistake reported when everything still works?",
+        "a": "The reserve may be gone, and nobody sees it."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Google SRE book: Emergency response",
+        "url": "https://sre.google/sre-book/emergency-response/",
+        "why": "Stay calm, stop what does harm, call others early, and write it up."
+      },
+      {
+        "title": "Google SRE book: Postmortem culture",
+        "url": "https://sre.google/sre-book/postmortem-culture/",
+        "why": "Look for the cause, not for somebody to blame."
+      },
+      {
+        "title": "Linux kernel: md (software RAID)",
+        "url": "https://www.kernel.org/doc/html/latest/admin-guide/md.html",
+        "why": "A degraded array that was not stopped cleanly does not start by itself, because data could be damaged."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "You pulled the wrong drive, or switched off the wrong server. What do you do?",
+        "p": "I stop, and touch nothing else. Then I tell my lead and the owner at once, in plain words: what I did, when, to which device, and what I see now. I don't try to repair it in secret, because the owner may have to check the data. A cable goes back into the same port if I am sure where it came from. A drive or a server waits until we have looked at its state together. I write the times into the ticket, and afterwards I help to find out how it could happen.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Stop first. The second mistake is often worse than the first one.",
+          "Report it in the first minute, before anybody asks.",
+          "Write down the device, the bay or port, the serial number and the time.",
+          "Put back only what is surely safe. For a drive or a server, the owner or the lead decides.",
+          "Look for the cause afterwards: the label, the list, the light, the hurry. Then change that."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Why not just push the drive back in?** Because it depends on the array and on its controller. If the array still runs, it may start to rebuild. If it is down, a wrong step can lose the data. So I look at the state of the array first, with the person who is responsible for it.",
+          "**You switched off the wrong server. Why not start it again at once?** The owner may want to check something first, such as a database that was cut off in the middle of its work. I tell them, and they say when it may start. If there is a written procedure for this case, I follow it.",
+          "**How do you prevent it?** I read the rack, the position and the serial number out loud, and compare them with the ticket. I switch on the locate light. I check that the device is in the state that the ticket says. Before a step that can't be undone, a second person reads the numbers too, from the device and not from my note.",
+          "**Nobody noticed, and everything still works. Do you report it?** Yes. The array may have lost its reserve without anybody seeing it, and the next fault would then be an outage. The report also helps the next person, because the same label will mislead others.",
+          "**Your colleague made the mistake, and asks you to say nothing. What do you do?** I help them to report it, now, and I go with them if they like. If they don't, I tell the lead myself. I say what happened, and I don't judge the person."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Pulling a second drive to compare.** With RAID 5, one drive out is the limit. A second one takes the array down.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Saying \"it was only for a second\".** Say the exact time and the device. The owner needs both to look for damage.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-practice",
+    "title": "Hands-on practice without server hardware",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "hardware"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/89-technician-learning-kit-2026-12-28.md",
+    "sub": "A 3D server, a small Linux machine and an old PC teach most of what an interviewer asks a beginner.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What do you say about a part that you have never seen?",
+        "a": "That you have not worked with it, and how you would find out: the guide, the label, a colleague."
+      },
+      {
+        "q": "What does a virtual machine not show?",
+        "a": "Real drives, fans, power and light levels."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Google: Interview prep guide for data center technicians",
+        "url": "https://www.google.com/about/careers/applications/candidate-prep/dcto",
+        "why": "The topics that Google names itself: hardware, operating systems, networking, and reading the output of commands."
+      },
+      {
+        "title": "Lenovo: 3D tour of the ThinkSystem SR650 V4",
+        "url": "https://lenovopress.lenovo.com/lp2138-3d-tour-thinksystem-sr650-v4",
+        "why": "A server that you can turn and open on the screen, without an account."
+      },
+      {
+        "title": "Canonical: Multipass tutorial",
+        "url": "https://canonical.com/multipass/docs/latest/tutorial/getting-started/",
+        "why": "A small Ubuntu machine on macOS, Windows or Linux."
+      },
+      {
+        "title": "Cisco Packet Tracer",
+        "url": "https://www.netacad.com/cisco-packet-tracer",
+        "why": "A simulator for switches and routers, with a free account."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "What have you done to learn the hands-on side of this work?",
+        "p": "I practiced with what anybody can get. [Say only what you really did, for example:] I went through a server part by part in the maker's 3D model, and I can say what each part does and whether it can change while the server runs. I ran the commands that show hardware faults on a small Linux machine. I took a PC apart and built it again. [Name one thing that went wrong, and what you learned from it.] What I have not touched yet, I say openly: I would read the maker's guide and do it the first time with somebody who knows it.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Say only what you did. The follow-up question comes at once: \"What went wrong?\"",
+          "One small thing that you really did is worth more than ten videos.",
+          "Say what you have not done, and how you would do it safely: the guide, the procedure, a second person.",
+          "Practice the answers out loud. People who got an offer for this job name spoken practice as what helped them most."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**The interviewer asks about a part that you have never seen. What do you say?** I say that I have not worked with it. Then I say what I would do: read the maker's guide, look at the label and the log, and ask before I touch it. A guess would be the wrong answer, because on the floor a guess can cause an outage.",
+          "**Do you need a certificate first?** Not always. In videos of 2026, two people with an offer from Amazon or Google for this job say that they had none. Postings name A+, Network+ or Server+ as a plus. Their lists of topics are a good map either way.",
+          "**Do you need to write scripts?** Reports differ. One candidate at Google failed on it in about 2019, and another one prepared it and was not asked. Google's own guide for this job doesn't name it, and no report from Amazon that we found does. So basic commands come first."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Making practice sound like a job.** Say \"I practiced this at home\". An interviewer notices the difference with the second question.",
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Only watching.** Stop the video, and say the next step before it comes.",
+        "tier": "more"
+      },
+      {
+        "part": "deep",
+        "tier": "more",
+        "h": "Exercise 1: name the parts (20 minutes, no account)",
+        "ol": [
+          "Open the 3D tour of a Lenovo SR650 server. The link is under Sources. It works with a finger on an iPad.",
+          "Turn it, and open the views one by one.",
+          "Say for each part: what it does, whether it can change while the server runs, and what you see when it fails.",
+          "Goal: ten parts without help, and the way of the air from the front to the back."
+        ]
+      },
+      {
+        "part": "deep",
+        "tier": "more",
+        "h": "Exercise 2: read a machine (20 minutes, a Linux machine)",
+        "ol": [
+          "Start a small virtual Linux machine on your computer, for example with Multipass from Canonical, which is free.",
+          "Run `ip link`, `lsblk`, `free -h`, `sudo dmesg | tail -50` and `journalctl -k -p err`.",
+          "Say one sentence for each: \"This is healthy, because ...\"",
+          "Goal: you know how a healthy machine looks, so that a bad line stands out. A virtual machine has no real drives, fans or light, so for those use the tasks of this site."
+        ]
+      },
+      {
+        "part": "deep",
+        "tier": "more",
+        "h": "Exercise 3: a PC that shows no picture (30 minutes, an old PC)",
+        "ol": [
+          "Pull the power cord, and touch bare metal of the case first.",
+          "Take out all memory, plug the cord in, and start it. Expect no picture, and on many boards beeps or a light.",
+          "Look up the signal in the manual of that board.",
+          "Pull the cord again, put one module back in, and start it.",
+          "Goal: you have seen a failed self-test, and found it by adding parts back. Never open the power supply: it can hold a dangerous charge."
+        ]
+      },
+      {
+        "part": "deep",
+        "tier": "more",
+        "h": "Exercise 4: two networks on one switch (30 minutes, free account)",
+        "ol": [
+          "Cisco Packet Tracer draws a network on your screen. It needs a free account at Cisco Networking Academy.",
+          "Connect two PCs to one switch, with the addresses 10.0.5.10 and 10.0.5.20, both with the mask 255.255.255.0. The ping works.",
+          "Put the second port into VLAN 20. The ping fails, although both lights are green.",
+          "Goal: you have seen that a green light doesn't prove the right VLAN."
+        ]
+      }
+    ]
   }
 ]);

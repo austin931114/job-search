@@ -756,5 +756,107 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "research/88-technician-online-test-2026-12-28.md"
     ]
+  },
+  {
+    "id": "dct-cl-23",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "What does the name QSFP28 tell you?",
+    "o": [
+      "Four lanes of 25 gigabit, so 100 gigabit",
+      "One lane of 28 gigabit",
+      "28 fibers in one plug",
+      "A copper cable of 28 meters"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The Q stands for quad, which means four. SFP28 is one lane of 25 gigabit, and QSFP28 has four of them.",
+    "w": [
+      "",
+      "One lane of 25 gigabit is SFP28.",
+      "The number is about the speed of a lane, not about fibers.",
+      "The number is not a length."
+    ],
+    "s": "https://networking-docs.nvidia.com/cablemanagfaq/cable-and-connector-definitions",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md"
+    ]
+  },
+  {
+    "id": "dct-cl-24",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "Both optics receive good light, but the link of 25 gigabit stays down. What do you check next?",
+    "o": [
+      "The settings: speed and FEC at both ends",
+      "The color of the patch cord",
+      "The memory of the server",
+      "The blanking panels"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Good light means that the path is fine. Both ends also need the same speed and the same FEC, a way to correct errors on fast links.",
+    "w": [
+      "",
+      "The color shows the type of fiber. With a wrong type, the light would usually be weak or missing.",
+      "The memory has no part in the link.",
+      "They are about air."
+    ],
+    "s": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9500-series-switches/218397-troubleshoot-port-flaps-on-catalyst-9000.html",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md"
+    ]
+  },
+  {
+    "id": "dct-cl-25",
+    "t": "linuxnet",
+    "topics": [
+      "linuxnet"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "A cable splits one port of 100 gigabit into four of 25. None of the four links comes up. What is the first thing to ask the network team?",
+    "o": [
+      "Is the switch port set to split mode?",
+      "Is the server in the right rack?",
+      "Is spanning tree switched off?",
+      "Is the cable labeled?"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The switch has to treat the port as four ports. Until it is set to split mode, no link comes up.",
+    "w": [
+      "",
+      "The place of the server makes no difference to the port.",
+      "Spanning tree stays on. It prevents loops.",
+      "A label helps people, but it doesn't bring up a link."
+    ],
+    "s": "https://networking-docs.nvidia.com/cablemanagfaq/cable-and-connector-definitions",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md"
+    ]
   }
 ]);

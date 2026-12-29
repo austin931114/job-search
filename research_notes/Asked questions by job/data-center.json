@@ -1696,6 +1696,146 @@
     "https://www.jointaro.com/interviews/companies/amazon/experiences/engineering-and-operations-technician-eot-frankfurt-am-main-june-1-2024-no-offer-neutral-9fbdf7eb"
    ],
    "year": 2024
+  },
+  {
+   "id": "DC-122",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is BIOS, and what does it do?",
+   "src": [
+    "Glassdoor, data center technician at Amazon, 2026",
+    "https://www.glassdoor.com/Interview/data-center-technician-interview-questions-SRCH_KO0,22_SDRD.htm"
+   ],
+   "year": 2026
+  },
+  {
+   "id": "DC-123",
+   "ref": "dct-stor",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "You have RAID 5 with 12 drives. How many can fail?",
+   "src": [
+    "Glassdoor, data center technician, several employers, Virginia, no date",
+    "https://www.glassdoor.ca/Interview/virginia-data-center-technician-interview-questions-SRCH_IL.0,8_IS323_KO9,31.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-124",
+   "ref": "dct-stor",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which types of RAID are there?",
+   "src": [
+    "Indeed, data center technician at Amazon, Virginia, 2022",
+    "https://www.indeed.com/cmp/Amazon.com/interviews?fjobtitle=Data+Center+Technician"
+   ],
+   "year": 2022
+  },
+  {
+   "id": "DC-125",
+   "ref": "dct-hot",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Why does a server overheat?",
+   "src": [
+    "Glassdoor, data center technician at CoreWeave, no date",
+    "https://www.glassdoor.com/Interview/CoreWeave-Data-Center-Technician-Interview-Questions-EI_IE5711823.0,9_KO10,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-126",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A server shows no sign of life. What do you do?",
+   "src": [
+    "Glassdoor, data center technician at CoreWeave, no date",
+    "https://www.glassdoor.com/Interview/CoreWeave-Data-Center-Technician-Interview-Questions-EI_IE5711823.0,9_KO10,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-127",
+   "ref": "network#dhcp",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is DHCP?",
+   "src": [
+    "Glassdoor, data center technician at CoreWeave, no date",
+    "https://www.glassdoor.com/Interview/CoreWeave-Data-Center-Technician-Interview-Questions-EI_IE5711823.0,9_KO10,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-128",
+   "ref": "dct-many",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "You have to add memory modules to 1,600 servers and finish on time. How do you plan it?",
+   "src": [
+    "Glassdoor, data center technician at Google, no date",
+    "https://www.glassdoor.com/Interview/Google-Data-Center-Technician-Interview-Questions-EI_IE9079.0,6_KO7,29.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-129",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Fiber or copper: which one for which distance?",
+   "src": [
+    "Glassdoor, data center technician at Microsoft, no date",
+    "https://www.glassdoor.com/Interview/Microsoft-Data-Center-Technician-Interview-Questions-EI_IE1651.0,9_KO10,32.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-130",
+   "ref": "dct-rack",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Why does a data center need redundancy?",
+   "src": [
+    "Glassdoor, data center technician at Microsoft, no date",
+    "https://www.glassdoor.com.au/Interview/Microsoft-Interview-E1651-RVW86492857.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-131",
+   "ref": "dct-shift",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "recruiter",
+   "words": "Can you work 12-hour shifts?",
+   "src": [
+    "Glassdoor, data center technician, several employers, no date",
+    "https://clear.glassdoor.nl/Interview/data-center-technician-interview-questions-SRCH_KO0,22_IP53.htm"
+   ],
+   "year": 0
   }
  ],
  "refs": {
@@ -1786,6 +1926,16 @@
    "also": [
     "Which types of circuit breaker are there, and how do you set them?"
    ]
+  },
+  "dct-hot": {
+   "ask": "A server runs too hot. What can cause it, and what do you check?",
+   "also": [
+    "Why does a server overheat?"
+   ]
+  },
+  "dct-many": {
+   "ask": "You have to add memory to 1,600 servers, and there is a deadline. How do you plan it?",
+   "also": []
   }
  },
  "missing": [],

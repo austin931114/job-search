@@ -860,5 +860,39 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "research/88-technician-online-test-2026-12-28.md"
     ]
+  },
+  {
+    "id": "rk-29",
+    "t": "rack",
+    "topics": [
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "q": "You have to change the same part in 1,200 servers. Why do you begin with ten of them?",
+    "o": [
+      "To find problems and the real time per server while only a few are at risk",
+      "Because the first ten don't need a check",
+      "Because ten servers fit in one rack",
+      "To finish the easy ones before the deadline"
+    ],
+    "a": [
+      0
+    ],
+    "e": "If the new part has a fault, ten servers show it, and not all of them. The first group also shows how long one server really takes, so the plan gets honest numbers.",
+    "w": [
+      "",
+      "They need the most careful check of all.",
+      "The size of the group has nothing to do with the rack.",
+      "The group should be like the others, or it proves little."
+    ],
+    "s": "https://sre.google/workbook/canarying-releases/",
+    "from": [
+      "research/89-technician-learning-kit-2026-12-28.md"
+    ]
   }
 ]);
