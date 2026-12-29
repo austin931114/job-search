@@ -57,8 +57,9 @@ function broken(html) {
   if (open.length) return 'leaves ' + open.join() + ' open';
   return /undefined<|>undefined|\[object |\[\[[a-z][\w-]*( [\w-]+)*\]\]/.test(html) ? 'has a gap in its text' : '';
 }
-// The questions that a technical round begins with (first in data/plans.js) also come first in the technical sets of a final loop.
-const opens = (job) => ((W.PLANS.first[job] || {}).tech || '').split(' ');
+// The technical sets of a final loop keep the order of the technical round: what it begins with (first in data/plans.js), and what only a
+// posting names (named), stands there early too.
+const opens = (job) => [W.PLANS.first, W.PLANS.named].map((t) => ((t[job] || {}).tech || '')).join(' ').split(' ').filter(Boolean).map(A.moved);
 const words = (html) => String(html).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
 const W = full('?role=support'), A = W.Ask, SP = W.StudyPlan;
