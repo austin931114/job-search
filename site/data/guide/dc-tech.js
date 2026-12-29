@@ -59,7 +59,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**How long can you take on a live swap?** It depends on the vendor. On a Lenovo SR650 V3, a drive bay stays empty for at most two minutes, and a fan takes at most 30 seconds.",
           "**What can you do through the BMC?** The BMC is a small management computer on the board. I can power the server on or off, and read sensors and the event log. A remote console works too, if the server has the license for it.",
           "**What is an FPGA, and what is a GPU?** Both are chips that help the processor, usually on a card. A GPU does very many simple calculations at once, for example for AI. An FPGA is a chip whose circuits are set by a program after it was made, so a company can build a function of its own into it, for example for network traffic. For my work, both are cards: the right slot, enough power, free airflow, and the firmware that the site uses.",
-          "**What is the BIOS, and what does it do when a server starts?** It is the first program that runs, and it is stored on a chip on the board. It tests the parts, which is called POST, sets them up, and then starts the system from a drive or from the network. Newer servers have UEFI, which does the same job with more functions. Its settings also say which device the server starts from."
+          "**What is the BIOS, and what does it do when a server starts?** It is the first program that runs, and it is stored on a chip on the board. It tests the parts, which is called POST, sets them up, and then starts the system from a drive or from the network. Newer servers have UEFI, which does the same job with more functions. Its settings also say which device the server starts from.",
+          "**What is SMART, and how do you see that a drive is failing?** SMART means Self-Monitoring, Analysis and Reporting Technology: the drive watches itself and can warn before it fails. `smartctl -H` shows its verdict. A failed verdict means: make sure there is a backup, and replace the drive soon, even if it still works. A good verdict is no promise. Without software, I look at the fault light of the bay. A hard disk that clicks is a warning too."
         ],
         "tier": "more",
         "part": "followups"
@@ -138,7 +139,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**The server runs but is offline. What do you check?** The port's link LED, `ip link` and `ethtool`, the switch port, the optic's light levels, then the cable. I change one thing at a time.",
           "**It works again. Are you done?** No. I check the whole system: it boots, the array is healthy and the links are up. Then I find the root cause and document it.",
           "**The last technician already replaced the memory module, and the error is still there. What now?** I don't replace it again. I exchange two equal modules and see whether the error moves. If it follows the module, the new module is bad. If it stays with the slot, I suspect the slot, the processor or the board. I also check that the last repair was done in the slot that the log names.",
-          "**A failed drive, a dark rack, and a new server that is due today. What comes first?** The dark rack, because customers are down now. Then the failed drive: nothing is down yet, but the reserve is gone. Then the new server with its date. If somebody could get hurt, for example by smoke or water, that comes before all of them. I tell the people who wait when I will start."
+          "**A failed drive, a dark rack, a rack on only one feed, a new server due today, and a vendor at the door. What comes first?** Danger to people always comes first, for example smoke or water. Then the dark rack, because customers are down now. Then what lost its reserve: the rack on one feed before the one drive, because more servers depend on it. Then the new server with its date. The vendor gets one minute: I say when I can come. I tell my lead the order, and I sort again when something new comes in."
         ],
         "tier": "more",
         "part": "followups"
@@ -218,6 +219,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**How do you prevent damage from static (ESD), and why does it matter if you feel nothing?** I test my wrist strap, clip it to ground, keep the part in its antistatic bag until I install it, and hold its edges. Many parts are damaged below 100 volts, and in one study most people felt a discharge at 2,000. So I can damage a part and feel nothing. It may still work, and fail later.",
           "**Would you work on live parts in an emergency?** If I am not a qualified person for that equipment: no, also not in an emergency. I call the person who is. The rule is to switch off first. Working on live parts is allowed only when switching off would be more dangerous, or is not possible. Then only a qualified person does it, by the site's procedure and with the right protective equipment.",
+          "**A colleague gets an electric shock. What do you do?** I don't touch a person who is still in contact with the power, because it can hit me too. I shout for help and have somebody call the emergency number. I switch the power off only if I can reach it safely. Then I tell my lead, and nobody works there until it is released.",
+          "**A cable has turned black, and a red light shows. What do you do?** Black can mean heat, so safety comes first. I don't touch or pull it. With smoke or a burnt smell, I keep people away and follow the emergency procedure. I tell my lead and facilities, with the rack and the port. When it is safe and approved, the damaged cable is taken out of use, not taped. Then we look for the cause before a new one goes in.",
           "**A contractor breaks the safety rules and wears no protective equipment. What do you do?** I ask the person to stop, at once and politely, and say what is missing. The work goes on only with the right equipment. If they don't stop, I call my lead or the person who is responsible for safety at the site. I report it, also when nothing happened.",
           "**What is lockout/tagout?** Energy sources are shut down, isolated, locked and verified before servicing. Everyone who uses the equipment or works in that area is told before the lock goes on, and again after it comes off, before the power is back. Only the authorized employee applies the lock, and nobody removes another person's lock. If that person has gone home, only the employer can have it removed, by a written procedure: check that the person is not on site, try to reach them, and tell them before they start work again.",
           "**What happens to a failed drive?** It still holds data, so it stays in custody. I log its serial number and keep it in a locked bin until the site's process sanitizes or destroys it.",
@@ -298,10 +301,13 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**How many failures does each RAID level survive?** RAID 0 survives none, RAID 5 one, and RAID 6 any two. RAID 1 lasts while one copy is left, and RAID 10 survives one failure in each mirror pair.",
           "**Which RAID level would you use for two drives, and which for six?** For two, RAID 1, a mirror, because RAID 5 needs at least three. For six, RAID 6 or RAID 10. RAID 6 gives the space of four drives, and any two may fail. RAID 10 gives the space of three and is faster, because it writes no parity. So I ask first what matters more: space or speed.",
           "**What is parity?** It is extra calculated data that lets the array rebuild a lost drive. RAID 5 gives one drive's worth of space to it, and RAID 6 gives two.",
+          "**A second drive shows errors while a RAID 5 rebuilds. Do you pull it?** No, I pull nothing. RAID 5 can lose only one drive, so during the rebuild it needs every drive that is left. I save the controller's log, and I tell the owner and my lead at once. I ask if there is a good backup. They decide if the data is copied first or if the rebuild goes on. I don't restart the server and I don't force a drive online. With RAID 6, one more failure is still covered, but I report it the same way.",
           "**What does a hot spare do?** It is an idle drive. When a member fails, the controller starts the rebuild onto it by itself.",
           "**Can you put a SAS drive on a SATA controller?** No. A SAS controller accepts SATA drives, but a SATA controller cannot run SAS drives.",
           "**A RAID 5 array has 12 drives. How many can fail?** One. The number of drives makes no difference. More drives only make it more likely that a second one fails during the rebuild. With 12 drives, I would rather see RAID 6, which survives two.",
-          "**A server loses all its data drives at once. How do you find the cause?** Many drives rarely die in the same moment. So I suspect what they share: the backplane, its power or signal cable, or the controller. I read the log first, then check these parts one at a time, by the maker's steps. I don't create a new array and don't initialize anything, because that can destroy the data. Before each risky step, I ask the owner whether there is a backup."
+          "**A server loses all its data drives at once. How do you find the cause?** Many drives rarely die in the same moment. So I suspect what they share: the backplane, its power or signal cable, or the controller. I read the log first, then check these parts one at a time, by the maker's steps. I don't create a new array and don't initialize anything, because that can destroy the data. Before each risky step, I ask the owner whether there is a backup.",
+          "**The controller reports a \"foreign configuration\". What is that?** The drives carry the description of an array that this controller doesn't treat as its own, for example after drives were moved. Import reads the array from the drives. Clear deletes the description, so I don't choose it. I check that all drives are in their places, save the log, and ask the owner and my lead before I import.",
+          "**What is the difference between local storage, a NAS and a SAN?** Local drives sit inside the server. A NAS is shared storage on the normal network, and it gives out files. A SAN is a separate fast network for storage, and it gives out blocks, so the server uses the space like a drive of its own. If the local drives are fine but the data is gone, I also check the path to the shared storage."
         ],
         "tier": "more",
         "part": "followups"
@@ -375,6 +381,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Follow-up questions",
         "ul": [
           "**How do you rack a new 2U server?** I check power, ports and weight capacity, set both rails in the same U, and lift it with at least one more person. The maker's manual says how many. The front faces the cold aisle. Heavy gear goes low.",
+          "**Why does a server have two network cables, and what if one is down?** So that one cable, port or switch can fail. Linux can join both ports into one, called a bond. The server often stays online with one link, so a dead one is easy to miss. `cat /proc/net/bonding/bond0` shows the state of each port, if the bond has that name. Then I check the cable, the optic and the switch port of the dead link. I don't touch the other one, because it carries everything.",
           "**Which copper cable do you use, and how do you label it?** Cat6A for 10 gigabit, because it carries that over the full 100 meters, and Cat6 only over about 55. Each end gets a label that names both ends of the cable. After the work I update the record, so that the next person can follow the cable without pulling it.",
           "**A rack PDU breaker tripped. What do you do?** I check what lost power: servers with one cord are down, and those with two run on the other side. I report it, and nobody switches it back on yet. I look for the cause: too much load, or a fault, such as a burnt smell. Once the circuit is known to be safe, the person allowed to do it resets it by the site's procedure. If it trips again, I stop and call for help.",
           "**Why close empty rack units?** A blanking panel stops hot exhaust from looping back to the server inlets and raising their temperature.",
@@ -454,6 +461,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Which types of fiber are there?** Multimode for short runs inside a building: aqua for OM3 and OM4, lime green for OM5, orange for older types. Single-mode for long runs: yellow. The optics at both ends have to fit the type.",
           "**When do you use fiber, and when copper?** Copper for short links, often inside the rack: it costs less. Cat6A carries 10 gigabit over at most 100 meters. Fiber for longer or faster links between racks and halls: short-reach optics carry 10 gigabit over 300 to 400 meters, LR optics over 10 kilometers. Fiber also needs less power than Cat6A.",
           "**How do you clean a fiber connector?** First I check with a power meter that no light comes out. Then I look at the end with a scope, best one with a screen, because any other one would send the light into my eye. I clean it with a cleaner made for fiber, or with a lint-free pad and pure alcohol, and dry it. Then I look again, and connect it only when it is clean. Never cotton swabs or cloth, because they leave threads. A dust cap stays on every open end.",
+          "**A copper port is down. What do you check?** One port or many? For one, I look at the link light at both ends and push the plug in. Then I try a good cable, and after that a good port. On the server, `ip link` and `ethtool` show the link. On a Cisco switch, `notconnect` points at the cable or the other end, `disabled` means that somebody switched the port off, and `err-disabled` means that the switch did it because of a problem. Then the cause comes first. Settings go to the network team.",
           "**A link goes up and down all the time. What do you do?** I look in the log since when, how often, and what changed. Then I read the light and the error counters at both ends. Light can look normal while the link is up, and drop only at the moment when it fails. I clean and reseat both ends, then swap the patch cord, then the optic, one at a time. If the fault moves with a part, that part is bad. If it stays with the port, I hand it to the network team. It is fixed when the log stays quiet and the counters stop rising.",
           "**Do you know dark fiber, and DS1 and DS3 lines?** Dark fiber is fiber that is in the ground, but without the equipment that sends light. The customer rents the strands, puts its own optics at both ends and decides on the speed. With lit service, the carrier supplies the equipment and sells a speed. DS1 and DS3 are older lines of this second kind: a DS1, also called T1, carries about 1.5 megabits per second, and a DS3 about 45, as much as 28 DS1.",
           "**Which tool shows what?** A power meter shows how much light arrives. A visual fault locator sends red light into the fiber, so that I can find a break or the right strand. A scope shows whether the connector is clean. For copper, a simple cable tester shows whether each wire reaches the right pin, but not whether the cable can carry the speed."
@@ -1583,7 +1591,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**You stand at the rack. Which port is eth3, and which drive is sdb?** `ethtool -p eth3` blinks the light of that port. For the drive, I compare the serial number from `lsblk` with the label, and switch on its locate LED.",
           "**What is TTL, and what does spanning tree do?** TTL is a number in each packet. Each router lowers it by one, and at zero the packet is dropped, so that it can't travel in circles for ever. Between switches, spanning tree prevents loops: it blocks extra links until they are needed.",
           "**A file has the name `-f`. How do you delete it?** `rm -f` does nothing, because `rm` reads `-f` as an option. I put the folder in front: `rm ./-f`. Or I write `rm -- -f`: after the two dashes, everything is a name. `find . -maxdepth 1 -name '-f' -delete` works too, and so does a file manager. Before that, `ls -l ./-f` shows that it is the right file.",
-          "**The server crashed last night and runs again. Where do you look?** At the log of the start before this one: `journalctl -k -b -1 -p err` shows the errors of the kernel before the crash, if the system keeps old logs. Then `ipmitool sel elist`, because the BMC writes down power, heat and memory faults even when the system can't."
+          "**The server crashed last night and runs again. Where do you look?** At the log of the start before this one: `journalctl -k -b -1 -p err` shows the errors of the kernel before the crash, if the system keeps old logs. Then `ipmitool sel elist`, because the BMC writes down power, heat and memory faults even when the system can't.",
+          "**What does `fsck` do?** It checks a Linux file system and can repair it, for example after a crash. I never let it repair a file system that is mounted, because that can damage it. If the log also shows disk errors, I check the drive first and ask about a backup. The file system XFS has its own tool, `xfs_repair`."
         ],
         "tier": "more",
         "part": "followups"
@@ -1662,6 +1671,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Do you need a certification?** Postings name A+, Network+ or Server+ as preferred, not required. Their objectives are still a good map of the topics.",
           "**What if the interview is at the data center itself?** Ask the recruiter which ID you need at the gate, what to wear, and if there is a tour or a practical part. At Equinix, every visitor shows a government photo ID, and photos need permission first. Wear long pants and closed shoes: C Spire, another operator, forbids shorts and open sandals. The topic \"The interview day: in person, or on camera\" has the rest.",
           "**How would you show the work to a new colleague?** I explain what the step is for, and do it once while they watch. Then they do it, and I watch. At the end they tell me when they would stop and call somebody. That shows me more than \"Is everything clear?\" [One true example of something you taught.]",
+          "**What do you set up before a phone or video interview at Amazon?** Amazon uses Zoom or Chime, also for phone interviews. It asks you to test it before, on a computer if you can, and it recommends a headset with a microphone. Keep the posting, your resume and the recruiter's number beside you.",
           "**May you use notes in a video interview at Amazon?** Yes, a short sheet with facts is fine, but don't read your answers from it. For an interview in person, AWS recruiters advise against looking at notes. Don't use an AI tool during the talk. Amazon may ask whether it can transcribe the interview. You can say no, and Amazon says that this doesn't change how you are judged.",
           "**Two interviewers ask for the same kind of story. What do you do?** Amazon calls it a common mistake to give every interviewer the same examples. Prepare eight different stories, and mark which one you told to whom. If you have to repeat one, say so: \"I told your colleague about this project. May I tell another part of it, or would you like a different example?\""
         ],
@@ -2354,7 +2364,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**The server does not start with the new board. What do you do?** I check what I touched: power cables, memory, processor, cards. Then I go down to the parts that it needs at the least, and add the others one at a time. The old board stays on the bench until the server runs.",
           "**How much thermal paste do you use?** What the maker says for that processor. For the Lenovo SR650 V3 it is four small dots of about 0.1 ml. A new heat sink often comes with paste, and then nothing is added.",
           "**One screw is left over. What now?** The server stays off until I know where the screw belongs. A loose screw on a board can cause a short circuit.",
-          "**How do you update the firmware of a server?** Only with a plan or a ticket, to the version that the site approved, and not simply to the newest. I check the exact model, write down the old version, and follow the order in the maker's guide. While it runs, I leave the power alone. Afterwards I check the version, the log, and that all parts are there. If it stops halfway, I don't switch it off. I read the log and call my lead."
+          "**How do you update the firmware of a server?** Only with a plan or a ticket, to the version that the site approved, and not simply to the newest. I check the exact model, write down the old version, and follow the order in the maker's guide. While it runs, I leave the power alone. Many updates need a restart, so I ask for a time for it. Afterwards I check the version, the log, and that all parts are there. If it stops halfway, I don't switch it off. I read the log and call my lead."
         ],
         "tier": "more"
       },
@@ -2483,7 +2493,8 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What is a breakout cable?** One QSFP plug on one side and four SFP plugs on the other. It turns one port of 100 gigabit into four of 25. The switch port has to be set to split mode first, or no link comes up.",
           "**When do you take a DAC, and when an optic with fiber?** DAC inside one rack: it is one simple cable, and the usual passive kind has no active parts. For the next rack or further, fiber. The limit depends on the maker and the speed: passive copper for 10 gigabit goes up to about 5 meters, and faster links often reach less.",
           "**The link light is on. What does that prove, and what not?** It proves that both ends hear each other. It doesn't prove the right VLAN, the right address, the right speed, or a link without errors. So I also look at the speed and the error counters.",
-          "**One end sees light and the other sees none. What is broken?** One direction only. I follow that one strand: from the transmitter of the good end to the receiver that is dark. Often it is dirt, a broken strand, or a patch in the wrong hole."
+          "**One end sees light and the other sees none. What is broken?** One direction only. I follow that one strand: from the transmitter of the good end to the receiver that is dark. Often it is dirt, a broken strand, or a patch in the wrong hole.",
+          "**How can one fiber carry both directions?** With two colors of light. A BiDi optic sends on one wavelength and receives on another, so the two optics are a matched pair: what one sends, the other receives. Two equal ones give no link. WDM, wavelength division multiplexing, is the general idea: several colors share one fiber."
         ],
         "tier": "more"
       },
@@ -3015,7 +3026,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Follow-up questions",
         "ul": [
           "**Isn't it a weakness to call somebody?** No. It is a weakness to call too late, or without facts. A senior technician can help in five minutes when they hear what was already tested.",
-          "**Give me an example of such a message.** \"Server 14 in rack B07 has been down since 2:10. It has power, and its management computer answers. The log shows a memory error in slot A3. I changed the module, and the error stayed. I think it is the board, and I need your okay to replace it.\" Rack, times and names here are made up.",
+          "**Give me an example of such a message.** \"Server 14 in rack B07 has been down since 2:10. It has power, and its management computer answers. The log shows a memory error in slot A3. I changed the module, and the error stayed. I also put a good module from slot B3 in, and the error stays with slot A3. So I suspect the slot or the processor, and I need your okay for the next step.\" Rack, times and names here are made up.",
           "**The senior technician doesn't answer. What now?** I call the next name on the list, and I write down when I tried whom. I keep the people informed who wait for the result, also when there is nothing new.",
           "**Two people tell you different things. What do you do?** I don't choose alone. I bring them together, or I ask who owns this incident. Until then I change nothing that can't be undone.",
           "**How do you hand it over at the end of your shift?** Face to face or by phone, and in writing: what is open, what was tested, what nobody may touch, and who is informed. The other person repeats the important points."
@@ -3107,7 +3118,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**What is a duplex mismatch?** One end sends and receives at the same time, and the other does only one of them at once. The link is up, but slow, and connections drop. Both ends should agree by themselves, or both need the same fixed setting.",
           "**Which command shows it on Linux?** `ethtool eth0` shows the speed, the duplex setting and the link. `ethtool -S eth0` shows the counters. The name of the port can be another one, and `ip link` lists them.",
           "**The tester says that the cable is good, but the errors stay. Why?** A simple tester shows that every wire reaches the right pin. It doesn't show that the cable can carry the speed. So I swap in a good cable and compare the counters.",
-          "**How do you know that it is repaired?** The counters stop rising while the link is in use, and the person who reported it says that it is fast again."
+          "**How do you know that it is repaired?** The counters stop rising while the link is in use, and the person who reported it says that it is fast again. Without traffic, the counters stay still and prove nothing."
         ],
         "tier": "more"
       },
@@ -3192,7 +3203,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "followups",
         "h": "Follow-up questions",
         "ul": [
-          "**The tilt indicator is red. What now?** I don't power it on. I write it down, tell my lead, and the rack is inspected. Amazon says that its team sends doubtful racks back.",
+          "**The tilt indicator is red. What now?** I don't refuse it alone and I don't power it on. I write it down, tell my lead, and the rack is inspected. Amazon says that its team sends doubtful racks back.",
           "**All servers in the new rack have power, but none has a network. Where do you look?** At what they share: the switch in the rack, its power, and its uplink cables. I compare the ports with the plan. If all of that is right, the network team checks the settings.",
           "**How many people move a full rack?** The rules of the site decide. Oracle asks for at least three, and IBM for professional movers above 227 kg (500 lb).",
           "**Why only one server at a time on its rails?** Its weight hangs in front of the rack. With several out at once, the whole rack can tip over."
@@ -3512,7 +3523,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Your training could be at another site for some weeks. Is that okay?** Say what is true for you. If you need notice, say how much: \"Yes, if I know it [number] weeks before.\"",
           "**What if you are called at night, to a site that is farther away?** \"I'd go if I'm on call for it. How is that planned here, and who covers which sites?\"",
-          "**Is the time for travel paid?** In the US, the normal way from home to work isn't paid time. Travel from one site to another during the workday is. For the rest, ask for the rule of the team."
+          "**Is the time for travel paid?** In the US, the normal way from home to work isn't paid time. Travel from one site to another during the workday is, and so is a one-day job in another city, apart from your normal way. For the rest, ask for the rule of the team."
         ],
         "tier": "more"
       },
@@ -3520,6 +3531,242 @@ window.GUIDE = (window.GUIDE || []).concat([
         "part": "trap",
         "h": "Trap",
         "trap": "**A quick yes, without knowing how far and how often.** You will have to keep it.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-reboot",
+    "title": "A server that restarts by itself",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "diag",
+      "hardware"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/93-technician-final-gap-check-2026-12-29.md",
+    "sub": "Find the pattern first, save the logs, and prove the repair with time.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "The server ran for one day without a restart. Is it repaired?",
+        "a": "Not if it used to restart twice a week. It has to run longer than the longest gap before."
+      },
+      {
+        "q": "Why save the log before you touch anything?",
+        "a": "It shows what happened just before the restart, and later steps can hide or delete it."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Lenovo ThinkSystem SR650 V3: Intermittent problems",
+        "url": "https://pubs.lenovo.com/sr650-v3/intermittent_problems_rack_tower",
+        "why": "The event log, the watchdog timer, and memory or processor errors as causes of restarts."
+      },
+      {
+        "title": "journalctl manual page",
+        "url": "https://man7.org/linux/man-pages/man1/journalctl.1.html",
+        "why": "How to read the log of the start before."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "A server restarts by itself twice a week. How do you find the cause?",
+        "p": "First I ask since when, how often, and what is the same each time: the hour, the load, or work at the rack. I save the event log of the BMC and the system log from before the restart, and compare the times. If the neighbors restart too, I look at the power they share. If it is only this server, I check both cords and power supplies, the fans and the temperature, and the memory errors. I change one thing at a time. It is fixed when it runs clearly longer than the longest gap before.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Look for a pattern: since when, how often, at which hour, under which load.",
+          "Save both logs, the one of the BMC and the one of the system, and compare their times with the restarts.",
+          "Ask if the neighbors restart too. If they do, look at the power they share.",
+          "Check power, heat and memory of this server, one change at a time.",
+          "It is repaired only when it runs longer than the longest gap before."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**The log is empty. What does that tell you?** The server stopped before it could write anything. That fits a loss of power, but it doesn't prove it. I look at the cords, the supplies and the power strip, and I compare the times with other servers on the same feed. If I find nothing, I escalate with the list of times.",
+          "**Which command shows the log from before the restart?** `journalctl -b -1` shows the log of the start before, if the server keeps its logs. `last reboot` lists the starts with their times.",
+          "**Can software cause it?** Yes. A crash of the system or an update can restart it. A watchdog is a timer that restarts a server that hangs. So I ask the owner what changed, before I replace parts.",
+          "**The customer needs the server now. What do you do?** I tell the owner that it can restart again at any time, and what I know so far. They can move the work to another server. Then I test this one without risk."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Replacing parts at once.** Without a pattern you can't tell which part it was, and a quiet day proves nothing.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-half",
+    "title": "Half of a new rack has no network address",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "linuxnet",
+      "rack"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/93-technician-final-gap-check-2026-12-29.md",
+    "sub": "Half is a clue: find what the bad ones share.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "Every second server has no address. What does the pattern say?",
+        "a": "The bad ones probably share something, for example the same switch or the same group of ports."
+      },
+      {
+        "q": "The link is up, but there is no address. Is the cable proven good?",
+        "a": "No, but look at the VLAN of the port and at the free addresses first, and compare with a server that works."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cisco: Troubleshoot switch port and interface problems",
+        "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html",
+        "why": "The states of a port, and what to check at each end."
+      },
+      {
+        "title": "systemd.network manual page",
+        "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html",
+        "why": "When a Linux server gives itself an address, and when it doesn't."
+      },
+      {
+        "title": "Amazon: Data Center Technician, Sterling, Virginia (posting)",
+        "url": "https://atoz.amazon/en-us/jobs/job/10632148",
+        "why": "The duties that this question comes from (read 2026-12-29)."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "In a new rack, half of the servers get no network address. What do you do?",
+        "p": "Half is a clue. I write down which servers work and which don't, and I look for what the bad ones share: a switch, a group of ports, a VLAN, or cables from one box. Then I take one bad server. If it has no link, I check the cable, the optic and the port. If the link is up, I compare its switch port with a good one: is it the same VLAN, and are there free addresses? I change one thing at a time. The network team gets the list, the ports and my tests.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "Write down which servers work, and look for the pattern.",
+          "Find what the bad ones share: switch, ports, VLAN or cables.",
+          "Take one bad server, and look at its link first.",
+          "If the link is up, compare the VLAN of its port with a good port, and ask if there are free addresses.",
+          "Give the network team the list, the ports and the tests."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Which half is it: every second server, or all servers at the top?** Every second one can mean that they go to the other switch. All at the top can mean one group of ports or one bundle of cables. I compare the pattern with the cable plan before I touch anything.",
+          "**How do you prove that it is the port and not the server?** I ask for approval and connect the bad server to a port that works. If it gets an address there, the fault is in the first port or its cable. If it doesn't, I look at the server. Then I put everything back and write it down.",
+          "**How do you see on a Linux server that it has no address?** `ip addr` lists the ports with their addresses. Without an answer from DHCP, a Linux server often shows no IPv4 address at all. A Windows computer gives itself one that starts with 169.254.",
+          "**Now all servers have an address, but they can't start the installation. What next?** The address part works. So I check the next step: does the server start from the network, and does it reach the server with the installation files? I compare it with a server that works."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**Changing cables at random.** Half of a rack rarely has bad cables. Look for the one thing that the bad servers share.",
+        "tier": "more"
+      }
+    ]
+  },
+  {
+    "id": "dct-unsure",
+    "title": "You don't know the answer",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [
+      "hiring"
+    ],
+    "imp": {
+      "dc-tech": "more"
+    },
+    "order": 5,
+    "from": "research/93-technician-final-gap-check-2026-12-29.md",
+    "sub": "Say what you know, say what you don't, and say how you would find out.",
+    "when": "About 10 minutes",
+    "check": [
+      {
+        "q": "What are the three parts of the answer?",
+        "a": "What I know, what I don't know, and what I would do next."
+      },
+      {
+        "q": "Why not give a guess as a fact?",
+        "a": "The next question shows it. At a real server, a wrong guess can take a customer down."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Amazon: Leadership Principles",
+        "url": "https://www.aboutamazon.com/about-us/leadership-principles",
+        "why": "Learn and Be Curious, Earn Trust, and Dive Deep."
+      },
+      {
+        "title": "Amazon: Data Center Technician, Sterling, Virginia (posting)",
+        "url": "https://atoz.amazon/en-us/jobs/job/10632148",
+        "why": "The duties that this question comes from (read 2026-12-29)."
+      }
+    ],
+    "blocks": [
+      {
+        "part": "short",
+        "h": "Short answer",
+        "ask": "I ask about a part or an error that you have never seen. What do you say?",
+        "p": "I say it plainly: \"I haven't worked with that, so I won't guess.\" Then I think out loud: what the name tells me, and what it is close to. Then my next steps. I would check how many servers are affected, read the log, and open the maker's guide for this model. I would change nothing until I know what the step does. If the time in the ticket runs out, I would call the senior technician and say what I found.",
+        "tier": "more"
+      },
+      {
+        "part": "points",
+        "h": "Key points",
+        "ul": [
+          "I say plainly that I haven't worked with it.",
+          "I think out loud: what the name says, and what I know that is close to it.",
+          "I name the first checks that change nothing: how many are affected, the log, the guide.",
+          "I say when I would stop and call somebody, and what I would tell them."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "followups",
+        "h": "Follow-up questions",
+        "ul": [
+          "**Please guess anyway. What do you think it is?** \"My guess is [your idea], because [your reason]. I would check it with [one test that changes nothing] before I act.\" So it stays a guess, with a way to test it.",
+          "**It is 3 AM, and nobody answers. What now?** I keep to what I am trained and allowed to do. I use the list of people to call, and go to the next name. If something is dangerous, I follow the emergency procedure. I write down what I saw and whom I called, with the times.",
+          "**What did you not know at first in your last job, and how did you learn it?** \"[What I didn't know.] I needed it for [task] by [date]. I read [source], tried it on [a safe place], and asked [person] about [one point]. After [time], I could do it alone.\" Use a true example."
+        ],
+        "tier": "more"
+      },
+      {
+        "part": "trap",
+        "h": "Trap",
+        "trap": "**A long answer that hides the gap.** The interviewer usually notices. One honest sentence and three good steps are better.",
         "tier": "more"
       }
     ]

@@ -168,12 +168,12 @@ window.PLANS = {
   },
   // named: questions about duties that a posting of the job names, although no report asks for them yet (owner's rule: what a posting names is
   // important). From set 2 on, two of them stand at the end of each set, in this order. They can be questions that a report names too.
-  // For dc-tech: research/91-technician-coverage-2026-12-29.md.
+  // For dc-tech: research/91-technician-coverage-2026-12-29.md and research/93-technician-final-gap-check-2026-12-29.md.
   named: {
     'dc-tech': {
       recruiter: 'dct-nohands hire#switch dct-travel',
-      tech: 'dct-escalate dct-nohands dct-errors dct-change dct-vlan dct-arrive dct-vendor hire#mypart dct-repeat dct-optic dct-mistake dct-parts dct-pxe',
-      final: 'hire#mypart dct-nohands dct-escalate dct-change'
+      tech: 'dct-escalate dct-nohands dct-reboot dct-errors network#switch dct-unsure dct-half dct-vlan network#layers dct-change dct-arrive hire#mypart dct-vendor dct-repeat dct-optic dct-mistake dct-parts dct-pxe',
+      final: 'hire#mypart dct-nohands dct-unsure dct-escalate dct-change'
     }
   },
   // skip: the questions that no plan of a job shows, although a report on another job, or its topic, would bring them. Each one was compared

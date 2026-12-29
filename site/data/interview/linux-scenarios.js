@@ -40,7 +40,7 @@
         { do: "Check the screen, its cable and its input.", tells: "The screen works at the next server. So this server does not finish its power-on checks (POST)." },
         { do: "Read the lights at the front and the event log of the BMC, the small computer that manages the server.", tells: "The log names a memory problem, but not one clear slot. Look up the message in the guide of this model." },
         { do: "Switch it off by the procedure, pull all cords, and put on the wrist strap.", tells: "Memory is a part that you change only without power." },
-        { do: "Seat the new memory modules again.", tells: "The screen stays black. So a loose module is not the cause, or not the only one." },
+        { do: "Seat the new memory modules again.", tells: "The first start after a memory change can take minutes, because the server sets itself up for the new modules. You wait as long as the guide says. The screen stays black, so a loose module is not the cause, or not the only one." },
         { do: "Take out only what was added last.", tells: "Now the server starts. So the fault is in the new modules, or in the way they were put in." },
         { do: "Compare the new modules and their slots with the guide of the model.", tells: "Two of the new modules are of another type than the old ones. The guide does not allow the two types together." },
         { do: "Put in the right modules, in the order of the guide, and start again.", tells: "The server starts and shows all of its memory." }
@@ -94,7 +94,7 @@
         { do: "Compare the port with the ticket, at both ends.", tells: "Both ends are in the right ports, and the switch port is switched on." },
         { do: "Look at the link on the server.", tells: "`ethtool` says that no link is detected. The other links on this switch work." },
         { do: "Compare the two optics and the fiber.", tells: "Both optics are of the short-reach type, and the fiber is aqua, multimode. They fit together." },
-        { do: "Read how much light each optic receives.", tells: "About minus 40 dBm at both ends. That means no light, and not only weak light." },
+        { do: "Read how much light each optic sends and receives.", tells: "Both send a normal amount. Both receive about minus 40 dBm. That means no light, and not only weak light." },
         { do: "Make sure that the fiber is dark. Then look at the ends, clean them, and look again.", tells: "They are clean now, but the link is still down. Dirt was not the cause." },
         { do: "Check that transmit on one side goes to receive on the other.", tells: "It doesn't. The two strands are in the wrong order, so each optic sends into the other one's sender." },
         { do: "Swap the two strands at one end only.", tells: "The link comes up. The light is in the normal range at both ends." }

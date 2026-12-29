@@ -1990,6 +1990,370 @@
     "https://www.glassdoor.co.in/Interview/Amazon-Web-Services-DCO-Tech-III-Interview-Questions-EI_IE7470741.0,19_KO20,32.htm"
    ],
    "year": 2025
+  },
+  {
+   "id": "DC-143",
+   "ref": "dct-reboot",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A host reboots at random. How do you find the cause?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-144",
+   "ref": "dct-diag",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A host has no power and shows no sign of life. What do you do?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-145",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is SMART, and which kinds of drive do you know?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-146",
+   "ref": "dct-cli",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What does fsck do, and what is spanning tree?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-147",
+   "ref": "dct-optic",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is WDM, and how does a link over a single fiber work?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-148",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What are transmit and receive on a fiber link?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-149",
+   "ref": "dcc-power",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do power and cooling reach the rack?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-150",
+   "ref": "dct-safe",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Which safety rules do you follow?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-151",
+   "ref": "dct-change",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "How do you upgrade a network device?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-152",
+   "ref": "sup-osbasics",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "Video runs slowly on a machine. How do you find the cause?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-153",
+   "ref": "hire#disagree",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you strongly disagreed with a manager or a colleague.",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-154",
+   "ref": "hire#fastgood",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a project that you had to deliver, and what you sacrificed for it.",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-155",
+   "ref": "hire#notmyjob",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you worked a lot outside your own area.",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-156",
+   "ref": "support#g-how",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you did not know what to do next. How did you learn it?",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-157",
+   "ref": "support#y-reflect",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about critical feedback that you received.",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-158",
+   "ref": "hire#faster",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a complex problem that you solved in a simple way.",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-159",
+   "ref": "hire#teammate",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a team member who struggled to keep up.",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-160",
+   "ref": "hire#rootcause",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you dug deep into a complex problem.",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-161",
+   "ref": "hire#standard",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a time you refused to compromise on a standard for a customer.",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-162",
+   "ref": "hire#datachoice",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "Tell me about a decision that you made without asking anybody.",
+   "src": [
+    "Glassdoor, one candidate at Amazon Web Services: two technical and two behavioral interviews, undated",
+    "https://www.glassdoor.com/Interview/Basically-they-were-split-2-were-asking-technical-questions-2-were-asking-behavior-Technical-1-was-asking-more-networ-QTN_5621441.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-163",
+   "ref": "hire#conflict",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "How did you overcome a disagreement with a coworker?",
+   "src": [
+    "Glassdoor, trainee for data center operations at Amazon Web Services, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Work-Based-Learning-Program-DCO-Universal-Tech-Interview-Questions-EI_IE7470741.0,19_KO20,66.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-164",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What are the parts of a computer?",
+   "src": [
+    "Glassdoor, trainee for data center operations at Amazon Web Services, 2025",
+    "https://www.glassdoor.com/Interview/Amazon-Web-Services-Work-Based-Learning-Program-DCO-Universal-Tech-Interview-Questions-EI_IE7470741.0,19_KO20,66.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-165",
+   "ref": "dct-fiber",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "A copper port on a switch is down. What do you check?",
+   "src": [
+    "Glassdoor, data center operations intern at Amazon Web Services, 2025",
+    "https://www.glassdoor.com/Interview/dco-interview-questions-SRCH_KO0,3.htm"
+   ],
+   "year": 2025
+  },
+  {
+   "id": "DC-166",
+   "ref": "hire#teammate",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "final",
+   "words": "How did you decide whether to step in and help a coworker?",
+   "src": [
+    "Glassdoor, infrastructure delivery at Amazon Web Services, undated",
+    "https://www.glassdoor.sg/Interview/Amazon-Web-Services-Infrastructure-Delivery-Interview-Questions-EI_IE7470741.0,19_KO20,43.htm"
+   ],
+   "year": 0
+  },
+  {
+   "id": "DC-167",
+   "ref": "network#tcpudp",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between TCP and UDP?",
+   "src": [
+    "Glassdoor, data center technician at Amazon in Dublin, 2021",
+    "https://www.glassdoor.co.nz/Interview/ireland-data-center-technician-interview-questions-SRCH_IL.0,7_IN70_KO8,30.htm"
+   ],
+   "year": 2021
+  },
+  {
+   "id": "DC-168",
+   "ref": "dct-hw",
+   "jobs": [
+    "dc-tech"
+   ],
+   "kind": "tech",
+   "words": "What is the difference between a hard disk and an SSD?",
+   "src": [
+    "Glassdoor, data center technician at Amazon in Dublin, 2021",
+    "https://www.glassdoor.co.nz/Interview/ireland-data-center-technician-interview-questions-SRCH_IL.0,7_IN70_KO8,30.htm"
+   ],
+   "year": 2021
   }
  ],
  "refs": {
@@ -2121,6 +2485,12 @@
    "ask": "You have never worked with hardware. Why should we take you?",
    "also": [
     "Have you worked on chillers and other data center equipment?"
+   ]
+  },
+  "dct-reboot": {
+   "ask": "A server restarts by itself twice a week. How do you find the cause?",
+   "also": [
+    "A host reboots at random. How do you find the cause?"
    ]
   }
  },
