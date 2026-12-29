@@ -2835,9 +2835,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Exercise 3: a PC that shows no picture (30 minutes, an old PC)",
         "ol": [
           "Pull the power cord, and touch bare metal of the case first.",
-          "Take out all memory, plug the cord in, and start it. Expect no picture, and on many boards beeps or a light.",
+          "Take out all memory, plug the cord in, and start it. Expect no picture. Many boards also beep or show a light, and some show nothing.",
           "Look up the signal in the manual of that board.",
-          "Pull the cord again, put one module back in, and start it.",
+          "Pull the cord again, press one module back in until it clicks, and start it.",
           "Goal: you have seen a failed self-test, and found it by adding parts back. Never open the power supply: it can hold a dangerous charge."
         ]
       },
@@ -2847,8 +2847,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Exercise 4: two networks on one switch (30 minutes, free account)",
         "ol": [
           "Cisco Packet Tracer draws a network on your screen. It needs a free account at Cisco Networking Academy.",
-          "Connect two PCs to one switch, with the addresses 10.0.5.10 and 10.0.5.20, both with the mask 255.255.255.0. The ping works.",
-          "Put the second port into VLAN 20. The ping fails, although both lights are green.",
+          "Connect two PCs to one switch, with the addresses 10.0.5.10 and 10.0.5.20, both with the mask 255.255.255.0. Ping from one to the other. It has to work before you go on.",
+          "Put the second port into VLAN 20, and wait about 30 seconds. Now the ping fails, although both lights are green.",
           "Goal: you have seen that a green light doesn't prove the right VLAN."
         ]
       }

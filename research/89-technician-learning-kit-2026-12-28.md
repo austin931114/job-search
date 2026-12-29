@@ -21,6 +21,8 @@ The tasks `dct-m10` to `dct-m13` show the output of a command and ask what is wr
 
 They stand in `site/data/media.js` by the id of the question, and on the page under "Videos and sources". A list there shows by itself (`drawSection` in `site/ask.js`).
 
+The list was changed on the same day, after transcripts were read: `research/90-technician-fact-check-2026-12-28.md`.
+
 - For all 45, title and channel were checked with YouTube on 2026-12-28, and length and year on the page of the video.
 - Transcripts were read for the video on No POST and for the three under `dct-practice`. The line under the other videos follows their title and description.
 - Some channels sell courses or tools. The line says so where it matters.

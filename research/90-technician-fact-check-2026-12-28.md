@@ -27,6 +27,15 @@ No unsafe advice and no wrong quiz answer was found. 18 sentences were corrected
 - **Behind a hardware RAID controller,** `lsblk` and `smartctl` don't show the single drives.
 - **Spare drives:** with 10 failures a year and four weeks of waiting, one spare is too few. The chance of two or more failures is about 18% (Poisson, own calculation).
 
+## Videos and exercises
+
+The transcripts of 41 of the 45 videos were read. The other 4 have no speech.
+
+- 5 videos were replaced and 3 taken out. One taught wrong levels for `dmesg`, one was an advertisement on an old revision of the wiping standard, and one on `ethtool` never showed the link or the speed. The levels are in https://docs.kernel.org/core-api/printk-basics.html
+- 15 got a new line that says what they really show, and where to start.
+- New: a video on a port that is down (`7b4RkdITO4Q`).
+- The four exercises were compared with their guides, and three got a clearer step. Nobody ran them.
+
 ## How much was checked
 
 - Quiz: 85 of 136 questions against a source, 51 only by reading. Tasks: 15 of 20 against a source, at least in part.

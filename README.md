@@ -316,7 +316,7 @@ Working notes, raw tables and long reports that nothing used any more were delet
 | `research/87-study-site-review-2026-12-25.md` | Review of the whole study site by sixteen agents: what is better now, with the numbers before and after, what waits for the owner, what research says about learning fast, and how sure all of this is |
 | `research/88-technician-online-test-2026-12-28.md` | Practice for a data center technician's online test: why work situations come first, what was added to the site, and what rests on judgment |
 | `research/89-technician-learning-kit-2026-12-28.md` | New questions, tasks and 45 videos for the technician interview: what reports name, what is judgment, and how the videos were checked |
-| `research/90-technician-fact-check-2026-12-28.md` | Fact check of the technician plan: reports that had the wrong job, questions that did not fit, 18 corrected sentences, and what is not verified |
+| `research/90-technician-fact-check-2026-12-28.md` | Fact check of the technician plan: reports that had the wrong job, questions that did not fit, 18 corrected sentences, videos checked by their transcripts, and what is not verified |
 
 ## How reliable the content is
 

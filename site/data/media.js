@@ -1203,7 +1203,7 @@ window.MEDIA = {
         "channel": "Dell Enterprise Support",
         "seconds": 216,
         "published": "2025",
-        "why": "How the heat sink and the processor come out and go back."
+        "why": "Heat sink and processor out and back, with new thermal paste. No speech."
       },
       {
         "id": "pVAfApShuAI",
@@ -1218,7 +1218,7 @@ window.MEDIA = {
       {
         "title": "Identify key hardware of a data center (Microsoft Learn, 26 min)",
         "url": "https://learn.microsoft.com/en-us/training/modules/identify-key-hardware-it-infrastructure-components/",
-        "why": "A free lesson that opens without an account."
+        "why": "Overview of servers, storage and network. No repair steps. Opens without an account."
       }
     ]
   },
@@ -1254,7 +1254,8 @@ window.MEDIA = {
         "channel": "Dell Enterprise Support",
         "seconds": 160,
         "published": "2024",
-        "why": "Where the event log is in iDRAC. Save it in the ticket before anybody clears it."
+        "why": "Open, download and clear the event log in iDRAC. Save it in the ticket before anybody clears it.",
+        "start": 58
       }
     ],
     "docs": []
@@ -1275,7 +1276,7 @@ window.MEDIA = {
         "channel": "Dell Enterprise Support",
         "seconds": 454,
         "published": "2021",
-        "why": "Which drive may take the place of a failed one."
+        "why": "A replacement needs the same interface, and the same or a larger capacity. The summary starts at 6:51."
       },
       {
         "id": "Jg2__aorpMk",
@@ -1283,7 +1284,7 @@ window.MEDIA = {
         "channel": "Dell Enterprise Support",
         "seconds": 106,
         "published": "2021",
-        "why": "The hand movements of a drive swap, and why an empty bay needs a blank."
+        "why": "Set the drive offline, then swap it. The software shown is being retired."
       }
     ],
     "docs": []
@@ -1296,7 +1297,7 @@ window.MEDIA = {
         "channel": "Professor Messer",
         "seconds": 328,
         "published": "2025",
-        "why": "How static damages parts, and how to work without causing it."
+        "why": "Static damage, strap, mat and bags. At work, use the marked ground point of the site. \"Unplug first\" is for PCs."
       },
       {
         "id": "MaZm7bcOA6A",
@@ -1307,12 +1308,13 @@ window.MEDIA = {
         "why": "How to wear and ground a wrist strap. From a maker of such products."
       },
       {
-        "id": "zss9jRW4oWw",
-        "title": "Lifting in the Workplace",
-        "channel": "WorkSafeBC",
-        "seconds": 89,
-        "published": "2012",
-        "why": "How to lower the risk when you lift. From a public safety agency."
+        "id": "i_-r-U5d6Xs",
+        "title": "Lifting, Moving and Installing Data Center Equipment",
+        "channel": "HSM Learning",
+        "seconds": 353,
+        "published": "2026",
+        "start": 74,
+        "why": "Server weights, team lifts, server lifts, heavy gear low, stabilizer out."
       }
     ],
     "docs": []
@@ -1349,12 +1351,20 @@ window.MEDIA = {
   "dct-fiber": {
     "videos": [
       {
+        "id": "7b4RkdITO4Q",
+        "title": "Interface Issues - CompTIA Network+ N10-009 - 5.2",
+        "channel": "Professor Messer",
+        "seconds": 568,
+        "published": "2024",
+        "why": "A port that is down or has errors: CRC, err-disabled, admin down. Start with the cable."
+      },
+      {
         "id": "o4QgSQ5lhUU",
         "title": "Single Mode vs Multi Mode Fibers: Understanding the Differences",
         "channel": "EXFO Tube",
         "seconds": 145,
         "published": "2023",
-        "why": "Why the two kinds of fiber can't be mixed."
+        "why": "Why the two kinds of fiber don't mix. Careful: at 1:54 it says the plugs are not compatible, but a wrong cord can be plugged in."
       },
       {
         "id": "PNoqhs5QvFw",
@@ -1370,7 +1380,7 @@ window.MEDIA = {
         "channel": "FlukeNetworksVideo",
         "seconds": 456,
         "published": "2020",
-        "why": "Inspect, clean, inspect again. From a maker of the tools."
+        "why": "Inspect, clean, inspect again. The short version ends at 1:10. From a maker of the tools."
       },
       {
         "id": "L9sNUPDYUK0",
@@ -1391,15 +1401,16 @@ window.MEDIA = {
         "channel": "Professor Messer",
         "seconds": 291,
         "published": "2024",
-        "why": "How SFP, SFP+, QSFP and QSFP+ differ."
+        "why": "SFP, SFP+, QSFP and QSFP+. The newer types for 25, 100 and 400 gigabit are missing."
       },
       {
-        "id": "Fd9RhGafSWE",
-        "title": "FOA Lecture 14: Testing Optical Power",
-        "channel": "thefoainc",
-        "seconds": 420,
-        "published": "2011",
-        "why": "What dB and light levels mean. Old, but the physics is the same."
+        "id": "_IeIUxDe1fo",
+        "title": "Hardware Issues - CompTIA Network+ N10-009 - 5.2",
+        "channel": "Professor Messer",
+        "seconds": 453,
+        "published": "2024",
+        "start": 207,
+        "why": "Wrong optics, and when the received light is too weak."
       }
     ],
     "docs": []
@@ -1412,7 +1423,7 @@ window.MEDIA = {
         "channel": "Dell Enterprise Support",
         "seconds": 277,
         "published": "2025",
-        "why": "The whole swap on a real server. No speech, so say each step yourself."
+        "why": "The board itself, out and in. No speech, and most parts are already removed."
       }
     ],
     "docs": []
@@ -1433,7 +1444,7 @@ window.MEDIA = {
         "channel": "Professor Messer",
         "seconds": 749,
         "published": "2024",
-        "why": "The longer lesson, with trunks between switches."
+        "why": "Trunks and tags between switches. Stop at 7:12, because phones come after that."
       }
     ],
     "docs": []
@@ -1441,12 +1452,12 @@ window.MEDIA = {
   "dct-switch": {
     "videos": [
       {
-        "id": "kzaN0PQrpPQ",
-        "title": "How to Connect to Cisco Switches & Routers Using a Console Cable & PuTTY",
-        "channel": "SYSADMIN102",
-        "seconds": 481,
-        "published": "2018",
-        "why": "The first login to a switch through its console port."
+        "id": "-BzbcDQ0FBI",
+        "title": "Using Putty to connect to the console port of a Network Device",
+        "channel": "Erik Pederstuen",
+        "seconds": 134,
+        "published": "2014",
+        "why": "PuTTY, serial, the right COM port, then Enter. Old screens, same steps."
       },
       {
         "id": "xjc7WLBb-nI",
@@ -1481,26 +1492,30 @@ window.MEDIA = {
         "seconds": 897,
         "published": "2023",
         "start": 260,
-        "why": "lspci, lshw, lscpu and lsblk on a real system. It starts after the part on USB."
+        "why": "lspci, lshw -short, lscpu and lsblk on a real system. Skip the part on HTML."
       },
       {
-        "id": "UxYdv6xzbGs",
-        "title": "Mastering dmesg: Linux Kernel Log Analysis for Beginners",
-        "channel": "CodeLucky",
-        "seconds": 259,
-        "published": "2025",
-        "why": "How to read and filter the messages of the kernel."
-      },
-      {
-        "id": "rhV7WJmtr7c",
-        "title": "ethtool to query network driver and hardware settings",
-        "channel": "Asim Code",
-        "seconds": 123,
-        "published": "2021",
-        "why": "Link, speed and driver of a network card."
+        "id": "kIDd9FIrSIc",
+        "title": "dmesg on Raspberry Pi: Read Kernel Logs and Troubleshoot Errors",
+        "channel": "Pi Made Simple",
+        "seconds": 366,
+        "published": "2026",
+        "start": 235,
+        "why": "dmesg -T, search for a device, and show only errors."
       }
     ],
-    "docs": []
+    "docs": [
+      {
+        "title": "ethtool manual page",
+        "url": "https://man7.org/linux/man-pages/man8/ethtool.8.html",
+        "why": "Link, speed and errors of a network port. No good video was found."
+      },
+      {
+        "title": "dmesg manual page",
+        "url": "https://man7.org/linux/man-pages/man1/dmesg.1.html",
+        "why": "The options, and the levels from emergency to debug."
+      }
+    ]
   },
   "dct-decom": {
     "videos": [
@@ -1510,15 +1525,15 @@ window.MEDIA = {
         "channel": "InfraTech Explorer",
         "seconds": 220,
         "published": "2025",
-        "why": "The steps, from the plan to the record."
+        "why": "Real work on the floor: serial numbers, power off, cables, rails, blanks. Nothing on wiping data."
       },
       {
-        "id": "PPvoiLREyH0",
-        "title": "NIST 800-88 Data Sanitization Explained",
-        "channel": "Securis",
-        "seconds": 188,
-        "published": "2024",
-        "why": "Clear, purge and destroy. It explains the version before the one of 2025. From a company that destroys drives."
+        "id": "9vZbY7-XH5k",
+        "title": "NIST 800-88 Explained: How to Sanitize Every Type of Device",
+        "channel": "Cybercrunch",
+        "seconds": 127,
+        "published": "2026",
+        "why": "Clear, purge and destroy in revision 2. Overwriting an SSD can miss cells. From a company that destroys drives."
       }
     ],
     "docs": []
@@ -1544,7 +1559,7 @@ window.MEDIA = {
         "channel": "Brittany Gates",
         "seconds": 701,
         "published": "2025",
-        "why": "What a technician does all day, told by one of them."
+        "why": "A day of a technician at Google who builds networks. The best part is 1:23 to 3:44."
       },
       {
         "id": "NhMAOg79R2M",
@@ -1565,15 +1580,7 @@ window.MEDIA = {
         "channel": "Amazon Web Services",
         "seconds": 334,
         "published": "2024",
-        "why": "Three people at AWS who came without a technical job before. Made for recruiting."
-      },
-      {
-        "id": "vpZM6ndbCsI",
-        "title": "Official Interview Prep Guide",
-        "channel": "Brittany Gates",
-        "seconds": 194,
-        "published": "2026",
-        "why": "A technician at Google on how to use Google's own guide."
+        "why": "Three people at AWS who changed careers. The work itself: 2:23 to 3:57. Made for recruiting."
       }
     ],
     "docs": [
@@ -1585,7 +1592,7 @@ window.MEDIA = {
       {
         "title": "AWS Data Center Foundations (AWS on Coursera, 5 to 6 hours)",
         "url": "https://www.coursera.org/learn/aws-data-center-foundations",
-        "why": "A free course by AWS that names this job. Its modules on IT infrastructure and on safety come first. It probably needs an account."
+        "why": "A free course by AWS that names this job. Take module 4, then 5, then 1. Skip 6, which is for another job. It asks you to log in."
       }
     ]
   },
@@ -1597,15 +1604,7 @@ window.MEDIA = {
         "channel": "Tech With Wali Highlights",
         "seconds": 1350,
         "published": "2026",
-        "why": "An offer from AWS in spite of missed answers and one weak story. Spoken practice helped most. The channel sells a course."
-      },
-      {
-        "id": "SxVtrZy0Qhk",
-        "title": "Early Bird EP 8 (a Google data center interview)",
-        "channel": "The IT Blog dotinfo",
-        "seconds": 2503,
-        "published": "2020",
-        "why": "No offer: four interviews in a row, and too much time spent on one topic."
+        "why": "An offer from AWS in spite of missed answers. Watch 5:41 to 8:09 and 15:11 to 16:07. The rest sells a course."
       },
       {
         "id": "t6EoRyc1NPw",
