@@ -41,3 +41,50 @@ The owner approved these in chat. All are remote. Each one ended on the employer
 | 254 | Carrot | [Software Engineer](https://job-boards.greenhouse.io/carrotfertility/jobs/6270410004) | 3.5 | $98,000-$120,000 |
 
 Corelation (252, Vendor Technical Specialist) was not sent: the owner skipped it.
+
+### Batch 10: Amazon, 2 submitted
+
+The owner approved both in chat, also going over the limit of 2 per employer. Each one ended on Amazon's page "Your application has been submitted!"
+
+| # | Employer | Job | Score | Base pay a year |
+|---|---|---|---|---|
+| 280 | Amazon | [Data Engineer I, Workplace Health and Safety (WHS)](https://www.amazon.jobs/en/jobs/10638334/data-engineer-i-workplace-health-and-safety-whs) | 4.3 | $101,300-$160,000 (Virginia) |
+| 283 | Amazon Web Services | [Associate Delivery Consultant - AIML, ProServe A2C Delivery, A2C ProServe Shared Delivery (SDT)](https://www.amazon.jobs/en/jobs/10637372/associate-delivery-consultant-aiml-proserve-a2c-delivery-a2c-proserve-shared-delivery-sdt) | 4.0 | $98,200-$160,000 (Virginia) |
+
+## Search of the afternoon, with Amazon
+
+The scanner, the title review, the JazzHR reader, the board sweep, Amazon's own search (2,373 jobs in Virginia) and three web searches ran. Of the postings waiting, the most promising were read in full. Not checked by hand today: NOVEC, Arlington County, VCCS, Dice and the other sites that `_custom.md` lists. 733 postings of the board sweep are left for the next run.
+
+### Apply
+
+Nothing in this list has been submitted. Amazon allows 10 active applications at a time, and all 10 are in use, so an Amazon job here needs a free place first.
+
+| # | Score | Employer | Job | Place | Pay | Notes |
+|---|---|---|---|---|---|---|
+| 285 | 4.5 | Bechtel | [AI Engineer](https://jobs.bechtel.com/us/en/job/302421/AI-Engineer) | Reston, VA, hybrid (in person at least three days each week) | $84,600-$122,400 | LangGraph agents, RAG, Azure and Python match a 1-2 year bar in Reston. Databricks and MLflow are the gaps. |
+| 286 | 4.4 | Bluesight | [Data Engineer](https://jobs.lever.co/bluesight/8a3408a8-6909-4b66-92c1-98a5c80ba0a9) | Remote (US) | $110,000-$130,000 | SQL, Spark, ETL, tests and data quality all match. Healthcare data is only preferred. |
+| 287 | 4.2 | Motive | [GTM AI Engineer](https://job-boards.greenhouse.io/gomotive/jobs/8992802002) | Remote (US) | $112,000-$140,000 (Virginia falls under "other locations") | Agents, MCP, token cost work and Python match closely. Full stack enterprise years are partial; possible non-compete. |
+| 288 | 4.1 | Sumble | [Software Engineer (Integrations)](https://apply.workable.com/j/DDA441A229) | Remote (Americas time zones) | not posted | Python, API integrations, SQL and client work match. Frontend depth is lighter; pay not posted. |
+| 289 | 4.0 | Lazarus | [Forward Deployed Software Engineer](https://job-boards.greenhouse.io/lazarusenterprises/jobs/5325992007) | United States (preferred locations do not include Virginia; DC and MD are listed) | $100,000-$125,000 | Python, LLMs, prompts and client delivery match a 1-3 year bar. Virginia is not among the preferred locations. |
+| 290 | 4.0 | Enterprise Health (Medical Informatics Engineering) | [Data Migration Engineer](https://job-boards.greenhouse.io/medicalinformaticsengineering/jobs/4551466009) | Remote | not posted | SQL, CSV cleaning, Python and validation match. Pay not posted and may be low. |
+| 291 | 4.0 | Lucidworks | [Client Success Engineer](https://jobs.lever.co/lucidworks/68b9129f-0eeb-4c62-b3bb-ccb132ef37cc) | Remote (US), travel to clients as needed | $110,000-$150,000 | Client work, RAG, SQL and Kubernetes match. No Solr or Elasticsearch; goals include client retention. |
+| 292 | 3.9 | Owkin (Waiv board) | [Customer Support Engineer](https://jobs.ashbyhq.com/owkin/44e6fc3e-513c-455c-b5f3-cc88fc565c02) | Remote (Eastern Time), some travel abroad | not posted | LLM agents, APIs, SQL and Python match. No history of running a support queue; pay not posted. |
+| 282 | 3.8 | Amazon Web Services | [Solutions Architect, Hi-Tech, Hi-Tech Electronics and Semiconductor](https://www.amazon.jobs/en/jobs/10627447/solutions-architect-hi-tech-hi-tech-electronics-and-semiconductor) | Arlington or Herndon, VA (several cities) | $98,200-$160,000 (Virginia) | Cloud architecture, Python and client work match. AWS is lighter than Azure on the CV. |
+| 293 | 3.8 | Pathward | [BI Software Engineer II (Req 1336)](https://job-boards.greenhouse.io/pathward/jobs/6276367004) | Remote | $72,000-$120,000 | SQL, modeling and BI work match. Power BI is required and only Tableau is on the CV. |
+| 284 | 3.7 | Amazon | [System Development Engineer (Amazon Security)](https://www.amazon.jobs/en/jobs/10631029/system-development-engineer) | Herndon, VA | $99,100-$160,000 | Terraform, Kubernetes, Python and Linux match all basics. Expect a coding and Linux round. |
+| 294 | 3.6 | Mangomint | [DevOps Engineer](https://jobs.ashbyhq.com/mangomint/fdc2835c-7dd4-4bbe-b39a-b297c2530492) | Remote (US) | $140,000-$150,000 | IaC, CI/CD, Python and agents match. Security scanning tools are a gap. |
+| 295 | 3.6 | Roo | [Software Engineer II](https://job-boards.greenhouse.io/roo/jobs/5520900008) | Remote | $115,000-$150,000 (DC tier) | Full stack work for one client matches in part. Coding round likely; second application to Roo in 30 days. |
+| 296 | 3.6 | Clever | [Software Engineer, Admin Dashboard](https://job-boards.greenhouse.io/clever/jobs/8392881) | Remote (US) | $115,000-$135,000 | Two years, tests and React match. No Go; coding round likely. |
+| 281 | 3.5 | Amazon | [Business Analyst II, GSRC Analytics](https://www.amazon.jobs/en/jobs/10593009/business-analyst-ii-gsrc-analytics) | Arlington, VA | $74,300-$130,100 | SQL, Excel and dashboards match. Three years with an analyst title is a stretch. |
+| 297 | 3.5 | Bask Health | [Solutions Engineer, Merchant Platform](https://apply.workable.com/j/FBF1FEA3F7) | Remote (Eastern Time hours) | not posted | Client and API work match. No e-commerce or presales history; pay not posted. |
+| 298 | 3.5 | Improvado | [Middle+ Marketing Data Analyst](https://improvado.applytojob.com/apply/NsIf2b6sa3/Middle-Marketing-Data-Analyst) | Remote (US, multiple states) | $70,000-$120,000 | SQL, Tableau and AI tools match. Marketing data and Google Analytics are missing. |
+
+### Consider
+
+| # | Score | Employer | Job | Place | Pay | Notes |
+|---|---|---|---|---|---|---|
+| 299 | 3.4 | Pavago (staffing, client not named) | [Data Engineer](https://apply.workable.com/j/BE7400E512) | Remote (US hours) | not posted | Python, SQL and BigQuery match. No Airflow; staffing firm, client and pay not named. |
+| 300 | 3.4 | Pavago (staffing, client not named) | [AI Automation Specialist](https://apply.workable.com/j/65C974DB3A) | Remote (US hours) | not posted | LLM and API work match. Staffing firm; client and pay not named. |
+| 301 | 3.3 | Aleph | [RevOps Engineer](https://jobs.ashbyhq.com/aleph/d6551957-1628-4a09-8910-8c1fe571c8e2) | Remote (Americas) | $76,000-$210,000 | Agent building matches. No CRM, commissions or RevOps ownership. |
+| 302 | 3.3 | Bynder | [Technical Specialist, API & Integrations](https://jobs.ashbyhq.com/bynder/779bbc51-0807-40ee-a3b2-762b252f857e) | Boston or remote (US) | not posted | API and client work match. No content management background; pay not posted. |
+| 303 | 3.2 | Fleetworthy | [Implementation Specialist, Enterprise](https://job-boards.greenhouse.io/bestpass/jobs/4734695006) | Remote (US) | not posted | Data mapping and client work match. Four years of rollouts is a stretch; pay not posted. |
