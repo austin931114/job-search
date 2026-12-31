@@ -412,6 +412,61 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://apply.workable.com/j/D6AA5D875A | Moreton Capital Partners | Quantitative Analyst - Prediction Markets | Germany · Mexico · United States · Australia · Singapore · United Kingdom · Remote | posted: 2026-12-08 | note: rules read 4.1: pay not posted, remote US
 - [x] #-- | https://jobs.ashbyhq.com/scholarly/b91e0b9c-a278-4a3e-8acc-a2e5945f74b6 | scholarly | Technical Implementation Manager | skipped (evaluated 2026-12-29: 2.5, the text places the job in the Denver or Seattle metro area)
 
+- [ ] https://cyrusone.wd1.myworkdayjobs.com/CyrusOneCareerPortal/job/Sterling-VA/Manager--Data-Center-Planning_R0008520 | CyrusOne | Manager, Data Center Planning | Sterling, VA | posted: 2026-12-11 | yrs: 2-4
+- [ ] https://cyrusone.wd1.myworkdayjobs.com/CyrusOneCareerPortal/job/Sterling-VA/Critical-Environments-Operator-II_R0008501 | CyrusOne | Critical Environments Operator II | Sterling, VA | posted: 2026-12-09 | yrs: 3-5
+- [ ] https://cyrusone.wd1.myworkdayjobs.com/CyrusOneCareerPortal/job/Sterling-VA/Critical-Environments-Operator-III_R0008435-1 | CyrusOne | Critical Environments Operator III | Sterling, VA | yrs: 5-7 above band
+- [ ] https://cyrusone.wd1.myworkdayjobs.com/CyrusOneCareerPortal/job/Sterling-VA/Critical-Environments-Operator-III_R0008449 | CyrusOne | Critical Environments Operator III | Sterling, VA | yrs: 5-7 above band
+- [ ] https://cyrusone.wd1.myworkdayjobs.com/CyrusOneCareerPortal/job/Sterling-VA/Critical-Environments-Operator-II_R0008436 | CyrusOne | Critical Environments Operator II | Sterling, VA | yrs: 3-5
+- [ ] https://cyrusone.wd1.myworkdayjobs.com/CyrusOneCareerPortal/job/Sterling-VA/Critical-Environments-Operator-I_R0008276 | CyrusOne | Critical Environments Operator I | Sterling, VA | yrs: 0-2
+- [ ] https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Gainesville-Virginia/XMLNAME-5212---Data-Center-Technician-L1_JR102552 | NTT Global Data Centers | 5212 - Data Center Technician L1 | Gainesville, Virginia | posted: 2026-12-30 | yrs: 2/3+
+- [ ] https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Gainesville-Virginia/XMLNAME-5215---Data-Center-Technician-L2_JR102534 | NTT Global Data Centers | 5215 - Data Center Technician L2 | Gainesville, Virginia | posted: 2026-12-30 | yrs: 2/3+
+- [ ] https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Ashburn-Virgina/XMLNAME-1098---Data-Center-Technician-L1_JR102088 | NTT Global Data Centers | 1098 - Data Center Technician L1 | Ashburn, Virgina | yrs: 2/3+
+- [ ] https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Remote-USA/Service-Delivery-Program-Manager--GID-Operational-Excellence_JR102007 | NTT Global Data Centers | Service Delivery Program Manager, GID Operational Excellence | Remote, USA | yrs: none stated
+- [ ] https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Ashburn-Virgina/XMLNAME-989---Data-Center-Technician-L1_JR101681 | NTT Global Data Centers | 989 - Data Center Technician L1 | Ashburn, Virgina | yrs: 2/3+
+- [ ] https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Ashburn-Virgina/DoW-SkillBridge-Data-Center-Technician-Apprentice_JR101540 | NTT Global Data Centers | DoW SkillBridge Data Center Technician Apprentice | Ashburn, Virgina | yrs: 2+
+- [ ] https://nttglobaldatacenters.wd501.myworkdayjobs.com/External/job/Gainesville-Virginia/DoW-SkillBridge-Data-Center-Technician-Apprentice_JR101541 | NTT Global Data Centers | DoW SkillBridge Data Center Technician Apprentice | Gainesville, Virginia | yrs: 2+
+- [ ] https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/35764 | Navy Federal Credit Union | Technical Support Analyst | Vienna, VA, United States · Hybrid | posted: 2026-12-30 | yrs: none stated
+- [ ] https://iadugs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/956 | Legrand | Field Sales Engineer | Farmingdale, NY, United States · Remote | posted: 2026-12-30 | yrs: none stated
+- [ ] https://jobs.ashbyhq.com/Vultr/04bfb5d0-03d7-4e5b-a4ae-c8b8ce9a44c0 | Vultr | Project Manager, EMPO | Remote - United States | posted: 2026-12-29 | yrs: pref 2+
+- [ ] https://mwaa.wd1.myworkdayjobs.com/MWAA/job/Dulles-International-Airport/Design-Project-Manager--Architect-_R0007628 | Metropolitan Washington Airports Authority | Design Project Manager (Architect) | Dulles International Airport | yrs: 2/6+
+- [ ] https://fa-exkk-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/1962 | Arlington County Government | Foster Care Social Worker (Bilingual) (Trainee Eligible) | Arlington, VA, United States · Hybrid | posted: 2026-12-11 | yrs: unread
+- [ ] https://www.google.com/about/careers/applications/jobs/results/139145311015576262-technical-program-manager-i-colocation-infrastructure-cloud-networking | Google | Technical Program Manager I, Colocation Infrastructure, Cloud Networking | Reston, VA, USA; Thornton, CO, USA | posted: 2026-12-03 | yrs: unread
+- [ ] https://www.google.com/about/careers/applications/jobs/results/126750159953371846-technical-program-manager-google-public-sector | Google | Technical Program Manager, Google Public Sector | Reston, VA, USA; Washington D.C., DC, USA | posted: 2026-12-23 | yrs: unread
+- [ ] https://www.google.com/about/careers/applications/jobs/results/143788535734772422-technical-program-manager-google-public-sector-services-national-security | Google | Technical Program Manager, Google Public Sector Services, National Security | Reston, VA, USA; Washington D.C., DC, USA | posted: 2026-12-22 | yrs: unread
+- [ ] https://www.google.com/about/careers/applications/jobs/results/137462117627241158-customer-engineer-platform-federal-financials-google-public-sector | Google | Customer Engineer, Platform, Federal Financials, Google Public Sector | Reston, VA, USA; Washington D.C., DC, USA | posted: 2026-12-17 | yrs: unread
+- [ ] https://www.google.com/about/careers/applications/jobs/results/85158555652367046-environmental-health-and-safety-program-manager-operations | Google | Environmental, Health, and Safety Program Manager, Operations | Bristow, VA, USA | posted: 2026-12-16 | yrs: unread
+- [ ] https://www.google.com/about/careers/applications/jobs/results/110238484601414342-partner-development-program-manager-google-public-sector | Google | Partner Development Program Manager, Google Public Sector | Reston, VA, USA; Maryland, USA; +1 more / Remote eligible | posted: 2026-12-18 | yrs: unread
+- [ ] https://www.google.com/about/careers/applications/jobs/results/143423296010887878-security-software-engineer-google-cloud | Google | Security Software Engineer, Google Cloud | Reston, VA, USA | posted: 2026-12-10 | yrs: unread
+- [ ] https://www.google.com/about/careers/applications/jobs/results/96840424315855558-software-engineer-aiml-technical-delivery-google-public-sector | Google | Software Engineer, AI/ML, Technical Delivery, Google Public Sector | Reston, VA, USA; Washington D.C., DC, USA | posted: 2026-12-09 | yrs: unread
+- [ ] https://builtin.com/job/data-analyst-2-remote/14009109 | Optum | Data Analyst 2 - Remote | Minnetonka, MN, USA | 73000-130000 | posted: 2026-12-29 | yrs: none stated
+- [ ] https://builtin.com/job/ai-ml-engineer-digital-experience-remote/14036337 | Optum | AI/ML Engineer- Digital Experience - Remote | Eden Prairie, MN, USA | 99000-176000 | posted: 2026-12-30 | yrs: none stated
+- [ ] https://builtin.com/job/strategic-accounts-customer-success-manager-csm-ic/10229786 | Motive | Strategic Accounts Customer Success Manager (CSM IC) | Remote · United States | 140000-180000 | posted: 2026-12-30 | yrs: none stated
+- [ ] https://builtin.com/job/technical-solutions-consultant-integrations/14031955 | FloQast | Technical Solutions Consultant, Integrations | Remote · United States | 107000-145000 | posted: 2026-12-30 | yrs: none stated
+- [ ] https://builtin.com/job/account-management-customer-success-specialist/14038489 | The ATIS Group | Account Management - Customer Success Specialist | Remote · United States | posted: 2026-12-30 | yrs: none stated
+- [ ] https://builtin.com/job/customer-success-manager-remote-usa/14025673 | PBS Systems | Customer Success Manager - Remote USA | Remote · United States | posted: 2026-12-30 | yrs: none stated
+- [ ] https://builtin.com/job/customer-success-manager/12423050 | Track Hospitality | Customer Success Manager | Remote · United States | 65000-75000 | posted: 2026-12-30 | yrs: none stated
+- [ ] https://builtin.com/job/enterprise-customer-success-representative-activation/14017317 | Roo | Enterprise Customer Success Representative (Activation) | Remote · USA | 60000-110000 | posted: 2026-12-30 | yrs: none stated
+- [ ] https://jobicy.com/jobs/173605-lead-data-scientist | ParetoHealth | Lead Data Scientist | USA | posted: 2026-12-30 | yrs: 8+
+- [ ] https://jobicy.com/jobs/173599-software-engineer-back-end-focus | Kin Insurance | Software Engineer, Back-End Focus | Canada, USA | posted: 2026-12-30 | yrs: none stated
+- [ ] https://jobicy.com/jobs/173563-solutions-engineer-federal | Serval | Solutions Engineer, Federal | USA | posted: 2026-12-30 | yrs: 5+
+- [ ] https://jobicy.com/jobs/173542-gtm-systems-engineer-2 | Roboflow | GTM Systems Engineer | USA | posted: 2026-12-30 | yrs: 5+
+- [ ] https://jobicy.com/jobs/173487-enterprise-customer-success-manager | Proof | Enterprise Customer Success Manager | USA | posted: 2026-12-30 | yrs: 8+
+- [ ] https://jobicy.com/jobs/173427-customer-success-specialist | WorkWave | Customer Success Specialist | USA | posted: 2026-12-30 | yrs: pref 1-2
+- [ ] https://jobicy.com/jobs/173391-software-engineer-i-remote-eligible-2 | Smartsheet | Software Engineer I (Remote Eligible) | USA | posted: 2026-12-30 | yrs: 0.5/1+
+- [ ] https://jobicy.com/jobs/173389-product-lead-ai-underwriter-p-c | Sixfold | Product Lead, AI Underwriter (P&C) | USA | posted: 2026-12-30 | yrs: 10+
+- [ ] https://jobicy.com/jobs/173386-software-engineer-ii-ai-experience-remote-eligible | Smartsheet | Software Engineer II, AI Experience (Remote Eligible) | USA | posted: 2026-12-30 | yrs: 1/2+
+- [ ] https://jobicy.com/jobs/173333-performance-strategist-technical-account-manager | Liftoff | Performance Strategist (Technical Account Manager) | USA | posted: 2026-12-30 | yrs: none stated
+- [ ] https://jobicy.com/jobs/173306-software-engineer-modeling-and-simulation | Kairos Power | Software Engineer, Modeling and Simulation | USA | posted: 2026-12-30 | yrs: 2+
+- [ ] https://jobicy.com/jobs/173255-solutions-consultant-health-plans | Lantern | Solutions Consultant (Health Plans) | USA | posted: 2026-12-29 | yrs: 10+
+- [ ] https://jobicy.com/jobs/173244-solutions-engineer-central | Neo4j | Solutions Engineer - Central | USA | posted: 2026-12-29 | yrs: pref 3-5
+- [ ] https://jobicy.com/jobs/173216-full-stack-software-engineer | BetterHelp | Full Stack Software Engineer | USA | posted: 2026-12-29 | yrs: 0/1/3+
+- [ ] https://jobicy.com/jobs/173206-engagement-manager-customer-success-2 | Nash | Engagement Manager, Customer Success | USA | posted: 2026-12-29 | yrs: 2+
+- [ ] https://himalayas.app/companies/deccan-ai/jobs/ai-safety-evaluator-spanish?utm_source=api | Deccan AI | AI Safety Evaluator – Spanish (Remote) | Mexico, United States | posted: 2026-12-31 | yrs: none stated
+- [ ] https://himalayas.app/companies/deccan-ai/jobs/ai-safety-evaluator-us-english-remote?utm_source=api | Deccan AI | AI Safety Evaluator – US English (Remote ) | United States | posted: 2026-12-31 | yrs: none stated
+- [ ] https://himalayas.app/companies/guardant-health/jobs/bilingual-inside-sales-representative-remote-usa-eastern-time-zone?utm_source=api | Guardant Health | Bilingual Inside Sales Representative - Remote, USA - Eastern Time Zone | United States | posted: 2026-12-30 | yrs: 1+
+
+- [ ] https://candorconsultingdiagnostics.applytojob.com/apply/7TZWrc7QyY/Educational-Diagnostician-Bilingual | Candor Consulting & Diagnostics | Educational Diagnostician (Bilingual) | Arlington | posted: 2026-12-29 | yrs: 1+ | note: src: JazzHR sitemap 2026-12-30
+
 ## Processed
 
 - [x] #208 | https://job-boards.greenhouse.io/litify/jobs/8430337 | Litify | Associate Technical Architect (AI Agents) | 4.1/5 | PDF ❌
