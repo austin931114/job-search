@@ -227,7 +227,6 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [x] #264 | https://headspin.bamboohr.com/careers/347 | HeadSpin | DevOps Deployment Specialist | 3.2/5 | PDF ❌
 - [x] #243 | https://recruiting.paylocity.com/Recruiting/Jobs/Details/4683947 | First Stop Health | DevOps Engineer | 3.6/5 | PDF ❌
 - [x] #216 | https://recruiting.paylocity.com/Recruiting/Jobs/Details/4538038 | ClassLink | Agentic Data Engineer, IC2 | 4.2/5 | PDF ❌
-- [ ] https://lemonedge.bamboohr.com/careers/117 | lemonedge | Junior Software Engineer | United States · Remote | posted: 2026-11-13 | note: rules read 4.2: pay not posted, remote US (entry level); estimate, not from the posting: area pay for software developers (BLS May 2025, all levels) 25th percentile $123,720, median $154,930
 - [x] #223 | https://recruiting.paylocity.com/Recruiting/Jobs/Details/4716894 | Veryon | CX Agentic Forward Deployed Engineer | 4.0/5 | PDF ❌
 - [ ] https://parrainc.bamboohr.com/careers/240 | parrainc | Program / Data Analyst | Fort Belvoir, Virginia, United States · Fort Belvoir, Virginia | posted: 2026-11-30 | note: rules read 4.1: pay not posted, 4+ years, Northern Virginia; look again for pay: Virginia law asks for it in every job posting since 2026-07-01; read its requirements
 - [x] #221 | https://recruiting.paylocity.com/Recruiting/Jobs/Details/4699578 | Premier NX | Associate Solution Architect | 4.1/5 | PDF ❌
@@ -456,7 +455,6 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://himalayas.app/companies/motorola-solutions/jobs/devops-engineer-us-remote-6886405690?utm_source=api | Motorola Solutions | DevOps Engineer (US Remote) | United States | posted: 2026-12-31 | yrs: 4/6+
 - [ ] https://himalayas.app/companies/providence/jobs/is-program-manager-remote?utm_source=api | Providence | IS Program Manager - Remote | United States | posted: 2026-12-31 | yrs: 1/6/8+ | note: rules maybe 3.2 (2026-12-31): pay not posted, 1/6/8+ years, remote US; estimate, not from the posting: area pay for project management specialists (BLS May 2025, all levels) 25th percentile $95,150, median $127,030
 - [ ] https://himalayas.app/companies/mindex/jobs/data-engineer-remote?utm_source=api | Mindex | Data Engineer - Remote | United States | posted: 2026-12-31 | yrs: 2+ | note: rules read 4.7 (2026-12-31): $90K-$140K, 2+ years, remote US
-- [ ] https://himalayas.app/companies/o-r-colan-associates/jobs/business-intelligence-analyst-remote-east-coast?utm_source=api | O.R. Colan Associates | Business Intelligence Analyst - Remote, East Coast | Anguilla, Antigua and Barbuda, Aruba, Bahamas, Barbados, Belize, Bermuda, Bonaire, Sint Eustatius and Saba, Canada, Cayman Islands, Costa Rica, Cuba, Curaçao, Dominica, Dominican Republic, El Salvador, Greenland, Grenada, Guadeloupe, Guatemala, Haiti, Honduras, Jamaica, Martinique, Mexico, Montserrat, Nicaragua, Panama, Puerto Rico, Saint Barthélemy, Saint Kitts and Nevis, Saint Lucia, Saint Martin (French part), Saint Pierre and Miquelon, Saint Vincent and the Grenadines, Sint Maarten (Dutch part), Trinidad and Tobago, Turks and Caicos Islands, United States, United States Minor Outlying Islands, Virgin Islands, British, Virgin Islands, U.S. | posted: 2026-12-31 | yrs: 3+ | note: rules read 4.1 (2026-12-31): $101K-$113K, 3+ years, remote US
 - [ ] https://jobicy.com/jobs/173774-web-integrations-support-engineer-2 | Smartling | Web Integrations Support Engineer | USA | posted: 2026-12-31 | yrs: 2+ | note: rules read 4.6 (2026-12-31): $90K-$110K, 2+ years, remote US
 - [ ] https://jobicy.com/jobs/173763-enterprise-customer-success-manager-2 | BlastPoint | Enterprise Customer Success Manager | USA | posted: 2026-12-31 | yrs: pref 3-5 | note: rules maybe 3.4 (2026-12-31): $75K-$90K, 3+ years, remote US
 - [ ] https://jobicy.com/jobs/173648-software-engineer | webAI | Software Engineer | USA | posted: 2026-12-30 | yrs: 2+
@@ -1374,3 +1372,14 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [x] #-- | https://jobicy.com/jobs/173682-snr-site-reliability-engineer | skipped (rules 2026-12-31: KnowBe4, Inc. Snr. Site Reliability Engineer: years: 5/15+)
 - [x] #-- | https://jobicy.com/jobs/173645-autonomy-integration-engineer | skipped (rules 2026-12-31: webAI Autonomy Integration Engineer: travel 50%)
 - [x] #-- | https://jobicy.com/jobs/173636-mission-integration-engineer | skipped (rules 2026-12-31: webAI Mission Integration Engineer: travel 50%)
+- [x] #325 | https://jobs.ashbyhq.com/delinea/cf8b8ec6-7cf5-4d7b-8a1f-fe7b5b17be74 | Delinea | Cloud Engineer - FedRAMP | 4.2/5 | PDF ✅
+- [x] #326 | https://job-boards.greenhouse.io/gitlab/jobs/8952867002 | GitLab | Intermediate Backend Engineer | 3.9/5 | PDF ✅
+- [x] #327 | https://swishanalytics.na.teamtailor.com/jobs/766726-data-engineer | Swish Analytics | Data Engineer | 3.6/5 | PDF ✅
+- [x] #328 | https://lemonedge.bamboohr.com/careers/124 | LemonEdge | AWS Cloud Engineer | 3.7/5 | PDF ✅
+- [x] #329 | https://job-boards.greenhouse.io/couchbaseinc/jobs/4732460006 | Couchbase | Solutions Engineer | 3.6/5 | PDF ✅
+- [x] #330 | https://job-boards.greenhouse.io/startree/jobs/6264827004 | StarTree | Technical Support Engineer | 3.5/5 | PDF ✅
+- [x] #331 | https://job-boards.greenhouse.io/pathward/jobs/6267628004 | Pathward, N.A. | Software Engineer II (Req 1323) | 3.6/5 | PDF ✅
+- [x] #332 | https://apply.workable.com/j/71F3C71DE2 | Laravel | Solutions Engineer | 3.7/5 | PDF ✅
+- [x] #333 | https://careers.orcolan.com/jobs/629104 | O.R. Colan Associates | Business Intelligence Analyst - Remote, East Coast | 3.2/5 | PDF ❌
+- [x] #334 | https://comcast.wd115.myworkdayjobs.com/Comcast_Careers/job/VA---Reston-11951-Freedom-Dr-Ste-900/Software-Engineer-3_R449308 | Comcast (FreeWheel) | AI/ML Software Engineer 3 - Hybrid 2 Days - Reston, VA | 3.6/5 | PDF ✅
+- [x] #335 | https://lemonedge.bamboohr.com/careers/117 | LemonEdge | Junior Software Engineer | 3.6/5 | PDF ✅
