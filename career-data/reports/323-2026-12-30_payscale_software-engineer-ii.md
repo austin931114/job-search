@@ -12,7 +12,7 @@
 **Posted:** 2026-12-29
 **Posting copy:** jds/323-2026-12-30_payscale_software-engineer-ii.md
 **PDF:** output/323-payscale-software-eng-2-cv-yong-nan-chang-2026-12-30.pdf
-**Status:** Evaluated 2026-12-30; not submitted.
+**Status:** Applied 2026-12-30 (batch 13).
 
 **Apply.** React, SQL, tests and AI coding tools match. Back-end work is mostly Python, not Node, Java or .NET.
 

@@ -12,7 +12,7 @@
 **Posted:** 2026-12-30
 **Posting copy:** jds/324-2026-12-30_lean-techniques_data-engineer.md
 **PDF:** output/324-lean-techniques-data-eng-cv-yong-nan-chang-2026-12-30.pdf
-**Status:** Evaluated 2026-12-30; not submitted.
+**Status:** Applied 2026-12-30 (batch 13).
 
 **Apply.** Azure, Spark, Python, Terraform and C# match. Databricks is asked for and missing; pay not posted.
 

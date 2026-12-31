@@ -75,3 +75,12 @@ The owner approved these in chat. Each one listed here ended on the employer's c
 | 309 | Smartsheet | [Software Engineer I (Remote Eligible)](https://job-boards.greenhouse.io/smartsheet/jobs/8347710) | 3.9 | $107,500-$147,500 |
 | 313 | Mindex | [Snowflake Data Engineer (Matillion) - Remote](https://apply.workable.com/j/55A1A6E8C4) | 3.6 | $90,000-$140,000 |
 | 314 | Podium | [Data Engineer](https://job-boards.greenhouse.io/podium81/jobs/8439924) | 3.5 | not posted |
+
+### Batch 13: submitted
+
+The owner approved these in chat. Each one listed here ended on the employer's confirmation page, and each used a CV made for that posting.
+
+| # | Employer | Job | Score | Base pay a year |
+|---|---|---|---|---|
+| 323 | Payscale | [Software Engineer II](https://jobs.ashbyhq.com/payscale/be974743-d293-4f64-a6fb-e5804c0201e0) | 3.7 | $100,000-$150,000 |
+| 324 | Lean TECHniques | [Data Engineer](https://jobs.ashbyhq.com/leantechniques/44977c7b-5296-459f-bdb4-eaf01ce0fd31) | 3.6 | not posted |
