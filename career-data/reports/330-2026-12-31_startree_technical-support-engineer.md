@@ -12,7 +12,7 @@
 **Posted:** 2026-11-23
 **Posting copy:** jds/330-2026-12-31_startree_technical-support-engineer.md
 **PDF:** output/330-startree-tech-support-eng-cv-yong-nan-chang-2026-12-31.pdf
-**Status:** Evaluated 2026-12-31; not submitted.
+**Status:** Applied 2026-12-31 (batch 14).
 
 **Apply.** Kubernetes, SQL, Spark and cloud match. No Kafka or JVM work. Contract to hire.
 

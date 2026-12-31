@@ -12,7 +12,7 @@
 **Posted:** 2026-12-01
 **Posting copy:** jds/331-2026-12-31_pathward-n-a_software-engineer-ii-req-1323.md
 **PDF:** output/331-pathward-software-eng-2-cv-yong-nan-chang-2026-12-31.pdf
-**Status:** Evaluated 2026-12-31; not submitted.
+**Status:** Applied 2026-12-31 (batch 14).
 
 **Apply.** Years, software basics and finance client match. No Salesforce or Workday. Second Pathward application.
 

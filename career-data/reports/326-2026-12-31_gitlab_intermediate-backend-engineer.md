@@ -12,7 +12,7 @@
 **Posted:** 2026-12-08
 **Posting copy:** jds/326-2026-12-31_gitlab_intermediate-backend-engineer.md
 **PDF:** output/326-gitlab-backend-eng-cv-yong-nan-chang-2026-12-31.pdf
-**Status:** Evaluated 2026-12-31; not submitted.
+**Status:** Applied 2026-12-31 (batch 14).
 
 **Apply.** APIs, SQL, tests, open source and AI tools match. No Ruby or Go; likely coding test.
 

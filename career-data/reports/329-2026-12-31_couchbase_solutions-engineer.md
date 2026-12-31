@@ -12,7 +12,7 @@
 **Posted:** 2026-12-03
 **Posting copy:** jds/329-2026-12-31_couchbase_solutions-engineer.md
 **PDF:** output/329-couchbase-solutions-eng-cv-yong-nan-chang-2026-12-31.pdf
-**Status:** Evaluated 2026-12-31; not submitted.
+**Status:** Applied 2026-12-31 (batch 14).
 
 **Apply.** Agents, RAG, Python and client work match. No presales title; Midwest preferred.
 

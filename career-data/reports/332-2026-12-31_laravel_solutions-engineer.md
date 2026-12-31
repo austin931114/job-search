@@ -12,7 +12,7 @@
 **Posted:** 2026-11-20
 **Posting copy:** jds/332-2026-12-31_laravel_solutions-engineer.md
 **PDF:** output/332-laravel-solutions-eng-cv-yong-nan-chang-2026-12-31.pdf
-**Status:** Evaluated 2026-12-31; not submitted.
+**Status:** Applied 2026-12-31 (batch 14).
 
 **Apply.** Cloud deployment, databases and client work match. No PHP or presales title.
 

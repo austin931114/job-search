@@ -12,7 +12,7 @@
 **Posted:** 2026-12-04
 **Posting copy:** jds/325-2026-12-31_delinea_cloud-engineer-fedramp.md
 **PDF:** output/325-delinea-cloud-eng-cv-yong-nan-chang-2026-12-31.pdf
-**Status:** Evaluated 2026-12-31; not submitted.
+**Status:** Applied 2026-12-31 (batch 14).
 
 **Apply.** Terraform, Helm, Kubernetes, Azure and AWS match. RabbitMQ and Elasticsearch are the gap.
 

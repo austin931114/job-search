@@ -12,7 +12,7 @@
 **Posted:** 2026-12-28
 **Posting copy:** jds/327-2026-12-31_swish-analytics_data-engineer.md
 **PDF:** output/327-swish-data-eng-cv-yong-nan-chang-2026-12-31.pdf
-**Status:** Evaluated 2026-12-31; not submitted.
+**Status:** Applied 2026-12-31 (batch 14).
 
 **Apply.** Python, Kubernetes, SQL and market data APIs match. No Kafka or trading systems. Posted 2026-12-28.
 

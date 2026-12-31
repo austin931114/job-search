@@ -1,4 +1,4 @@
-Draft 2026-12-31, not submitted.
+Submitted 2026-12-31 (batch 14).
 
 # Application: Pathward, N.A., Software Engineer II (Req 1323)
 

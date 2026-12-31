@@ -66,3 +66,17 @@ Reposts: 7 groups, among them NTT Data Center Technician L1 and L2, Southland an
 | InductiveHealth | Data Engineer | Five years and healthcare message formats required |
 
 About 30 more were opened and dropped for place, years, or a required field such as healthcare, higher education or Salesforce.
+
+### Batch 14: submitted
+
+The owner approved these in chat. Each one listed here ended on the employer's confirmation page, and each used a CV made for that posting.
+
+| # | Employer | Job | Score | Base pay a year |
+|---|---|---|---|---|
+| 325 | Delinea | [Cloud Engineer - FedRAMP](https://jobs.ashbyhq.com/delinea/cf8b8ec6-7cf5-4d7b-8a1f-fe7b5b17be74) | 4.2 | $125,000-$140,000 |
+| 326 | GitLab | [Intermediate Backend Engineer](https://job-boards.greenhouse.io/gitlab/jobs/8952867002) | 3.9 | not posted |
+| 327 | Swish Analytics | [Data Engineer](https://swishanalytics.na.teamtailor.com/jobs/766726-data-engineer) | 3.6 | not posted |
+| 329 | Couchbase | [Solutions Engineer](https://job-boards.greenhouse.io/couchbaseinc/jobs/4732460006) | 3.6 | $129,000-$147,000 |
+| 330 | StarTree | [Technical Support Engineer](https://job-boards.greenhouse.io/startree/jobs/6264827004) | 3.5 | not posted (contract to hire) |
+| 331 | Pathward, N.A. | [Software Engineer II (Req 1323)](https://job-boards.greenhouse.io/pathward/jobs/6267628004) | 3.6 | $69,098.54-$127,614.10 |
+| 332 | Laravel | [Solutions Engineer](https://apply.workable.com/j/71F3C71DE2) | 3.7 | not posted |
